@@ -455,13 +455,14 @@ the expectation recorded in \cite{es1991}.
 Table~\ref{tab} compares the model with the sampled mean of $L(b,a)$ over independent uniform
 $1\le b<a$. We used $3000$ samples per row, except for the tuned family with $y=300$ ($800$
 samples) and $y=1000$ ($200$ samples). The model was estimated with at least $2000$ samples,
-and the random seed was fixed.
+and the random seed was fixed. The prime denominators are fixed in the accompanying data;
+the code verifies recursive Pocklington certificates for them before sampling.
 
 \begin{table}[h]\centering
 \begin{tabular}{lrrrr}\toprule
 $a$ & $\ln a$ & sampled mean of $L$ & model $E(a)$ & mean$/\ln a$\\\midrule
-prime $\approx10^{20}$ & 46.7 & 46.37 & 47.71 & 0.993\\
-prime $\approx10^{200}$ & 460.6 & 460.22 & 462.33 & 0.999\\
+prime $\approx10^{20}$ & 46.4 & 46.03 & 47.48 & 0.992\\
+prime $\approx10^{200}$ & 460.6 & 463.27 & 462.38 & 1.006\\
 $2^{600}$ & 415.9 & 244.81 & 246.40 & 0.589\\
 $\mathrm{lcm}(1,\dots,20)^{20}$ & 385.3 & 123.09 & 122.82 & 0.319\\
 $\mathrm{lcm}(1,\dots,50)^{10}$ & 494.9 & 152.59 & 151.68 & 0.308\\

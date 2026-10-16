@@ -10,8 +10,8 @@ Step 1 uses the gcd of b with a in the same way. L = number of steps until mu = 
 Usage: python3 pierce_mean.py FAMILY [samples]
   FAMILY in: lcm, hcn, tuned, primes, pow2, shcn_model
 """
-import sys, random, math
-from math import lcm
+import argparse, json, random, math
+from pathlib import Path
 
 def L(a, b):
     m, n = b, 0
@@ -61,20 +61,40 @@ def model(f, S, rng):
 def truth(a, S, rng):
     return sum(L(a, rng.randrange(1, a)) for _ in range(S)) / S
 
-def isprime(n):
-    if n < 2: return False
-    for p in (2,3,5,7,11,13,17,19,23,29,31,37):
-        if n % p == 0: return n == p
-    d, s = n - 1, 0
-    while d % 2 == 0: d //= 2; s += 1
-    for b in (2,3,5,7,11,13,17,19,23,29,31,37):
-        x = pow(b, d, n)
-        if x in (1, n - 1): continue
-        for _ in range(s - 1):
-            x = x * x % n
-            if x == n - 1: break
-        else: return False
-    return True
+def verify_prime_certificate(cert):
+    """Verify a recursive Pocklington certificate using exact integer arithmetic.
+
+    Leaves are proved by trial division. Otherwise a certified prime q divides
+    n-1, q*q > n, w**(n-1) = 1 mod n, and gcd(w**((n-1)/q)-1, n) = 1.
+    Every prime divisor of n must then be 1 mod q and exceed sqrt(n).
+    See https://www.lix.polytechnique.fr/~morain/MPRI/2014/03x4.pdf.
+    """
+    if not isinstance(cert, dict): return False
+    n = cert.get('n')
+    if type(n) is not int or n < 2: return False
+    if 'factor' not in cert:
+        return n <= 1_000_000 and all(n % p for p in range(2, math.isqrt(n) + 1))
+    child = cert['factor']
+    if not isinstance(child, dict): return False
+    q, w = child.get('n'), cert.get('witness')
+    if type(q) is not int or not 2 <= q < n or q * q <= n: return False
+    if type(w) is not int or not 1 < w < n or (n - 1) % q: return False
+    return (verify_prime_certificate(child) and pow(w, n - 1, n) == 1 and
+            math.gcd(pow(w, (n - 1) // q, n) - 1, n) == 1)
+
+def prime_family():
+    """Load and certify the fixed denominators used by the prime experiment."""
+    path = Path(__file__).resolve().parent.parent / 'data' / 'prime_certificates.json'
+    entries = json.loads(path.read_text())
+    if [entry['exponent'] for entry in entries] != [20, 50, 100, 200]:
+        raise ValueError('Unexpected prime-family exponents')
+    result = []
+    for entry in entries:
+        e, cert = entry['exponent'], entry['certificate']
+        if not verify_prime_certificate(cert) or not 10 ** e <= cert['n'] < 2 * 10 ** e:
+            raise ValueError(f'Invalid prime certificate for exponent {e}')
+        result.append((e, cert['n']))
+    return result
 
 def row(label, f, S, rng, with_truth=True):
     a = value(f); la = math.log(a); H = h(f)
@@ -91,8 +111,21 @@ def lcm_f(y, K):
         f[p] = e * K
     return f
 
-if __name__ == "__main__":
-    fam = sys.argv[1]; S = int(sys.argv[2]) if len(sys.argv) > 2 else 3000
+def positive_samples(value):
+    try:
+        samples = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError('samples must be a positive integer') from None
+    if samples <= 0:
+        raise argparse.ArgumentTypeError('samples must be a positive integer')
+    return samples
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('family', choices=('lcm', 'hcn', 'tuned', 'primes', 'pow2', 'shcn_model'))
+    parser.add_argument('samples', nargs='?', type=positive_samples, default=3000)
+    args = parser.parse_args(argv)
+    fam, S = args.family, args.samples
     rng = random.Random(20261016)
     if fam == "lcm":
         for y, K in [(5, 40), (10, 3), (10, 10), (10, 30), (20, 6), (20, 20), (30, 15), (50, 10), (100, 5)]:
@@ -108,9 +141,7 @@ if __name__ == "__main__":
             f = {p: max(1, round(y / (p - 1))) for p in primes(y)}
             row(f"tuned y={y}", f, S if y <= 100 else (800 if y == 300 else 200), rng)
     elif fam == "primes":
-        for e in (20, 50, 100, 200):
-            p = rng.randrange(10 ** e, 2 * 10 ** e) | 1
-            while not isprime(p): p += 2
+        for e, p in prime_family():
             row(f"prime ~1e{e}", {p: 1}, S, rng)
     elif fam == "shcn_model":
         for eps in (0.3, 0.2, 0.15, 0.1, 0.08):
@@ -119,3 +150,6 @@ if __name__ == "__main__":
             la = sum(e * math.log(p) for p, e in f.items())
             m = model(f, 3000 if len(f) < 200 else 400, rng)
             print(f"superior-HCN eps={eps} | primes {len(f)} | ln a {la:9.1f} | model {m:8.2f} | model/ln a {m/la:.3f}", flush=True)
+
+if __name__ == "__main__":
+    main()

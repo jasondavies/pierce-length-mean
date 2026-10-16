@@ -13,6 +13,21 @@
 #include <errno.h>
 #include <limits.h>
 #include <stdint.h>
+
+enum { HIST_BINS = 200 };
+
+/* The last bucket accounts explicitly for every value >= HIST_BINS. */
+static void histogram_add(long hist[HIST_BINS + 1], long value) {
+    hist[value < HIST_BINS ? value : HIST_BINS]++;
+}
+
+static void histogram_print(const char *label, const long hist[HIST_BINS + 1]) {
+    printf("  hist %s:", label);
+    for (int i = 0; i < HIST_BINS; i++)
+        if (hist[i]) printf(" %d:%ld", i, hist[i]);
+    if (hist[HIST_BINS]) printf(" >=%d:%ld", HIST_BINS, hist[HIST_BINS]);
+}
+
 int main(int argc, char **argv) {
     if (argc != 2) {
         fprintf(stderr, "Usage: %s a (integer a >= 2)\n", argv[0]);
@@ -34,10 +49,10 @@ int main(int argc, char **argv) {
         fprintf(stderr, "Cannot allocate digit counts for a=%ld.\n", a);
         return EXIT_FAILURE;
     }
-    long histL[200] = {0}, histH[200] = {0}, nohit = 0;
+    long histL[HIST_BINS + 1] = {0}, histH[HIST_BINS + 1] = {0}, nohit = 0;
     double sumL = 0;
     for (long b = 1; b < a; b++) {
-        long m = b; int L = 0, h = -1, s = 0;
+        long m = b, L = 0, h = -1, s = 0;
         while (m > 0) {
             long q = a / m;
             occ[q < a + 1 ? q : a + 1]++;
@@ -46,19 +61,19 @@ int main(int argc, char **argv) {
             long r = a % m;
             m = r; s++;
         }
-        sumL += L; if (L < 200) histL[L]++;
-        if (h >= 0) { if (h < 200) histH[h]++; } else nohit++;
+        sumL += L; histogram_add(histL, L);
+        if (h >= 0) histogram_add(histH, h); else nohit++;
     }
     double l = log((double)a), sq = sqrt(l);
     printf("a=%ld ln a=%.3f sqrt(ln a)=%.3f mean L=%.4f (ln a=%.3f, sqrt(2 ln a)=%.3f)\n", a, l, sq, sumL / (a - 1), l, sqrt(2 * l));
     for (int k = 0; k < 2; k++) {
         double c = k ? sqrt(2.0) : 1.0, lim = c * sq;
         long cl = 0, ch = 0;
-        for (int i = 0; i < 200; i++) { if (i <= lim) { cl += histL[i]; ch += histH[i]; } }
+        for (int i = 0; i < HIST_BINS; i++) { if (i <= lim) { cl += histL[i]; ch += histH[i]; } }
         printf("  c=%.3f: #{L<=c sqrt ln a}/a=%.5f  #{h<=c sqrt ln a}/a=%.5f\n", c, (double)cl / a, (double)ch / a);
     }
-    printf("  hist L:"); for (int i = 1; i < 40 && i < 200; i++) if (histL[i]) printf(" %d:%ld", i, histL[i]); printf("\n");
-    printf("  hist h:"); for (int i = 0; i < 40; i++) if (histH[i]) printf(" %d:%ld", i, histH[i]); printf(" nohit:%ld\n", nohit);
+    histogram_print("L", histL); printf("\n");
+    histogram_print("h", histH); printf(" nohit:%ld\n", nohit);
     printf("  digit occurrence r*occ(r)/a  [Mangerel: << log r; real model r/(r+1)]:\n   ");
     long rs[] = {2, 3, 5, 10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000, 300000, 1000000};
     for (int i = 0; i < 14; i++) { long r = rs[i]; if (r >= a) break; printf(" r=%ld:%.3f(logr=%.2f)", r, (double)r * occ[r] / a, log((double)r)); }
