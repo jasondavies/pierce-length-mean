@@ -494,7 +494,10 @@ Theorem~\ref{thm:main}, both parts of Corollary~\ref{cor:mean}, Proposition~\ref
 with Mathlib. The formalization accompanies this paper. It has no \texttt{sorry}, and the main
 theorems depend only on Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}). The statements are about the integer remainder chain itself, and
-$Q(a)$ is defined exactly as in the introduction.
+$Q(a)$ is defined exactly as in the introduction. The formalization also proves that this chain
+computes the Pierce expansion in its standard normalization. For $1\le b\le a$ it shows
+$b/a=\sum_{i<L}(-1)^i/(q_1\cdots q_{i+1})$, that the digits strictly increase, and that the
+last two digits differ by at least $2$. So the formalized length is exactly $L(b,a)$.
 
 The formal proofs follow the arguments above, with two simplifications that avoid measure
 theory.

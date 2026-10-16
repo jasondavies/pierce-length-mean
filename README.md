@@ -48,7 +48,9 @@ gcc -O2 -o fixed_denominator fixed_denominator.c -lm && ./fixed_denominator 1000
 - Theorem 1 (`lower_tail`);
 - Corollary 2 (`mean_lower`, `mean_lower_coprime`);
 - Proposition 10 (`occupancy`);
-- Lemma 11 (`gcd_step`, `stop_iff`, `budget`).
+- Lemma 11 (`gcd_step`, `stop_iff`, `budget`);
+- the fact that `len a b` is the standard Pierce length (`pierce_expansion`, `digit_strictMonoOn`,
+  `last_digit_gap`).
 
 All the main theorems depend only on the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`.
