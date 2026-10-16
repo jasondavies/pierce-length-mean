@@ -31,10 +31,12 @@ constant $\sqrt2$ marks the depth at which these cylinders become shorter than $
 prove an asymptotic formula for the number of numerators whose expansion contains a given digit
 $r\le\exp(0.4\sqrt{\ln a})$, and an exact identity that splits each step of the expansion into
 a real shrinking factor and an arithmetic gain from $\gcd$s with $a$. A random model built on
-this identity agrees with sampled means to within $1.7$ in every case tested, which is within
-$2\%$ once $\ln a\ge100$. It suggests that $Q(a)$ is of order $\ln a$ for primes, roughly
-$0.36$--$0.39\ln a$ for highly composite numbers, and of order $\ln a/\ln\ln a$ along an
-explicit family. The last would contradict the 1991 expectation. The main results are formally
+this identity agrees with sampled means to within $1.7$ for $28$ denominators from five
+families, which is within $2\%$ once $\ln a\ge100$. It suggests that $Q(a)$ is of order $\ln a$
+for generic primes, roughly $0.36$--$0.39\ln a$ for highly composite numbers, and of order
+$\ln a/\ln\ln a$ along an explicit family. The last would contradict the 1991 expectation. The
+model does not apply to every denominator: for primes $p\equiv\pm1$ modulo a highly divisible
+number, $Q(p)/\ln p$ is far from $1$. The main results are formally
 verified in Lean~4.
 \end{abstract}
 
@@ -419,7 +421,8 @@ $x_0\in(0,1)$, the ratio $x_1/x_0=1/x_0-\lfloor1/x_0\rfloor$ is not uniform.
 \item An \emph{arithmetic gain} $\ln c_i$, from the primes that the digit $q_i$ shares with what
 remains of $a$.
 \end{itemize}
-For prime $a$ there is no gain, and one expects $Q(a)\sim\ln a$. When $a$ has many small prime
+For prime $a$ there is no gain, and for generic primes one expects $Q(a)\sim\ln a$; see
+Section~\ref{sec:model} for primes where this fails. When $a$ has many small prime
 factors the gains shorten the expansions.
 
 \section{A random model and numerical evidence}\label{sec:model}
@@ -438,8 +441,12 @@ subtract $v_p\ln p$ from $\ln\mu$ and replace $e_p$ by $e_p-v_p$;
 Let $E(a)$ be the expected number of steps.
 
 \begin{conjecture}\label{conj}
-$Q(a)=(1+o(1))E(a)$ as $a\to\infty$.
+$Q(a)=(1+o(1))E(a)$ as $a\to\infty$ along each family in Table~\ref{tab} (powers of $2$,
+powers of $\mathrm{lcm}(1,\dots,y)$, highly composite numbers, the tuned family). Moreover
+$Q(p)\sim\ln p$ for all primes $p$ outside a set of relative density zero.
 \end{conjecture}
+
+The restriction to explicit families is necessary; see ``Limits of the model'' below.
 
 \emph{Consequences of the model.}
 \begin{itemize}
@@ -465,7 +472,7 @@ distinguish this rate from nearby ones such as $\ln a/(\ln\ln a)^{1.1}$.
 If Conjecture~\ref{conj} holds along this tuned family, then $Q(a)=o(\ln a)$ there. This is
 contrary to the expectation recorded in \cite{es1991}, where $Q(b)=\Omega(\log b)$ is meant as
 a lower bound $Q(b)\gg\log b$ for all large $b$, as in their Theorem~7. Since $Q(p)\sim\ln p$
-is expected for primes, there is no contradiction with the weaker reading ``infinitely often''.
+is expected for almost all primes, there is no contradiction with the weaker reading ``infinitely often''.
 
 Table~\ref{tab} compares the model with the sampled mean of $L(b,a)$ over independent uniform
 $1\le b<a$. We used $3000$ samples per row, except for the tuned family with $y=300$ ($800$
@@ -499,6 +506,29 @@ For the tuned family, mean$/(\ln a/\ln\ln a)$ is $1.31$, $1.30$ and $1.29$ for
 $y=100,300,1000$.}\label{tab}
 \end{table}
 
+\paragraph{Limits of the model.} The model sees $a$ only through $\gcd(m_i,a)$, but the
+remainder $a\bmod m_i$ also depends on $a\pm1$. If $m_i\mid a+1$ then $a\bmod m_i=m_i-1$, so
+$\mu$ barely shrinks. If $m_i\mid a-1$ then $a\bmod m_i=1$, and the chain stops at the next
+step. Denominators with $a\pm1$ divisible by many small numbers therefore defeat the model,
+as Table~\ref{tab:fail} shows. All primality claims there are proved by trial division. The
+largest value of $Q(a)/\ln a$ we found is $1.92$, at the prime $a=35279$; here
+$a+1=2^4\cdot3^2\cdot5\cdot7^2$.
+
+\begin{table}[h]\centering
+\begin{tabular}{lrrrr}\toprule
+$a$ & $\ln a$ & sampled mean of $L$ & model $E(a)$ & mean$/\ln a$\\\midrule
+$\mathrm{lcm}(1,\dots,30)-1$ (prime) & 28.5 & 39.99 (0.17) & 29.49 & 1.404\\
+$\mathrm{lcm}(1,\dots,40)-1$ & 36.2 & 61.85 (0.26) & 37.39 & 1.708\\
+prime $1163962799999\equiv-1$ & 27.8 & 38.98 (0.17) & 28.65 & 1.403\\
+prime $1163962800001\equiv+1$ & 27.8 & 23.56 (0.09) & 28.72 & 0.848\\
+prime $1163962812347$ (generic) & 27.8 & 28.43 (0.09) & 28.61 & 1.023\\
+prime $35279$ (exact mean) & 10.5 & 20.10 & 11.59 & 1.920\\\bottomrule
+\end{tabular}
+\caption{Denominators where Conjecture~\ref{conj} does not extend. Congruences are modulo
+$\mathrm{lcm}(1,\dots,20)$; $\mathrm{lcm}(1,\dots,40)-1=393191\cdot13588641289$. Standard errors in
+parentheses.}\label{tab:fail}
+\end{table}
+
 \paragraph{What is proved.} Theorem~\ref{thm:main}, Corollary~\ref{cor:mean},
 Proposition~\ref{prop:occ} and Lemma~\ref{lem:gcd} are proved above. Conjecture~\ref{conj} and
 its consequences rest only on numerical evidence. That evidence is Table~\ref{tab}, the
@@ -510,7 +540,7 @@ expansion past depth $\sqrt{2\ln a}$. There the cylinders are shorter than $1/a$
 becomes one of equidistributing the residues $a\bmod m$ along the chain. This is the regime in
 which the methods of Section~\ref{sec:main} stop (Remark~\ref{rem:constant}).
 
-\paragraph{Data and code.} The scripts used for Table~\ref{tab}, its standard errors, and
+\paragraph{Data and code.} The scripts used for Tables~\ref{tab} and~\ref{tab:fail}, the standard errors, and
 numerical checks of Lemma~\ref{lem:count} and Proposition~\ref{prop:occ} accompany this
 paper.
 

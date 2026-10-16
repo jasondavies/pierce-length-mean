@@ -27,6 +27,7 @@ an explicit family of highly divisible a.
 | `code/fixed_denominator.c` | exhaustive run over all b < a: length histogram, lower-tail counts, digit occupancy (Proposition 10) |
 | `data/` | outputs of the above |
 | `code/table_se.py` | standard errors for Table 1, replaying the exact draws of `pierce_mean.py` (→ `data/table_se.txt`) |
+| `code/model_failures.py` | denominators where the random model fails, Table 2 (→ `data/model_failures.txt`) |
 | `data/prime_certificates.json` | exact prime denominators and recursive Pocklington certificates |
 | `code/test_numerics.py` | regression checks for the numerical tools |
 | `PierceMean/` | Lean 4 / Mathlib formalization of all proved results |

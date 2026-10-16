@@ -1,0 +1,9 @@
+            lcm(1..30) - 1 | a = 2329089562799 = 2329089562799 | ln a   28.5 | mean   39.99 ± 0.17 | model   29.49 | mean/ln a 1.404
+            lcm(1..40) - 1 | a = 5342931457063199 = 393191 * 13588641289 | ln a   36.2 | mean   61.85 ± 0.26 | model   37.39 | mean/ln a 1.708
+ prime = -1 mod lcm(1..20) | a = 1163962799999 = 1163962799999 | ln a   27.8 | mean   38.98 ± 0.17 | model   28.65 | mean/ln a 1.403
+ prime = -1 mod lcm(1..20) | a = 1164195592559 = 1164195592559 | ln a   27.8 | mean   36.15 ± 0.14 | model   28.75 | mean/ln a 1.301
+ prime = +1 mod lcm(1..20) | a = 1163962800001 = 1163962800001 | ln a   27.8 | mean   23.56 ± 0.09 | model   28.72 | mean/ln a 0.848
+ prime = +1 mod lcm(1..20) | a = 1165359555361 = 1165359555361 | ln a   27.8 | mean   24.35 ± 0.09 | model   28.58 | mean/ln a 0.876
+           prime (generic) | a = 1163962812347 = 1163962812347 | ln a   27.8 | mean   28.43 ± 0.09 | model   28.61 | mean/ln a 1.023
+           prime (generic) | a = 1163962812349 = 1163962812349 | ln a   27.8 | mean   27.48 ± 0.09 | model   28.92 | mean/ln a 0.989
+         exact, all b <= a | a = 35279 = 35279 | ln a   10.5 | mean   20.10 (exact) | model   11.59 | mean/ln a 1.920
