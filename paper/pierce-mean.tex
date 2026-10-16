@@ -34,7 +34,7 @@ a real shrinking factor and an arithmetic gain from $\gcd$s with $a$. A random m
 this identity matches numerical means to within a few percent in every family tested. It
 suggests that $Q(a)$ is of order $\ln a$ for primes, about $0.38\ln a$ for highly composite
 numbers, and of order $\ln a/\ln\ln a$ along an explicit family. The last would contradict the
-1991 expectation.
+1991 expectation. All proved results are formally verified in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -118,6 +118,9 @@ whose expansion contains a given small digit (Proposition~\ref{prop:occ}). It sh
 first-moment estimate in \cite[App.~A]{mangerel} in this range.
 \item An exact identity separating each step into a real ``Pierce shrink'' and an arithmetic gain
 coming from $\gcd$s with $a$ (Lemma~\ref{lem:gcd}).
+\item A complete formal verification in Lean~4 of Theorem~\ref{thm:main},
+Corollary~\ref{cor:mean}, Proposition~\ref{prop:occ} and Lemma~\ref{lem:gcd}
+(Section~\ref{sec:lean}).
 \item A random model based on that identity, which reproduces numerical means
 (Section~\ref{sec:model}).
 \end{itemize}
@@ -307,7 +310,7 @@ real the corresponding density is $1/(r+1)$, by Lemma~\ref{lem:real}(iii).
 \begin{proposition}\label{prop:occ}
 Uniformly for $2\le r\le\exp(0.4\sqrt{\ln a})$,
 \[
-\mathrm{occ}_a(r)=\frac{a}{r+1}\Bigl(1+O\bigl(e^{-0.3\sqrt{\ln a}}\bigr)\Bigr).
+\mathrm{occ}_a(r)=\frac{a}{r+1}\Bigl(1+O\bigl(e^{-\frac12\sqrt{\ln a}}\bigr)\Bigr).
 \]
 \end{proposition}
 
@@ -339,25 +342,28 @@ number. Therefore
 \Bigl|\mathrm{occ}_a(r)-\frac a{r+1}\Bigr|\le a\,\mu(D)+2S(X).
 \]
 
-\emph{Step 3: bounding $\mu(D)$.} Let $\rho=\max(1,\ln r)$ and $t=1/\rho$. By
-Lemma~\ref{lem:real}(iii) and Markov's inequality,
+\emph{Step 3: bounding $\mu(D)$.} Let $\rho=\max(1,\ln r)$ and $t=1/\rho\in(0,1]$. By
+Lemma~\ref{lem:real}(iii) and Markov's inequality, $\mu(D)\le X^{-t}E$, where
 \[
-\mu(D)\le X^{-t}\prod_{k\le r}\Bigl(1+\frac{k^t-1}{k+1}\Bigr)\le X^{-t}\exp\Bigl(\sum_{k\le r}\frac{k^t-1}{k}\Bigr).
+E=\prod_{k=1}^{r}\Bigl(1+\frac{k^t-1}{k+1}\Bigr)=\prod_{k=1}^{r}\frac{k+k^t}{k+1}
+=\frac1{r+1}\prod_{k=1}^{r}\bigl(1+k^{t-1}\bigr).
 \]
-For $k\le r$ we have $0\le t\ln k\le1$, so $k^t-1\le e\,t\ln k$. Also
-$\sum_{k\le r}\ln k/k\le\frac12(\ln r)^2+1\le\frac12\rho^2+1$. Hence
+The factor for $k=1$ is $2$. For $k\ge2$, concavity of $x\mapsto x^t$ gives
+$k^{t-1}\le(k^t-(k-1)^t)/t$, so $1+k^{t-1}\le\exp\bigl((k^t-(k-1)^t)/t\bigr)$. The sum telescopes,
+and since $r^t\le e$,
 \[
-\mu(D)\le\exp\bigl(-\ln X/\rho+e\rho/2+e\bigr).
+(r+1)\,\mu(D)\le2X^{-t}\exp\Bigl(\frac{r^t-1}{t}\Bigr)\le2\exp\bigl(-\ln X/\rho+(e-1)\rho\bigr).
 \]
 
-\emph{Step 4: choice of $X$.} Take $X=\sqrt a$ and write $\ell=\ln a$. Since
-$r+1\le2e^\rho$, for $\ln r\le0.4\sqrt\ell$ we get
+\emph{Step 4: choice of $X$.} Take $X=\sqrt a$ and write $\ell=\ln a$. If
+$1\le\rho\le0.4\sqrt\ell$, then
 \[
-(r+1)\,\mu(D)\le2e^{e}\exp\Bigl(-\frac{\ell}{2\rho}+\Bigl(1+\frac e2\Bigr)\rho\Bigr)\le2e^{e}\,e^{-0.306\sqrt\ell}.
+(r+1)\,\mu(D)\le2\exp\Bigl(-\frac{\ell}{2\rho}+(e-1)\rho\Bigr)
+\le2\exp\bigl(-(1.25-0.4(e-1))\sqrt\ell\bigr)\le2e^{-\sqrt\ell/2}.
 \]
-The function $\rho\mapsto-\ell/(2\rho)+(1+e/2)\rho$ is increasing, and at $\rho=0.4\sqrt\ell$ it
-equals $-(1.25-0.9437)\sqrt\ell$. Finally, by Lemma~\ref{lem:S},
-$2(r+1)S(\sqrt a)/a\le4e\exp(-\ell/2+\sqrt{2\ell}+0.4\sqrt\ell)$, which is negligible.
+Finally, Lemma~\ref{lem:S} with $\varepsilon=\frac12$ gives $S(\sqrt a)\le e^3a^{3/4}$. Since
+$r+1\le2e^{0.4\sqrt\ell}$, this yields $2(r+1)S(\sqrt a)/a\le4e^3\exp(-\ell/4+0.4\sqrt\ell)$, which
+is at most $4e^3e^{-\sqrt\ell/2}$ once $\sqrt\ell\ge3.6$.
 Dividing the bound of Step~2 by $a/(r+1)$ proves the proposition.
 \end{proof}
 
@@ -480,6 +486,42 @@ which the methods of Section~\ref{sec:main} stop (Remark~\ref{rem:constant}).
 
 \paragraph{Data and code.} The scripts used for Table~\ref{tab} and for numerical checks of
 Lemma~\ref{lem:count} and Proposition~\ref{prop:occ} accompany this paper.
+
+\section{Formal verification}\label{sec:lean}
+
+Theorem~\ref{thm:main}, both parts of Corollary~\ref{cor:mean}, Proposition~\ref{prop:occ}
+(with $C=2+4e^3$ and $a\ge e^{13}$) and Lemma~\ref{lem:gcd} have been formalized in Lean~4
+with Mathlib. The formalization accompanies this paper. It has no \texttt{sorry}, and the main
+theorems depend only on Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}). The statements are about the integer remainder chain itself, and
+$Q(a)$ is defined exactly as in the introduction.
+
+The formal proofs follow the arguments above, with two simplifications that avoid measure
+theory.
+\begin{itemize}
+\item Lebesgue measure is never used. The measure of a cylinder is replaced by the explicit
+weight $1/(Q_{\mathbf q}(q_k+1))$ of Lemma~\ref{lem:real}(i). The measure
+$\mu(Q_d>X)$ in Lemma~\ref{lem:count} is replaced by its first-crossing expansion
+$\sum_{\mathbf p}1/(Q_{\mathbf p}(T_{\mathbf p}+1))$, with
+$T_{\mathbf p}=\max(\lfloor X/Q_{\mathbf p}\rfloor,q_k)$. Counting fractions in an interval
+becomes counting integers $b$ with $bQ_{\mathbf p}$ in an interval, via
+Lemma~\ref{lem:int}(ii). The converse inclusion needed for lower bounds is proved by downward
+induction along the string.
+\item Lemma~\ref{lem:moment} is replaced by a potential-function induction over first-crossing
+prefixes. It gives directly
+\[
+\sum_{\mathbf p}\frac1{Q_{\mathbf p}(T_{\mathbf p}+1)}\le X^{-\lambda}(d+1)\prod_{j=1}^{d}(1-j\lambda)^{-1}
+\qquad(0\le\lambda d<1).
+\]
+This improves the factor $((d+1)!)^\lambda$ to $d+1$, although the improvement plays no role
+in Theorem~\ref{thm:main}. The step of the induction is the elementary inequality
+\[
+\sum_{m=j+1}^{T}\frac{(j+1)(m+1)^s}{m(m+1)}+\frac{(j+1)(T+2)^s}{T+1}\le\frac{(j+2)(j+1)^{s-1}}{1-s},
+\qquad j<T,\ 0\le s<1.
+\]
+The analogous bound with digits capped at $r$ replaces the independence argument in Step~3
+of Proposition~\ref{prop:occ}.
+\end{itemize}
 
 \begin{thebibliography}{9}
 \bibitem{chasepandey} Z.~Chase and M.~Pandey, On the length of Pierce expansions,

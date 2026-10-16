@@ -26,6 +26,8 @@ an explicit family of highly divisible a.
 | `code/fixed_a_inequality_check.py` | exact check of the counting inequality (Lemma 7) using cylinder lengths |
 | `code/fixed_denominator.c` | exhaustive run over all b < a: length histogram, lower-tail counts, digit occupancy (Proposition 10) |
 | `data/` | outputs of the above |
+| `PierceMean/` | Lean 4 / Mathlib formalization of all proved results |
+| `BLUEPRINT.md` | proof plan for the formalization |
 
 ## Reproducing
 
@@ -39,6 +41,27 @@ gcc -O2 -o fixed_denominator fixed_denominator.c -lm && ./fixed_denominator 1000
 
 `tuned` takes a long time; the y = 1000 case dominates. `data/fixed_a_1e6.txt` collects
 `fixed_denominator` runs for a = 1000003, 2^20, 720720, 997920, 1081080 and 999983.
+
+## Lean formalization
+
+`PierceMean/` contains complete Lean 4 proofs, with no `sorry`, of:
+- Theorem 1 (`lower_tail`);
+- Corollary 2 (`mean_lower`, `mean_lower_coprime`);
+- Proposition 10 (`occupancy`);
+- Lemma 11 (`gcd_step`, `stop_iff`, `budget`).
+
+All the main theorems depend only on the standard axioms `propext`, `Classical.choice` and
+`Quot.sound`.
+
+The build uses Lean v4.35.0 and Mathlib v4.35.0:
+
+```sh
+lake exe cache get   # fetch prebuilt Mathlib
+lake build
+```
+
+The formal proofs avoid measure theory. Section 7 of the paper explains how they differ from the
+written proofs.
 
 ## License
 
