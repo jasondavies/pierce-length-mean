@@ -26,6 +26,7 @@ an explicit family of highly divisible a.
 | `code/fixed_a_inequality_check.py` | exact check of the counting inequality (Lemma 7) using cylinder lengths |
 | `code/fixed_denominator.c` | exhaustive run over all b < a: length histogram, lower-tail counts, digit occupancy (Proposition 10) |
 | `data/` | outputs of the above |
+| `code/table_se.py` | standard errors for Table 1, replaying the exact draws of `pierce_mean.py` (→ `data/table_se.txt`) |
 | `data/prime_certificates.json` | exact prime denominators and recursive Pocklington certificates |
 | `code/test_numerics.py` | regression checks for the numerical tools |
 | `PierceMean/` | Lean 4 / Mathlib formalization of all proved results |
@@ -43,7 +44,9 @@ python3 fixed_a_inequality_check.py > ../data/fixed_a_inequality_check.txt
 gcc -O2 -o fixed_denominator fixed_denominator.c -lm && ./fixed_denominator 1000003
 ```
 
-`tuned` takes a long time; the y = 1000 case dominates. `data/fixed_a_1e6.txt` collects
+`tuned` takes a long time; the y = 1000 case dominates. The sampling scripts draw numerators
+uniformly from 1 ≤ b < a, and `fixed_denominator` enumerates 1 ≤ b < a. The paper's counts use
+1 ≤ b ≤ a; the difference is the single numerator b = a, which has L = 1. `data/fixed_a_1e6.txt` collects
 `fixed_denominator` runs for a = 1000003, 2^20, 720720, 997920, 1081080 and 999983.
 Histograms print every populated bin below 200 and an explicit `>=200` overflow count when needed.
 
@@ -64,7 +67,7 @@ python3 -m unittest discover -s code -p 'test_*.py'
 `PierceMean/` contains complete Lean 4 proofs, with no `sorry`, of:
 - Theorem 1 (`lower_tail`);
 - Corollary 2 (`mean_lower`, `mean_lower_coprime`);
-- Proposition 10 (`occupancy`);
+- Proposition 10 (`occupancy`, and `occupancy_explicit` with C = 2 + 4e³ for a ≥ e¹³);
 - Lemma 11 (`gcd_step`, `stop_iff`, `budget`);
 - the fact that `len a b` is the standard Pierce length (`pierce_expansion`, `digit_strictMonoOn`,
   `last_digit_gap`).

@@ -57,13 +57,12 @@ lemma occ_T2 (A R s ℓ c : ℝ) (hA : A = exp ℓ) (hR1 : 1 ≤ R) (hRs : R ≤
   have h3 : 0 < exp (3 : ℝ) := exp_pos _
   nlinarith
 
-/-- **Proposition 10.** Uniformly for `2 ≤ r ≤ exp(0.4 √(log a))`,
-`occ_a(r) = a/(r+1) · (1 + O(exp(-√(log a)/2)))`. -/
-theorem occupancy : ∃ C : ℝ, ∃ a₀ : ℕ, ∀ a : ℕ, a₀ ≤ a → ∀ r : ℕ, 2 ≤ r →
-    log r ≤ 0.4 * √(log a) →
-      |(occ a r : ℝ) - a / ((r : ℝ) + 1)| ≤ C * (a / ((r : ℝ) + 1)) * exp (-(√(log a) / 2)) := by
-  refine ⟨2 + 4 * exp 3, ⌈exp 13⌉₊, ?_⟩
-  intro a ha r hr hlog
+/-- **Proposition 10**, with explicit constants: for `a ≥ e^13` and `2 ≤ r ≤ exp(0.4 √(log a))`,
+`|occ_a(r) - a/(r+1)| ≤ (2 + 4e³) · a/(r+1) · exp(-√(log a)/2)`. -/
+theorem occupancy_explicit (a : ℕ) (ha : ⌈exp 13⌉₊ ≤ a) (r : ℕ) (hr : 2 ≤ r)
+    (hlog : log r ≤ 0.4 * √(log a)) :
+    |(occ a r : ℝ) - a / ((r : ℝ) + 1)| ≤
+      (2 + 4 * exp 3) * (a / ((r : ℝ) + 1)) * exp (-(√(log a) / 2)) := by
   have hceil : ((⌈exp 13⌉₊ : ℕ) : ℝ) ≤ (a : ℝ) := by exact_mod_cast ha
   have hR2 : (2 : ℝ) ≤ (r : ℝ) := by exact_mod_cast hr
   set A : ℝ := (a : ℝ) with hAdef
@@ -125,5 +124,12 @@ theorem occupancy : ∃ C : ℝ, ∃ a₀ : ℕ, ∀ a : ℕ, a₀ ≤ a → ∀
       2 * (A / (R + 1) * exp (-(s / 2))) + 4 * exp 3 * (A / (R + 1) * exp (-(s / 2))) by ring]
   rw [abs_sub_le_iff]
   constructor <;> linarith
+
+/-- **Proposition 10.** Uniformly for `2 ≤ r ≤ exp(0.4 √(log a))`,
+`occ_a(r) = a/(r+1) · (1 + O(exp(-√(log a)/2)))`. -/
+theorem occupancy : ∃ C : ℝ, ∃ a₀ : ℕ, ∀ a : ℕ, a₀ ≤ a → ∀ r : ℕ, 2 ≤ r →
+    log r ≤ 0.4 * √(log a) →
+      |(occ a r : ℝ) - a / ((r : ℝ) + 1)| ≤ C * (a / ((r : ℝ) + 1)) * exp (-(√(log a) / 2)) :=
+  ⟨2 + 4 * exp 3, ⌈exp 13⌉₊, occupancy_explicit⟩
 
 end PierceMean

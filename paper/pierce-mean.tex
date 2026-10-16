@@ -31,10 +31,11 @@ constant $\sqrt2$ marks the depth at which these cylinders become shorter than $
 prove an asymptotic formula for the number of numerators whose expansion contains a given digit
 $r\le\exp(0.4\sqrt{\ln a})$, and an exact identity that splits each step of the expansion into
 a real shrinking factor and an arithmetic gain from $\gcd$s with $a$. A random model built on
-this identity matches numerical means to within a few percent in every family tested. It
-suggests that $Q(a)$ is of order $\ln a$ for primes, about $0.38\ln a$ for highly composite
-numbers, and of order $\ln a/\ln\ln a$ along an explicit family. The last would contradict the
-1991 expectation. All proved results are formally verified in Lean~4.
+this identity agrees with sampled means to within $1.7$ in every case tested, which is within
+$2\%$ once $\ln a\ge100$. It suggests that $Q(a)$ is of order $\ln a$ for primes, roughly
+$0.36$--$0.39\ln a$ for highly composite numbers, and of order $\ln a/\ln\ln a$ along an
+explicit family. The last would contradict the 1991 expectation. The main results are formally
+verified in Lean~4.
 \end{abstract}
 
 \section{Introduction}
@@ -51,9 +52,10 @@ stops when the remainder sequence reaches $0$. We write
 \[
 L(b,a)=\#\{i\ge1:m_i>0\}
 \]
-for the number of terms. The sequence $m_{i+1}=a\bmod m_i$, with the dividend $a$ held fixed,
-is also the remainder sequence of Pratt's nondeterministic gcd algorithm
-\cite[\S2E]{moschovakis2019}, and it appears in an analytic setting in \cite[App.~A]{mangerel}.
+for the number of terms. The iteration $m_{i+1}=a\bmod m_i$, with the dividend $a$ held fixed,
+also underlies Pratt's nondeterministic algorithm for coprimeness \cite[\S2E]{moschovakis2019},
+and Pierce expansions with a fixed denominator appear in an analytic setting in
+\cite{mangerel}; see especially \cite[App.~A]{mangerel}.
 It was studied as an iteration of the division algorithm in \cite{mays1987}.
 
 Erd\H{o}s and Shallit \cite{es1991} studied the worst case $P(a)=\max_{b}L(b,a)$, proving
@@ -92,7 +94,10 @@ $\varphi(a)\gg a/\ln\ln a$. Let $c\uparrow\sqrt2$.
 \end{proof}
 
 The proof (Section~\ref{sec:main}) uses only the fact that fractions with denominator $a$ are
-$1/a$ apart. Nothing about the factorization of $a$ enters, which is why the error term is
+$1/a$ apart. Erd\H{o}s and Shallit's proof of $Q(a)=\Omega(\log\log a)$ also counts such
+fractions in Pierce cylinders. The new ingredients here are a decomposition according to the
+first digit at which the digit product crosses a level $X$, a Rankin-type count of the short
+digit strings, and a moment bound for the digit product that reaches depth $\sqrt{2\ln a}$. Nothing about the factorization of $a$ enters, which is why the error term is
 uniform. The rationals $b/a$ with short expansions fall into two classes. Those whose digits
 have small product are determined by their digit strings, and Rankin's method counts the
 strings. The others must pass through a cylinder of the real Pierce map in which some digit is
@@ -199,14 +204,14 @@ Let $S(X)$ be the number of strictly increasing strings of positive integers wit
 most $X$, including the empty string.
 
 \begin{lemma}\label{lem:S}
-For $X\ge e$, $S(X)\le e\,X\exp\bigl(2\sqrt{\ln X}\bigr)$.
+For $X\ge1$ and every $\varepsilon>0$, $S(X)\le X^{1+\varepsilon}e^{1+1/\varepsilon}$.
 \end{lemma}
 
 \begin{proof}
 For $\varepsilon>0$, Rankin's trick gives
 $S(X)\le X^{1+\varepsilon}\sum_{\mathbf q}Q_{\mathbf q}^{-1-\varepsilon}
 =X^{1+\varepsilon}\prod_{n\ge1}(1+n^{-1-\varepsilon})\le X^{1+\varepsilon}e^{\zeta(1+\varepsilon)}
-\le X^{1+\varepsilon}e^{1+1/\varepsilon}$. Take $\varepsilon=(\ln X)^{-1/2}$.
+\le X^{1+\varepsilon}e^{1+1/\varepsilon}$, since $\zeta(1+\varepsilon)\le1+1/\varepsilon$.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
@@ -265,11 +270,12 @@ Finally $\mathbb E\,U^{-s}=1/(1-s)$ for $0\le s<1$, and $\lambda(d-i+1)\le\lambd
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Write $\ell=\ln a$, $d=\lfloor c\sqrt\ell\rfloor$, $X=a e^{-3\sqrt\ell}$, and
-$\lambda=\theta/d$ for a parameter $0<\theta<1$ chosen below.
+The left side is nondecreasing in $c$, so we may assume $1\le c<\sqrt2$. Write $\ell=\ln a$,
+$d=\lfloor c\sqrt\ell\rfloor$, $X=a e^{-3\sqrt\ell}$, and $\lambda=\theta/d$ for a parameter
+$0<\theta<1$ chosen below. We take $\ell\ge9$, so that $d\ge1$ and $X\ge1$.
 
-By Lemma~\ref{lem:S}, since $\ln X\le\ell$,
-$2S(X)\le 2e\,a\,e^{-3\sqrt\ell+2\sqrt\ell}=2e\,a\,e^{-\sqrt\ell}$.
+By Lemma~\ref{lem:S} with $\varepsilon=\ell^{-1/2}$, and since $X^\varepsilon\le a^\varepsilon=e^{\sqrt\ell}$,
+we get $2S(X)\le 2e\,X e^{2\sqrt\ell}=2e\,a\,e^{-\sqrt\ell}$.
 
 By Markov's inequality and Lemma~\ref{lem:moment},
 \[
@@ -328,9 +334,9 @@ cylinders are disjoint, and by Lemma~\ref{lem:real}(i),
 Call $\mathbf q$ \emph{short} if $Q_{\mathbf q}r\le X$, and \emph{long} otherwise. Long
 cylinders lie in $D$. There are at most $S(X)$ short strings.
 
-\emph{Step 2: upper and lower bounds.} A fraction $b/a$ in the interior of $C(\mathbf q,r)$ has
-$r$ as a digit. Conversely, every $b$ counted by $\mathrm{occ}_a(r)$ lies in the closure of some
-$C(\mathbf q,r)$. Each short cylinder contains $a\mu(C)+\vartheta$ fractions $b/a$, with
+\emph{Step 2: upper and lower bounds.} By definition, $b$ is counted by $\mathrm{occ}_a(r)$ if
+and only if $b/a\in C(\mathbf q,r)$ for some string $\mathbf q$ of integers below $r$, namely
+the digits of $b/a$ below $r$. Each short cylinder contains $a\mu(C)+\vartheta$ fractions $b/a$, with
 $|\vartheta|\le1$.
 
 For $b$ in long cylinders, argue as in Lemma~\ref{lem:count}. Let $\mathbf p$ be the shortest
@@ -382,11 +388,12 @@ Let $1\le b\le a$, with $m_i$ and $q_i$ as above. Put
 \[
 g_i=\gcd(m_i,a),\quad \mu_i=m_i/g_i,\quad A_i=a/g_i,\quad c_i=\gcd(q_i,A_i).
 \]
-Then the following hold.
+Then the following hold for $1\le i\le L=L(b,a)$.
 \begin{enumerate}
 \item[(i)] $g_{i+1}=g_ic_i$, $A_{i+1}=A_i/c_i$ and $\mu_{i+1}=(A_i\bmod\mu_i)/c_i$, with $q_i=\lfloor A_i/\mu_i\rfloor$.
+In particular $c_i$ divides $A_i\bmod\mu_i$.
 \item[(ii)] The expansion stops after the $i$-th term if and only if $\mu_i=1$.
-\item[(iii)] With $L=L(b,a)$,
+\item[(iii)] Summing over the steps before the last,
 \[
 \sum_{i<L}\Bigl[\ln\frac{\mu_i}{A_i\bmod\mu_i}+\ln c_i\Bigr]=\ln\mu_1\le\ln a.
 \]
@@ -443,34 +450,49 @@ h(a)=\sum_{p\mid a}\frac{\ln p\,(1-p^{-e_p})}{p-1}\le(1+o(1))\ln\ln a,
 and $p^{e_p}\,\|\,a$.
 \item For primes, $E(p)\sim\ln p$.
 \item For $a=2^k$, $E(a)\sim\ln a/(1+\ln 2)$.
-\item For highly composite $a$ the small primes are used up quickly. The model then gives
-$E(a)\approx0.37$--$0.39\ln a$, and in our computations this ratio does not tend to $0$.
+\item For highly composite $a$ the small primes are used up quickly. For superior highly
+composite $a$ with $36\le\ln a\le5900$, the model gives $E(a)/\ln a$ between $0.358$ and
+$0.385$, with no downward trend. The sampled means for the highly composite numbers of
+Table~\ref{tab} agree.
 \item Along $a=\prod_{p\le y}p^{\max(1,\mathrm{round}(y/(p-1)))}$ (``tuned'' $a$), the model gives
-$E(a)\asymp\ln a/\ln\ln a$.
+$E(a)\asymp\ln a/\ln\ln a$. Heuristically, $h(a)\approx\sum_{p\le y}\ln p/(p-1)\approx\ln y$ and
+$\ln a\approx\sum_{p\le y}y\ln p/(p-1)\approx y\ln y$, so $\ln a/(1+h(a))\approx y\approx\ln a/\ln\ln a$.
+Over about $y$ steps the expected consumption of $p$ is about $y/(p-1)$, which matches its
+exponent, so depletion does not change the order. Three data points cannot by themselves
+distinguish this rate from nearby ones such as $\ln a/(\ln\ln a)^{1.1}$.
 \end{itemize}
 
-If Conjecture~\ref{conj} holds along this tuned family, then $Q(a)=o(\ln a)$ there, contrary to
-the expectation recorded in \cite{es1991}.
+If Conjecture~\ref{conj} holds along this tuned family, then $Q(a)=o(\ln a)$ there. This is
+contrary to the expectation recorded in \cite{es1991}, where $Q(b)=\Omega(\log b)$ is meant as
+a lower bound $Q(b)\gg\log b$ for all large $b$, as in their Theorem~7. Since $Q(p)\sim\ln p$
+is expected for primes, there is no contradiction with the weaker reading ``infinitely often''.
 
 Table~\ref{tab} compares the model with the sampled mean of $L(b,a)$ over independent uniform
 $1\le b<a$. We used $3000$ samples per row, except for the tuned family with $y=300$ ($800$
 samples) and $y=1000$ ($200$ samples). The model was estimated with at least $2000$ samples,
 and the random seed was fixed. The prime denominators are fixed in the accompanying data;
-the code verifies recursive Pocklington certificates for them before sampling.
+the code verifies recursive Pocklington certificates for them before sampling. Standard errors
+are shown in parentheses. Some differences between the model and the sampled mean are
+statistically significant, for example $+1.45\pm0.17$ for the prime near $10^{20}$ and
+$+1.59\pm0.33$ for $2^{600}$, so the model should be read as a first-order description.
+Across all $28$ denominators in the accompanying data (Table~\ref{tab} is a selection),
+$|E(a)-\text{mean}|\le1.7$. The relative difference is at most $6\%$ when $\ln a\ge20$ and at
+most $2\%$ when $\ln a\ge100$. It is larger only for the smallest highly composite numbers,
+for example $11\%$ for $a=5040$.
 
 \begin{table}[h]\centering
 \begin{tabular}{lrrrr}\toprule
 $a$ & $\ln a$ & sampled mean of $L$ & model $E(a)$ & mean$/\ln a$\\\midrule
-prime $\approx10^{20}$ & 46.4 & 46.03 & 47.48 & 0.992\\
-prime $\approx10^{200}$ & 460.6 & 463.27 & 462.38 & 1.006\\
-$2^{600}$ & 415.9 & 244.81 & 246.40 & 0.589\\
-$\mathrm{lcm}(1,\dots,20)^{20}$ & 385.3 & 123.09 & 122.82 & 0.319\\
-$\mathrm{lcm}(1,\dots,50)^{10}$ & 494.9 & 152.59 & 151.68 & 0.308\\
-HCN $963761198400$ & 27.6 & 10.38 & 10.41 & 0.376\\
-HCN $74801040398884800$ & 38.9 & 15.02 & 14.71 & 0.387\\
-tuned, $y=100$ & 408.8 & 89.22 & 88.87 & 0.218\\
-tuned, $y=300$ & 1561.7 & 276.78 & 275.83 & 0.177\\
-tuned, $y=1000$ & 6331.7 & 935.93 & 935.61 & 0.148\\\bottomrule
+prime $\approx10^{20}$ & 46.4 & 46.03 (0.12) & 47.48 (0.12) & 0.992\\
+prime $\approx10^{200}$ & 460.6 & 463.27 (0.39) & 462.38 (0.40) & 1.006\\
+$2^{600}$ & 415.9 & 244.81 (0.23) & 246.40 (0.23) & 0.589\\
+$\mathrm{lcm}(1,\dots,20)^{20}$ & 385.3 & 123.09 (0.19) & 122.82 (0.19) & 0.319\\
+$\mathrm{lcm}(1,\dots,50)^{10}$ & 494.9 & 152.59 (0.23) & 151.68 (0.22) & 0.308\\
+HCN $963761198400$ & 27.6 & 10.38 (0.04) & 10.41 (0.05) & 0.376\\
+HCN $74801040398884800$ & 38.9 & 15.02 (0.06) & 14.71 (0.06) & 0.387\\
+tuned, $y=100$ & 408.8 & 89.22 (0.11) & 88.87 (0.11) & 0.218\\
+tuned, $y=300$ & 1561.7 & 276.78 (0.40) & 275.83 (0.25) & 0.177\\
+tuned, $y=1000$ & 6331.7 & 935.93 (1.42) & 935.61 (0.46) & 0.148\\\bottomrule
 \end{tabular}
 \caption{Sampled means of $L(b,a)$ against the model. HCN denotes a highly composite number.
 For the tuned family, mean$/(\ln a/\ln\ln a)$ is $1.31$, $1.30$ and $1.29$ for
@@ -479,21 +501,26 @@ $y=100,300,1000$.}\label{tab}
 
 \paragraph{What is proved.} Theorem~\ref{thm:main}, Corollary~\ref{cor:mean},
 Proposition~\ref{prop:occ} and Lemma~\ref{lem:gcd} are proved above. Conjecture~\ref{conj} and
-its consequences rest only on the numerical evidence of Table~\ref{tab}.
+its consequences rest only on numerical evidence. That evidence is Table~\ref{tab}, the
+further denominators in the accompanying data, and model-only runs for superior highly
+composite numbers.
 
 Proving any bound of order $\ln a/\ln\ln a$ in either direction requires controlling the
 expansion past depth $\sqrt{2\ln a}$. There the cylinders are shorter than $1/a$, and the problem
 becomes one of equidistributing the residues $a\bmod m$ along the chain. This is the regime in
 which the methods of Section~\ref{sec:main} stop (Remark~\ref{rem:constant}).
 
-\paragraph{Data and code.} The scripts used for Table~\ref{tab} and for numerical checks of
-Lemma~\ref{lem:count} and Proposition~\ref{prop:occ} accompany this paper.
+\paragraph{Data and code.} The scripts used for Table~\ref{tab}, its standard errors, and
+numerical checks of Lemma~\ref{lem:count} and Proposition~\ref{prop:occ} accompany this
+paper.
 
 \section{Formal verification}\label{sec:lean}
 
 Theorem~\ref{thm:main}, both parts of Corollary~\ref{cor:mean}, Proposition~\ref{prop:occ}
-(with $C=2+4e^3$ and $a\ge e^{13}$) and Lemma~\ref{lem:gcd} have been formalized in Lean~4
-with Mathlib. The formalization accompanies this paper. It has no \texttt{sorry}, and the main
+and Lemma~\ref{lem:gcd} have been formalized in Lean~4 with Mathlib. Proposition~\ref{prop:occ}
+is formalized with explicit constants: the implied constant is $2+4e^3$ for all $a\ge e^{13}$.
+The measure-theoretic statements Lemma~\ref{lem:real}(ii)--(iii) and Lemma~\ref{lem:moment} are
+not formalized as stated; they are replaced as described below. The formalization accompanies this paper. It has no \texttt{sorry}, and the main
 theorems depend only on Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}). The statements are about the integer remainder chain itself, and
 $Q(a)$ is defined exactly as in the introduction. The formalization also proves that this chain

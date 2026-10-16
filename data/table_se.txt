@@ -1,0 +1,10 @@
+           prime ~1e20 | mean    46.03 ±  0.12 | model    47.48 ±  0.12 | model - mean  +1.45 ±  0.17
+          prime ~1e200 | mean   463.27 ±  0.39 | model   462.38 ±  0.40 | model - mean  -0.89 ±  0.56
+                 2^600 | mean   244.81 ±  0.23 | model   246.40 ±  0.23 | model - mean  +1.59 ±  0.33
+         lcm(1..20)^20 | mean   123.09 ±  0.19 | model   122.82 ±  0.19 | model - mean  -0.27 ±  0.27
+         lcm(1..50)^10 | mean   152.59 ±  0.23 | model   151.68 ±  0.22 | model - mean  -0.91 ±  0.32
+      HCN 963761198400 | mean    10.38 ±  0.04 | model    10.41 ±  0.05 | model - mean  +0.03 ±  0.06
+ HCN 74801040398884800 | mean    15.02 ±  0.06 | model    14.71 ±  0.06 | model - mean  -0.31 ±  0.09
+           tuned y=100 | mean    89.22 ±  0.11 | model    88.87 ±  0.11 | model - mean  -0.35 ±  0.16
+           tuned y=300 | mean   276.78 ±  0.40 | model   275.83 ±  0.25 | model - mean  -0.96 ±  0.47
+          tuned y=1000 | mean   935.93 ±  1.42 | model   935.61 ±  0.46 | model - mean  -0.32 ±  1.49
