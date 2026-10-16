@@ -3,3 +3,4 @@ paper/*.log
 paper/*.out
 code/fixed_denominator
 __pycache__/
+.lake/
