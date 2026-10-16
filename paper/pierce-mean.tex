@@ -41,6 +41,7 @@ verified in Lean~4.
 \section{Introduction}
 
 Every real $x\in(0,1]$ has an essentially unique \emph{Pierce expansion}
+\cite{pierce1929,shallit1986}
 \[
 x=\frac1{q_1}-\frac1{q_1q_2}+\frac1{q_1q_2q_3}-\cdots,\qquad 1\le q_1<q_2<\cdots,
 \]
@@ -90,14 +91,16 @@ for the mean of $L(b,a)$ over $1\le b\le a$ with $\gcd(b,a)=1$.
 Fix $c<\sqrt2$. By Theorem~\ref{thm:main},
 $Q(a)\ge c\sqrt{\ln a}\,(1-e^{-\eta_c\sqrt{\ln a}})$. For the coprime mean, the exceptional
 set has at most $a e^{-\eta_c\sqrt{\ln a}}=o(\varphi(a))$ elements, because
-$\varphi(a)\gg a/\ln\ln a$. Let $c\uparrow\sqrt2$.
+$\varphi(a)\gg a/\ln\ln a$ \cite[Thm.~15]{rosserschoenfeld}. Let $c\uparrow\sqrt2$.
 \end{proof}
 
 The proof (Section~\ref{sec:main}) uses only the fact that fractions with denominator $a$ are
-$1/a$ apart. Erd\H{o}s and Shallit's proof of $Q(a)=\Omega(\log\log a)$ also counts such
-fractions in Pierce cylinders. The new ingredients here are a decomposition according to the
+$1/a$ apart. Erd\H{o}s and Shallit's proof of $Q(a)=\Omega(\log\log a)$ \cite[Thm.~7]{es1991}
+also counts such fractions in Pierce cylinders. We combine a decomposition according to the
 first digit at which the digit product crosses a level $X$, a Rankin-type count of the short
-digit strings, and a moment bound for the digit product that reaches depth $\sqrt{2\ln a}$. Nothing about the factorization of $a$ enters, which is why the error term is
+digit strings, and a moment bound for the digit product that reaches depth $\sqrt{2\ln a}$.
+Related product-cutoff and Rankin arguments appear in \cite[App.~A]{mangerel}.
+Nothing about the factorization of $a$ enters, which is why the error term is
 uniform. The rationals $b/a$ with short expansions fall into two classes. Those whose digits
 have small product are determined by their digit strings, and Rankin's method counts the
 strings. The others must pass through a cylinder of the real Pierce map in which some digit is
@@ -197,7 +200,7 @@ $\prod_{j\in S}\frac1{j+1}\prod_{j<R,\,j\notin S}\frac j{j+1}$, which is the law
 events of probabilities $1/(j+1)$.
 \end{proof}
 
-Parts (ii) and (iii) are due to Shallit \cite[Thms.~2, 14, 15]{shallit1986}; we include the
+Parts (i)--(iii) are due to Shallit \cite[Thms.~1, 2, 14, 15]{shallit1986}; we include the
 short proofs for completeness.
 
 Let $S(X)$ be the number of strictly increasing strings of positive integers with product at
@@ -208,7 +211,7 @@ For $X\ge1$ and every $\varepsilon>0$, $S(X)\le X^{1+\varepsilon}e^{1+1/\varepsi
 \end{lemma}
 
 \begin{proof}
-For $\varepsilon>0$, Rankin's trick gives
+For $\varepsilon>0$, Rankin's trick \cite{rankin1938} gives
 $S(X)\le X^{1+\varepsilon}\sum_{\mathbf q}Q_{\mathbf q}^{-1-\varepsilon}
 =X^{1+\varepsilon}\prod_{n\ge1}(1+n^{-1-\varepsilon})\le X^{1+\varepsilon}e^{\zeta(1+\varepsilon)}
 \le X^{1+\varepsilon}e^{1+1/\varepsilon}$, since $\zeta(1+\varepsilon)\le1+1/\varepsilon$.
@@ -443,16 +446,19 @@ $Q(a)=(1+o(1))E(a)$ as $a\to\infty$.
 
 \emph{Consequences of the model.}
 \begin{itemize}
-\item Without depletion of exponents, Wald's identity gives $E(a)\approx\ln a/(1+h(a))$, where
+\item Without depletion of exponents, Wald's identity \cite{wald1944} gives
+$E(a)\approx\ln a/(1+h(a))$, where
 \[
 h(a)=\sum_{p\mid a}\frac{\ln p\,(1-p^{-e_p})}{p-1}\le(1+o(1))\ln\ln a,
 \]
-and $p^{e_p}\,\|\,a$.
+and $p^{e_p}\,\|\,a$; see \cite[Thm.~6]{rosserschoenfeld} for the underlying prime-sum estimate.
 \item For primes, $E(p)\sim\ln p$.
 \item For $a=2^k$, $E(a)\sim\ln a/(1+\ln 2)$.
-\item For highly composite $a$ the small primes are used up quickly. For superior highly
-composite $a$ with $36\le\ln a\le5900$, the model gives $E(a)/\ln a$ between $0.358$ and
-$0.385$, with no downward trend. The sampled means for the highly composite numbers of
+\item For highly composite $a$ (in the sense of \cite[\S6]{ramanujan1915}) the small primes
+are used up quickly. For superior highly composite $a$ with $36\le\ln a\le5900$, the model
+gives $E(a)/\ln a$ between $0.358$ and
+$0.385$, with no downward trend. These superior highly composite inputs use the exponent
+formula of \cite[\S33]{ramanujan1915}. The sampled means for the highly composite numbers of
 Table~\ref{tab} agree.
 \item Along $a=\prod_{p\le y}p^{\max(1,\mathrm{round}(y/(p-1)))}$ (``tuned'' $a$), the model gives
 $E(a)\asymp\ln a/\ln\ln a$. Heuristically, $h(a)\approx\sum_{p\le y}\ln p/(p-1)\approx\ln y$ and
@@ -471,7 +477,8 @@ Table~\ref{tab} compares the model with the sampled mean of $L(b,a)$ over indepe
 $1\le b<a$. We used $3000$ samples per row, except for the tuned family with $y=300$ ($800$
 samples) and $y=1000$ ($200$ samples). The model was estimated with at least $2000$ samples,
 and the random seed was fixed. The prime denominators are fixed in the accompanying data;
-the code verifies recursive Pocklington certificates for them before sampling. Standard errors
+the code verifies recursive Pocklington certificates for them before sampling, using the
+criterion in \cite[\S3]{brillhart1975}. Standard errors
 are shown in parentheses. Some differences between the model and the sampled mean are
 statistically significant, for example $+1.45\pm0.17$ for the prime near $10^{20}$ and
 $+1.59\pm0.33$ for $2^{600}$, so the model should be read as a first-order description.
@@ -517,7 +524,8 @@ paper.
 \section{Formal verification}\label{sec:lean}
 
 Theorem~\ref{thm:main}, both parts of Corollary~\ref{cor:mean}, Proposition~\ref{prop:occ}
-and Lemma~\ref{lem:gcd} have been formalized in Lean~4 with Mathlib. Proposition~\ref{prop:occ}
+and Lemma~\ref{lem:gcd} have been formalized in Lean~4 \cite{lean4} with Mathlib
+\cite{mathlib}. Proposition~\ref{prop:occ}
 is formalized with explicit constants: the implied constant is $2+4e^3$ for all $a\ge e^{13}$.
 The measure-theoretic statements Lemma~\ref{lem:real}(ii)--(iii) and Lemma~\ref{lem:moment} are
 not formalized as stated; they are replaced as described below. The formalization accompanies this paper. It has no \texttt{sorry}, and the main
@@ -556,21 +564,50 @@ The analogous bound with digits capped at $r$ replaces the independence argument
 of Proposition~\ref{prop:occ}.
 \end{itemize}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{brillhart1975} J.~Brillhart, D.~H.~Lehmer and J.~L.~Selfridge, New primality
+criteria and factorizations of $2^m\pm1$, \emph{Math. Comp.} \textbf{29} (1975), 620--647,
+\href{https://doi.org/10.1090/S0025-5718-1975-0384673-1}{doi:10.1090/S0025-5718-1975-0384673-1}.
 \bibitem{chasepandey} Z.~Chase and M.~Pandey, On the length of Pierce expansions,
-preprint, \href{https://arxiv.org/abs/2211.08374}{arXiv:2211.08374} (2022).
+preprint, \href{https://arxiv.org/abs/2211.08374}{arXiv:2211.08374} (2022),
+\href{https://doi.org/10.48550/arXiv.2211.08374}{doi:10.48550/arXiv.2211.08374}.
+\bibitem{lean4} L.~de~Moura and S.~Ullrich, The Lean 4 theorem prover and programming
+language, in \emph{Automated Deduction---CADE 28}, Lecture Notes in Computer Science
+\textbf{12699}, Springer, 2021, 625--635,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
 \bibitem{es1991} P.~Erd\H{o}s and J.~O.~Shallit, New bounds on the length of finite Pierce and
 Engel series, \emph{J. Th\'eor. Nombres Bordeaux} \textbf{3} (1991), 43--53,
 \href{https://doi.org/10.5802/jtnb.41}{doi:10.5802/jtnb.41}.
 \bibitem{mangerel} A.~P.~Mangerel, On Shusterman's Goldbach-type problem for sign patterns of
 the Liouville function, preprint, \href{https://arxiv.org/abs/2412.17199}{arXiv:2412.17199}
-(2024).
-\bibitem{mays1987} M.~E.~Mays, Iterating the division algorithm, \emph{Fibonacci Quart.}
-\textbf{25} (1987), 204--213.
+(2024), \href{https://doi.org/10.48550/arXiv.2412.17199}{doi:10.48550/arXiv.2412.17199}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in
+\emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs
+and Proofs (CPP 2020)}, ACM, 2020, 367--381,
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{mays1987} M.~E.~Mays, Iterating the division algorithm, \emph{Fibonacci Quarterly}
+\textbf{25} (1987), 204--213,
+\href{https://doi.org/10.1080/00150517.1987.12429688}{doi:10.1080/00150517.1987.12429688}.
 \bibitem{moschovakis2019} Y.~N.~Moschovakis, \emph{Abstract Recursion and Intrinsic
 Complexity}, Lecture Notes in Logic 48, Cambridge University Press, 2019,
 \href{https://doi.org/10.1017/9781108234238}{doi:10.1017/9781108234238}.
+\bibitem{pierce1929} T.~A.~Pierce, On an algorithm and its use in approximating roots of
+algebraic equations, \emph{Amer. Math. Monthly} \textbf{36} (1929), 523--525,
+\href{https://doi.org/10.1080/00029890.1929.11987017}{doi:10.1080/00029890.1929.11987017}.
+\bibitem{ramanujan1915} S.~Ramanujan, Highly composite numbers, \emph{Proc. London Math.
+Soc.} (2) \textbf{14} (1915), 347--409,
+\href{https://doi.org/10.1112/plms/s2_14.1.347}{doi:10.1112/plms/s2\_14.1.347}.
+\bibitem{rankin1938} R.~A.~Rankin, The difference between consecutive prime numbers,
+\emph{J. London Math. Soc.} \textbf{13} (1938), 242--247,
+\href{https://doi.org/10.1112/jlms/s1-13.4.242}{doi:10.1112/jlms/s1-13.4.242}.
+\bibitem{rosserschoenfeld} J.~B.~Rosser and L.~Schoenfeld, Approximate formulas for some
+functions of prime numbers, \emph{Illinois J. Math.} \textbf{6} (1962), 64--94,
+\href{https://doi.org/10.1215/ijm/1255631807}{doi:10.1215/ijm/1255631807}.
 \bibitem{shallit1986} J.~O.~Shallit, Metric theory of Pierce expansions, \emph{Fibonacci
-Quart.} \textbf{24} (1986), 22--40.
+Quarterly} \textbf{24} (1986), 22--40,
+\href{https://doi.org/10.1080/00150517.1986.12429786}{doi:10.1080/00150517.1986.12429786}.
+\bibitem{wald1944} A.~Wald, On cumulative sums of random variables, \emph{Ann. Math.
+Statist.} \textbf{15} (1944), 283--296,
+\href{https://doi.org/10.1214/aoms/1177731235}{doi:10.1214/aoms/1177731235}.
 \end{thebibliography}
 \end{document}

@@ -8,7 +8,7 @@ Q(a) = (1/a) Σ_{b≤a} L(b, a).
 **Theorem.** For every c < √2 and every sufficiently large a,
 #{b ≤ a : L(b, a) ≤ c√(ln a)} ≤ a·exp(−η_c √(ln a)). Hence Q(a) ≥ (√2 − o(1))√(ln a) uniformly
 in a, for both the full average and the average over b coprime to a. This improves the bound
-Q(a) = Ω(log log a) of Erdős–Shallit (1991).
+Q(a) = Ω(log log a) of [Erdős–Shallit (1991)](https://doi.org/10.5802/jtnb.41).
 
 The paper also proves:
 - an asymptotic formula for how often a given digit r ≤ exp(0.4√ln a) occurs;
