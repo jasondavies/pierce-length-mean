@@ -1,17 +1,53 @@
 """Regression checks: python3 -m unittest discover -s code -p 'test_*.py'."""
 import copy
+from contextlib import redirect_stdout
+import io
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import pierce_mean
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 class PythonToolsTests(unittest.TestCase):
+    def test_explicit_sample_counts(self):
+        rows = {'lcm': 9, 'hcn': 7, 'tuned': 5, 'primes': 4, 'pow2': 3, 'shcn_model': 5}
+        for family, count in rows.items():
+            for samples in (1, 3000, 10000):
+                with self.subTest(family=family, samples=samples):
+                    with patch.object(pierce_mean, 'truth', return_value=1) as truth, \
+                         patch.object(pierce_mean, 'model', return_value=1) as model, \
+                         redirect_stdout(io.StringIO()):
+                        pierce_mean.main([family, str(samples)])
+                    expected_truth = [] if family == 'shcn_model' else [samples] * count
+                    expected_model = samples if family == 'shcn_model' else max(samples, 2000)
+                    self.assertEqual([call.args[1] for call in truth.call_args_list], expected_truth)
+                    self.assertEqual([call.args[1] for call in model.call_args_list],
+                                     [expected_model] * count)
+
+    def test_default_sample_counts(self):
+        defaults = {
+            'lcm': ([3000] * 9, [3000] * 9),
+            'hcn': ([3000] * 7, [3000] * 7),
+            'tuned': ([3000, 3000, 3000, 800, 200], [3000, 3000, 3000, 2000, 2000]),
+            'primes': ([3000] * 4, [3000] * 4),
+            'pow2': ([3000] * 3, [3000] * 3),
+            'shcn_model': ([], [3000, 3000, 3000, 3000, 400]),
+        }
+        for family, (truth_counts, model_counts) in defaults.items():
+            with self.subTest(family=family):
+                with patch.object(pierce_mean, 'truth', return_value=1) as truth, \
+                     patch.object(pierce_mean, 'model', return_value=1) as model, \
+                     redirect_stdout(io.StringIO()):
+                    pierce_mean.main([family])
+                self.assertEqual([call.args[1] for call in truth.call_args_list], truth_counts)
+                self.assertEqual([call.args[1] for call in model.call_args_list], model_counts)
+
     def test_invalid_sampler_arguments(self):
         for args in ([], ['typo'], ['pow2', '-1'], ['pow2', '0'],
                      ['pow2', 'abc'], ['pow2', '1.5'], ['pow2', '2', 'extra']):

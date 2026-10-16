@@ -9,6 +9,10 @@ Step 1 uses the gcd of b with a in the same way. L = number of steps until mu = 
 
 Usage: python3 pierce_mean.py FAMILY [samples]
   FAMILY in: lcm, hcn, tuned, primes, pow2, shcn_model
+  An explicit sample count applies to every row. Comparison models use at least 2000
+  samples; shcn_model uses exactly the requested count. Omitting samples keeps
+  the published defaults: 3000, except tuned y=300/1000 use 800/200 truth samples
+  and the largest shcn_model row uses 400 model samples.
 """
 import argparse, json, random, math
 from pathlib import Path
@@ -123,9 +127,10 @@ def positive_samples(value):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('family', choices=('lcm', 'hcn', 'tuned', 'primes', 'pow2', 'shcn_model'))
-    parser.add_argument('samples', nargs='?', type=positive_samples, default=3000)
+    parser.add_argument('samples', nargs='?', type=positive_samples,
+                        help='sample count for every row (omit for published defaults)')
     args = parser.parse_args(argv)
-    fam, S = args.family, args.samples
+    fam, S = args.family, args.samples if args.samples is not None else 3000
     rng = random.Random(20261016)
     if fam == "lcm":
         for y, K in [(5, 40), (10, 3), (10, 10), (10, 30), (20, 6), (20, 20), (30, 15), (50, 10), (100, 5)]:
@@ -139,7 +144,8 @@ def main(argv=None):
     elif fam == "tuned":
         for y in (10, 30, 100, 300, 1000):
             f = {p: max(1, round(y / (p - 1))) for p in primes(y)}
-            row(f"tuned y={y}", f, S if y <= 100 else (800 if y == 300 else 200), rng)
+            samples = S if args.samples is not None or y <= 100 else (800 if y == 300 else 200)
+            row(f"tuned y={y}", f, samples, rng)
     elif fam == "primes":
         for e, p in prime_family():
             row(f"prime ~1e{e}", {p: 1}, S, rng)
@@ -148,7 +154,8 @@ def main(argv=None):
             y = int(2 ** (1 / eps)) + 2
             f = {p: int(1 / (p ** eps - 1)) for p in primes(y) if int(1 / (p ** eps - 1)) >= 1}
             la = sum(e * math.log(p) for p, e in f.items())
-            m = model(f, 3000 if len(f) < 200 else 400, rng)
+            samples = S if args.samples is not None else (3000 if len(f) < 200 else 400)
+            m = model(f, samples, rng)
             print(f"superior-HCN eps={eps} | primes {len(f)} | ln a {la:9.1f} | model {m:8.2f} | model/ln a {m/la:.3f}", flush=True)
 
 if __name__ == "__main__":
