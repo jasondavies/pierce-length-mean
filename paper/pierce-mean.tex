@@ -406,8 +406,9 @@ $\ln\mu_i-\ln\mu_{i+1}=\ln(\mu_i/(A_i\bmod\mu_i))+\ln c_i$ and $\mu_L=1$.
 
 Each step thus spends part of the budget $\ln\mu_1\le\ln a$ in two ways.
 \begin{itemize}
-\item A \emph{Pierce shrink} $\ln(\mu_i/(A_i\bmod\mu_i))$. For a uniform real this is
-exponentially distributed with mean $1$, since $x_i/x_{i-1}$ is then uniform.
+\item A \emph{Pierce shrink} $\ln(\mu_i/(A_i\bmod\mu_i))$. In the model below we approximate
+this by an $\mathrm{Exp}(1)$ variable. This is a modelling assumption: even for uniform
+$x_0\in(0,1)$, the ratio $x_1/x_0=1/x_0-\lfloor1/x_0\rfloor$ is not uniform.
 \item An \emph{arithmetic gain} $\ln c_i$, from the primes that the digit $q_i$ shares with what
 remains of $a$.
 \end{itemize}
@@ -516,8 +517,9 @@ prefixes. It gives directly
 \sum_{\mathbf p}\frac1{Q_{\mathbf p}(T_{\mathbf p}+1)}\le X^{-\lambda}(d+1)\prod_{j=1}^{d}(1-j\lambda)^{-1}
 \qquad(0\le\lambda d<1).
 \]
-This improves the factor $((d+1)!)^\lambda$ to $d+1$, although the improvement plays no role
-in Theorem~\ref{thm:main}. The step of the induction is the elementary inequality
+For $d\ge1$ and $0\le\lambda d<1$, the factor $d+1$ is larger than $((d+1)!)^\lambda$.
+This weaker bound still suffices for Theorem~\ref{thm:main} and avoids measure theory.
+The step of the induction is the elementary inequality
 \[
 \sum_{m=j+1}^{T}\frac{(j+1)(m+1)^s}{m(m+1)}+\frac{(j+1)(T+2)^s}{T+1}\le\frac{(j+2)(j+1)^{s-1}}{1-s},
 \qquad j<T,\ 0\le s<1.

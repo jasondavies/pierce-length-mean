@@ -31,11 +31,13 @@ an explicit family of highly divisible a.
 
 ## Reproducing
 
+Run from the repository root:
+
 ```sh
-cd paper && pdflatex pierce-mean.tex && pdflatex pierce-mean.tex
+(cd paper && pdflatex pierce-mean.tex && pdflatex pierce-mean.tex)
 cd code
-python3 pierce_mean.py primes      # also: pow2, lcm, hcn, tuned, shcn_model  -> data/<family>.txt
-python3 fixed_a_inequality_check.py   # -> data/fixed_a_inequality_check.txt
+python3 pierce_mean.py primes > ../data/primes.txt  # also: pow2, lcm, hcn, tuned, shcn_model
+python3 fixed_a_inequality_check.py > ../data/fixed_a_inequality_check.txt
 gcc -O2 -o fixed_denominator fixed_denominator.c -lm && ./fixed_denominator 1000003
 ```
 

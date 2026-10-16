@@ -10,9 +10,30 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <errno.h>
+#include <limits.h>
+#include <stdint.h>
 int main(int argc, char **argv) {
-    long a = atol(argv[1]);
-    long *occ = calloc(a + 2, sizeof(long));
+    if (argc != 2) {
+        fprintf(stderr, "Usage: %s a (integer a >= 2)\n", argv[0]);
+        return EXIT_FAILURE;
+    }
+    char *end;
+    errno = 0;
+    long a = strtol(argv[1], &end, 10);
+    if (errno != 0 || end == argv[1] || *end != '\0' || a < 2) {
+        fprintf(stderr, "Invalid denominator: expected an integer a >= 2.\n");
+        return EXIT_FAILURE;
+    }
+    if (a > LONG_MAX - 2 || (uintmax_t)a + 2 > SIZE_MAX / sizeof(long)) {
+        fprintf(stderr, "Denominator is too large for the digit-count array.\n");
+        return EXIT_FAILURE;
+    }
+    long *occ = calloc((size_t)a + 2, sizeof(*occ));
+    if (occ == NULL) {
+        fprintf(stderr, "Cannot allocate digit counts for a=%ld.\n", a);
+        return EXIT_FAILURE;
+    }
     long histL[200] = {0}, histH[200] = {0}, nohit = 0;
     double sumL = 0;
     for (long b = 1; b < a; b++) {
@@ -48,5 +69,6 @@ int main(int argc, char **argv) {
         for (long r = R; r < 2 * R && r < a; r++) { double v = (double)r * occ[r] / a; if (v > mx) mx = v; mean += v; cnt++; }
         printf(" R=%ld:%.3f/%.3f", R, mx, mean / cnt); }
     printf("\n");
-    return 0;
+    free(occ);
+    return EXIT_SUCCESS;
 }
