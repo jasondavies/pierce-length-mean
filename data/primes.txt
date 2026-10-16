@@ -1,0 +1,4 @@
+           prime ~1e20 | ln a      46.7 | mean    46.37 | model    47.71 | mean/ln a  0.993 | ln a/(1+h)    46.68 | mean/(ln a/lnln a)  3.82
+           prime ~1e50 | ln a     115.4 | mean   114.10 | model   116.31 | mean/ln a  0.989 | ln a/(1+h)   115.42 | mean/(ln a/lnln a)  4.69
+          prime ~1e100 | ln a     230.7 | mean   230.97 | model   231.62 | mean/ln a  1.001 | ln a/(1+h)   230.69 | mean/(ln a/lnln a)  5.45
+          prime ~1e200 | ln a     460.6 | mean   460.22 | model   462.33 | mean/ln a  0.999 | ln a/(1+h)   460.61 | mean/(ln a/lnln a)  6.13

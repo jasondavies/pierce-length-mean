@@ -1,0 +1,501 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\emergencystretch=2em
+\title{A uniform lower bound for the mean length\\of finite Pierce expansions}
+\author{Jason Davies}
+\date{October 16, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For integers $1\le b\le a$ let $L(b,a)$ be the number of terms in the Pierce expansion of
+$b/a$, and let $Q(a)=\frac1a\sum_{b=1}^aL(b,a)$. Erd\H{o}s and Shallit proved
+$Q(a)=\Omega(\log\log a)$ and remarked that $Q(a)=\Omega(\log a)$ ``seems likely''. We prove
+that for every $c<\sqrt2$ all but $a\exp(-\eta_c\sqrt{\ln a})$ numerators $b$ have
+$L(b,a)>c\sqrt{\ln a}$, for every sufficiently large $a$. Hence
+$Q(a)\ge(\sqrt2-o(1))\sqrt{\ln a}$ for every $a$, with an error depending only on $a$ and not on
+its factorization. The bound also holds when the average is taken over $b$ coprime to $a$. The
+proof combines a count of rationals with denominator $a$ in the cylinders of the real Pierce
+map with a moment bound for the product of the first $d$ digits of a uniform real number. The
+constant $\sqrt2$ marks the depth at which these cylinders become shorter than $1/a$. We also
+prove an asymptotic formula for the number of numerators whose expansion contains a given digit
+$r\le\exp(0.4\sqrt{\ln a})$, and an exact identity that splits each step of the expansion into
+a real shrinking factor and an arithmetic gain from $\gcd$s with $a$. A random model built on
+this identity matches numerical means to within a few percent in every family tested. It
+suggests that $Q(a)$ is of order $\ln a$ for primes, about $0.38\ln a$ for highly composite
+numbers, and of order $\ln a/\ln\ln a$ along an explicit family. The last would contradict the
+1991 expectation.
+\end{abstract}
+
+\section{Introduction}
+
+Every real $x\in(0,1]$ has an essentially unique \emph{Pierce expansion}
+\[
+x=\frac1{q_1}-\frac1{q_1q_2}+\frac1{q_1q_2q_3}-\cdots,\qquad 1\le q_1<q_2<\cdots,
+\]
+obtained by iterating $x_0=x$, $q_{i}=\lfloor 1/x_{i-1}\rfloor$, $x_i=1-q_ix_{i-1}$ until some
+$x_i=0$ \cite{shallit1986}. The expansion is finite exactly when $x$ is rational. For
+$x=b/a$ with integers $1\le b\le a$ the iteration takes a simple integer form. Put $m_1=b$ and
+$m_{i+1}=a\bmod m_i$. Then $x_{i-1}=m_i/a$ and $q_i=\lfloor a/m_i\rfloor$, and the expansion
+stops when the remainder sequence reaches $0$. We write
+\[
+L(b,a)=\#\{i\ge1:m_i>0\}
+\]
+for the number of terms. The sequence $m_{i+1}=a\bmod m_i$, with the dividend $a$ held fixed,
+is also the remainder sequence of Pratt's nondeterministic gcd algorithm
+\cite[\S2E]{moschovakis2019}, and it appears in an analytic setting in \cite[App.~A]{mangerel}.
+It was studied as an iteration of the division algorithm in \cite{mays1987}.
+
+Erd\H{o}s and Shallit \cite{es1991} studied the worst case $P(a)=\max_{b}L(b,a)$, proving
+$P(a)=O(a^{1/3+\varepsilon})$, and the mean
+\[
+Q(a)=\frac1a\sum_{b=1}^{a}L(b,a).
+\]
+Here our $L(b,a)$ is their $P(b,a)$, and our $Q(a)$ is their $Q(a)$. They proved
+$Q(a)=\Omega(\log\log a)$ \cite[Thm.~7]{es1991}, and remarked that ``this result is rather weak,
+as it seems likely that $Q(b)=\Omega(\log b)$'' \cite[p.~44]{es1991}. Chase and Pandey
+\cite{chasepandey} improved the upper bound for $P(a)$ to $O(a^{1/3-2/177+\varepsilon})$ and
+showed $P(a)\gg\log a/\log\log a$ for every large $a$. The latter is a statement about one long
+expansion. It does not bound the mean, since a single long expansion contributes only $O(P(a)/a)$
+to $Q(a)$. We are not aware of any improvement of the $\Omega(\log\log a)$ bound for the mean.
+
+Our main result controls the lower tail of $L(\cdot,a)$ uniformly in $a$.
+
+\begin{theorem}\label{thm:main}
+For every $c<\sqrt2$ there are $\eta_c>0$ and $a_0(c)$ such that, for every integer
+$a\ge a_0(c)$,
+\[
+\#\{1\le b\le a:\ L(b,a)\le c\sqrt{\ln a}\}\ \le\ a\,e^{-\eta_c\sqrt{\ln a}}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:mean}
+$Q(a)\ge(\sqrt2-o(1))\sqrt{\ln a}$ as $a\to\infty$, over all integers $a$. The same bound holds
+for the mean of $L(b,a)$ over $1\le b\le a$ with $\gcd(b,a)=1$.
+\end{corollary}
+
+\begin{proof}
+Fix $c<\sqrt2$. By Theorem~\ref{thm:main},
+$Q(a)\ge c\sqrt{\ln a}\,(1-e^{-\eta_c\sqrt{\ln a}})$. For the coprime mean, the exceptional
+set has at most $a e^{-\eta_c\sqrt{\ln a}}=o(\varphi(a))$ elements, because
+$\varphi(a)\gg a/\ln\ln a$. Let $c\uparrow\sqrt2$.
+\end{proof}
+
+The proof (Section~\ref{sec:main}) uses only the fact that fractions with denominator $a$ are
+$1/a$ apart. Nothing about the factorization of $a$ enters, which is why the error term is
+uniform. The rationals $b/a$ with short expansions fall into two classes. Those whose digits
+have small product are determined by their digit strings, and Rankin's method counts the
+strings. The others must pass through a cylinder of the real Pierce map in which some digit is
+unexpectedly large, and the total length of such cylinders is a tail probability for the digits
+of a uniform real number. A coupling with independent uniform variables bounds that
+probability.
+
+\begin{remark}[The constant $\sqrt2$]\label{rem:constant}
+For a uniform real $x$ the $i$-th Pierce digit is typically of size $e^{i}$. This follows from
+the independence of digit events in Lemma~\ref{lem:real}(iii): the number of digits below $R$ is
+about $\ln R$. So the cylinder of the first $d$ digits has length about $e^{-d^2/2}$, which drops
+below the spacing $1/a$ when $d\approx\sqrt{2\ln a}$. Theorem~\ref{thm:main} is exactly the
+statement that rationals cannot terminate before this depth, except for a small exceptional set.
+Beyond that depth almost every rational is alone in its cylinder, and real-variable arguments no
+longer apply. So $\sqrt2$ is the natural limit of the method. It is not expected to be the true
+order of $Q(a)$; see Section~\ref{sec:model}.
+\end{remark}
+
+We also give the following results.
+\begin{itemize}
+\item An asymptotic formula, with a lower bound and no logarithmic loss, for the number of $b$
+whose expansion contains a given small digit (Proposition~\ref{prop:occ}). It sharpens the
+first-moment estimate in \cite[App.~A]{mangerel} in this range.
+\item An exact identity separating each step into a real ``Pierce shrink'' and an arithmetic gain
+coming from $\gcd$s with $a$ (Lemma~\ref{lem:gcd}).
+\item A random model based on that identity, which reproduces numerical means
+(Section~\ref{sec:model}).
+\end{itemize}
+
+\section{Preliminaries}\label{sec:prelim}
+
+For a finite string $\mathbf q=(q_1,\dots,q_k)$ of positive integers put
+$Q_{\mathbf q}=q_1\cdots q_k$ (with $Q_\varnothing=1$), $P_0=0$, $Q_0=1$, and
+\[
+P_r=q_rP_{r-1}+(-1)^{r-1},\qquad Q_r=q_rQ_{r-1}.
+\]
+
+\begin{lemma}\label{lem:int}
+Let $1\le b\le a$, with digits $q_i=\lfloor a/m_i\rfloor$ for $1\le i\le L=L(b,a)$.
+\begin{enumerate}
+\item[(i)] The digits strictly increase: $q_1<q_2<\dots<q_L$.
+\item[(ii)] $aP_r-bQ_r=(-1)^{r+1}m_{r+1}$ for $0\le r\le L$. In particular $b/a=P_L/Q_L$, so for
+fixed $a$ the digit string determines $b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) From $a=q_im_i+m_{i+1}$ and $0<m_{i+1}<m_i$ we get $a/m_{i+1}>q_i+1$, so
+$q_{i+1}\ge q_i+1$.
+(ii) The case $r=0$ reads $0=-m_1+b$. Assuming the identity for $r-1$,
+$aP_r-bQ_r=q_r(aP_{r-1}-bQ_{r-1})+(-1)^{r-1}a=(-1)^{r}q_rm_r+(-1)^{r-1}a=(-1)^{r-1}(a-q_rm_r)$,
+which is $(-1)^{r+1}m_{r+1}$. At $r=L$ we have $m_{L+1}=0$.
+\end{proof}
+
+Let $\mu$ be Lebesgue measure on $(0,1)$. For $x\in(0,1)$ with Pierce digits $q_1<q_2<\cdots$
+put $Q_d(x)=q_1\cdots q_d$. Since $q_1\ge1$, $Q_d(x)$ is nondecreasing in $d$. For a
+strictly increasing string $\mathbf q$ of length $k$, the \emph{cylinder} $C(\mathbf q)$ is the
+set of $x\in(0,1)$ whose first $k$ digits are $\mathbf q$.
+
+\begin{lemma}\label{lem:real}
+Let $\mathbf q=(q_1,\dots,q_k)$ be strictly increasing and put $q_0=0$.
+\begin{enumerate}
+\item[(i)] $C(\mathbf q)$ is an interval of length $1/(Q_{\mathbf q}(q_k+1))$. On it,
+$x=P_k/Q_k+(-1)^kx_k/Q_k$, and $x_k$ runs over $[0,1/(q_k+1))$, apart from at most one endpoint
+corresponding to a terminating expansion.
+\item[(ii)] For uniform $x$, conditionally on $x\in C(\mathbf q)$, the next digit equals $j>q_k$
+with probability $(q_k+1)/(j(j+1))$.
+\item[(iii)] For uniform $x$ the events $E_j=\{j\text{ is a Pierce digit of }x\}$, $j\ge1$,
+are independent, with $\mu(E_j)=1/(j+1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By induction on $k$, the case $k=0$ being trivial. The relation
+$x_{k-1}=(1-x_k)/q_k$ and the induction hypothesis give
+\[
+x=\frac{P_{k-1}}{Q_{k-1}}+\frac{(-1)^{k-1}(1-x_k)}{q_kQ_{k-1}}=\frac{P_k}{Q_k}+\frac{(-1)^kx_k}{Q_k}.
+\]
+The $k$-th digit equals $q_k$ exactly when $x_{k-1}\in(1/(q_k+1),1/q_k]$, that is,
+when $x_k=1-q_kx_{k-1}\in[0,1/(q_k+1))$. Since $1/q_k\le1/(q_{k-1}+1)$, this interval lies in
+the closure of the range $[0,1/(q_{k-1}+1))$ allowed at level $k-1$. The only possible
+exception is the single point $x_{k-1}=1/q_k$ when $q_k=q_{k-1}+1$. So, up to one endpoint,
+$C(\mathbf q)$ is the image of $[0,1/(q_k+1))$ under an affine map of slope $\pm1/Q_k$.
+(ii) Conditionally on $C(\mathbf q)$, $x_k$ is uniform on $[0,1/(q_k+1))$, and, up to a null
+set, the next digit is $j$ exactly when $x_k\in(1/(j+1),1/j]$, an interval of length $1/(j(j+1))$.
+(iii) Fix $R\ge1$ and a set $\{s_1<\dots<s_k\}\subseteq\{1,\dots,R-1\}$. By (ii), the
+probability that the digits below $R$ are exactly $s_1,\dots,s_k$ is
+\[
+\prod_{i=1}^{k}\frac{s_{i-1}+1}{s_i(s_i+1)}\cdot\sum_{j\ge R}\frac{s_k+1}{j(j+1)}
+=\frac{1}{(s_k+1)\,s_1\cdots s_k}\cdot\frac{s_k+1}{R}=\frac1{R\,s_1\cdots s_k},
+\]
+with $s_0=0$. This equals
+$\prod_{j\in S}\frac1{j+1}\prod_{j<R,\,j\notin S}\frac j{j+1}$, which is the law of independent
+events of probabilities $1/(j+1)$.
+\end{proof}
+
+Parts (ii) and (iii) are due to Shallit \cite[Thms.~2, 14, 15]{shallit1986}; we include the
+short proofs for completeness.
+
+Let $S(X)$ be the number of strictly increasing strings of positive integers with product at
+most $X$, including the empty string.
+
+\begin{lemma}\label{lem:S}
+For $X\ge e$, $S(X)\le e\,X\exp\bigl(2\sqrt{\ln X}\bigr)$.
+\end{lemma}
+
+\begin{proof}
+For $\varepsilon>0$, Rankin's trick gives
+$S(X)\le X^{1+\varepsilon}\sum_{\mathbf q}Q_{\mathbf q}^{-1-\varepsilon}
+=X^{1+\varepsilon}\prod_{n\ge1}(1+n^{-1-\varepsilon})\le X^{1+\varepsilon}e^{\zeta(1+\varepsilon)}
+\le X^{1+\varepsilon}e^{1+1/\varepsilon}$. Take $\varepsilon=(\ln X)^{-1/2}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+\begin{lemma}\label{lem:count}
+For all integers $a\ge1$, $d\ge1$ and real $X\ge1$,
+\[
+\#\{1\le b\le a:\ L(b,a)\le d\}\ \le\ a\,\mu\bigl(Q_d>X\bigr)+2S(X).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $b$ have $L=L(b,a)\le d$ and digit string $\mathbf q=(q_1,\dots,q_L)$, which is strictly
+increasing by Lemma~\ref{lem:int}(i).
+
+If $Q_{\mathbf q}\le X$, then $b$ is determined by $\mathbf q$ (Lemma~\ref{lem:int}(ii)). So
+there are at most $S(X)$ such $b$.
+
+Otherwise let $k<L$ be the least index with $q_1\cdots q_{k+1}>X$, and let
+$\mathbf p=(q_1,\dots,q_k)$, so that $Q_{\mathbf p}\le X$. Then $b/a$ lies in
+\[
+J_{\mathbf p}=\{x\in C(\mathbf p):\ \text{the }(k{+}1)\text{-th digit of }x\text{ exceeds }X/Q_{\mathbf p}\}.
+\]
+Indeed, the first $k+1$ digits of $b/a$ are those of the real number $b/a$, and $x_k=m_{k+1}/a>0$.
+By Lemma~\ref{lem:real}(i), $J_{\mathbf p}$ is an interval: it corresponds to $x_k$ lying in an
+initial segment of $(0,1/(q_k+1))$. The $J_{\mathbf p}$ are pairwise disjoint, since $\mathbf p$
+is determined by $x\in J_{\mathbf p}$ as the prefix before the first time the digit product
+exceeds $X$. Each $J_{\mathbf p}$ is contained in $\{Q_{k+1}>X\}\subseteq\{Q_d>X\}$, because
+$k+1\le L\le d$. An interval of length $\ell$ contains at most $a\ell+1$ fractions with
+denominator $a$, and there are at most $S(X)$ prefixes $\mathbf p$. So these $b$ number at most $a\,\mu(Q_d>X)+S(X)$.
+\end{proof}
+
+\begin{lemma}\label{lem:moment}
+For integers $d\ge1$ and real $0<\lambda<1/d$,
+\[
+\int_0^1Q_d(x)^\lambda\,dx\ \le\ \bigl((d+1)!\bigr)^\lambda\prod_{j=1}^{d}(1-j\lambda)^{-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $U_1,U_2,\dots$ be independent and uniform on $(0,1)$, set $\tilde q_0=0$ and
+$\tilde q_r=\lfloor(\tilde q_{r-1}+1)/U_r\rfloor$. Given $\tilde q_{r-1}=j$, the probability that
+$\tilde q_r=k$ (for $k>j$) is $\frac{j+1}k-\frac{j+1}{k+1}=\frac{j+1}{k(k+1)}$. By
+Lemma~\ref{lem:real}(ii), $(\tilde q_r)$ therefore has the law of the Pierce digits of a uniform real.
+
+Since the digits strictly increase from $\tilde q_1\ge1$, we have $\tilde q_{r-1}+1\ge r$, hence
+$(\tilde q_{r-1}+1)/U_r\ge r$ and
+\[
+\tilde q_r+1\le\frac{\tilde q_{r-1}+1}{U_r}+1\le\frac{\tilde q_{r-1}+1}{U_r}\Bigl(1+\frac1r\Bigr).
+\]
+By induction $\tilde q_r+1\le(r+1)\prod_{i\le r}U_i^{-1}$. Multiplying over $r\le d$,
+\[
+Q_d\le\prod_{r\le d}(\tilde q_r+1)\le(d+1)!\prod_{i=1}^{d}U_i^{-(d-i+1)}.
+\]
+Finally $\mathbb E\,U^{-s}=1/(1-s)$ for $0\le s<1$, and $\lambda(d-i+1)\le\lambda d<1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write $\ell=\ln a$, $d=\lfloor c\sqrt\ell\rfloor$, $X=a e^{-3\sqrt\ell}$, and
+$\lambda=\theta/d$ for a parameter $0<\theta<1$ chosen below.
+
+By Lemma~\ref{lem:S}, since $\ln X\le\ell$,
+$2S(X)\le 2e\,a\,e^{-3\sqrt\ell+2\sqrt\ell}=2e\,a\,e^{-\sqrt\ell}$.
+
+By Markov's inequality and Lemma~\ref{lem:moment},
+\[
+\ln\mu(Q_d>X)\le-\lambda\ln X+\lambda\ln((d+1)!)-\sum_{j=1}^{d}\ln(1-j\theta/d).
+\]
+We bound the three terms in turn. First, since $d\le c\sqrt\ell$,
+$\lambda\ln X=\theta(\ell-3\sqrt\ell)/d\ge\theta\sqrt\ell/c-3\theta/c$. Second,
+$\lambda\ln((d+1)!)\le\theta\,\frac{d+1}{d}\ln(d+1)=O(\ln\ell)$. Third, the sum is a right-endpoint
+Riemann sum of the increasing function $t\mapsto-\ln(1-\theta t)$, so
+\[
+-\sum_{j=1}^{d}\ln(1-j\theta/d)\le d\,J(\theta)-\ln(1-\theta),\qquad
+J(\theta)=\int_0^1-\ln(1-\theta t)\,dt=1+\frac{1-\theta}{\theta}\ln(1-\theta).
+\]
+
+Hence
+\[
+\mu(Q_d>X)\le\exp\Bigl(-\sqrt\ell\,\bigl(\theta/c-c\,J(\theta)\bigr)+O_{c,\theta}(\ln\ell)\Bigr).
+\]
+Since $J(\theta)=\theta/2+O(\theta^2)$ as $\theta\to0$, we have
+$\theta/c-cJ(\theta)=\theta(1/c-c/2)+O(c\theta^2)$. This is positive for small $\theta$ exactly
+when $c<\sqrt2$. Fix such a $\theta$ and let $2\eta_c$ be the minimum of $1$ and
+$\theta/c-cJ(\theta)$. Lemma~\ref{lem:count} gives the bound $a\,e^{-2\eta_c\sqrt\ell+O(\ln\ell)}$,
+which is at most $a e^{-\eta_c\sqrt\ell}$ for $a\ge a_0(c)$.
+\end{proof}
+
+\begin{remark}
+None of the constants above depend on the arithmetic of $a$. The only property of the set
+$\{b/a\}$ used is its spacing $1/a$. The theorem therefore applies to every $a$, prime or highly
+composite, and also to any subset of numerators, such as those coprime to $a$.
+\end{remark}
+
+\section{Digit occupancy}\label{sec:occ}
+
+For $r\ge1$ let $\mathrm{occ}_a(r)=\#\{1\le b\le a:\ r\text{ is a Pierce digit of }b/a\}$. Since
+each $b$ is counted once for each of its digits, $\sum_r\mathrm{occ}_a(r)=aQ(a)$. For a uniform
+real the corresponding density is $1/(r+1)$, by Lemma~\ref{lem:real}(iii).
+
+\begin{proposition}\label{prop:occ}
+Uniformly for $2\le r\le\exp(0.4\sqrt{\ln a})$,
+\[
+\mathrm{occ}_a(r)=\frac{a}{r+1}\Bigl(1+O\bigl(e^{-0.3\sqrt{\ln a}}\bigr)\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $r\ge2$ and $X\ge r$. Let $D$ be the set of $x\in(0,1)$ whose digits not exceeding $r$
+have product greater than $X$.
+
+\emph{Step 1: the cylinders containing digit $r$.} If $r$ is a digit of $x$, let $\mathbf q$ be
+the (strictly increasing) string of digits of $x$ below $r$. Then $x\in C(\mathbf q,r)$. These
+cylinders are disjoint, and by Lemma~\ref{lem:real}(i),
+\[
+\sum_{\mathbf q}\mu(C(\mathbf q,r))=\sum_{\mathbf q\subseteq\{1,\dots,r-1\}}\frac{1}{Q_{\mathbf q}\,r(r+1)}
+=\frac{1}{r(r+1)}\prod_{j=1}^{r-1}\Bigl(1+\frac1j\Bigr)=\frac1{r+1}.
+\]
+Call $\mathbf q$ \emph{short} if $Q_{\mathbf q}r\le X$, and \emph{long} otherwise. Long
+cylinders lie in $D$. There are at most $S(X)$ short strings.
+
+\emph{Step 2: upper and lower bounds.} A fraction $b/a$ in the interior of $C(\mathbf q,r)$ has
+$r$ as a digit. Conversely, every $b$ counted by $\mathrm{occ}_a(r)$ lies in the closure of some
+$C(\mathbf q,r)$. Each short cylinder contains $a\mu(C)+\vartheta$ fractions $b/a$, with
+$|\vartheta|\le1$.
+
+For $b$ in long cylinders, argue as in Lemma~\ref{lem:count}. Let $\mathbf p$ be the shortest
+prefix whose digit product, multiplied by the next digit, exceeds $X$; that next digit is at most
+$r$. Then $b/a$ lies in the interval of reals with prefix $\mathbf p$ and next digit in
+$(X/Q_{\mathbf p},r]$. These intervals are disjoint, contained in $D$, and at most $S(X)$ in
+number. Therefore
+\[
+\Bigl|\mathrm{occ}_a(r)-\frac a{r+1}\Bigr|\le a\,\mu(D)+2S(X).
+\]
+
+\emph{Step 3: bounding $\mu(D)$.} Let $\rho=\max(1,\ln r)$ and $t=1/\rho$. By
+Lemma~\ref{lem:real}(iii) and Markov's inequality,
+\[
+\mu(D)\le X^{-t}\prod_{k\le r}\Bigl(1+\frac{k^t-1}{k+1}\Bigr)\le X^{-t}\exp\Bigl(\sum_{k\le r}\frac{k^t-1}{k}\Bigr).
+\]
+For $k\le r$ we have $0\le t\ln k\le1$, so $k^t-1\le e\,t\ln k$. Also
+$\sum_{k\le r}\ln k/k\le\frac12(\ln r)^2+1\le\frac12\rho^2+1$. Hence
+\[
+\mu(D)\le\exp\bigl(-\ln X/\rho+e\rho/2+e\bigr).
+\]
+
+\emph{Step 4: choice of $X$.} Take $X=\sqrt a$ and write $\ell=\ln a$. Since
+$r+1\le2e^\rho$, for $\ln r\le0.4\sqrt\ell$ we get
+\[
+(r+1)\,\mu(D)\le2e^{e}\exp\Bigl(-\frac{\ell}{2\rho}+\Bigl(1+\frac e2\Bigr)\rho\Bigr)\le2e^{e}\,e^{-0.306\sqrt\ell}.
+\]
+The function $\rho\mapsto-\ell/(2\rho)+(1+e/2)\rho$ is increasing, and at $\rho=0.4\sqrt\ell$ it
+equals $-(1.25-0.9437)\sqrt\ell$. Finally, by Lemma~\ref{lem:S},
+$2(r+1)S(\sqrt a)/a\le4e\exp(-\ell/2+\sqrt{2\ell}+0.4\sqrt\ell)$, which is negligible.
+Dividing the bound of Step~2 by $a/(r+1)$ proves the proposition.
+\end{proof}
+
+Summing Proposition~\ref{prop:occ} over $r\le\exp(0.4\sqrt{\ln a})$ gives only
+$Q(a)\ge(0.4-o(1))\sqrt{\ln a}$. So Theorem~\ref{thm:main} is stronger as a bound on the mean.
+Proposition~\ref{prop:occ} instead gives the distribution of small digits.
+
+The quantity $\mathrm{occ}_a(r)$ is the first moment bounded in \cite[App.~A]{mangerel} by
+$O(a\log r/r)$, for $a\ge\exp(10(\log r)^{2+\delta})$. Proposition~\ref{prop:occ} gives an
+asymptotic formula, with no factor $\log r$, in the wider range $\ln r\le0.4\sqrt{\ln a}$.
+
+\section{An exact gcd structure}\label{sec:gcd}
+
+\begin{lemma}\label{lem:gcd}
+Let $1\le b\le a$, with $m_i$ and $q_i$ as above. Put
+\[
+g_i=\gcd(m_i,a),\quad \mu_i=m_i/g_i,\quad A_i=a/g_i,\quad c_i=\gcd(q_i,A_i).
+\]
+Then the following hold.
+\begin{enumerate}
+\item[(i)] $g_{i+1}=g_ic_i$, $A_{i+1}=A_i/c_i$ and $\mu_{i+1}=(A_i\bmod\mu_i)/c_i$, with $q_i=\lfloor A_i/\mu_i\rfloor$.
+\item[(ii)] The expansion stops after the $i$-th term if and only if $\mu_i=1$.
+\item[(iii)] With $L=L(b,a)$,
+\[
+\sum_{i<L}\Bigl[\ln\frac{\mu_i}{A_i\bmod\mu_i}+\ln c_i\Bigr]=\ln\mu_1\le\ln a.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\gcd(\mu_i,A_i)=1$,
+\[
+g_{i+1}=\gcd(a-q_im_i,a)=\gcd(q_im_i,a)=g_i\gcd(q_i\mu_i,A_i)=g_ic_i.
+\]
+Dividing $m_{i+1}=a-q_im_i$ by $g_{i+1}$ gives $\mu_{i+1}=(A_i-q_i\mu_i)/c_i$, and
+$q_i=\lfloor a/m_i\rfloor=\lfloor A_i/\mu_i\rfloor$. Next, $m_{i+1}=0$ iff $m_i\mid a$, iff
+$\mu_i\mid A_i$, iff $\mu_i=1$. Finally (iii) telescopes, since
+$\ln\mu_i-\ln\mu_{i+1}=\ln(\mu_i/(A_i\bmod\mu_i))+\ln c_i$ and $\mu_L=1$.
+\end{proof}
+
+Each step thus spends part of the budget $\ln\mu_1\le\ln a$ in two ways.
+\begin{itemize}
+\item A \emph{Pierce shrink} $\ln(\mu_i/(A_i\bmod\mu_i))$. For a uniform real this is
+exponentially distributed with mean $1$, since $x_i/x_{i-1}$ is then uniform.
+\item An \emph{arithmetic gain} $\ln c_i$, from the primes that the digit $q_i$ shares with what
+remains of $a$.
+\end{itemize}
+For prime $a$ there is no gain, and one expects $Q(a)\sim\ln a$. When $a$ has many small prime
+factors the gains shorten the expansions.
+
+\section{A random model and numerical evidence}\label{sec:model}
+
+Lemma~\ref{lem:gcd} suggests the following model, in which the shrinks are replaced by
+independent $\mathrm{Exp}(1)$ variables and the digits by random integers. Start from
+$\ln\mu=\ln a+\ln U$, with $U$ uniform on $(0,1)$ (modelling $\mu_1\approx b$), and with the
+exponents $e_p$ of $a=\prod p^{e_p}$. At each step:
+\begin{itemize}
+\item from the second step on, subtract an independent $\mathrm{Exp}(1)$ variable from $\ln\mu$;
+\item for each prime $p$ with remaining exponent $e_p>0$, draw $v_p$ with
+$\Pr(v_p\ge j)=p^{-j}$ (the $p$-adic valuation of a random integer), truncated at $e_p$, then
+subtract $v_p\ln p$ from $\ln\mu$ and replace $e_p$ by $e_p-v_p$;
+\item stop if $\ln\mu\le0$.
+\end{itemize}
+Let $E(a)$ be the expected number of steps.
+
+\begin{conjecture}\label{conj}
+$Q(a)=(1+o(1))E(a)$ as $a\to\infty$.
+\end{conjecture}
+
+\emph{Consequences of the model.}
+\begin{itemize}
+\item Without depletion of exponents, Wald's identity gives $E(a)\approx\ln a/(1+h(a))$, where
+\[
+h(a)=\sum_{p\mid a}\frac{\ln p\,(1-p^{-e_p})}{p-1}\le(1+o(1))\ln\ln a,
+\]
+and $p^{e_p}\,\|\,a$.
+\item For primes, $E(p)\sim\ln p$.
+\item For $a=2^k$, $E(a)\sim\ln a/(1+\ln 2)$.
+\item For highly composite $a$ the small primes are used up quickly. The model then gives
+$E(a)\approx0.37$--$0.39\ln a$, and in our computations this ratio does not tend to $0$.
+\item Along $a=\prod_{p\le y}p^{\max(1,\mathrm{round}(y/(p-1)))}$ (``tuned'' $a$), the model gives
+$E(a)\asymp\ln a/\ln\ln a$.
+\end{itemize}
+
+If Conjecture~\ref{conj} holds along this tuned family, then $Q(a)=o(\ln a)$ there, contrary to
+the expectation recorded in \cite{es1991}.
+
+Table~\ref{tab} compares the model with the sampled mean of $L(b,a)$ over independent uniform
+$1\le b<a$. We used $3000$ samples per row, except for the tuned family with $y=300$ ($800$
+samples) and $y=1000$ ($200$ samples). The model was estimated with at least $2000$ samples,
+and the random seed was fixed.
+
+\begin{table}[h]\centering
+\begin{tabular}{lrrrr}\toprule
+$a$ & $\ln a$ & sampled mean of $L$ & model $E(a)$ & mean$/\ln a$\\\midrule
+prime $\approx10^{20}$ & 46.7 & 46.37 & 47.71 & 0.993\\
+prime $\approx10^{200}$ & 460.6 & 460.22 & 462.33 & 0.999\\
+$2^{600}$ & 415.9 & 244.81 & 246.40 & 0.589\\
+$\mathrm{lcm}(1,\dots,20)^{20}$ & 385.3 & 123.09 & 122.82 & 0.319\\
+$\mathrm{lcm}(1,\dots,50)^{10}$ & 494.9 & 152.59 & 151.68 & 0.308\\
+HCN $963761198400$ & 27.6 & 10.38 & 10.41 & 0.376\\
+HCN $74801040398884800$ & 38.9 & 15.02 & 14.71 & 0.387\\
+tuned, $y=100$ & 408.8 & 89.22 & 88.87 & 0.218\\
+tuned, $y=300$ & 1561.7 & 276.78 & 275.83 & 0.177\\
+tuned, $y=1000$ & 6331.7 & 935.93 & 935.61 & 0.148\\\bottomrule
+\end{tabular}
+\caption{Sampled means of $L(b,a)$ against the model. HCN denotes a highly composite number.
+For the tuned family, mean$/(\ln a/\ln\ln a)$ is $1.31$, $1.30$ and $1.29$ for
+$y=100,300,1000$.}\label{tab}
+\end{table}
+
+\paragraph{What is proved.} Theorem~\ref{thm:main}, Corollary~\ref{cor:mean},
+Proposition~\ref{prop:occ} and Lemma~\ref{lem:gcd} are proved above. Conjecture~\ref{conj} and
+its consequences rest only on the numerical evidence of Table~\ref{tab}.
+
+Proving any bound of order $\ln a/\ln\ln a$ in either direction requires controlling the
+expansion past depth $\sqrt{2\ln a}$. There the cylinders are shorter than $1/a$, and the problem
+becomes one of equidistributing the residues $a\bmod m$ along the chain. This is the regime in
+which the methods of Section~\ref{sec:main} stop (Remark~\ref{rem:constant}).
+
+\paragraph{Data and code.} The scripts used for Table~\ref{tab} and for numerical checks of
+Lemma~\ref{lem:count} and Proposition~\ref{prop:occ} accompany this paper.
+
+\begin{thebibliography}{9}
+\bibitem{chasepandey} Z.~Chase and M.~Pandey, On the length of Pierce expansions,
+preprint, \href{https://arxiv.org/abs/2211.08374}{arXiv:2211.08374} (2022).
+\bibitem{es1991} P.~Erd\H{o}s and J.~O.~Shallit, New bounds on the length of finite Pierce and
+Engel series, \emph{J. Th\'eor. Nombres Bordeaux} \textbf{3} (1991), 43--53,
+\href{https://doi.org/10.5802/jtnb.41}{doi:10.5802/jtnb.41}.
+\bibitem{mangerel} A.~P.~Mangerel, On Shusterman's Goldbach-type problem for sign patterns of
+the Liouville function, preprint, \href{https://arxiv.org/abs/2412.17199}{arXiv:2412.17199}
+(2024).
+\bibitem{mays1987} M.~E.~Mays, Iterating the division algorithm, \emph{Fibonacci Quart.}
+\textbf{25} (1987), 204--213.
+\bibitem{moschovakis2019} Y.~N.~Moschovakis, \emph{Abstract Recursion and Intrinsic
+Complexity}, Lecture Notes in Logic 48, Cambridge University Press, 2019,
+\href{https://doi.org/10.1017/9781108234238}{doi:10.1017/9781108234238}.
+\bibitem{shallit1986} J.~O.~Shallit, Metric theory of Pierce expansions, \emph{Fibonacci
+Quart.} \textbf{24} (1986), 22--40.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,7 @@
+              HCN 5040 | ln a       8.5 | mean     3.85 | model     4.29 | mean/ln a  0.452 | ln a/(1+h)     3.11 | mean/(ln a/lnln a)  0.97
+             HCN 55440 | ln a      10.9 | mean     4.80 | model     5.15 | mean/ln a  0.440 | ln a/(1+h)     3.70 | mean/(ln a/lnln a)  1.05
+            HCN 720720 | ln a      13.5 | mean     5.92 | model     6.15 | mean/ln a  0.439 | ln a/(1+h)     4.28 | mean/(ln a/lnln a)  1.14
+         HCN 735134400 | ln a      20.4 | mean     7.96 | model     8.10 | mean/ln a  0.390 | ln a/(1+h)     5.90 | mean/(ln a/lnln a)  1.18
+      HCN 963761198400 | ln a      27.6 | mean    10.38 | model    10.41 | mean/ln a  0.376 | ln a/(1+h)     7.33 | mean/(ln a/lnln a)  1.25
+    HCN 97821761637600 | ln a      32.2 | mean    12.27 | model    12.01 | mean/ln a  0.381 | ln a/(1+h)     8.24 | mean/(ln a/lnln a)  1.32
+ HCN 74801040398884800 | ln a      38.9 | mean    15.02 | model    14.71 | mean/ln a  0.387 | ln a/(1+h)     9.45 | mean/(ln a/lnln a)  1.42

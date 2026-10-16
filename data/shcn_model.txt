@@ -1,0 +1,5 @@
+superior-HCN eps=0.3 | primes 4 | ln a       8.5 | model     4.32 | model/ln a 0.506
+superior-HCN eps=0.2 | primes 11 | ln a      36.3 | model    13.49 | model/ln a 0.371
+superior-HCN eps=0.15 | primes 26 | ln a     108.4 | model    38.86 | model/ln a 0.358
+superior-HCN eps=0.1 | primes 172 | ln a    1059.6 | model   398.04 | model/ln a 0.376
+superior-HCN eps=0.08 | primes 760 | ln a    5894.1 | model  2269.84 | model/ln a 0.385

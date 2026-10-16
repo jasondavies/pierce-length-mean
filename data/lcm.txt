@@ -1,0 +1,9 @@
+          lcm(1..5)^40 | ln a     163.8 | mean    62.62 | model    62.83 | mean/ln a  0.382 | ln a/(1+h)    61.92 | mean/(ln a/lnln a)  1.95
+          lcm(1..10)^3 | ln a      23.5 | mean     9.14 | model     9.38 | mean/ln a  0.389 | ln a/(1+h)     7.93 | mean/(ln a/lnln a)  1.23
+         lcm(1..10)^10 | ln a      78.3 | mean    27.61 | model    27.76 | mean/ln a  0.353 | ln a/(1+h)    26.38 | mean/(ln a/lnln a)  1.54
+         lcm(1..10)^30 | ln a     235.0 | mean    79.95 | model    80.15 | mean/ln a  0.340 | ln a/(1+h)    79.13 | mean/(ln a/lnln a)  1.86
+          lcm(1..20)^6 | ln a     115.6 | mean    38.88 | model    38.55 | mean/ln a  0.336 | ln a/(1+h)    30.72 | mean/(ln a/lnln a)  1.60
+         lcm(1..20)^20 | ln a     385.3 | mean   123.09 | model   122.82 | mean/ln a  0.319 | ln a/(1+h)   102.39 | mean/(ln a/lnln a)  1.90
+         lcm(1..30)^15 | ln a     427.1 | mean   129.27 | model   129.21 | mean/ln a  0.303 | ln a/(1+h)   106.09 | mean/(ln a/lnln a)  1.83
+         lcm(1..50)^10 | ln a     494.9 | mean   152.59 | model   151.68 | mean/ln a  0.308 | ln a/(1+h)   109.80 | mean/(ln a/lnln a)  1.91
+         lcm(1..100)^5 | ln a     470.2 | mean   155.32 | model   153.67 | mean/ln a  0.330 | ln a/(1+h)    91.93 | mean/(ln a/lnln a)  2.03

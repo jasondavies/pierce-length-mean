@@ -1,0 +1,5 @@
+            tuned y=10 | ln a      19.5 | mean     7.68 | model     7.94 | mean/ln a  0.393 | ln a/(1+h)     6.64 | mean/(ln a/lnln a)  1.17
+            tuned y=30 | ln a      90.3 | mean    25.69 | model    25.58 | mean/ln a  0.285 | ln a/(1+h)    22.49 | mean/(ln a/lnln a)  1.28
+           tuned y=100 | ln a     408.8 | mean    89.22 | model    88.87 | mean/ln a  0.218 | ln a/(1+h)    79.99 | mean/(ln a/lnln a)  1.31
+           tuned y=300 | ln a    1561.7 | mean   276.78 | model   275.83 | mean/ln a  0.177 | ln a/(1+h)   252.08 | mean/(ln a/lnln a)  1.30
+          tuned y=1000 | ln a    6331.7 | mean   935.93 | model   935.61 | mean/ln a  0.148 | ln a/(1+h)   859.88 | mean/(ln a/lnln a)  1.29

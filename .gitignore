@@ -1,0 +1,5 @@
+paper/*.aux
+paper/*.log
+paper/*.out
+code/fixed_denominator
+__pycache__/
