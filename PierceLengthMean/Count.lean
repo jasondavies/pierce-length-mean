@@ -1,9 +1,9 @@
-import PierceMean.Window
-import PierceMean.Potential
+import PierceLengthMean.Window
+import PierceLengthMean.Potential
 
 /-! # The counting lemmas (paper, Lemma 7 and the counting in Proposition 10) -/
 
-namespace PierceMean
+namespace PierceLengthMean
 
 /-! ## Helper lemmas -/
 
@@ -345,4 +345,4 @@ theorem occ_ge (a r : ℕ) (X t : ℝ) (hX : 1 ≤ X) (ht : 0 ≤ t) (hr : 1 ≤
   rw [hocc]
   linarith
 
-end PierceMean
+end PierceLengthMean

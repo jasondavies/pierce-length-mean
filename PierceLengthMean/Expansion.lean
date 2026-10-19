@@ -1,4 +1,4 @@
-import PierceMean.Chain
+import PierceLengthMean.Chain
 
 /-!
 # `len` is the length of the standard Pierce expansion
@@ -9,7 +9,7 @@ two differ by at least `2`. This is the normalization under which finite Pierce 
 unique (Shallit 1986), so `len a b` is the Pierce length `L(b, a)` of Erdős–Shallit.
 -/
 
-namespace PierceMean
+namespace PierceLengthMean
 
 lemma cQ_digit_eq_prod (a b k : ℕ) :
     (cQ (digit a b) k : ℚ) = ∏ j ∈ Finset.range k, (digit a b j : ℚ) := by
@@ -78,4 +78,4 @@ theorem last_digit_gap {a b : ℕ} (hba : b ≤ a) (h : 2 ≤ len a b) :
   have hqpos : 0 < digit a b k := digit_pos hba (by omega)
   nlinarith [hc, hdiv, hlt, hqpos, hm1]
 
-end PierceMean
+end PierceLengthMean

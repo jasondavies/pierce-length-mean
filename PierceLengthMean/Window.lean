@@ -1,4 +1,4 @@
-import PierceMean.Chain
+import PierceLengthMean.Chain
 
 /-! # Counting numerators in cylinders
 
@@ -6,7 +6,7 @@ The integer form of "an interval of length `ℓ` contains at most `aℓ + 1` fra
 denominator `a`" (upper bound), and the exact description of cylinders (lower bound).
 -/
 
-namespace PierceMean
+namespace PierceLengthMean
 
 lemma card_le_of_window (S : Finset ℤ) (Q : ℝ) (hQ : 0 < Q) (c lo hi : ℝ) (hlh : lo ≤ hi)
     (h : ∀ x ∈ S, lo ≤ Q * x - c ∧ Q * x - c ≤ hi) : (S.card : ℝ) ≤ (hi - lo) / Q + 1 := by
@@ -326,4 +326,4 @@ theorem cyl_card_ge (a : ℕ) (p : List ℕ) (hp : List.IsChain (· < ·) (0 :: 
     have : (-1 : ℤ) ^ k * x = (-1 : ℤ) ^ k * y := by omega
     exact mul_left_cancel₀ (pow_ne_zero _ (by norm_num)) this
 
-end PierceMean
+end PierceLengthMean

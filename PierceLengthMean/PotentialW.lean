@@ -1,4 +1,4 @@
-import PierceMean.Strings
+import PierceLengthMean.Strings
 
 /-!
 # Weighted sums over digit strings: the moment bounds
@@ -10,7 +10,7 @@ by a potential-function induction. The analogues for digits capped at `r` are in
 `PotentialR`.
 -/
 
-namespace PierceMean
+namespace PierceLengthMean
 
 /-- First-crossing weight of the string `p` from state `(j, P)`. -/
 noncomputable def wt (X : ℝ) (j P : ℕ) (p : List ℕ) : ℝ :=
@@ -320,4 +320,4 @@ theorem B_le (lam : ℝ) (hlam : 0 ≤ lam) (d : ℕ) (h : lam * d ≤ 1 / 2) :
   have := B_le_gen lam hlam d 0 h
   simpa using this
 
-end PierceMean
+end PierceLengthMean

@@ -1,6 +1,6 @@
 """Standard errors for Table 1 of the paper.
 
-Replays exactly the random draws of `pierce_mean.py` (same seed, same order of rows within each
+Replays exactly the random draws of `pierce_length_mean.py` (same seed, same order of rows within each
 family), so the means below coincide with those in data/<family>.txt; the script checks this.
 For each Table 1 row it prints the sampled mean of L(b, a) and the model mean, each with its
 standard error (sample standard deviation / sqrt(number of samples)).
@@ -9,12 +9,12 @@ Usage: python3 table_se.py > ../data/table_se.txt   (the tuned family takes seve
 """
 import math, random
 from pathlib import Path
-import pierce_mean as pm
+import pierce_length_mean as pm
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 
 def model_samples(f, S, rng):
-    """`pierce_mean.model`, returning the individual step counts (identical rng calls)."""
+    """`pierce_length_mean.model`, returning the individual step counts (identical rng calls)."""
     la = sum(e * math.log(p) for p, e in f.items())
     plist = sorted(f); logs = {p: math.log(p) for p in plist}; out = []
     for _ in range(S):

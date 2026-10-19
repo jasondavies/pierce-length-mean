@@ -1,7 +1,7 @@
 # Lean blueprint
 
-This blueprint describes the Lean formalization in `PierceMean/` of the proved results in
-`paper/pierce-mean.tex`. The formalization uses no measure theory. Lengths of real cylinders
+This blueprint describes the Lean formalization in `PierceLengthMean/` of the proved results in
+`paper/pierce-length-mean.tex`. The formalization uses no measure theory. Lengths of real cylinders
 are replaced by explicit weights on digit strings. The moment bound (Lemma 8) is proved by a
 potential-function induction over first-crossing strings, not by coupling.
 

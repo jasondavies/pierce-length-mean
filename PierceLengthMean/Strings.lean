@@ -1,8 +1,8 @@
-import PierceMean.Defs
+import PierceLengthMean.Defs
 
 /-! # Strictly increasing digit strings with bounded product (paper, Lemma 6) -/
 
-namespace PierceMean
+namespace PierceLengthMean
 
 lemma key_ineq (x ε : ℝ) (hx : 0 < x) (hε : 0 < ε) :
     ε * (x + 1) ^ (-(1 + ε)) ≤ x ^ (-ε) - (x + 1) ^ (-ε) := by
@@ -220,4 +220,4 @@ theorem card_Str_le_exp (X ε : ℝ) (hε : 0 < ε) (hX : 1 ≤ X) (n : ℕ) :
     _ = Real.exp (∑ m ∈ Finset.Ioc 0 ⌊X⌋₊, (m : ℝ) ^ (-(1 + ε))) := (Real.exp_sum _ _).symm
     _ ≤ Real.exp (1 + 1 / ε) := Real.exp_le_exp.2 (sum_rpow_le ε hε _)
 
-end PierceMean
+end PierceLengthMean

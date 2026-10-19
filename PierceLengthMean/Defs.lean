@@ -8,7 +8,7 @@ For integers `1 ≤ b ≤ a` the Pierce expansion of `b / a` is computed by the 
 `len a b` is the number of positive terms, the paper's `L(b, a)`.
 -/
 
-namespace PierceMean
+namespace PierceLengthMean
 
 /-- The remainder chain `m₀ = b`, `m_{i+1} = a mod m_i`. Only indices `i < len a b` matter
 (after reaching `0` the chain continues with `a mod 0 = a`). -/
@@ -52,4 +52,4 @@ noncomputable def meanLenCoprime (a : ℕ) : ℝ :=
 def occ (a r : ℕ) : ℕ :=
   ((Finset.Icc 1 a).filter fun b => ∃ i < len a b, digit a b i = r).card
 
-end PierceMean
+end PierceLengthMean

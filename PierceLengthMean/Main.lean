@@ -1,10 +1,10 @@
-import PierceMean.Count
+import PierceLengthMean.Count
 
 /-! # Main results (paper, Theorem 1 and Corollary 2) -/
 
 open Real Filter
 
-namespace PierceMean
+namespace PierceLengthMean
 
 /-- Polynomials are eventually dominated by exponentials. -/
 lemma poly_le_exp {A B C η : ℝ} (_hA : 0 ≤ A) (hB : 0 ≤ B) (hC : 0 ≤ C) (hη : 0 < η) :
@@ -388,4 +388,4 @@ theorem mean_lower_coprime {c : ℝ} (hc : c < √2) :
   rw [le_div_iff₀ hTpos]
   exact key
 
-end PierceMean
+end PierceLengthMean

@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "piercemean",
+  "name": "pierce_length_mean",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

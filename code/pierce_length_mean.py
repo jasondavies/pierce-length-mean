@@ -7,7 +7,7 @@ variable (the Pierce shrink) plus v_p*ln p for each p | A, where v_p is the p-ad
 a "random" digit (P(v_p >= j) = p^-j), capped by the remaining exponent of p in A (depletion).
 Step 1 uses the gcd of b with a in the same way. L = number of steps until mu = 1.
 
-Usage: python3 pierce_mean.py FAMILY [samples]
+Usage: python3 pierce_length_mean.py FAMILY [samples]
   FAMILY in: lcm, hcn, tuned, primes, pow2, shcn_model
   An explicit sample count applies to every row. Comparison models use at least 2000
   samples; shcn_model uses exactly the requested count. Omitting samples keeps

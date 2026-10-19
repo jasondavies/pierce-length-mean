@@ -1,8 +1,8 @@
-import PierceMean.Chain
+import PierceLengthMean.Chain
 
 /-! # The gcd structure of the chain (paper, Lemma 11) -/
 
-namespace PierceMean
+namespace PierceLengthMean
 
 /-- `g_i = gcd(m_i, a)`. -/
 def gg (a b i : ℕ) : ℕ := Nat.gcd (rem a b i) a
@@ -131,4 +131,4 @@ theorem budget {a b : ℕ} (hb : 1 ≤ b) (hba : b ≤ a) :
     have : mu a b 0 ≤ a := le_trans (Nat.div_le_self _ _) hba
     exact_mod_cast this
 
-end PierceMean
+end PierceLengthMean

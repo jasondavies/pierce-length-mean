@@ -1,6 +1,6 @@
 # A uniform lower bound for the mean length of finite Pierce expansions
 
-Paper and code for the following result.
+`pierce-length-mean` contains the paper, numerical code, and Lean formalization for the following result.
 
 For 1 ≤ b ≤ a, let L(b, a) be the length of the Pierce expansion of b/a, and let
 Q(a) = (1/a) Σ_{b≤a} L(b, a).
@@ -21,16 +21,16 @@ an explicit family of highly divisible a.
 
 | Path | What |
 |---|---|
-| `paper/pierce-mean.tex`, `.pdf` | the paper |
-| `code/pierce_mean.py` | sampled mean of L(b, a) and the random model (Table 1); seed fixed |
+| `paper/pierce-length-mean.tex`, `.pdf` | the paper |
+| `code/pierce_length_mean.py` | sampled mean of L(b, a) and the random model (Table 1); seed fixed |
 | `code/fixed_a_inequality_check.py` | exact check of the counting inequality (Lemma 7) using cylinder lengths |
 | `code/fixed_denominator.c` | exhaustive run over all b < a: length histogram, lower-tail counts, digit occupancy (Proposition 10) |
 | `data/` | outputs of the above |
-| `code/table_se.py` | standard errors for Table 1, replaying the exact draws of `pierce_mean.py` (→ `data/table_se.txt`) |
+| `code/table_se.py` | standard errors for Table 1, replaying the exact draws of `pierce_length_mean.py` (→ `data/table_se.txt`) |
 | `code/model_failures.py` | denominators where the random model fails, Table 2 (→ `data/model_failures.txt`) |
 | `data/prime_certificates.json` | exact prime denominators and recursive Pocklington certificates |
 | `code/test_numerics.py` | regression checks for the numerical tools |
-| `PierceMean/` | Lean 4 / Mathlib formalization of all proved results |
+| `PierceLengthMean/` | Lean 4 / Mathlib formalization of all proved results |
 | `BLUEPRINT.md` | proof plan for the formalization |
 
 ## Reproducing
@@ -38,9 +38,9 @@ an explicit family of highly divisible a.
 Run from the repository root:
 
 ```sh
-(cd paper && pdflatex pierce-mean.tex && pdflatex pierce-mean.tex)
+(cd paper && pdflatex pierce-length-mean.tex && pdflatex pierce-length-mean.tex)
 cd code
-python3 pierce_mean.py primes > ../data/primes.txt  # also: pow2, lcm, hcn, tuned, shcn_model
+python3 pierce_length_mean.py primes > ../data/primes.txt  # also: pow2, lcm, hcn, tuned, shcn_model
 python3 fixed_a_inequality_check.py > ../data/fixed_a_inequality_check.txt
 gcc -O2 -o fixed_denominator fixed_denominator.c -lm && ./fixed_denominator 1000003
 ```
@@ -65,7 +65,7 @@ python3 -m unittest discover -s code -p 'test_*.py'
 
 ## Lean formalization
 
-`PierceMean/` contains complete Lean 4 proofs, with no `sorry`, of:
+`PierceLengthMean/` contains complete Lean 4 proofs, with no `sorry`, of:
 - Theorem 1 (`lower_tail`);
 - Corollary 2 (`mean_lower`, `mean_lower_coprime`);
 - Proposition 10 (`occupancy`, and `occupancy_explicit` with C = 2 + 4e³ for a ≥ e¹³);

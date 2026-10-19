@@ -1,10 +1,10 @@
-import PierceMean.Count
+import PierceLengthMean.Count
 
 /-! # Digit occupancy (paper, Proposition 10) -/
 
 open Real
 
-namespace PierceMean
+namespace PierceLengthMean
 
 /-- The exponent inequality `-tℓ/2 + (q-1)/t ≤ -s/2` with `t = 1/ρ`. -/
 lemma occ_exponent (ℓ s ρ q : ℝ) (hs : s ^ 2 = ℓ) (hs0 : 0 ≤ s) (hρ1 : 1 ≤ ρ)
@@ -132,4 +132,4 @@ theorem occupancy : ∃ C : ℝ, ∃ a₀ : ℕ, ∀ a : ℕ, a₀ ≤ a → ∀
       |(occ a r : ℝ) - a / ((r : ℝ) + 1)| ≤ C * (a / ((r : ℝ) + 1)) * exp (-(√(log a) / 2)) :=
   ⟨2 + 4 * exp 3, ⌈exp 13⌉₊, occupancy_explicit⟩
 
-end PierceMean
+end PierceLengthMean

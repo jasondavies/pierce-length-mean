@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
-import pierce_mean
+import pierce_length_mean
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -20,10 +20,10 @@ class PythonToolsTests(unittest.TestCase):
         for family, count in rows.items():
             for samples in (1, 3000, 10000):
                 with self.subTest(family=family, samples=samples):
-                    with patch.object(pierce_mean, 'truth', return_value=1) as truth, \
-                         patch.object(pierce_mean, 'model', return_value=1) as model, \
+                    with patch.object(pierce_length_mean, 'truth', return_value=1) as truth, \
+                         patch.object(pierce_length_mean, 'model', return_value=1) as model, \
                          redirect_stdout(io.StringIO()):
-                        pierce_mean.main([family, str(samples)])
+                        pierce_length_mean.main([family, str(samples)])
                     expected_truth = [] if family == 'shcn_model' else [samples] * count
                     expected_model = samples if family == 'shcn_model' else max(samples, 2000)
                     self.assertEqual([call.args[1] for call in truth.call_args_list], expected_truth)
@@ -41,10 +41,10 @@ class PythonToolsTests(unittest.TestCase):
         }
         for family, (truth_counts, model_counts) in defaults.items():
             with self.subTest(family=family):
-                with patch.object(pierce_mean, 'truth', return_value=1) as truth, \
-                     patch.object(pierce_mean, 'model', return_value=1) as model, \
+                with patch.object(pierce_length_mean, 'truth', return_value=1) as truth, \
+                     patch.object(pierce_length_mean, 'model', return_value=1) as model, \
                      redirect_stdout(io.StringIO()):
-                    pierce_mean.main([family])
+                    pierce_length_mean.main([family])
                 self.assertEqual([call.args[1] for call in truth.call_args_list], truth_counts)
                 self.assertEqual([call.args[1] for call in model.call_args_list], model_counts)
 
@@ -53,7 +53,7 @@ class PythonToolsTests(unittest.TestCase):
                      ['pow2', 'abc'], ['pow2', '1.5'], ['pow2', '2', 'extra']):
             with self.subTest(args=args):
                 result = subprocess.run(
-                    [sys.executable, str(ROOT / 'code/pierce_mean.py'), *args],
+                    [sys.executable, str(ROOT / 'code/pierce_length_mean.py'), *args],
                     capture_output=True, text=True)
                 self.assertGreater(result.returncode, 0)
                 self.assertEqual(result.stdout, '')
@@ -61,29 +61,29 @@ class PythonToolsTests(unittest.TestCase):
                 self.assertNotIn('Traceback', result.stderr)
 
     def test_prime_certificates(self):
-        family = pierce_mean.prime_family()
+        family = pierce_length_mean.prime_family()
         self.assertEqual([e for e, _ in family], [20, 50, 100, 200])
         certs = json.loads((ROOT / 'data/prime_certificates.json').read_text())
         for entry in certs:
             cert = entry['certificate']
-            self.assertTrue(pierce_mean.verify_prime_certificate(cert))
+            self.assertTrue(pierce_length_mean.verify_prime_certificate(cert))
             bad = copy.deepcopy(cert)
             bad['witness'] = 1
-            self.assertFalse(pierce_mean.verify_prime_certificate(bad))
+            self.assertFalse(pierce_length_mean.verify_prime_certificate(bad))
             bad = copy.deepcopy(cert)
             bad['n'] *= 3
-            self.assertFalse(pierce_mean.verify_prime_certificate(bad))
-        self.assertTrue(pierce_mean.verify_prime_certificate(
+            self.assertFalse(pierce_length_mean.verify_prime_certificate(bad))
+        self.assertTrue(pierce_length_mean.verify_prime_certificate(
             {'n': 23, 'witness': 2, 'factor': {'n': 11}}))
         for n in (0, 1, 4, 341, 561, 318665857834031151167461):
-            self.assertFalse(pierce_mean.verify_prime_certificate({'n': n}))
+            self.assertFalse(pierce_length_mean.verify_prime_certificate({'n': n}))
         # A prime factor must be large enough: the Fermat condition alone is insufficient.
-        self.assertFalse(pierce_mean.verify_prime_certificate(
+        self.assertFalse(pierce_length_mean.verify_prime_certificate(
             {'n': 341, 'witness': 2, 'factor': {'n': 5}}))
 
     def test_prime_experiment_reproduces_data(self):
         output = subprocess.check_output(
-            [sys.executable, str(ROOT / 'code/pierce_mean.py'), 'primes'], text=True)
+            [sys.executable, str(ROOT / 'code/pierce_length_mean.py'), 'primes'], text=True)
         self.assertEqual(output, (ROOT / 'data/primes.txt').read_text())
 
     def test_inequality_success(self):

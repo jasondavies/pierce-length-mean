@@ -8,7 +8,7 @@ Usage: python3 model_failures.py > ../data/model_failures.txt
 """
 import math, random
 from math import lcm
-import pierce_mean as pm
+import pierce_length_mean as pm
 
 def lcm_upto(n):
     a = 1

@@ -1,10 +1,10 @@
-import PierceMean.Strings
+import PierceLengthMean.Strings
 
 /-!
 # Weighted sums over digit strings with digits capped at `r` (paper, Proposition 10)
 -/
 
-namespace PierceMean
+namespace PierceLengthMean
 
 /-- First-crossing weight with digits capped at `r`. -/
 noncomputable def wtR (X : ℝ) (r j P : ℕ) (p : List ℕ) : ℝ :=
@@ -391,4 +391,4 @@ theorem total_sum_eq (r : ℕ) (hr : 1 ≤ r) :
     ∑ q ∈ (Finset.Ioo (0 : ℕ) r).powerset, 1 / ((∏ x ∈ q, (x : ℝ)) * r * (r + 1)) = 1 / ((r : ℝ) + 1) := by
   exact total_sum_eq' r hr
 
-end PierceMean
+end PierceLengthMean

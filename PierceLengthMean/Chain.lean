@@ -1,8 +1,8 @@
-import PierceMean.Defs
+import PierceLengthMean.Defs
 
 /-! # Basic properties of the remainder chain (paper, Lemma 4) -/
 
-namespace PierceMean
+namespace PierceLengthMean
 
 lemma len_zero (a : ℕ) : len a 0 = 0 := by rw [len]
 
@@ -179,4 +179,4 @@ lemma eq_of_pre_len_eq {a b b' : ℕ} (hb : 1 ≤ b) (hb' : 1 ≤ b') (hba : b �
 lemma len_pos {a b : ℕ} (hb : 1 ≤ b) : 1 ≤ len a b := by
   rw [len_pos_eq hb]; omega
 
-end PierceMean
+end PierceLengthMean
