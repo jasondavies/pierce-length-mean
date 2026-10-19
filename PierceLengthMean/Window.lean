@@ -13,7 +13,8 @@ denominator `a`" (upper bound), and the exact description of cylinders (lower bo
 namespace PierceLengthMean
 
 lemma card_le_of_window (S : Finset ℤ) (Q : ℝ) (hQ : 0 < Q) (c lo hi : ℝ) (hlh : lo ≤ hi)
-    (h : ∀ x ∈ S, lo ≤ Q * x - c ∧ Q * x - c ≤ hi) : (S.card : ℝ) ≤ (hi - lo) / Q + 1 := by
+    (h : ∀ x ∈ S, lo ≤ Q * x - c ∧ Q * x - c ≤ hi) :
+    (S.card : ℝ) ≤ (hi - lo) / Q + 1 := by
   have hsub : S ⊆ Finset.Icc ⌈(lo + c) / Q⌉ ⌊(hi + c) / Q⌋ := by
     intro x hx
     obtain ⟨h1, h2⟩ := h x hx
@@ -56,7 +57,8 @@ lemma card_Icc_window_ge (c ℓ Q : ℝ) :
   linarith
 
 
-lemma window_pre_prod_pos {a b k : ℕ} (hba : b ≤ a) (hk : k ≤ len a b) : 0 < (pre a b k).prod := by
+lemma window_pre_prod_pos {a b k : ℕ} (hba : b ≤ a) (hk : k ≤ len a b) :
+    0 < (pre a b k).prod := by
   apply List.prod_pos
   intro x hx
   simp only [pre, List.mem_map, List.mem_range] at hx
@@ -114,8 +116,8 @@ theorem window_card_le (a : ℕ) (p : List ℕ) (T U : ℕ) (hTU : T ≤ U) :
     rw [← pow_mul, mul_comm, pow_mul]; norm_num
   have hval : (p.prod : ℤ) * ((-1 : ℤ) ^ k * b) - (-1 : ℤ) ^ k * a * P = rem a b k := by
     linear_combination (-(-1 : ℤ) ^ k) * hconv + (rem a b k : ℤ) * hsq
-  have hvalR : (p.prod : ℝ) * ((((-1 : ℤ) ^ k * b : ℤ)) : ℝ) - (((-1 : ℤ) ^ k * a * P : ℤ) : ℝ)
-      = (rem a b k : ℝ) := by
+  have hvalR : (p.prod : ℝ) * ((((-1 : ℤ) ^ k * b : ℤ)) : ℝ) -
+      (((-1 : ℤ) ^ k * a * P : ℤ) : ℝ) = (rem a b k : ℝ) := by
     rw [← Int.cast_natCast (R := ℝ) p.prod, ← Int.cast_mul, ← Int.cast_sub, hval,
       Int.cast_natCast]
   rw [hvalR]
@@ -128,7 +130,8 @@ theorem window_card_le (a : ℕ) (p : List ℕ) (T U : ℕ) (hTU : T ≤ U) :
   · rw [div_le_iff₀ (by positivity)]; linarith
   · rw [le_div_iff₀ (by positivity)]; linarith
 
-lemma cQ_getD_prod : ∀ p : List ℕ, cQ (fun i => p.getD i 0) p.length = ((p.prod : ℕ) : ℤ) := by
+lemma cQ_getD_prod :
+    ∀ p : List ℕ, cQ (fun i => p.getD i 0) p.length = ((p.prod : ℕ) : ℤ) := by
   intro p
   induction p using List.reverseRecOn with
   | nil => simp [cQ]
@@ -142,9 +145,11 @@ lemma cQ_getD_prod : ∀ p : List ℕ, cQ (fun i => p.getD i 0) p.length = ((p.p
     simp [List.prod_append, mul_comm]
 
 /-- The signed remainders `μ_i = (-1)^i (B Q_i - a P_i)` attached to a digit string. -/
-def cylMu (a : ℕ) (q : ℕ → ℕ) (B : ℤ) (i : ℕ) : ℤ := (-1) ^ i * (B * cQ q i - a * cP q i)
+def cylMu (a : ℕ) (q : ℕ → ℕ) (B : ℤ) (i : ℕ) : ℤ :=
+  (-1) ^ i * (B * cQ q i - a * cP q i)
 
-lemma cylMu_zero (a : ℕ) (q : ℕ → ℕ) (B : ℤ) : cylMu a q B 0 = B := by simp [cylMu, cQ, cP]
+lemma cylMu_zero (a : ℕ) (q : ℕ → ℕ) (B : ℤ) : cylMu a q B 0 = B := by
+  simp [cylMu, cQ, cP]
 
 lemma cylMu_succ (a : ℕ) (q : ℕ → ℕ) (B : ℤ) (i : ℕ) :
     cylMu a q B (i + 1) = a - q i * cylMu a q B i := by
@@ -166,8 +171,8 @@ lemma step_arith (a m n q : ℤ) (hq : 0 < q) (hrec : n = a - q * m) (hn : 0 < n
   push Not at h
   nlinarith [mul_le_mul_of_nonneg_left h hq.le]
 
-lemma cyl_mem (a : ℕ) (p : List ℕ) (hp : List.IsChain (· < ·) (0 :: p)) (hne : p ≠ []) (B : ℤ)
-    (h0 : 0 < cylMu a (fun i => p.getD i 0) B p.length)
+lemma cyl_mem (a : ℕ) (p : List ℕ) (hp : List.IsChain (· < ·) (0 :: p)) (hne : p ≠ [])
+    (B : ℤ) (h0 : 0 < cylMu a (fun i => p.getD i 0) B p.length)
     (h1 : cylMu a (fun i => p.getD i 0) B p.length * ((p.getLast hne : ℤ) + 1) < a) :
     0 < B ∧ B ≤ a ∧ p.length ≤ len a B.toNat ∧ pre a B.toNat p.length = p := by
   set q : ℕ → ℕ := fun i => p.getD i 0 with hq
@@ -264,10 +269,11 @@ lemma cyl_mem (a : ℕ) (p : List ℕ) (hp : List.IsChain (· < ·) (0 :: p)) (h
 
 /-- Every cylinder of a strictly increasing string of positive integers contains at least
 `a · |C(p)| - 1` numerators, where `|C(p)| = 1 / (∏ p · (last p + 1))`. -/
-theorem cyl_card_ge (a : ℕ) (p : List ℕ) (hp : List.IsChain (· < ·) (0 :: p)) (hne : p ≠ []) :
+theorem cyl_card_ge (a : ℕ) (p : List ℕ) (hp : List.IsChain (· < ·) (0 :: p))
+    (hne : p ≠ []) :
     (a : ℝ) / ((p.prod : ℝ) * ((p.getLast hne : ℝ) + 1)) - 1 ≤
-      ((((Finset.Icc 1 a).filter fun b => p.length ≤ len a b ∧ pre a b p.length = p).card : ℕ) :
-        ℝ) := by
+      ((((Finset.Icc 1 a).filter fun b =>
+        p.length ≤ len a b ∧ pre a b p.length = p).card : ℕ) : ℝ) := by
   set k := p.length with hk
   set q : ℕ → ℕ := fun i => p.getD i 0 with hq
   have hmem : ∀ x ∈ p, 0 < x := by
@@ -290,8 +296,8 @@ theorem cyl_card_ge (a : ℕ) (p : List ℕ) (hp : List.IsChain (· < ·) (0 :: 
     rw [hcQ]
     linear_combination (x * (N : ℤ)) * hsq
   have hgood : ∀ x ∈ Finset.Icc (⌊(c : ℝ) / Q⌋ + 1) (⌈((c : ℝ) + ℓ) / Q⌉ - 1),
-      0 < (-1 : ℤ) ^ k * x ∧ (-1 : ℤ) ^ k * x ≤ a ∧ k ≤ len a ((-1 : ℤ) ^ k * x).toNat ∧
-        pre a ((-1 : ℤ) ^ k * x).toNat k = p := by
+      0 < (-1 : ℤ) ^ k * x ∧ (-1 : ℤ) ^ k * x ≤ a ∧
+        k ≤ len a ((-1 : ℤ) ^ k * x).toNat ∧ pre a ((-1 : ℤ) ^ k * x).toNat k = p := by
     intro x hx
     rw [Finset.mem_Icc] at hx
     have hx1 : ⌊(c : ℝ) / Q⌋ < x := by omega

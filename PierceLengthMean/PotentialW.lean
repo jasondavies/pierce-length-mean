@@ -54,8 +54,9 @@ lemma rpow_tel (x s : ℝ) (hx : 1 ≤ x) (hs1 : s < 1) :
     _ ≤ _ := this
 
 lemma tel_sum (s : ℝ) (j : ℕ) (hs1 : s < 1) :
-    ∀ T : ℕ, j ≤ T → ∑ m ∈ Finset.Ioc j T, ((m : ℝ) + 1) ^ (s - 2) + ((T : ℝ) + 1) ^ (s - 1) / (1 - s)
-      ≤ ((j : ℝ) + 1) ^ (s - 1) / (1 - s) := by
+    ∀ T : ℕ, j ≤ T →
+      ∑ m ∈ Finset.Ioc j T, ((m : ℝ) + 1) ^ (s - 2) + ((T : ℝ) + 1) ^ (s - 1) / (1 - s)
+        ≤ ((j : ℝ) + 1) ^ (s - 1) / (1 - s) := by
   intro T hT
   induction T, hT using Nat.le_induction with
   | base => simp
@@ -76,8 +77,9 @@ lemma wt_key_ineq (j T : ℕ) (hjT : j < T) (s : ℝ) (hs0 : 0 ≤ s) (hs1 : s <
   have h1s : 0 < 1 - s := by linarith
   have hj0 : (0 : ℝ) ≤ j := j.cast_nonneg
   have htel := tel_sum s j hs1 T hjT.le
-  have hterm : ∀ m ∈ Finset.Ioc j T, ((j : ℝ) + 1) * ((m : ℝ) + 1) ^ s / ((m : ℝ) * ((m : ℝ) + 1))
-      ≤ ((j : ℝ) + 2) * ((m : ℝ) + 1) ^ (s - 2) := by
+  have hterm : ∀ m ∈ Finset.Ioc j T,
+      ((j : ℝ) + 1) * ((m : ℝ) + 1) ^ s / ((m : ℝ) * ((m : ℝ) + 1))
+        ≤ ((j : ℝ) + 2) * ((m : ℝ) + 1) ^ (s - 2) := by
     intro m hm
     rw [Finset.mem_Ioc] at hm
     have hjm : (j : ℝ) + 1 ≤ m := by exact_mod_cast hm.1
@@ -105,14 +107,18 @@ lemma wt_key_ineq (j T : ℕ) (hjT : j < T) (s : ℝ) (hs0 : 0 ≤ s) (hs1 : s <
     rw [e, div_le_iff₀ (by positivity)]
     have : ((j : ℝ) + 1) * ((T : ℝ) + 2) ≤ ((j : ℝ) + 2) * ((T : ℝ) + 1) := by nlinarith
     have := mul_le_mul_of_nonneg_left this hp
-    have h3 : ((j : ℝ) + 2) * ((T : ℝ) + 2) ^ (s - 1) ≤ ((j : ℝ) + 2) * (((T : ℝ) + 1) ^ (s - 1) / (1 - s)) :=
+    have h3 : ((j : ℝ) + 2) * ((T : ℝ) + 2) ^ (s - 1) ≤
+        ((j : ℝ) + 2) * (((T : ℝ) + 1) ^ (s - 1) / (1 - s)) :=
       mul_le_mul_of_nonneg_left (m1.trans m2) (by linarith)
     nlinarith
   calc _ ≤ ∑ m ∈ Finset.Ioc j T, ((j : ℝ) + 2) * ((m : ℝ) + 1) ^ (s - 2)
-        + ((j : ℝ) + 2) * (((T : ℝ) + 1) ^ (s - 1) / (1 - s)) := add_le_add (Finset.sum_le_sum hterm) hT
-    _ = ((j : ℝ) + 2) * (∑ m ∈ Finset.Ioc j T, ((m : ℝ) + 1) ^ (s - 2) + ((T : ℝ) + 1) ^ (s - 1) / (1 - s)) := by
+        + ((j : ℝ) + 2) * (((T : ℝ) + 1) ^ (s - 1) / (1 - s)) :=
+          add_le_add (Finset.sum_le_sum hterm) hT
+    _ = ((j : ℝ) + 2) * (∑ m ∈ Finset.Ioc j T, ((m : ℝ) + 1) ^ (s - 2) +
+          ((T : ℝ) + 1) ^ (s - 1) / (1 - s)) := by
         rw [mul_add, Finset.mul_sum]
-    _ ≤ ((j : ℝ) + 2) * (((j : ℝ) + 1) ^ (s - 1) / (1 - s)) := mul_le_mul_of_nonneg_left htel (by linarith)
+    _ ≤ ((j : ℝ) + 2) * (((j : ℝ) + 1) ^ (s - 1) / (1 - s)) :=
+        mul_le_mul_of_nonneg_left htel (by linarith)
     _ = _ := by ring
 
 lemma sum_Str_succ (X : ℝ) (j P n : ℕ) (f : List ℕ → ℝ) :
@@ -144,10 +150,12 @@ lemma wt_cons (X : ℝ) (j P m : ℕ) (q : List ℕ) :
   have h1 : (m : ℝ) + 1 ≠ 0 := by positivity
   generalize ((max _ _ : ℕ) : ℝ) = M
   generalize ((q.prod : ℕ) : ℝ) = Q
-  rw [div_mul_div_comm, show (m : ℝ) * (m + 1) * (Q * (M + 1)) = (m * Q * (M + 1)) * (m + 1) by ring,
+  rw [div_mul_div_comm,
+    show (m : ℝ) * (m + 1) * (Q * (M + 1)) = (m * Q * (M + 1)) * (m + 1) by ring,
     mul_div_mul_right _ _ h1]
 
-lemma one_le_B (lam : ℝ) (hlam : 0 ≤ lam) : ∀ (n k : ℕ), lam * n < 1 → 1 ≤ B lam k n := by
+lemma one_le_B (lam : ℝ) (hlam : 0 ≤ lam) :
+    ∀ (n k : ℕ), lam * n < 1 → 1 ≤ B lam k n := by
   intro n
   induction n with
   | zero => intro k _; simp [B]
@@ -156,7 +164,8 @@ lemma one_le_B (lam : ℝ) (hlam : 0 ≤ lam) : ∀ (n k : ℕ), lam * n < 1 →
     push_cast at h
     rw [B]
     have hk : (0 : ℝ) ≤ k := k.cast_nonneg
-    have h1 : 1 ≤ ((k : ℝ) + 2) / ((k : ℝ) + 1) := by rw [le_div_iff₀ (by positivity)]; linarith
+    have h1 : 1 ≤ ((k : ℝ) + 2) / ((k : ℝ) + 1) := by
+      rw [le_div_iff₀ (by positivity)]; linarith
     have h2 : 1 ≤ ((k : ℝ) + 2) / ((k : ℝ) + 1) / (1 - lam * ((n : ℝ) + 1)) := by
       rw [le_div_iff₀ (by linarith)]
       have : 0 ≤ lam * ((n : ℝ) + 1) := by positivity
@@ -197,8 +206,10 @@ lemma B_le_gen (lam : ℝ) (hlam : 0 ≤ lam) : ∀ (n k : ℕ), lam * n ≤ 1 /
       have := one_le_B lam hlam n (k + 1) (by linarith); linarith
     have hq0 : 0 ≤ ((k:ℝ) + 2) / ((k:ℝ) + 1) := by positivity
     calc ((k:ℝ) + 2) / ((k:ℝ) + 1) / (1 - lam * ((n:ℝ) + 1)) * B lam (k + 1) n
-        = ((k:ℝ) + 2) / ((k:ℝ) + 1) * (1 / (1 - lam * ((n:ℝ) + 1))) * B lam (k + 1) n := by ring
-      _ ≤ ((k:ℝ) + 2) / ((k:ℝ) + 1) * Real.exp (lam * ((n:ℝ) + 1) + (lam * ((n:ℝ) + 1)) ^ 2) *
+        = ((k:ℝ) + 2) / ((k:ℝ) + 1) * (1 / (1 - lam * ((n:ℝ) + 1))) * B lam (k + 1) n := by
+          ring
+      _ ≤ ((k:ℝ) + 2) / ((k:ℝ) + 1) *
+          Real.exp (lam * ((n:ℝ) + 1) + (lam * ((n:ℝ) + 1)) ^ 2) *
           (((k:ℝ) + 1 + n + 1) / ((k:ℝ) + 1 + 1) *
             Real.exp (lam * n * (n + 1) / 2 + n * (lam * n) ^ 2)) :=
           mul_le_mul (mul_le_mul_of_nonneg_left hinv hq0) ih' hB0 (by positivity)
@@ -216,7 +227,8 @@ lemma B_le_gen (lam : ℝ) (hlam : 0 ≤ lam) : ∀ (n k : ℕ), lam * n ≤ 1 /
 /-- Lemma 8 (moment bound), first-crossing form. -/
 theorem sum_wt_le (X lam : ℝ) (hX : 0 < X) (hlam : 0 ≤ lam) :
     ∀ (n j k P : ℕ), k ≤ j → 1 ≤ P → lam * n < 1 →
-      ∑ p ∈ Str X j P n, wt X j P p ≤ ((P : ℝ) / X) ^ lam * ((j : ℝ) + 1) ^ (lam * n) * B lam k n := by
+      ∑ p ∈ Str X j P n, wt X j P p ≤
+        ((P : ℝ) / X) ^ lam * ((j : ℝ) + 1) ^ (lam * n) * B lam k n := by
   intro n
   induction n with
   | zero => intro j k P _ _ _; simp [Str, B]; positivity
@@ -225,8 +237,9 @@ theorem sum_wt_le (X lam : ℝ) (hX : 0 < X) (hlam : 0 ≤ lam) :
     have hP0 : (0:ℝ) < P := by exact_mod_cast hP
     have hj0 : (0:ℝ) ≤ j := j.cast_nonneg
     have hn0 : (0:ℝ) ≤ n := n.cast_nonneg
-    have hBrec : B lam k (n+1) = ((k : ℝ) + 2) / ((k : ℝ) + 1) / (1 - lam * ((n + 1 : ℕ) : ℝ))
-        * B lam (k + 1) n := by
+    have hBrec : B lam k (n+1) =
+        ((k : ℝ) + 2) / ((k : ℝ) + 1) / (1 - lam * ((n + 1 : ℕ) : ℝ)) *
+          B lam (k + 1) n := by
       rw [B]; push_cast; ring
     have hBge := one_le_B lam hlam (n+1) k hlamn
     set s := lam * ((n + 1 : ℕ) : ℝ) with hs
@@ -248,7 +261,8 @@ theorem sum_wt_le (X lam : ℝ) (hX : 0 < X) (hlam : 0 ≤ lam) :
       have := Nat.lt_floor_add_one (X/P); rw [div_lt_iff₀ hP0] at this; linarith
     rcases le_or_gt T j with hTj | hjT
     · have hIoc : Finset.Ioc j T = ∅ := Finset.Ioc_eq_empty (by omega)
-      rw [hIoc, Finset.sum_empty, add_zero, wt_nil, ← hT, max_eq_right hTj, div_self (by positivity)]
+      rw [hIoc, Finset.sum_empty, add_zero, wt_nil, ← hT, max_eq_right hTj,
+        div_self (by positivity)]
       have hTj' : (T:ℝ) ≤ j := by exact_mod_cast hTj
       have h1 : 1 ≤ c * ((j:ℝ)+1)^s := by
         calc (1:ℝ) ≤ ((P:ℝ)/X * ((j:ℝ)+1)) ^ lam := by
@@ -275,16 +289,19 @@ theorem sum_wt_le (X lam : ℝ) (hX : 0 < X) (hlam : 0 ≤ lam) :
         rw [e] at ih'
         have hmm : (m:ℝ)^lam * ((m:ℝ)+1)^(lam * n) ≤ ((m:ℝ)+1)^s := by
           rw [hs', Real.rpow_add (by positivity), mul_comm (((m:ℝ)+1)^(lam*n))]
-          exact mul_le_mul_of_nonneg_right (Real.rpow_le_rpow hm0.le (by linarith) hlam) (by positivity)
+          exact mul_le_mul_of_nonneg_right (Real.rpow_le_rpow hm0.le (by linarith) hlam)
+            (by positivity)
         have hjm : 0 ≤ ((j:ℝ)+1)/((m:ℝ)*((m:ℝ)+1)) := by positivity
         calc ((j:ℝ)+1)/((m:ℝ)*((m:ℝ)+1)) * ∑ q ∈ Str X m (P*m) n, wt X m (P*m) q
             ≤ ((j:ℝ)+1)/((m:ℝ)*((m:ℝ)+1)) * (c * (m:ℝ)^lam * ((m:ℝ)+1)^(lam*n) * B') :=
               mul_le_mul_of_nonneg_left ih' hjm
-          _ = c * B' * (((j:ℝ)+1)/((m:ℝ)*((m:ℝ)+1))) * ((m:ℝ)^lam * ((m:ℝ)+1)^(lam*n)) := by ring
+          _ = c * B' * (((j:ℝ)+1)/((m:ℝ)*((m:ℝ)+1))) *
+                ((m:ℝ)^lam * ((m:ℝ)+1)^(lam*n)) := by ring
           _ ≤ c * B' * (((j:ℝ)+1)/((m:ℝ)*((m:ℝ)+1))) * ((m:ℝ)+1)^s :=
               mul_le_mul_of_nonneg_left hmm (mul_nonneg (mul_nonneg hc0 hB0) hjm)
           _ = _ := by ring
-      have hroot : ((j:ℝ)+1)/((T:ℝ)+1) ≤ c * B' * (((j:ℝ)+1) * ((T:ℝ)+2)^s / ((T:ℝ)+1)) := by
+      have hroot :
+          ((j:ℝ)+1)/((T:ℝ)+1) ≤ c * B' * (((j:ℝ)+1) * ((T:ℝ)+2)^s / ((T:ℝ)+1)) := by
         have h1 : 1 ≤ c * ((T:ℝ)+2)^s := by
           calc (1:ℝ) ≤ ((P:ℝ)/X * ((T:ℝ)+1)) ^ lam := by
                 apply Real.one_le_rpow _ hlam
@@ -307,7 +324,8 @@ theorem sum_wt_le (X lam : ℝ) (hX : 0 < X) (hlam : 0 ≤ lam) :
       have hjs : 0 ≤ c * B' * ((j:ℝ)+1)^s / (1-s) :=
         div_nonneg (mul_nonneg (mul_nonneg hc0 hB0) (by positivity)) hs1.le
       calc _ ≤ c * B' * (((j:ℝ)+1) * ((T:ℝ)+2)^s / ((T:ℝ)+1))
-            + ∑ m ∈ Finset.Ioc j T, c * B' * (((j:ℝ)+1) * ((m:ℝ)+1)^s / ((m:ℝ)*((m:ℝ)+1))) :=
+            + ∑ m ∈ Finset.Ioc j T,
+                c * B' * (((j:ℝ)+1) * ((m:ℝ)+1)^s / ((m:ℝ)*((m:ℝ)+1))) :=
             add_le_add hroot (Finset.sum_le_sum hchild)
         _ = c * B' * (∑ m ∈ Finset.Ioc j T, ((j:ℝ)+1) * ((m:ℝ)+1)^s / ((m:ℝ)*((m:ℝ)+1))
             + ((j:ℝ)+1) * ((T:ℝ)+2)^s / ((T:ℝ)+1)) := by rw [← Finset.mul_sum]; ring

@@ -61,7 +61,8 @@ lemma occ_T2 (A R s ℓ c : ℝ) (hA : A = exp ℓ) (hR1 : 1 ≤ R) (hRs : R ≤
   have h3 : 0 < exp (3 : ℝ) := exp_pos _
   nlinarith
 
-/-- **Proposition 10**, with explicit constants: for `a ≥ e^13` and `2 ≤ r ≤ exp(0.4 √(log a))`,
+/-- **Proposition 10**, with explicit constants: for `a ≥ e^13` and
+`2 ≤ r ≤ exp(0.4 √(log a))`,
 `|occ_a(r) - a/(r+1)| ≤ (2 + 4e³) · a/(r+1) · exp(-√(log a)/2)`. -/
 theorem occupancy_explicit (a : ℕ) (ha : ⌈exp 13⌉₊ ≤ a) (r : ℕ) (hr : 2 ≤ r)
     (hlog : log r ≤ 0.4 * √(log a)) :
@@ -131,9 +132,10 @@ theorem occupancy_explicit (a : ℕ) (ha : ⌈exp 13⌉₊ ≤ a) (r : ℕ) (hr 
 
 /-- **Proposition 10.** Uniformly for `2 ≤ r ≤ exp(0.4 √(log a))`,
 `occ_a(r) = a/(r+1) · (1 + O(exp(-√(log a)/2)))`. -/
-theorem occupancy : ∃ C : ℝ, ∃ a₀ : ℕ, ∀ a : ℕ, a₀ ≤ a → ∀ r : ℕ, 2 ≤ r →
-    log r ≤ 0.4 * √(log a) →
-      |(occ a r : ℝ) - a / ((r : ℝ) + 1)| ≤ C * (a / ((r : ℝ) + 1)) * exp (-(√(log a) / 2)) :=
+theorem occupancy : ∃ C : ℝ, ∃ a₀ : ℕ, ∀ a : ℕ, a₀ ≤ a → ∀ r : ℕ,
+    2 ≤ r → log r ≤ 0.4 * √(log a) →
+      |(occ a r : ℝ) - a / ((r : ℝ) + 1)| ≤
+        C * (a / ((r : ℝ) + 1)) * exp (-(√(log a) / 2)) :=
   ⟨2 + 4 * exp 3, ⌈exp 13⌉₊, occupancy_explicit⟩
 
 end PierceLengthMean

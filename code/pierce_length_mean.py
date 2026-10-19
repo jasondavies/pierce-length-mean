@@ -18,6 +18,7 @@ import argparse, json, random, math
 from pathlib import Path
 
 def L(a, b):
+    """Return L(b, a) in the paper's notation: the Pierce length of b/a (denominator first here)."""
     m, n = b, 0
     while m > 0:
         n += 1; m = a % m

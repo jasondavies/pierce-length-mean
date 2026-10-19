@@ -46,7 +46,8 @@ lemma sum_rpow_le_aux (ε : ℝ) (hε : 0 < ε) : ∀ N : ℕ, 1 ≤ N →
     rw [Finset.sum_Ioc_succ_top (by omega)]
     have hk := key_ineq (N : ℝ) ε (by exact_mod_cast hN) hε
     push_cast
-    have hk' : ((N : ℝ) + 1) ^ (-(1 + ε)) ≤ (N : ℝ) ^ (-ε) / ε - ((N : ℝ) + 1) ^ (-ε) / ε := by
+    have hk' : ((N : ℝ) + 1) ^ (-(1 + ε)) ≤
+        (N : ℝ) ^ (-ε) / ε - ((N : ℝ) + 1) ^ (-ε) / ε := by
       rw [← sub_div, le_div_iff₀ hε]; linarith
     linarith
 
@@ -79,13 +80,15 @@ times `P` is at most `X`. Built recursively by the first digit. -/
 noncomputable def Str (X : ℝ) : ℕ → ℕ → ℕ → Finset (List ℕ)
   | _, _, 0 => ∅
   | j, P, n + 1 =>
-      insert [] ((Finset.Ioc j ⌊X / (P : ℝ)⌋₊).biUnion fun m => (Str X m (P * m) n).image (m :: ·))
+      insert [] ((Finset.Ioc j ⌊X / (P : ℝ)⌋₊).biUnion fun m =>
+        (Str X m (P * m) n).image (m :: ·))
 
 lemma nil_mem_Str (X : ℝ) (j P n : ℕ) : [] ∈ Str X j P (n + 1) := by
   rw [Str]; exact Finset.mem_insert_self _ _
 
 lemma cons_mem_Str {X : ℝ} {j P n m : ℕ} {p : List ℕ} :
-    m :: p ∈ Str X j P (n + 1) ↔ j < m ∧ m ≤ ⌊X / (P : ℝ)⌋₊ ∧ p ∈ Str X m (P * m) n := by
+    m :: p ∈ Str X j P (n + 1) ↔
+      j < m ∧ m ≤ ⌊X / (P : ℝ)⌋₊ ∧ p ∈ Str X m (P * m) n := by
   rw [Str]
   simp only [Finset.mem_insert, reduceCtorEq, false_or, Finset.mem_biUnion, Finset.mem_Ioc,
     Finset.mem_image, List.cons.injEq]
@@ -96,8 +99,9 @@ lemma cons_mem_Str {X : ℝ} {j P n m : ℕ} {p : List ℕ} :
     exact ⟨m, ⟨h1, h2⟩, p, hb, rfl, rfl⟩
 
 /-- Every admissible string lies in `Str`. -/
-theorem mem_Str (X : ℝ) : ∀ (p : List ℕ) (j P n : ℕ), 1 ≤ P → List.IsChain (· < ·) (j :: p) →
-    p.length < n → (P : ℝ) * (p.prod : ℝ) ≤ X → p ∈ Str X j P n := by
+theorem mem_Str (X : ℝ) :
+    ∀ (p : List ℕ) (j P n : ℕ), 1 ≤ P → List.IsChain (· < ·) (j :: p) →
+      p.length < n → (P : ℝ) * (p.prod : ℝ) ≤ X → p ∈ Str X j P n := by
   intro p
   induction p with
   | nil =>
@@ -165,7 +169,8 @@ theorem card_Str_le (X ε : ℝ) (hε : 0 < ε) : ∀ (n j P : ℕ), 1 ≤ P →
       rw [Str]
       calc _ ≤ ((Finset.Ioc j ⌊X / (P : ℝ)⌋₊).biUnion
               fun m => (Str X m (P * m) n).image (m :: ·)).card + 1 := Finset.card_insert_le _ _
-        _ ≤ (∑ m ∈ Finset.Ioc j ⌊X / (P : ℝ)⌋₊, ((Str X m (P * m) n).image (m :: ·)).card) + 1 := by
+        _ ≤ (∑ m ∈ Finset.Ioc j ⌊X / (P : ℝ)⌋₊,
+              ((Str X m (P * m) n).image (m :: ·)).card) + 1 := by
             gcongr; exact Finset.card_biUnion_le
         _ ≤ (∑ m ∈ Finset.Ioc j ⌊X / (P : ℝ)⌋₊, (Str X m (P * m) n).card) + 1 := by
             exact Nat.add_le_add_right (Finset.sum_le_sum fun m _ => Finset.card_image_le) _
@@ -173,8 +178,8 @@ theorem card_Str_le (X ε : ℝ) (hε : 0 < ε) : ∀ (n j P : ℕ), 1 ≤ P →
     have hcardR : ((Str X j P (n + 1)).card : ℝ) ≤
         1 + ∑ m ∈ Finset.Ioc j ⌊X / (P : ℝ)⌋₊, ((Str X m (P * m) n).card : ℝ) := by
       exact_mod_cast hcard
-    have hchild : ∀ m ∈ Finset.Ioc j ⌊X / (P : ℝ)⌋₊, ((Str X m (P * m) n).card : ℝ) ≤
-        (X / P) ^ (1 + ε) * ((m : ℝ) ^ (-(1 + ε)) *
+    have hchild : ∀ m ∈ Finset.Ioc j ⌊X / (P : ℝ)⌋₊,
+        ((Str X m (P * m) n).card : ℝ) ≤ (X / P) ^ (1 + ε) * ((m : ℝ) ^ (-(1 + ε)) *
           ∏ i ∈ Finset.Ioc m ⌊X⌋₊, (1 + (i : ℝ) ^ (-(1 + ε)))) := by
       intro m hm
       rw [Finset.mem_Ioc] at hm
@@ -196,15 +201,19 @@ theorem card_Str_le (X ε : ℝ) (hε : 0 < ε) : ∀ (n j P : ℕ), 1 ≤ P →
           ∏ i ∈ Finset.Ioc m ⌊X⌋₊, (1 + (i : ℝ) ^ (-(1 + ε)))) :=
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.Ioc_subset_Ioc_right hTN)
         fun m _ _ => mul_nonneg (by positivity) (hRnn m)
-    have tele := prod_telescope (fun m : ℕ => (m : ℝ) ^ (-(1 + ε))) ⌊X⌋₊ ⌊X⌋₊ j (by omega)
+    have tele :=
+      prod_telescope (fun m : ℕ => (m : ℝ) ^ (-(1 + ε))) ⌊X⌋₊ ⌊X⌋₊ j (by omega)
     have has : 1 ≤ (X / P) ^ (1 + ε) := Real.one_le_rpow ha1 (by linarith)
     calc ((Str X j P (n + 1)).card : ℝ)
-        ≤ 1 + ∑ m ∈ Finset.Ioc j ⌊X / (P : ℝ)⌋₊, ((Str X m (P * m) n).card : ℝ) := hcardR
-      _ ≤ 1 + ∑ m ∈ Finset.Ioc j ⌊X / (P : ℝ)⌋₊, (X / P) ^ (1 + ε) * ((m : ℝ) ^ (-(1 + ε)) *
-          ∏ i ∈ Finset.Ioc m ⌊X⌋₊, (1 + (i : ℝ) ^ (-(1 + ε)))) := by
+        ≤ 1 + ∑ m ∈ Finset.Ioc j ⌊X / (P : ℝ)⌋₊, ((Str X m (P * m) n).card : ℝ) :=
+          hcardR
+      _ ≤ 1 + ∑ m ∈ Finset.Ioc j ⌊X / (P : ℝ)⌋₊,
+          (X / P) ^ (1 + ε) * ((m : ℝ) ^ (-(1 + ε)) *
+            ∏ i ∈ Finset.Ioc m ⌊X⌋₊, (1 + (i : ℝ) ^ (-(1 + ε)))) := by
           gcongr with m hm; exact hchild m hm
       _ ≤ (X / P) ^ (1 + ε) * 1 + (X / P) ^ (1 + ε) * ∑ m ∈ Finset.Ioc j ⌊X⌋₊,
-          ((m : ℝ) ^ (-(1 + ε)) * ∏ i ∈ Finset.Ioc m ⌊X⌋₊, (1 + (i : ℝ) ^ (-(1 + ε)))) := by
+          ((m : ℝ) ^ (-(1 + ε)) *
+            ∏ i ∈ Finset.Ioc m ⌊X⌋₊, (1 + (i : ℝ) ^ (-(1 + ε)))) := by
           rw [← Finset.mul_sum]
           have h0 : 0 ≤ (X / P) ^ (1 + ε) := by linarith
           have := mul_le_mul_of_nonneg_left hsub h0
@@ -221,7 +230,8 @@ theorem card_Str_le_exp (X ε : ℝ) (hε : 0 < ε) (hX : 1 ≤ X) (n : ℕ) :
       ≤ ∏ m ∈ Finset.Ioc 0 ⌊X⌋₊, Real.exp ((m : ℝ) ^ (-(1 + ε))) :=
         Finset.prod_le_prod₀ (fun i _ => by positivity)
           (fun i _ => by linarith [Real.add_one_le_exp ((i : ℝ) ^ (-(1 + ε)))])
-    _ = Real.exp (∑ m ∈ Finset.Ioc 0 ⌊X⌋₊, (m : ℝ) ^ (-(1 + ε))) := (Real.exp_sum _ _).symm
+    _ = Real.exp (∑ m ∈ Finset.Ioc 0 ⌊X⌋₊, (m : ℝ) ^ (-(1 + ε))) :=
+      (Real.exp_sum _ _).symm
     _ ≤ Real.exp (1 + 1 / ε) := Real.exp_le_exp.2 (sum_rpow_le ε hε _)
 
 end PierceLengthMean

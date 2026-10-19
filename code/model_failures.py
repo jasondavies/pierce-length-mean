@@ -28,6 +28,9 @@ def sampled(a, S, rng):
     m = sum(xs) / S
     return m, math.sqrt(sum((x - m) ** 2 for x in xs) / (S - 1) / S)
 
+def fmt_factors(f):
+    return " * ".join(str(p) if k == 1 else f"{p}^{k}" for p, k in sorted(f.items()))
+
 def main():
     rng = random.Random(20261016)
     L20 = lcm_upto(20)
@@ -39,13 +42,13 @@ def main():
         f = pm.factor(a)
         m, se = sampled(a, 3000, rng)
         e = pm.model(f, 2000, rng)
-        fs = " * ".join(str(p) if k == 1 else f"{p}^{k}" for p, k in sorted(f.items()))
+        fs = fmt_factors(f)
         print(f"{label:>26} | a = {a} = {fs} | ln a {math.log(a):6.1f} | mean {m:7.2f} ± {se:4.2f} | "
               f"model {e:7.2f} | mean/ln a {m / math.log(a):5.3f}", flush=True)
     a = 35279
     q = sum(pm.L(a, b) for b in range(1, a + 1)) / a
     e = pm.model(pm.factor(a), 2000, rng)
-    print(f"{'exact, all b <= a':>26} | a = {a} = {' * '.join(map(str, sorted(pm.factor(a))))} | "
+    print(f"{'exact, all b <= a':>26} | a = {a} = {fmt_factors(pm.factor(a))} | "
           f"ln a {math.log(a):6.1f} | mean {q:7.2f} (exact) | model {e:7.2f} | mean/ln a {q / math.log(a):5.3f}")
 
 if __name__ == '__main__':

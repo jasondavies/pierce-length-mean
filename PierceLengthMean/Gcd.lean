@@ -74,7 +74,7 @@ lemma cc_dvd_mod {a b i : ℕ} (ha : 0 < a) : cc a b i ∣ AA a b i % mu a b i :
   exact (Nat.dvd_add_right (Dvd.dvd.mul_left hq _)).mp hA
 
 /-- Lemma 11(i). -/
-theorem gcd_step {a b i : ℕ} (ha : 0 < a) (hm : rem a b i ≠ 0) :
+theorem gcd_step {a b i : ℕ} (ha : 0 < a) (_hm : rem a b i ≠ 0) :
     gg a b (i + 1) = gg a b i * cc a b i ∧ AA a b (i + 1) = AA a b i / cc a b i ∧
       mu a b (i + 1) = (AA a b i % mu a b i) / cc a b i ∧ digit a b i = AA a b i / mu a b i := by
   have hcop := coprime_mu_AA (b := b) (i := i) ha
@@ -89,7 +89,7 @@ theorem gcd_step {a b i : ℕ} (ha : 0 < a) (hm : rem a b i ≠ 0) :
   · rw [mu, hgg, rem_succ_eq_mod, mul_comm (gg a b i), Nat.mul_div_mul_right _ _ (gg_pos ha)]
 
 /-- Lemma 11(ii). -/
-theorem stop_iff {a b i : ℕ} (ha : 0 < a) (hm : rem a b i ≠ 0) :
+theorem stop_iff {a b i : ℕ} (ha : 0 < a) (_hm : rem a b i ≠ 0) :
     rem a b (i + 1) = 0 ↔ mu a b i = 1 := by
   have hcop := coprime_mu_AA (b := b) (i := i) ha
   rw [rem_succ_eq_mod]

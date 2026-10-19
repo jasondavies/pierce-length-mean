@@ -29,8 +29,8 @@ $b/a$, and let $Q(a)=\frac1a\sum_{b=1}^aL(b,a)$. Erd\H{o}s and Shallit proved
 $Q(a)=\Omega(\log\log a)$ and remarked that $Q(a)=\Omega(\log a)$ ``seems likely''. We prove
 that for every $c<\sqrt2$ all but $a\exp(-\eta_c\sqrt{\ln a})$ numerators $b$ have
 $L(b,a)>c\sqrt{\ln a}$, for every sufficiently large $a$. Hence
-$Q(a)\ge(\sqrt2-o(1))\sqrt{\ln a}$ for every $a$, with an error depending only on $a$ and not on
-its factorization. The bound also holds when the average is taken over $b$ coprime to $a$. The
+$Q(a)\ge(\sqrt2-o(1))\sqrt{\ln a}$ for every $a$, with an error term that depends only on the
+size of $a$ and not on its factorization. The bound also holds when the average is taken over $b$ coprime to $a$. The
 proof combines a count of rationals with denominator $a$ in the cylinders of the real Pierce
 map with a moment bound for the product of the first $d$ digits of a uniform real number. The
 constant $\sqrt2$ marks the depth at which these cylinders become shorter than $1/a$. We also
@@ -40,9 +40,10 @@ a real shrinking factor and an arithmetic gain from $\gcd$s with $a$. A random m
 this identity agrees with sampled means to within $1.7$ for $28$ denominators from five
 families, which is within $2\%$ once $\ln a\ge100$. It suggests that $Q(a)$ is of order $\ln a$
 for generic primes, roughly $0.36$--$0.39\ln a$ for highly composite numbers, and of order
-$\ln a/\ln\ln a$ along an explicit family. The last would contradict the 1991 expectation. The
-model does not apply to every denominator: for primes $p\equiv\pm1$ modulo a highly divisible
-number, $Q(p)/\ln p$ is far from $1$. The main results are formally
+$\ln a/\ln\ln a$ along an explicit family. If the model is accurate there, the last would
+contradict the 1991 expectation. The model does not apply to every denominator: numerically,
+for primes $p\equiv\pm1$ modulo a highly divisible number of comparable size, $Q(p)/\ln p$ is
+far from $1$. The main results are formally
 verified in Lean~4.
 \end{abstract}
 
@@ -66,7 +67,7 @@ for the number of terms. The iteration $m_{i+1}=a\bmod m_i$, with the dividend $
 also underlies Pratt's nondeterministic algorithm for coprimeness \cite[\S2E]{moschovakis2019},
 and Pierce expansions with a fixed denominator appear in an analytic setting in
 \cite{mangerel}; see especially \cite[App.~A]{mangerel}.
-It was studied as an iteration of the division algorithm in \cite{mays1987}.
+The iteration was studied as an iteration of the division algorithm in \cite{mays1987}.
 
 Erd\H{o}s and Shallit \cite{es1991} studied the worst case $P(a)=\max_{b}L(b,a)$, proving
 $P(a)=O(a^{1/3+\varepsilon})$, and the mean
@@ -162,6 +163,8 @@ $Q_{\mathbf q}=q_1\cdots q_k$ (with $Q_\varnothing=1$), $P_0=0$, $Q_0=1$, and
 \[
 P_r=q_rP_{r-1}+(-1)^{r-1},\qquad Q_r=q_rQ_{r-1}.
 \]
+The subscripted $P_r$, $Q_r$ and $Q_{\mathbf q}$ are digit products and convergents; they
+should not be confused with the maximum $P(a)$ and the mean $Q(a)$ of the introduction.
 
 \begin{lemma}\label{lem:int}
 Let $1\le b\le a$, with digits $q_i=\lfloor a/m_i\rfloor$ for $1\le i\le L=L(b,a)$.
@@ -180,7 +183,7 @@ $aP_r-bQ_r=q_r(aP_{r-1}-bQ_{r-1})+(-1)^{r-1}a=(-1)^{r}q_rm_r+(-1)^{r-1}a=(-1)^{r
 which is $(-1)^{r+1}m_{r+1}$. At $r=L$ we have $m_{L+1}=0$.
 \end{proof}
 
-Let $\mu$ be Lebesgue measure on $(0,1)$. For $x\in(0,1)$ with Pierce digits $q_1<q_2<\cdots$
+Let $\mathbb P$ be Lebesgue measure on $(0,1)$, that is, the law of a uniform real $x$. For $x\in(0,1)$ with Pierce digits $q_1<q_2<\cdots$
 put $Q_d(x)=q_1\cdots q_d$. If the expansion terminates after $L$ digits, set
 $Q_d(x)=Q_L(x)$ for $d\ge L$; this convention on a null set does not affect the integrals
 below. Since $q_1\ge1$, $Q_d(x)$ is nondecreasing in $d$. For a
@@ -196,7 +199,7 @@ corresponding to a terminating expansion.
 \item[(ii)] For uniform $x$, conditionally on $x\in C(\mathbf q)$, the next digit equals $j>q_k$
 with probability $(q_k+1)/(j(j+1))$.
 \item[(iii)] For uniform $x$ the events $E_j=\{j\text{ is a Pierce digit of }x\}$, $j\ge1$,
-are independent, with $\mu(E_j)=1/(j+1)$.
+are independent, with $\mathbb P(E_j)=1/(j+1)$.
 \end{enumerate}
 \end{lemma}
 
@@ -247,7 +250,7 @@ $S(X)\le X^{1+\varepsilon}\sum_{\mathbf q}Q_{\mathbf q}^{-1-\varepsilon}
 \begin{lemma}\label{lem:count}
 For all integers $a\ge1$, $d\ge1$ and real $X\ge1$,
 \[
-\#\{1\le b\le a:\ L(b,a)\le d\}\ \le\ a\,\mu\bigl(Q_d>X\bigr)+2S(X).
+\#\{1\le b\le a:\ L(b,a)\le d\}\ \le\ a\,\mathbb P\bigl(Q_d>X\bigr)+2S(X).
 \]
 \end{lemma}
 
@@ -268,8 +271,8 @@ By Lemma~\ref{lem:real}(i), $J_{\mathbf p}$ is an interval: it corresponds to $x
 initial segment of $(0,1/(q_k+1))$. The $J_{\mathbf p}$ are pairwise disjoint, since $\mathbf p$
 is determined by $x\in J_{\mathbf p}$ as the prefix before the first time the digit product
 exceeds $X$. Each $J_{\mathbf p}$ is contained in $\{Q_{k+1}>X\}\subseteq\{Q_d>X\}$, because
-$k+1\le L\le d$. An interval of length $\ell$ contains at most $a\ell+1$ fractions with
-denominator $a$, and there are at most $S(X)$ prefixes $\mathbf p$. So these $b$ number at most $a\,\mu(Q_d>X)+S(X)$.
+$k+1\le L\le d$. An interval $I$ of length $|I|$ contains at most $a|I|+1$ fractions with
+denominator $a$, and there are at most $S(X)$ prefixes $\mathbf p$. So these $b$ number at most $a\,\mathbb P(Q_d>X)+S(X)$.
 \end{proof}
 
 \begin{lemma}\label{lem:moment}
@@ -290,9 +293,10 @@ $(\tilde q_{r-1}+1)/U_r\ge r$ and
 \[
 \tilde q_r+1\le\frac{\tilde q_{r-1}+1}{U_r}+1\le\frac{\tilde q_{r-1}+1}{U_r}\Bigl(1+\frac1r\Bigr).
 \]
-By induction $\tilde q_r+1\le(r+1)\prod_{i\le r}U_i^{-1}$. Multiplying over $r\le d$,
+By induction $\tilde q_r+1\le(r+1)\prod_{i\le r}U_i^{-1}$. So $Q_d$ has the law of
+$\tilde Q_d=\tilde q_1\cdots\tilde q_d$, and multiplying over $r\le d$,
 \[
-Q_d\le\prod_{r\le d}(\tilde q_r+1)\le(d+1)!\prod_{i=1}^{d}U_i^{-(d-i+1)}.
+\tilde Q_d\le\prod_{r\le d}(\tilde q_r+1)\le(d+1)!\prod_{i=1}^{d}U_i^{-(d-i+1)}.
 \]
 Finally $\mathbb E\,U^{-s}=1/(1-s)$ for $0\le s<1$, and $\lambda(d-i+1)\le\lambda d<1$.
 \end{proof}
@@ -307,7 +311,7 @@ we get $2S(X)\le 2e\,X e^{2\sqrt\ell}=2e\,a\,e^{-\sqrt\ell}$.
 
 By Markov's inequality and Lemma~\ref{lem:moment},
 \[
-\ln\mu(Q_d>X)\le-\lambda\ln X+\lambda\ln((d+1)!)-\sum_{j=1}^{d}\ln(1-j\theta/d).
+\ln\mathbb P(Q_d>X)\le-\lambda\ln X+\lambda\ln((d+1)!)-\sum_{j=1}^{d}\ln(1-j\theta/d).
 \]
 We bound the three terms in turn. First, since $d\le c\sqrt\ell$,
 $\lambda\ln X=\theta(\ell-3\sqrt\ell)/d\ge\theta\sqrt\ell/c-3\theta/c$. Second,
@@ -320,7 +324,7 @@ J(\theta)=\int_0^1-\ln(1-\theta t)\,dt=1+\frac{1-\theta}{\theta}\ln(1-\theta).
 
 Hence
 \[
-\mu(Q_d>X)\le\exp\Bigl(-\sqrt\ell\,\bigl(\theta/c-c\,J(\theta)\bigr)+O_{c,\theta}(\ln\ell)\Bigr).
+\mathbb P(Q_d>X)\le\exp\Bigl(-\sqrt\ell\,\bigl(\theta/c-c\,J(\theta)\bigr)+O_{c,\theta}(\ln\ell)\Bigr).
 \]
 Since $J(\theta)=\theta/2+O(\theta^2)$ as $\theta\to0$, we have
 $\theta/c-cJ(\theta)=\theta(1/c-c/2)+O(c\theta^2)$. This is positive for small $\theta$ exactly
@@ -351,14 +355,14 @@ Uniformly for $2\le r\le\exp(0.4\sqrt{\ln a})$,
 \end{proposition}
 
 \begin{proof}
-Fix $r\ge2$ and $X\ge r$. Let $D$ be the set of $x\in(0,1)$ whose digits not exceeding $r$
+Fix $r\ge2$ and $X\ge1$. Let $D$ be the set of $x\in(0,1)$ whose digits not exceeding $r$
 have product greater than $X$.
 
 \emph{Step 1: the cylinders containing digit $r$.} If $r$ is a digit of $x$, let $\mathbf q$ be
 the (strictly increasing) string of digits of $x$ below $r$. Then $x\in C(\mathbf q,r)$. These
 cylinders are disjoint, and by Lemma~\ref{lem:real}(i),
 \[
-\sum_{\mathbf q}\mu(C(\mathbf q,r))=\sum_{\mathbf q\subseteq\{1,\dots,r-1\}}\frac{1}{Q_{\mathbf q}\,r(r+1)}
+\sum_{\mathbf q}\mathbb P(C(\mathbf q,r))=\sum_{\mathbf q\subseteq\{1,\dots,r-1\}}\frac{1}{Q_{\mathbf q}\,r(r+1)}
 =\frac{1}{r(r+1)}\prod_{j=1}^{r-1}\Bigl(1+\frac1j\Bigr)=\frac1{r+1}.
 \]
 Call $\mathbf q$ \emph{short} if $Q_{\mathbf q}r\le X$, and \emph{long} otherwise. Long
@@ -366,7 +370,7 @@ cylinders lie in $D$. There are at most $S(X)$ short strings.
 
 \emph{Step 2: upper and lower bounds.} By definition, $b$ is counted by $\mathrm{occ}_a(r)$ if
 and only if $b/a\in C(\mathbf q,r)$ for some string $\mathbf q$ of integers below $r$, namely
-the digits of $b/a$ below $r$. Each short cylinder contains $a\mu(C)+\vartheta$ fractions $b/a$, with
+the digits of $b/a$ below $r$. Each short cylinder contains $a\,\mathbb P(C)+\vartheta$ fractions $b/a$, with
 $|\vartheta|\le1$.
 
 For $b$ in long cylinders, argue as in Lemma~\ref{lem:count}. Let $\mathbf p$ be the shortest
@@ -375,26 +379,26 @@ $r$. Then $b/a$ lies in the interval of reals with prefix $\mathbf p$ and next d
 $(X/Q_{\mathbf p},r]$. These intervals are disjoint, contained in $D$, and at most $S(X)$ in
 number. Therefore
 \[
-\Bigl|\mathrm{occ}_a(r)-\frac a{r+1}\Bigr|\le a\,\mu(D)+2S(X).
+\Bigl|\mathrm{occ}_a(r)-\frac a{r+1}\Bigr|\le a\,\mathbb P(D)+2S(X).
 \]
 
-\emph{Step 3: bounding $\mu(D)$.} Let $\rho=\max(1,\ln r)$ and $t=1/\rho\in(0,1]$. By
-Lemma~\ref{lem:real}(iii) and Markov's inequality, $\mu(D)\le X^{-t}E$, where
+\emph{Step 3: bounding $\mathbb P(D)$.} Let $\rho=\max(1,\ln r)$ and $t=1/\rho\in(0,1]$. By
+Lemma~\ref{lem:real}(iii) and Markov's inequality, $\mathbb P(D)\le X^{-t}M$, where
 \[
-E=\prod_{k=1}^{r}\Bigl(1+\frac{k^t-1}{k+1}\Bigr)=\prod_{k=1}^{r}\frac{k+k^t}{k+1}
+M=\prod_{k=1}^{r}\Bigl(1+\frac{k^t-1}{k+1}\Bigr)=\prod_{k=1}^{r}\frac{k+k^t}{k+1}
 =\frac1{r+1}\prod_{k=1}^{r}\bigl(1+k^{t-1}\bigr).
 \]
 The factor for $k=1$ is $2$. For $k\ge2$, concavity of $x\mapsto x^t$ gives
 $k^{t-1}\le(k^t-(k-1)^t)/t$, so $1+k^{t-1}\le\exp\bigl((k^t-(k-1)^t)/t\bigr)$. The sum telescopes,
 and since $r^t\le e$,
 \[
-(r+1)\,\mu(D)\le2X^{-t}\exp\Bigl(\frac{r^t-1}{t}\Bigr)\le2\exp\bigl(-\ln X/\rho+(e-1)\rho\bigr).
+(r+1)\,\mathbb P(D)\le2X^{-t}\exp\Bigl(\frac{r^t-1}{t}\Bigr)\le2\exp\bigl(-\ln X/\rho+(e-1)\rho\bigr).
 \]
 
 \emph{Step 4: choice of $X$.} Take $X=\sqrt a$ and write $\ell=\ln a$. If
 $1\le\rho\le0.4\sqrt\ell$, then
 \[
-(r+1)\,\mu(D)\le2\exp\Bigl(-\frac{\ell}{2\rho}+(e-1)\rho\Bigr)
+(r+1)\,\mathbb P(D)\le2\exp\Bigl(-\frac{\ell}{2\rho}+(e-1)\rho\Bigr)
 \le2\exp\bigl(-(1.25-0.4(e-1))\sqrt\ell\bigr)\le2e^{-\sqrt\ell/2}.
 \]
 Finally, Lemma~\ref{lem:S} with $\varepsilon=\frac12$ gives $S(\sqrt a)\le e^3a^{3/4}$. Since
@@ -409,7 +413,7 @@ Proposition~\ref{prop:occ} instead gives the distribution of small digits.
 
 Mangerel \cite[App.~A]{mangerel} bounds a related first moment by $O(a\log r/r)$, for
 $a\ge\exp(10(\log r)^{2+\delta})$ and sufficiently large $r$ in terms of $\delta>0$.
-His sum counts chains reaching a remainder $m$ in the open interval
+His sum, as defined in \cite[App.~A]{mangerel}, counts chains reaching a remainder $m$ in the open interval
 $(a/(r+1),a/r)$ after a nonempty prefix of digits below $r$. These chains form a subset of
 those counted by $\mathrm{occ}_a(r)$, which also allows $r$ to be the first digit and includes
 the terminating endpoint $m=a/r$ when it is integral. Thus Proposition~\ref{prop:occ}
@@ -465,7 +469,7 @@ The uniform random-shrink heuristic already appears in Quas's answer to Shallit
 on $(0,1)$. Our model supplements that heuristic with arithmetic gains and depletion of
 prime exponents, using Lemma~\ref{lem:gcd}. In it, the shrinks are replaced by
 independent $\mathrm{Exp}(1)$ variables and the digits by random integers. Start from
-$\ln\mu=\ln a+\ln U$, with $U$ uniform on $(0,1)$ (modelling $\mu_1\approx b$), and with the
+$\ln\mu=\ln a+\ln U$, with $U$ uniform on $(0,1)$ (modelling $m_1=b$), and with the
 exponents $e_p$ of $a=\prod p^{e_p}$. At each step:
 \begin{itemize}
 \item from the second step on, subtract an independent $\mathrm{Exp}(1)$ variable from $\ln\mu$;
@@ -474,11 +478,15 @@ $\Pr(v_p\ge j)=p^{-j}$ (the $p$-adic valuation of a random integer), truncated a
 subtract $v_p\ln p$ from $\ln\mu$ and replace $e_p$ by $e_p-v_p$;
 \item stop if $\ln\mu\le0$.
 \end{itemize}
-Let $E(a)$ be the expected number of steps.
+Let $E(a)$ be the expected number of steps. The gains drawn at the first step, where no shrink
+is subtracted, play the role of $g_1=\gcd(b,a)$, so that afterwards $\ln\mu$ models
+$\ln\mu_i$; those at step $i\ge2$ model $c_{i-1}$. By Lemma~\ref{lem:gcd}(ii), the number of
+steps then models $L(b,a)$.
 
 \begin{conjecture}\label{conj}
-$Q(a)=(1+o(1))E(a)$ as $a\to\infty$ along each family in Table~\ref{tab} (powers of $2$,
-powers of $\mathrm{lcm}(1,\dots,y)$, highly composite numbers, the tuned family). Moreover
+$Q(a)=(1+o(1))E(a)$ as $a\to\infty$ along each of the following families: $a=2^k$ with
+$k\to\infty$; $a=\mathrm{lcm}(1,\dots,y)^K$ for each fixed $y$, with $K\to\infty$; the highly
+composite numbers; and the tuned family defined below, with $y\to\infty$. Moreover
 $Q(p)\sim\ln p$ for all primes $p$ outside a set of relative density zero.
 \end{conjecture}
 
@@ -499,22 +507,25 @@ are used up quickly. For superior highly composite $a$ with $36\le\ln a\le5900$,
 gives $E(a)/\ln a$ between $0.358$ and
 $0.385$, with no downward trend. These superior highly composite inputs use the exponent
 formula of \cite[\S33]{ramanujan1915}. The sampled means for the highly composite numbers of
-Table~\ref{tab} agree.
-\item Along $a=\prod_{p\le y}p^{\max(1,\mathrm{round}(y/(p-1)))}$ (``tuned'' $a$), the model gives
-$E(a)\asymp\ln a/\ln\ln a$. Heuristically, $h(a)\approx\sum_{p\le y}\ln p/(p-1)\approx\ln y$ and
+Table~\ref{tab} are close to this range.
+\item Along $a=\prod_{p\le y}p^{\max(1,\mathrm{round}(y/(p-1)))}$ (``tuned'' $a$; here
+$\mathrm{round}$ rounds halves to the even integer, which affects a few exponents for each $y$
+used here), the
+model suggests $E(a)\asymp\ln a/\ln\ln a$. Heuristically, $h(a)\approx\sum_{p\le y}\ln p/(p-1)\approx\ln y$ and
 $\ln a\approx\sum_{p\le y}y\ln p/(p-1)\approx y\ln y$, so $\ln a/(1+h(a))\approx y\approx\ln a/\ln\ln a$.
 Over about $y$ steps the expected consumption of $p$ is about $y/(p-1)$, which matches its
 exponent, so depletion does not change the order. Three data points cannot by themselves
 distinguish this rate from nearby ones such as $\ln a/(\ln\ln a)^{1.1}$.
 \end{itemize}
 
-If Conjecture~\ref{conj} holds along this tuned family, then $Q(a)=o(\ln a)$ there. This is
+If Conjecture~\ref{conj} holds along this tuned family and the model indeed has
+$E(a)\asymp\ln a/\ln\ln a$ there, then $Q(a)=o(\ln a)$ there. This is
 contrary to the expectation recorded in \cite{es1991}, where $Q(b)=\Omega(\log b)$ is meant as
 a lower bound $Q(b)\gg\log b$ for all large $b$, as in their Theorem~7. Since $Q(p)\sim\ln p$
 is expected for almost all primes, there is no contradiction with the weaker reading ``infinitely often''.
 
 Table~\ref{tab} compares the model with the sampled mean of $L(b,a)$ over independent uniform
-$1\le b<a$. We used $3000$ samples per row, except for the tuned family with $y=300$ ($800$
+$1\le b<a$. Omitting $b=a$, for which $L=1$, changes the mean by $O(P(a)/a)$, which is negligible. We used $3000$ samples per row, except for the tuned family with $y=300$ ($800$
 samples) and $y=1000$ ($200$ samples). The model was estimated with at least $2000$ samples,
 and the random seed was fixed. The prime denominators are fixed in the accompanying data;
 the code verifies recursive Pocklington certificates for them before sampling, using the
@@ -552,7 +563,10 @@ $\mu$ barely shrinks. If $m_i\mid a-1$ then $a\bmod m_i=1$, and the chain stops 
 step. Denominators with $a\pm1$ divisible by many small numbers therefore defeat the model,
 as Table~\ref{tab:fail} shows. All primality claims there are proved by trial division. For
 the prime $a=35279$, where $a+1=2^4\cdot3^2\cdot5\cdot7^2$, the exact mean gives
-$Q(a)/\ln a=1.92$.
+$Q(a)/\ln a=1.92$. In Table~\ref{tab:fail} the modulus $\mathrm{lcm}(1,\dots,20)$, with
+logarithm $19.3$, is comparable in size to the primes, with logarithm $27.8$. Primes
+$p\equiv\pm1$ modulo a fixed number have positive relative density, so the second part of
+Conjecture~\ref{conj} predicts that this effect fades as $p$ grows with the modulus fixed.
 
 \begin{table}[ht]\centering
 \begin{tabular}{lrrrr}\toprule
@@ -575,8 +589,8 @@ its consequences rest only on numerical evidence. That evidence is Table~\ref{ta
 further denominators in the accompanying data, and model-only runs for superior highly
 composite numbers.
 
-Proving any bound of order $\ln a/\ln\ln a$ in either direction requires controlling the
-expansion past depth $\sqrt{2\ln a}$. There the cylinders are shorter than $1/a$, and the problem
+With the methods of this paper, proving any bound of order $\ln a/\ln\ln a$ in either
+direction would require controlling the expansion past depth $\sqrt{2\ln a}$. There the cylinders are shorter than $1/a$, and the problem
 becomes one of equidistributing the residues $a\bmod m$ along the chain. This is the regime in
 which the methods of Section~\ref{sec:main} stop (Remark~\ref{rem:constant}).
 
@@ -594,9 +608,9 @@ The measure-theoretic statements Lemma~\ref{lem:real}(ii)--(iii) and Lemma~\ref{
 not formalized as stated; they are replaced as described below. The formalization accompanies this paper.
 The proof development has no \texttt{sorry}, and the main
 theorems depend only on Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice},
-\texttt{Quot.sound}). A separate \texttt{Challenge.lean} restates the submitted results
-using only Mathlib and deliberate proof holes; \texttt{Solution.lean} imports the completed
-proofs for comparison with those statements. The statements are about the integer remainder chain itself, and
+\texttt{Quot.sound}). For independent checking, the formalized statements are also given in a
+separate file that depends only on Mathlib, and an automated comparison confirms that the
+completed proofs establish exactly those statements. The statements are about the integer remainder chain itself, and
 $Q(a)$ is defined exactly as in the introduction. The formalization also proves that this chain
 computes the Pierce expansion in its standard normalization. For $1\le b\le a$ it shows
 $b/a=\sum_{i<L}(-1)^i/(q_1\cdots q_{i+1})$, that the digits strictly increase, and that the
@@ -607,7 +621,7 @@ theory.
 \begin{itemize}
 \item Lebesgue measure is never used. The measure of a cylinder is replaced by the explicit
 weight $1/(Q_{\mathbf q}(q_k+1))$ of Lemma~\ref{lem:real}(i). The measure
-$\mu(Q_d>X)$ in Lemma~\ref{lem:count} is replaced by its first-crossing expansion
+$\mathbb P(Q_d>X)$ in Lemma~\ref{lem:count} is replaced by its first-crossing expansion
 $\sum_{\mathbf p}1/(Q_{\mathbf p}(T_{\mathbf p}+1))$, with
 $T_{\mathbf p}=\max(\lfloor X/Q_{\mathbf p}\rfloor,q_k)$. Counting fractions in an interval
 becomes counting integers $b$ with $bQ_{\mathbf p}$ in an interval, via

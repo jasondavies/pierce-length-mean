@@ -166,6 +166,7 @@ invocation. Neither the dependency symlinks nor any build output is submitted.
 To regenerate and compare all numerical data without overwriting the originals:
 
 ```sh
+(
 set -eu
 repro_dir=$(mktemp -d)
 for family in primes pow2 lcm hcn tuned shcn_model; do
@@ -178,13 +179,18 @@ python3 code/model_failures.py > "$repro_dir/model_failures.txt"
 diff -u data/model_failures.txt "$repro_dir/model_failures.txt"
 python3 code/fixed_a_inequality_check.py > "$repro_dir/fixed_a_inequality_check.txt"
 diff -u data/fixed_a_inequality_check.txt "$repro_dir/fixed_a_inequality_check.txt"
+)
 ```
 
-The tuned runs take several minutes. The regression suite reproduces
+The subshell keeps `set -eu` from exiting an interactive shell when a `diff` fails.
+
+The whole block takes one to two minutes on a current machine; the tuned family and
+`table_se.py` are the slowest steps. The regression suite reproduces
 `data/fixed_a_1e6.txt`, so a separate C-data command is unnecessary.
 
 The workflow in `.github/workflows/ci.yml` runs the faster checks on each push
-and pull request. It uses immutable action and validator revisions. It has not
+and pull request (pushes only on `main`, on a pinned `ubuntu-24.04` runner so that
+the PDF text comparison is stable). It uses immutable action and validator revisions. It has not
 yet run on GitHub because this repository has not been published. Full numerical
 reproduction is a local release check rather than a per-push CI task.
 

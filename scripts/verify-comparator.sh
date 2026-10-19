@@ -31,7 +31,9 @@ done
 
 # Palomar ignores `enable_nanoda` and rejects `external_kernels` in a submitted
 # comparator.json: it registers the toolchain's bundled kernels itself. This
-# generated copy does the same, so the local check judges as the registry does.
+# generated copy does the same, so the local check uses the same kernels. It is
+# not an exact replica of the registry: Palomar also uses its own bubblewrap
+# build, limits con-ron's parallelism, and renames the Challenge module.
 config=$(mktemp "${TMPDIR:-/tmp}/palomar-comparator.XXXXXX")
 trap 'rm -f "$config"' EXIT
 python3 - comparator.json "$config" "$prefix" <<'PY'

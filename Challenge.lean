@@ -74,7 +74,8 @@ theorem lower_tail {c : ℝ} (hc : c < √2) :
   sorry
 
 /-- Corollary 2: the mean over all 1 ≤ b ≤ a is eventually at least c sqrt(log a). -/
-theorem mean_lower {c : ℝ} (hc : c < √2) : ∀ᶠ a : ℕ in atTop, c * √(log a) ≤ meanLen a := by
+theorem mean_lower {c : ℝ} (hc : c < √2) :
+    ∀ᶠ a : ℕ in atTop, c * √(log a) ≤ meanLen a := by
   sorry
 
 /-- Corollary 2: the same lower bound holds for the average over coprime numerators. -/
@@ -83,9 +84,10 @@ theorem mean_lower_coprime {c : ℝ} (hc : c < √2) :
   sorry
 
 /-- Proposition 10: a uniform relative error O(exp(-sqrt(log a)/2)) for small-digit occupancy. -/
-theorem occupancy : ∃ C : ℝ, ∃ a₀ : ℕ, ∀ a : ℕ, a₀ ≤ a → ∀ r : ℕ, 2 ≤ r →
-    log r ≤ 0.4 * √(log a) →
-      |(occ a r : ℝ) - a / ((r : ℝ) + 1)| ≤ C * (a / ((r : ℝ) + 1)) * exp (-(√(log a) / 2)) := by
+theorem occupancy : ∃ C : ℝ, ∃ a₀ : ℕ, ∀ a : ℕ, a₀ ≤ a → ∀ r : ℕ,
+    2 ≤ r → log r ≤ 0.4 * √(log a) →
+      |(occ a r : ℝ) - a / ((r : ℝ) + 1)| ≤
+        C * (a / ((r : ℝ) + 1)) * exp (-(√(log a) / 2)) := by
   sorry
 
 /-- Proposition 10 with constant 2 + 4 exp 3 and threshold a ≥ ceil(exp 13). -/
@@ -96,7 +98,7 @@ theorem occupancy_explicit (a : ℕ) (ha : ⌈exp 13⌉₊ ≤ a) (r : ℕ) (hr 
   sorry
 
 /-- Lemma 11(i): exact gcd, reduced denominator, reduced remainder, and quotient recurrences. -/
-theorem gcd_step {a b i : ℕ} (ha : 0 < a) (hm : rem a b i ≠ 0) :
+theorem gcd_step {a b i : ℕ} (ha : 0 < a) (_hm : rem a b i ≠ 0) :
     gg a b (i + 1) = gg a b i * cc a b i ∧ AA a b (i + 1) = AA a b i / cc a b i ∧
       mu a b (i + 1) = (AA a b i % mu a b i) / cc a b i ∧ digit a b i = AA a b i / mu a b i := by
   sorry
@@ -106,7 +108,7 @@ lemma cc_dvd_mod {a b i : ℕ} (ha : 0 < a) : cc a b i ∣ AA a b i % mu a b i :
   sorry
 
 /-- Lemma 11(ii): a positive term is the last term exactly when its reduced remainder is one. -/
-theorem stop_iff {a b i : ℕ} (ha : 0 < a) (hm : rem a b i ≠ 0) :
+theorem stop_iff {a b i : ℕ} (ha : 0 < a) (_hm : rem a b i ≠ 0) :
     rem a b (i + 1) = 0 ↔ mu a b i = 1 := by
   sorry
 
@@ -120,7 +122,8 @@ theorem budget {a b : ℕ} (hb : 1 ≤ b) (hba : b ≤ a) :
 /-- The finite alternating reciprocal-product sum is exactly the rational number b/a. -/
 theorem pierce_expansion {a b : ℕ} (hb : 1 ≤ b) (hba : b ≤ a) :
     (b : ℚ) / a =
-      ∑ i ∈ Finset.range (len a b), (-1 : ℚ) ^ i / ∏ j ∈ Finset.range (i + 1), (digit a b j : ℚ) := by
+      ∑ i ∈ Finset.range (len a b),
+        (-1 : ℚ) ^ i / ∏ j ∈ Finset.range (i + 1), (digit a b j : ℚ) := by
   sorry
 
 /-- The digits strictly increase before the first zero remainder. -/
@@ -128,7 +131,8 @@ lemma digit_strictMonoOn {a b i j : ℕ} (hij : i < j) (hj : j < len a b) :
     digit a b i < digit a b j := by
   sorry
 
-/-- The last two digits differ by at least two, fixing the standard finite-expansion normalization. -/
+/-- The last two digits differ by at least two, fixing the standard finite-expansion
+normalization. -/
 theorem last_digit_gap {a b : ℕ} (hba : b ≤ a) (h : 2 ≤ len a b) :
     digit a b (len a b - 2) + 2 ≤ digit a b (len a b - 1) := by
   sorry

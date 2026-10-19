@@ -69,7 +69,7 @@ lemma digit_pos {a b i : ℕ} (hba : b ≤ a) (hi : i < len a b) : 0 < digit a b
   Nat.div_pos (le_trans (rem_le_of_le_len hi.le) hba) (rem_pos_of_lt_len hi)
 
 /-- Digits are at most `a`. -/
-lemma digit_le {a b i : ℕ} (hi : i < len a b) : digit a b i ≤ a := Nat.div_le_self _ _
+lemma digit_le {a b i : ℕ} (_hi : i < len a b) : digit a b i ≤ a := Nat.div_le_self _ _
 
 /-- Digits strictly increase (Lemma 4(i)). -/
 lemma digit_lt_digit {a b i : ℕ} (hi : i + 1 < len a b) : digit a b i < digit a b (i + 1) := by
@@ -161,7 +161,8 @@ lemma cQ_pos {q : ℕ → ℕ} {k : ℕ} (h : ∀ i < k, 0 < q i) : 0 < cQ q k :
     positivity
 
 /-- For fixed `a`, the full digit string determines `b` (Lemma 4(ii)). -/
-lemma eq_of_pre_len_eq {a b b' : ℕ} (hb : 1 ≤ b) (hb' : 1 ≤ b') (hba : b ≤ a) (hba' : b' ≤ a)
+lemma eq_of_pre_len_eq {a b b' : ℕ} (_hb : 1 ≤ b) (_hb' : 1 ≤ b') (hba : b ≤ a)
+    (_hba' : b' ≤ a)
     (h : pre a b (len a b) = pre a b' (len a b')) : b = b' := by
   have hL : len a b = len a b' := by
     have := congrArg List.length h; simpa [pre_length] using this
@@ -174,7 +175,8 @@ lemma eq_of_pre_len_eq {a b b' : ℕ} (hb : 1 ≤ b) (hb' : 1 ≤ b') (hba : b �
   have e2 := conv_identity a b' (len a b')
   rw [rem_len] at e1 e2
   rw [← hL, ← hQ, ← hP] at e2
-  have hQpos : 0 < cQ (digit a b) (len a b) := cQ_pos (fun i hi => by exact_mod_cast digit_pos hba hi)
+  have hQpos : 0 < cQ (digit a b) (len a b) :=
+    cQ_pos (fun i hi => by exact_mod_cast digit_pos hba hi)
   have : (b : ℤ) * cQ (digit a b) (len a b) = b' * cQ (digit a b) (len a b) := by
     simp at e1 e2; linarith
   have := mul_right_cancel₀ hQpos.ne' this

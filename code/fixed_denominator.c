@@ -16,8 +16,10 @@
 
 enum { HIST_BINS = 200 };
 
-/* The last bucket accounts explicitly for every value >= HIST_BINS. */
+/* The last bucket accounts explicitly for every value >= HIST_BINS. Negative values are
+   rejected here; callers count them separately (e.g. chains that never reach 1). */
 static void histogram_add(long hist[HIST_BINS + 1], long value) {
+    if (value < 0) return;
     hist[value < HIST_BINS ? value : HIST_BINS]++;
 }
 
@@ -54,8 +56,8 @@ int main(int argc, char **argv) {
     for (long b = 1; b < a; b++) {
         long m = b, L = 0, h = -1, s = 0;
         while (m > 0) {
-            long q = a / m;
-            occ[q < a + 1 ? q : a + 1]++;
+            long q = a / m;  /* 1 <= m < a, so q <= a fits in occ[0..a+1] */
+            occ[q]++;
             L++;
             if (m == 1 && h < 0) h = s;
             long r = a % m;
@@ -78,8 +80,9 @@ int main(int argc, char **argv) {
     long rs[] = {2, 3, 5, 10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000, 300000, 1000000};
     for (int i = 0; i < 14; i++) { long r = rs[i]; if (r >= a) break; printf(" r=%ld:%.3f(logr=%.2f)", r, (double)r * occ[r] / a, log((double)r)); }
     printf("\n");
-    /* max over r in dyadic blocks of r*occ(r)/a (pointwise in r) and block averages */
-    printf("  dyadic blocks [R,2R): max r*occ/a, mean r*occ/a:\n   ");
+    /* max over r in the blocks [R,2R), R = 2, 8, 32, ... (every other dyadic block) of
+       r*occ(r)/a (pointwise in r) and block averages */
+    printf("  blocks [R,2R), R=2*4^k: max r*occ/a, mean r*occ/a:\n   ");
     for (long R = 2; R < a; R *= 4) { double mx = 0, mean = 0; long cnt = 0;
         for (long r = R; r < 2 * R && r < a; r++) { double v = (double)r * occ[r] / a; if (v > mx) mx = v; mean += v; cnt++; }
         printf(" R=%ld:%.3f/%.3f", R, mx, mean / cnt); }

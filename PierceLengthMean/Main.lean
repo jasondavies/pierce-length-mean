@@ -48,7 +48,8 @@ lemma sum_len_ge (a : ℕ) (T : Finset ℕ) (t : ℝ) :
 
 /-- The first-crossing sum, for `X = exp (s² - 3s)` and `λ = θ/d`. -/
 lemma sum_wt_bound {c θ s : ℝ} {d : ℕ} (hc : 1 ≤ c) (hθ0 : 0 < θ) (hθ : θ ≤ 1 / 2)
-    (hθκ : c * θ ≤ (1 / c - c / 2) / 2) (hs : 3 ≤ s) (hd1 : 1 ≤ d) (hdle : (d : ℝ) ≤ c * s) :
+    (hθκ : c * θ ≤ (1 / c - c / 2) / 2) (hs : 3 ≤ s) (hd1 : 1 ≤ d)
+    (hdle : (d : ℝ) ≤ c * s) :
     ∑ p ∈ Str (exp (s ^ 2 - 3 * s)) 0 1 d, wt (exp (s ^ 2 - 3 * s)) 0 1 p ≤
       (c * s + 1) * exp (-(θ * (1 / c - c / 2) / 2 * s) + (3 * θ / c + θ / 2)) := by
   set X := exp (s ^ 2 - 3 * s) with hX
@@ -73,7 +74,8 @@ lemma sum_wt_bound {c θ s : ℝ} {d : ℕ} (hc : 1 ≤ c) (hθ0 : 0 < θ) (hθ 
   have hE2 : θ * ((d : ℝ) + 1) / 2 ≤ θ * (c * s + 1) / 2 := by
     have := mul_le_mul_of_nonneg_left (add_le_add_left hdle 1) hθ0.le
     nlinarith
-  have hE3 : (d : ℝ) * θ ^ 2 ≤ c * s * θ ^ 2 := mul_le_mul_of_nonneg_right hdle (by positivity)
+  have hE3 : (d : ℝ) * θ ^ 2 ≤ c * s * θ ^ 2 :=
+    mul_le_mul_of_nonneg_right hdle (by positivity)
   have hkey : 0 ≤ θ * s * ((1 / c - c / 2) / 2 - c * θ) :=
     mul_nonneg (mul_nonneg hθ0.le hs0) (by linarith)
   have hexp : -(s ^ 2 - 3 * s) * (θ / d) + (θ * ((d : ℝ) + 1) / 2 + d * θ ^ 2) ≤
@@ -194,7 +196,8 @@ lemma lower_tail_of_one_le {c : ℝ} (hc1 : 1 ≤ c) (hc : c < √2) :
     have := min_le_left (θ * κ / 2) 1; rw [hη]; linarith
   have hη2 : 2 * η ≤ 1 := by
     have := min_le_right (θ * κ / 2) 1; rw [hη]; linarith
-  have hev : ∀ᶠ s : ℝ in atTop, 3 ≤ s ∧ 0 * s ^ 2 + c * exp C * s + (exp C + 2) ≤ exp (η * s) :=
+  have hev : ∀ᶠ s : ℝ in atTop,
+      3 ≤ s ∧ 0 * s ^ 2 + c * exp C * s + (exp C + 2) ≤ exp (η * s) :=
     (eventually_ge_atTop 3).and (poly_le_exp le_rfl (by positivity) (by positivity) hη0)
   obtain ⟨a₀, ha₀⟩ := eventually_atTop.1 ((tendsto_sqrt_log.eventually hev).and
     (eventually_ge_atTop 1))
@@ -291,8 +294,8 @@ theorem lower_tail {c : ℝ} (hc : c < √2) :
 
 /-- Common analytic core of Corollary 2: for a finite set `T` of numerators whose exceptional
 set is at most `|T| · R · exp(-η s)`, the sum of lengths is at least `c s |T|`. -/
-lemma sum_len_ge_of_tail {a : ℕ} (T : Finset ℕ) {c c' δ η s R : ℝ} (hs : 0 ≤ s) (hδ : 0 ≤ δ)
-    (hcc : max c 0 + δ = c')
+lemma sum_len_ge_of_tail {a : ℕ} (T : Finset ℕ) {c c' δ η s R : ℝ} (hs : 0 ≤ s)
+    (hδ : 0 ≤ δ) (hcc : max c 0 + δ = c')
     (hN : (((T.filter fun b => (len a b : ℝ) ≤ c' * s).card : ℕ) : ℝ) ≤
       T.card * R * exp (-(η * s)))
     (hdom : c' * R ≤ δ * exp (η * s)) :
@@ -320,14 +323,16 @@ lemma sum_len_ge_of_tail {a : ℕ} (T : Finset ℕ) {c c' δ η s R : ℝ} (hs :
   linarith
 
 /-- Choice of the auxiliary constant `c'` in Corollary 2. -/
-lemma exists_c' {c : ℝ} (hc : c < √2) : ∃ c' δ : ℝ, c' < √2 ∧ 0 < δ ∧ max c 0 + δ = c' := by
+lemma exists_c' {c : ℝ} (hc : c < √2) :
+    ∃ c' δ : ℝ, c' < √2 ∧ 0 < δ ∧ max c 0 + δ = c' := by
   have h2 : (0 : ℝ) < √2 := by positivity
   refine ⟨(max c 0 + √2) / 2, (√2 - max c 0) / 2, ?_, ?_, by ring⟩
   · have := max_lt hc h2; linarith
   · have := max_lt hc h2; linarith
 
 /-- **Corollary 2.** `Q(a) ≥ (√2 - o(1)) √(log a)`. -/
-theorem mean_lower {c : ℝ} (hc : c < √2) : ∀ᶠ a : ℕ in atTop, c * √(log a) ≤ meanLen a := by
+theorem mean_lower {c : ℝ} (hc : c < √2) :
+    ∀ᶠ a : ℕ in atTop, c * √(log a) ≤ meanLen a := by
   obtain ⟨c', δ, hc', hδ, hcc⟩ := exists_c' hc
   obtain ⟨η, hη, a₀, h⟩ := lower_tail hc'
   have hc'0 : 0 ≤ c' := by linarith [le_max_right c 0]

@@ -16,7 +16,8 @@ noncomputable def wtR (X : ℝ) (r j P : ℕ) (p : List ℕ) : ℝ :=
     (1 / (((min (max ⌊X / ((P : ℝ) * p.prod)⌋₊ (p.getLastD j)) r : ℕ) : ℝ) + 1) -
       1 / ((r : ℝ) + 1))
 
-/-- `E t r j = ∏_{j < k ≤ r} (k + k^t)/(k + 1)`, the moment `𝔼[∏_{digits k ∈ (j, r]} k^t]`. -/
+/-- `E t r j = ∏_{j < k ≤ r} (k + k^t)/(k + 1)`, the moment
+`𝔼[∏_{digits k ∈ (j, r]} k^t]`. -/
 noncomputable def E (t : ℝ) (r j : ℕ) : ℝ :=
   ∏ k ∈ Finset.Ioc j r, (((k : ℝ) + (k : ℝ) ^ t) / ((k : ℝ) + 1))
 
@@ -32,7 +33,8 @@ lemma E_nonneg_one_le (t : ℝ) (ht : 0 ≤ t) (r j : ℕ) : 1 ≤ E t r j := by
   rw [le_div_iff₀ (by positivity)]; linarith
 
 lemma telescope (u : ℕ) : ∀ r, u ≤ r →
-    ∑ m ∈ Finset.Ioc u r, (1 : ℝ) / ((m : ℝ) * ((m : ℝ) + 1)) = 1 / ((u : ℝ) + 1) - 1 / ((r : ℝ) + 1) := by
+    ∑ m ∈ Finset.Ioc u r, (1 : ℝ) / ((m : ℝ) * ((m : ℝ) + 1)) =
+      1 / ((u : ℝ) + 1) - 1 / ((r : ℝ) + 1) := by
   intro r hr
   induction r, hr using Nat.le_induction with
   | base => simp
@@ -47,7 +49,8 @@ lemma telescope_min (u r : ℕ) :
   · rw [min_eq_right h, Finset.Ioc_eq_empty (by omega)]; simp
 
 lemma E_succ (t : ℝ) (r j : ℕ) (h : j < r) :
-    E t r j = ((((j + 1 : ℕ) : ℝ) + ((j + 1 : ℕ) : ℝ) ^ t) / (((j + 1 : ℕ) : ℝ) + 1)) * E t r (j + 1) := by
+    E t r j = ((((j + 1 : ℕ) : ℝ) + ((j + 1 : ℕ) : ℝ) ^ t) / (((j + 1 : ℕ) : ℝ) + 1)) *
+      E t r (j + 1) := by
   unfold E
   have : Finset.Ioc j r = insert (j + 1) (Finset.Ioc (j + 1) r) := by
     ext x; simp; omega
@@ -55,7 +58,8 @@ lemma E_succ (t : ℝ) (r j : ℕ) (h : j < r) :
 
 lemma E_rec (t : ℝ) (r : ℕ) : ∀ d j, j + d = r →
     E t r j = ∑ m ∈ Finset.Ioc j r,
-      ((j : ℝ) + 1) / ((m : ℝ) * ((m : ℝ) + 1)) * (m : ℝ) ^ t * E t r m + ((j : ℝ) + 1) / ((r : ℝ) + 1) := by
+      ((j : ℝ) + 1) / ((m : ℝ) * ((m : ℝ) + 1)) * (m : ℝ) ^ t * E t r m +
+        ((j : ℝ) + 1) / ((r : ℝ) + 1) := by
   intro d
   induction d with
   | zero =>
@@ -82,10 +86,12 @@ lemma E_rec (t : ℝ) (r : ℕ) : ∀ d j, j + d = r →
 
 
 lemma Str_succ' (X : ℝ) (j P n : ℕ) : Str X j P (n + 1) =
-    insert [] ((Finset.Ioc j ⌊X / (P : ℝ)⌋₊).biUnion fun m => (Str X m (P * m) n).image (m :: ·)) := by
+    insert [] ((Finset.Ioc j ⌊X / (P : ℝ)⌋₊).biUnion fun m =>
+      (Str X m (P * m) n).image (m :: ·)) := by
   rw [Str]
 
-lemma le_getLastD_of_mem_Str (X : ℝ) : ∀ (n j P : ℕ) (p : List ℕ), p ∈ Str X j P n → j ≤ p.getLastD j := by
+lemma le_getLastD_of_mem_Str (X : ℝ) :
+    ∀ (n j P : ℕ) (p : List ℕ), p ∈ Str X j P n → j ≤ p.getLastD j := by
   intro n
   induction n with
   | zero => intro j P p hp; simp [Str] at hp
@@ -105,21 +111,25 @@ lemma wtR_nonneg (X : ℝ) (r j P : ℕ) (p : List ℕ) : 0 ≤ wtR X r j P p :=
   rw [sub_nonneg]
   apply one_div_le_one_div_of_le (by positivity)
   have : (min (max ⌊X / ((P : ℝ) * p.prod)⌋₊ (p.getLastD j)) r) ≤ r := min_le_right _ _
-  have : ((min (max ⌊X / ((P : ℝ) * p.prod)⌋₊ (p.getLastD j)) r : ℕ) : ℝ) ≤ r := by exact_mod_cast this
+  have : ((min (max ⌊X / ((P : ℝ) * p.prod)⌋₊ (p.getLastD j)) r : ℕ) : ℝ) ≤ r := by
+    exact_mod_cast this
   linarith
 
-lemma wtR_eq_zero (X : ℝ) (r j P : ℕ) (p : List ℕ) (h : r ≤ p.getLastD j) : wtR X r j P p = 0 := by
+lemma wtR_eq_zero (X : ℝ) (r j P : ℕ) (p : List ℕ) (h : r ≤ p.getLastD j) :
+    wtR X r j P p = 0 := by
   unfold wtR
   rw [min_eq_right (le_trans h (le_max_right _ _))]
   simp
 
-lemma sum_wtR_eq_zero (X : ℝ) (r j P n : ℕ) (h : r ≤ j) : ∑ p ∈ Str X j P n, wtR X r j P p = 0 := by
+lemma sum_wtR_eq_zero (X : ℝ) (r j P n : ℕ) (h : r ≤ j) :
+    ∑ p ∈ Str X j P n, wtR X r j P p = 0 := by
   apply Finset.sum_eq_zero
   intro p hp
   exact wtR_eq_zero X r j P p (le_trans h (le_getLastD_of_mem_Str X n j P p hp))
 
 lemma wtR_cons (X : ℝ) (r j P m : ℕ) (p : List ℕ) :
-    wtR X r j P (m :: p) = ((j : ℝ) + 1) / ((m : ℝ) * ((m : ℝ) + 1)) * wtR X r m (P * m) p := by
+    wtR X r j P (m :: p) =
+      ((j : ℝ) + 1) / ((m : ℝ) * ((m : ℝ) + 1)) * wtR X r m (P * m) p := by
   unfold wtR
   simp only [List.prod_cons, List.getLastD_cons, Nat.cast_mul]
   rw [show (P : ℝ) * ((m : ℝ) * (p.prod : ℝ)) = (P : ℝ) * m * p.prod by ring]
@@ -132,7 +142,8 @@ lemma wtR_cons (X : ℝ) (r j P m : ℕ) (p : List ℕ) :
   field_simp
 
 theorem sum_wtR_le' (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) :
-    ∀ (n j P : ℕ), 1 ≤ P → ∑ p ∈ Str X j P n, wtR X r j P p ≤ ((P : ℝ) / X) ^ t * E t r j := by
+    ∀ (n j P : ℕ), 1 ≤ P →
+      ∑ p ∈ Str X j P n, wtR X r j P p ≤ ((P : ℝ) / X) ^ t * E t r j := by
   have hE : ∀ j, 0 ≤ E t r j := fun j => le_trans zero_le_one (E_nonneg_one_le t ht r j)
   intro n
   induction n with
@@ -161,10 +172,13 @@ theorem sum_wtR_le' (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) :
         simp_rw [wtR_cons]
         rw [← Finset.mul_sum]
         split_ifs with hmr
-        · have hm1 : 1 ≤ P * m := Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega))
+        · have hm1 : 1 ≤ P * m :=
+            Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero (by omega) (by omega))
           have := ih m (P * m) hm1
-          calc ((j : ℝ) + 1) / ((m : ℝ) * ((m : ℝ) + 1)) * ∑ i ∈ Str X m (P * m) n, wtR X r m (P * m) i
-              ≤ ((j : ℝ) + 1) / ((m : ℝ) * ((m : ℝ) + 1)) * ((((P * m : ℕ) : ℝ) / X) ^ t * E t r m) :=
+          calc ((j : ℝ) + 1) / ((m : ℝ) * ((m : ℝ) + 1)) *
+                ∑ i ∈ Str X m (P * m) n, wtR X r m (P * m) i
+              ≤ ((j : ℝ) + 1) / ((m : ℝ) * ((m : ℝ) + 1)) *
+                ((((P * m : ℕ) : ℝ) / X) ^ t * E t r m) :=
                 mul_le_mul_of_nonneg_left this (by positivity)
             _ = B m := by
                 simp only [hB]
@@ -179,7 +193,8 @@ theorem sum_wtR_le' (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) :
         obtain ⟨u, _, rfl⟩ := hxa
         obtain ⟨v, _, hv⟩ := hxb
         exact hab (List.cons.inj hv).1.symm
-    have hroot : wtR X r j P [] ≤ ∑ m ∈ (Finset.Ioc j r).filter (fun m => ¬ m ≤ T), B m := by
+    have hroot :
+        wtR X r j P [] ≤ ∑ m ∈ (Finset.Ioc j r).filter (fun m => ¬ m ≤ T), B m := by
       have hset : (Finset.Ioc j r).filter (fun m => ¬ m ≤ T) = Finset.Ioc (max T j) r := by
         ext x; simp; omega
       rw [hset]
@@ -206,7 +221,8 @@ theorem sum_wtR_le' (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) :
       simp only [hB]
       have hc : (0 : ℝ) ≤ ((j : ℝ) + 1) * (1 / ((m : ℝ) * ((m : ℝ) + 1))) := by positivity
       calc ((j : ℝ) + 1) * (1 / ((m : ℝ) * ((m : ℝ) + 1)))
-          ≤ ((j : ℝ) + 1) * (1 / ((m : ℝ) * ((m : ℝ) + 1))) * (((P : ℝ) / X) ^ t * (m : ℝ) ^ t * E t r m) := by
+          ≤ ((j : ℝ) + 1) * (1 / ((m : ℝ) * ((m : ℝ) + 1))) *
+              (((P : ℝ) / X) ^ t * (m : ℝ) ^ t * E t r m) := by
             apply le_mul_of_one_le_right hc
             nlinarith
         _ = _ := by ring
@@ -223,7 +239,8 @@ theorem sum_wtR_le' (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) :
 
 
 lemma E_zero_succ (t : ℝ) (r : ℕ) :
-    E t (r + 1) 0 = E t r 0 * ((((r + 1 : ℕ) : ℝ) + ((r + 1 : ℕ) : ℝ) ^ t) / (((r + 1 : ℕ) : ℝ) + 1)) := by
+    E t (r + 1) 0 = E t r 0 *
+      ((((r + 1 : ℕ) : ℝ) + ((r + 1 : ℕ) : ℝ) ^ t) / (((r + 1 : ℕ) : ℝ) + 1)) := by
   unfold E
   rw [Finset.prod_Ioc_succ_top (Nat.zero_le r)]
 
@@ -233,7 +250,8 @@ lemma step_ineq (t : ℝ) (ht0 : 0 < t) (ht1 : t ≤ 1) (k : ℝ) (hk : 1 ≤ k)
   have hb := rpow_one_add_le_one_add_mul_self (s := -1 / k)
     (by rw [neg_div, neg_le_neg_iff, div_le_one hk0]; exact hk) ht0.le ht1
   have hsplit : (k - 1) ^ t = k ^ t * (1 + -1 / k) ^ t := by
-    rw [← Real.mul_rpow hk0.le (by rw [neg_div, ← sub_eq_add_neg, sub_nonneg, div_le_one hk0]; exact hk)]
+    rw [← Real.mul_rpow hk0.le
+      (by rw [neg_div, ← sub_eq_add_neg, sub_nonneg, div_le_one hk0]; exact hk)]
     congr 1; field_simp; ring
   have hkt : 0 < k ^ t := Real.rpow_pos_of_pos hk0 t
   have h1 : t * (k ^ t / k) ≤ k ^ t - (k - 1) ^ t := by
@@ -266,7 +284,8 @@ lemma E_le_aux (t : ℝ) (ht0 : 0 < t) (ht1 : t ≤ 1) (r : ℕ) (hr : 1 ≤ r) 
           mul_le_mul_of_nonneg_right ih hf0
       _ = 2 / (k + 1) * Real.exp (((r : ℝ) ^ t - 1) / t) * ((k + k ^ t) / k) := by
           rw [hkr]; field_simp
-      _ ≤ 2 / (k + 1) * Real.exp (((r : ℝ) ^ t - 1) / t) * Real.exp ((k ^ t - (r : ℝ) ^ t) / t) :=
+      _ ≤ 2 / (k + 1) * Real.exp (((r : ℝ) ^ t - 1) / t) *
+            Real.exp ((k ^ t - (r : ℝ) ^ t) / t) :=
           mul_le_mul_of_nonneg_left hs (by positivity)
       _ = 2 / (k + 1) * Real.exp ((k ^ t - 1) / t) := by
           rw [mul_assoc, ← Real.exp_add]; congr 2; field_simp; ring
@@ -289,7 +308,8 @@ lemma E_zero_mul (t : ℝ) (r : ℕ) :
     push_cast at this ⊢
     field_simp
 
-lemma prod_Ioc_one_add_inv (r : ℕ) : ∏ k ∈ Finset.Ioc 0 r, (1 + 1 / (k : ℝ)) = (r : ℝ) + 1 := by
+lemma prod_Ioc_one_add_inv (r : ℕ) :
+    ∏ k ∈ Finset.Ioc 0 r, (1 + 1 / (k : ℝ)) = (r : ℝ) + 1 := by
   induction r with
   | zero => simp
   | succ r ih =>
@@ -297,7 +317,8 @@ lemma prod_Ioc_one_add_inv (r : ℕ) : ∏ k ∈ Finset.Ioc 0 r, (1 + 1 / (k : �
     push_cast; field_simp
 
 theorem total_sum_eq' (r : ℕ) (hr : 1 ≤ r) :
-    ∑ q ∈ (Finset.Ioo (0 : ℕ) r).powerset, 1 / ((∏ x ∈ q, (x : ℝ)) * r * (r + 1)) = 1 / ((r : ℝ) + 1) := by
+    ∑ q ∈ (Finset.Ioo (0 : ℕ) r).powerset, 1 / ((∏ x ∈ q, (x : ℝ)) * r * (r + 1)) =
+      1 / ((r : ℝ) + 1) := by
   have hr0 : (0 : ℝ) < r := by exact_mod_cast hr
   have h1 : ∀ q : Finset ℕ, 1 / ((∏ x ∈ q, (x : ℝ)) * r * (r + 1)) =
       1 / ((r : ℝ) * (r + 1)) * ∏ x ∈ q, (1 / (x : ℝ)) := by
@@ -314,7 +335,8 @@ theorem total_sum_eq' (r : ℕ) (hr : 1 ≤ r) :
   rw [h3]; field_simp
 
 theorem long_sum_le' (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) (hr : 1 ≤ r) :
-    ∑ q ∈ (Finset.Ioo (0 : ℕ) r).powerset.filter (fun q : Finset ℕ => X < (∏ x ∈ q, (x : ℝ)) * r),
+    ∑ q ∈ (Finset.Ioo (0 : ℕ) r).powerset.filter
+          (fun q : Finset ℕ => X < (∏ x ∈ q, (x : ℝ)) * r),
         1 / ((∏ x ∈ q, (x : ℝ)) * r * (r + 1)) ≤ X ^ (-t) * E t r 0 := by
   have hr0 : (0 : ℝ) < r := by exact_mod_cast hr
   set f : ℕ → ℝ := fun x => (x : ℝ) ^ t / (x : ℝ) with hf
@@ -360,7 +382,8 @@ theorem long_sum_le' (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) (hr : 1 �
         have hE := E_zero_mul t r
         rw [← Finset.Ioo_insert_right (by omega : 0 < r), Finset.prod_insert (by simp)] at hE
         have hE' : E t r 0 * ((r : ℝ) + 1) = (1 + f r) * ∏ x ∈ Finset.Ioo 0 r, (1 + f x) := hE
-        have hEeq : E t r 0 = (1 + f r) * (∏ x ∈ Finset.Ioo 0 r, (1 + f x)) / ((r : ℝ) + 1) := by
+        have hEeq :
+            E t r 0 = (1 + f r) * (∏ x ∈ Finset.Ioo 0 r, (1 + f x)) / ((r : ℝ) + 1) := by
           rw [eq_div_iff (by positivity), hE']
         rw [hEeq]
         have hP : 0 ≤ ∏ x ∈ Finset.Ioo 0 r, (1 + f x) :=
@@ -370,14 +393,16 @@ theorem long_sum_le' (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) (hr : 1 �
         rw [show X ^ (-t) * ((1 + f r) * (∏ x ∈ Finset.Ioo 0 r, (1 + f x)) / ((r : ℝ) + 1)) =
             X ^ (-t) * (1 + f r) / ((r : ℝ) + 1) * ∏ x ∈ Finset.Ioo 0 r, (1 + f x) by ring]
         rw [show X ^ (-t) * ((r : ℝ) ^ t / r / (r + 1)) * ∏ x ∈ Finset.Ioo 0 r, (1 + f x) =
-            X ^ (-t) * f r / ((r : ℝ) + 1) * ∏ x ∈ Finset.Ioo 0 r, (1 + f x) by simp only [hf]; ring]
+            X ^ (-t) * f r / ((r : ℝ) + 1) * ∏ x ∈ Finset.Ioo 0 r, (1 + f x) by
+              simp only [hf]; ring]
         apply mul_le_mul_of_nonneg_right _ hP
         apply div_le_div_of_nonneg_right _ (by positivity)
         apply mul_le_mul_of_nonneg_left _ hXt
         linarith
 
 theorem sum_wtR_le (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) :
-    ∀ (n j P : ℕ), 1 ≤ P → ∑ p ∈ Str X j P n, wtR X r j P p ≤ ((P : ℝ) / X) ^ t * E t r j := by
+    ∀ (n j P : ℕ), 1 ≤ P →
+      ∑ p ∈ Str X j P n, wtR X r j P p ≤ ((P : ℝ) / X) ^ t * E t r j := by
   exact sum_wtR_le' X t hX ht r
 
 theorem E_le (t : ℝ) (ht0 : 0 < t) (ht1 : t ≤ 1) (r : ℕ) (hr : 1 ≤ r) :
@@ -386,13 +411,15 @@ theorem E_le (t : ℝ) (ht0 : 0 < t) (ht1 : t ≤ 1) (r : ℕ) (hr : 1 ≤ r) :
 
 /-- The cylinders `C(q, r)` with `∏ q · r > X` have total measure at most `X^{-t} E`. -/
 theorem long_sum_le (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) (hr : 1 ≤ r) :
-    ∑ q ∈ (Finset.Ioo (0 : ℕ) r).powerset.filter (fun q : Finset ℕ => X < (∏ x ∈ q, (x : ℝ)) * r),
+    ∑ q ∈ (Finset.Ioo (0 : ℕ) r).powerset.filter
+          (fun q : Finset ℕ => X < (∏ x ∈ q, (x : ℝ)) * r),
         1 / ((∏ x ∈ q, (x : ℝ)) * r * (r + 1)) ≤ X ^ (-t) * E t r 0 := by
   exact long_sum_le' X t hX ht r hr
 
 /-- The cylinders `C(q, r)` have total measure `1 / (r + 1)`. -/
 theorem total_sum_eq (r : ℕ) (hr : 1 ≤ r) :
-    ∑ q ∈ (Finset.Ioo (0 : ℕ) r).powerset, 1 / ((∏ x ∈ q, (x : ℝ)) * r * (r + 1)) = 1 / ((r : ℝ) + 1) := by
+    ∑ q ∈ (Finset.Ioo (0 : ℕ) r).powerset, 1 / ((∏ x ∈ q, (x : ℝ)) * r * (r + 1)) =
+      1 / ((r : ℝ) + 1) := by
   exact total_sum_eq' r hr
 
 end PierceLengthMean

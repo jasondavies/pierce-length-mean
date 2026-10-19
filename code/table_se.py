@@ -5,7 +5,7 @@ family), so the means below coincide with those in data/<family>.txt; the script
 For each Table 1 row it prints the sampled mean of L(b, a) and the model mean, each with its
 standard error (sample standard deviation / sqrt(number of samples)).
 
-Usage: python3 table_se.py > ../data/table_se.txt   (the tuned family takes several minutes)
+Usage: python3 table_se.py > ../data/table_se.txt   (the tuned family takes the longest)
 """
 import math, random
 from pathlib import Path
@@ -72,7 +72,8 @@ def main():
             t = [pm.L(a, rng.randrange(1, a)) for _ in range(S)]
             m = model_samples(f, max(S, 2000), rng)
             (tm, tse), (mm, mse) = mean_se(t), mean_se(m)
-            assert (round(tm, 2), round(mm, 2)) == stored[label], (label, tm, mm, stored[label])
+            if (round(tm, 2), round(mm, 2)) != stored[label]:
+                raise AssertionError((label, tm, mm, stored[label]))
             if label in wanted:
                 print(f"{label:>22} | mean {tm:8.2f} ± {tse:5.2f} | model {mm:8.2f} ± {mse:5.2f} | "
                       f"model - mean {mm - tm:+6.2f} ± {math.hypot(tse, mse):5.2f}", flush=True)

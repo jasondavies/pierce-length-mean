@@ -36,6 +36,9 @@ an explicit family of highly divisible a.
 | `Axioms.lean` | axiom audit of the twelve submitted results |
 | `formalization.yaml` | sources, authorship, automation, review, and scope metadata |
 | `scripts/check-math.py` | independent exact checks of expansions, gcd identities, and counting bounds |
+| `scripts/check-lean-sources.py` | checks that every Lean source uses the module system |
+| `scripts/verify-comparator.sh` | local Comparator run of Challenge against Solution (adapted from PalomarTemplate) |
+| `.github/workflows/ci.yml` | CI: metadata, Lean build and comparison, numerics, exact checks, and paper build |
 | `PUBLICATION.md` | publication review, reproduction commands, and remaining submission steps |
 
 ## Reproducing
@@ -50,7 +53,10 @@ python3 fixed_a_inequality_check.py > ../data/fixed_a_inequality_check.txt
 gcc -O2 -o fixed_denominator fixed_denominator.c -lm && ./fixed_denominator 1000003
 ```
 
-`tuned` takes a long time; the y = 1000 case dominates. The sampling scripts draw numerators
+The first command rewrites the committed `paper/pierce-length-mean.pdf`. Its text is
+reproducible, and CI compares it, but the file's bytes (timestamps and PDF ID) change.
+`tuned` is the slowest family, dominated by the y = 1000 case; it still finishes in well under a
+minute on a current machine. The sampling scripts draw numerators
 uniformly from 1 ≤ b < a, and `fixed_denominator` enumerates 1 ≤ b < a. The paper's counts use
 1 ≤ b ≤ a; the difference is the single numerator b = a, which has L = 1. `data/fixed_a_1e6.txt` collects
 `fixed_denominator` runs for a = 1000003, 2^20, 720720, 997920, 1081080 and 999983.
@@ -59,7 +65,10 @@ Histograms print every populated bin below 200 and an explicit `>=200` overflow 
 The `primes` family uses the fixed denominators in `data/prime_certificates.json`. Before sampling,
 the script verifies every certificate by exact integer arithmetic: small primes by trial division,
 then larger primes by Pocklington's criterion using a certified factor of `n - 1` exceeding `√n`.
-These denominators are the same for every sample count. Invalid families and nonpositive sample
+These denominators are the same for every sample count. Each is an arbitrary fixed prime
+n in [10^e, 2·10^e), of the form n = kq + 1 with a smaller certified prime q > √n, so that its
+certificate is a short Pocklington chain. Their exact values play no other role; the script that
+generated them is not included. Invalid families and nonpositive sample
 counts are rejected, and the inequality checker exits unsuccessfully if any check fails.
 
 Run the regression checks from the repository root (Python 3 and GCC required):
@@ -75,7 +84,7 @@ python3 scripts/check-math.py
 - Theorem 1 (`lower_tail`);
 - Corollary 2 (`mean_lower`, `mean_lower_coprime`);
 - Proposition 10 (`occupancy`, and `occupancy_explicit` with C = 2 + 4e³ for a ≥ e¹³);
-- Lemma 11 (`gcd_step`, `stop_iff`, `budget`);
+- Lemma 11 (`gcd_step`, `cc_dvd_mod`, `stop_iff`, `budget`);
 - the fact that `len a b` is the standard Pierce length (`pierce_expansion`, `digit_strictMonoOn`,
   `last_digit_gap`).
 

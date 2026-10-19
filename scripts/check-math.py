@@ -16,6 +16,12 @@ from fixed_a_inequality_check import S, mu_cross
 from pierce_length_mean import L
 
 
+def check(condition):
+    """Fail even under `python -O`, which strips `assert` statements."""
+    if not condition:
+        raise AssertionError("exact check failed")
+
+
 def main():
     chains = {}
     orbit_count = 0
@@ -29,23 +35,23 @@ def main():
                 mu, reduced_a = m // g, a // g
                 c = gcd(q, reduced_a)
                 following_g = gcd(following, a)
-                assert following_g == g * c
-                assert a // following_g == reduced_a // c
-                assert following // following_g == (reduced_a % mu) // c
-                assert (reduced_a % mu) % c == 0
-                assert q == reduced_a // mu
-                assert (following == 0) == (mu == 1)
+                check(following_g == g * c)
+                check(a // following_g == reduced_a // c)
+                check(following // following_g == (reduced_a % mu) // c)
+                check((reduced_a % mu) % c == 0)
+                check(q == reduced_a // mu)
+                check((following == 0) == (mu == 1))
                 if following:
                     budget *= Fraction(mu * c, reduced_a % mu)
                 denominator *= q
                 expansion += Fraction((-1) ** len(digits), denominator)
                 digits.append(q)
                 m = following
-            assert expansion == Fraction(b, a)
-            assert budget == Fraction(b, gcd(a, b))
-            assert len(digits) == L(a, b)
-            assert all(x < y for x, y in zip(digits, digits[1:]))
-            assert len(digits) < 2 or digits[-1] >= digits[-2] + 2
+            check(expansion == Fraction(b, a))
+            check(budget == Fraction(b, gcd(a, b)))
+            check(len(digits) == L(a, b))
+            check(all(x < y for x, y in zip(digits, digits[1:])))
+            check(len(digits) < 2 or digits[-1] >= digits[-2] + 2)
             chains[a].append(tuple(digits))
             orbit_count += 1
 
@@ -54,14 +60,14 @@ def main():
     for x in range(1, 17):
         strings = [s for k in range(x + 1) for s in combinations(range(1, x + 1), k)
                    if prod(s) <= x]
-        assert len(strings) == S(x)
+        check(len(strings) == S(x))
         for d in range(1, 6):
             complement = sum((Fraction(1, prod(s) * (s[-1] + 1))
                               for s in strings if len(s) == d), Fraction(0))
             tail = 1 - complement
-            assert tail == mu_cross(x, d)
+            check(tail == mu_cross(x, d))
             for a, rows in chains.items():
-                assert sum(len(row) <= d for row in rows) <= a * tail + 2 * len(strings)
+                check(sum(len(row) <= d for row in rows) <= a * tail + 2 * len(strings))
                 counting_checks += 1
 
     # Every cylinder is an interval of its stated length, including rational
@@ -69,13 +75,13 @@ def main():
     cylinder_checks = 0
     for r in range(2, 9):
         prefixes = [s for k in range(r) for s in combinations(range(1, r), k)]
-        assert sum((Fraction(1, prod(s) * r * (r + 1)) for s in prefixes),
-                   Fraction(0)) == Fraction(1, r + 1)
+        check(sum((Fraction(1, prod(s) * r * (r + 1)) for s in prefixes),
+                  Fraction(0)) == Fraction(1, r + 1))
         for a, rows in chains.items():
             counts = Counter(tuple(q for q in row if q <= r) for row in rows if r in row)
             for prefix in prefixes:
                 expected = Fraction(a, prod(prefix) * r * (r + 1))
-                assert abs(counts[prefix + (r,)] - expected) <= 1
+                check(abs(counts[prefix + (r,)] - expected) <= 1)
                 cylinder_checks += 1
     print(f"Passed: {orbit_count} exact orbit/expansion/gcd checks, "
           f"{counting_checks} counting bounds, {cylinder_checks} cylinder counts.")

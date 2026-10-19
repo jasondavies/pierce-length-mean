@@ -8,9 +8,10 @@ public import PierceLengthMean.Chain
 # `len` is the length of the standard Pierce expansion
 
 For `1 ≤ b ≤ a` the digits `q_i = digit a b i` (`i < len a b`) satisfy
-`b / a = 1/q₀ - 1/(q₀q₁) + ⋯ + (-1)^{L-1}/(q₀⋯q_{L-1})`, they strictly increase, and the last
-two differ by at least `2`. This is the normalization under which finite Pierce expansions are
-unique (Shallit 1986), so `len a b` is the Pierce length `L(b, a)` of Erdős–Shallit.
+`b / a = 1/q₀ - 1/(q₀q₁) + ⋯ + (-1)^{L-1}/(q₀⋯q_{L-1})`, they strictly increase, and the
+last two differ by at least `2`. This is the normalization under which finite Pierce
+expansions are unique (Shallit 1986), so `len a b` is the Pierce length `L(b, a)` of
+Erdős–Shallit.
 -/
 
 namespace PierceLengthMean
@@ -23,7 +24,8 @@ lemma cQ_digit_eq_prod (a b k : ℕ) :
 
 lemma conv_ratio {a b : ℕ} (hba : b ≤ a) :
     ∀ k ≤ len a b, (cP (digit a b) k : ℚ) / cQ (digit a b) k =
-      ∑ i ∈ Finset.range k, (-1 : ℚ) ^ i / ∏ j ∈ Finset.range (i + 1), (digit a b j : ℚ) := by
+      ∑ i ∈ Finset.range k,
+        (-1 : ℚ) ^ i / ∏ j ∈ Finset.range (i + 1), (digit a b j : ℚ) := by
   intro k
   induction k with
   | zero => intro _; simp [cP, cQ]
@@ -41,7 +43,8 @@ lemma conv_ratio {a b : ℕ} (hba : b ≤ a) :
 /-- The Pierce expansion of `b / a`. -/
 theorem pierce_expansion {a b : ℕ} (hb : 1 ≤ b) (hba : b ≤ a) :
     (b : ℚ) / a =
-      ∑ i ∈ Finset.range (len a b), (-1 : ℚ) ^ i / ∏ j ∈ Finset.range (i + 1), (digit a b j : ℚ) := by
+      ∑ i ∈ Finset.range (len a b),
+        (-1 : ℚ) ^ i / ∏ j ∈ Finset.range (i + 1), (digit a b j : ℚ) := by
   have ha : (0 : ℚ) < a := by exact_mod_cast (show 0 < a by omega)
   have hQ : (0 : ℚ) < cQ (digit a b) (len a b) := by
     rw [cQ_digit_eq_prod]

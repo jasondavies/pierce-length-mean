@@ -4,3 +4,7 @@ paper/*.out
 code/fixed_denominator
 __pycache__/
 .lake/
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
