@@ -1,0 +1,198 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A uniform lower bound for the mean length of finite Pierce expansions"
+  description: >-
+    For integers 1 ≤ b ≤ a, let L(b,a) count the positive terms of the iteration
+    m ↦ a mod m starting at b and stopping at zero. For every c < sqrt(2),
+    the number of numerators with L(b,a) ≤ c sqrt(log a) is at most
+    a exp(-eta_c sqrt(log a)), uniformly for all sufficiently large a.
+    Thus the mean length is at least (sqrt(2) - o(1)) sqrt(log a), both over
+    all numerators and over those coprime to a. The development also proves
+    a uniform small-digit occupancy asymptotic with explicit constants,
+    exact gcd recurrences and a logarithmic budget identity, and the
+    agreement of the remainder chain with the standard finite Pierce expansion.
+    The paper's random model and its conjectured asymptotics are not formalized.
+  authors: ["Jason Davies"]
+  responsible_maintainers: ["Jason Davies"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A67", "11N37"]
+
+sources:
+  - title: "A uniform lower bound for the mean length of finite Pierce expansions"
+    authors: ["Jason Davies"]
+    type: original-proof
+    relationship: other
+    location: "paper/pierce-length-mean.tex and paper/pierce-length-mean.pdf in this repository"
+    note: >-
+      This accompanying paper presents the uniform lower-tail theorem and
+      small-digit occupancy estimate proved in this substantive development.
+      The standard expansion identities are included to establish the meaning
+      of length; no novelty is claimed for those normalization facts.
+  - title: "New bounds on the length of finite Pierce and Engel series"
+    authors: ["Paul Erdős", "Jeffrey O. Shallit"]
+    type: paper
+    id: "https://doi.org/10.5802/jtnb.41"
+    location: "Journal de Théorie des Nombres de Bordeaux 3 (1991), 43–53, Theorem 7"
+    relationship: background
+    note: "Previous Omega(log log a) mean bound and the expectation of a uniform logarithmic lower bound."
+  - title: "Metric theory of Pierce expansions"
+    authors: ["Jeffrey O. Shallit"]
+    type: paper
+    id: "https://doi.org/10.1080/00150517.1986.12429786"
+    location: "Fibonacci Quarterly 24 (1986), 22–40, Theorems 1, 2, 14, 15"
+    relationship: other
+    note: >-
+      Source of the standard normalization and real-cylinder facts used in
+      the paper. The finite expansion and normalization identities are
+      rederived in Lean as checks of the definition of length. The measure
+      statements are replaced by explicit cylinder weights and finite-sum
+      arguments, not assumed as axioms or claimed as formalized verbatim.
+  - title: "On Shusterman's Goldbach-type problem for sign patterns of the Liouville function"
+    authors: ["Alexander P. Mangerel"]
+    type: paper
+    id: "https://doi.org/10.48550/arXiv.2412.17199"
+    location: "arXiv:2412.17199 (2024), Appendix A"
+    relationship: background
+    note: "Related fixed-denominator first-moment estimate and product-cutoff/Rankin arguments."
+  - title: "On the length of Pierce expansions"
+    authors: ["Zachary Chase", "Mayank Pandey"]
+    type: paper
+    id: "https://doi.org/10.48550/arXiv.2211.08374"
+    location: "arXiv:2211.08374 (2022)"
+    relationship: background
+    note: "Bounds on the maximum length, distinct from the mean considered here."
+  - title: "Approximate formulas for some functions of prime numbers"
+    authors: ["J. Barkley Rosser", "Lowell Schoenfeld"]
+    type: paper
+    id: "https://doi.org/10.1215/ijm/1255631807"
+    location: "Illinois Journal of Mathematics 6 (1962), 64–94, Theorems 6 and 15"
+    relationship: background
+    note: >-
+      Estimates cited in the informal coprime-mean proof and the heuristic
+      discussion. The formal coprime proof instead establishes the sufficient
+      elementary bound phi(a) ≥ a/(1 + log(a)/log(2)).
+
+status:
+  scope: >-
+    Comparator covers twelve declarations: the lower-tail theorem, both mean
+    bounds, the asymptotic and explicit occupancy estimates, the gcd recurrence,
+    divisibility of the reduced remainder, the stopping criterion, the budget
+    identity, and three finite-expansion normalization facts. All mathematical
+    definitions in Challenge.lean are supplied in full. The twelve deliberate
+    theorem holes in that independent statement module are excluded from the
+    proof-development counts below. The random model, conjecture, numerical
+    asymptotics, and measure-theoretic statements are not claimed as formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude (version not recorded)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        As disclosed in the paper: exploration of proof strategies, writing
+        and checking proofs, drafting and revising the text, numerical code,
+        and Lean formalization.
+    - method: other
+      models: ["GPT-6 Pro"]
+      tool_setup: "Independent assessment and review, as disclosed in the paper."
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Repository reviews, corrections, citation checks, module-system
+        migration, independent Challenge/Solution preparation, axiom audits,
+        numerical reproduction, exact-rational checks, metadata, and CI.
+  notes: >-
+    The paper reports that Jason Davies reviewed it and takes responsibility
+    for its content. This metadata records that self-review without claiming
+    independent human peer review. Exact Claude versions, prompts, costs, and
+    elapsed development time were not recorded. Kernel checking is distinct
+    from mathematical review of the statements, provenance, and originality.
+
+fidelity:
+  divergences: >-
+    The paper uses one-based indexing; Lean uses zero-based indexing. The
+    total Lean remainder sequence restarts after zero because a mod 0 = a;
+    len counts only positive terms before the first zero, and expansion
+    statements restrict indices accordingly. The measure-theoretic moment
+    argument is replaced by an explicit potential-function induction with a
+    weaker polynomial factor that yields the same final bounds. The coprime
+    proof uses an elementary totient lower bound instead of Rosser–Schoenfeld.
+    Occupancy has the explicit constant 2 + 4 exp(3) for a ≥ ceil(exp(13)).
+    Numerical samples use 1 ≤ b < a; the formal mean uses 1 ≤ b ≤ a.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex", "GPT-6 Pro"]
+  notes: >-
+    GPT-6 Pro assessment and author self-review are reported in the paper.
+    The October 19, 2026 Codex publication review checks the paper against the
+    Lean definitions and theorem signatures, reproduces numerical data, audits
+    axioms, and prepares the independent statement comparison. Detailed checks
+    and remaining publication steps are recorded in PUBLICATION.md. Palomar
+    verification and editorial review remain outstanding. No external
+    endorsement or independent human peer review is claimed.
+
+alignment:
+  namespace: "PierceLengthMean"
+  statements:
+    - source: "Theorem 1"
+      lean: "PierceLengthMean.lower_tail"
+      module: "PierceLengthMean.Main"
+      status: proved
+    - source: "Corollary 2, full mean"
+      lean: "PierceLengthMean.mean_lower"
+      module: "PierceLengthMean.Main"
+      status: proved
+    - source: "Corollary 2, coprime mean"
+      lean: "PierceLengthMean.mean_lower_coprime"
+      module: "PierceLengthMean.Main"
+      status: proved
+    - source: "Proposition 10"
+      lean: "PierceLengthMean.occupancy"
+      module: "PierceLengthMean.Occupancy"
+      status: proved
+    - source: "Proposition 10 with explicit constants, Section 7"
+      lean: "PierceLengthMean.occupancy_explicit"
+      module: "PierceLengthMean.Occupancy"
+      status: proved
+    - source: "Lemma 11(i), recurrences"
+      lean: "PierceLengthMean.gcd_step"
+      module: "PierceLengthMean.Gcd"
+      status: proved
+    - source: "Lemma 11(i), divisibility"
+      lean: "PierceLengthMean.cc_dvd_mod"
+      module: "PierceLengthMean.Gcd"
+      status: proved
+    - source: "Lemma 11(ii)"
+      lean: "PierceLengthMean.stop_iff"
+      module: "PierceLengthMean.Gcd"
+      status: proved
+    - source: "Lemma 11(iii)"
+      lean: "PierceLengthMean.budget"
+      module: "PierceLengthMean.Gcd"
+      status: proved
+    - source: "Section 7, finite alternating expansion"
+      lean: "PierceLengthMean.pierce_expansion"
+      module: "PierceLengthMean.Expansion"
+      status: proved
+    - source: "Lemma 4(i) and Section 7, increasing digits"
+      lean: "PierceLengthMean.digit_strictMonoOn"
+      module: "PierceLengthMean.Chain"
+      status: proved
+    - source: "Section 7, finite-expansion normalization"
+      lean: "PierceLengthMean.last_digit_gap"
+      module: "PierceLengthMean.Expansion"
+      status: proved
+
+acknowledgements: >-
+  The Lean and Mathlib communities, the authors cited in the paper, and the
+  AI contributions disclosed above. Palomar helper scripts are adapted from
+  PalomarRegistry/PalomarTemplate at the revision recorded in their headers.

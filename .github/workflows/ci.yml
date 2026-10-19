@@ -1,0 +1,108 @@
+name: Publication and Palomar checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Fetch the pinned Palomar validator
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: PalomarRegistry/PalomarSubmission
+          ref: d4e41c1d5b0d114c4859e6e5831dc6d3ad1d0d44
+          path: .lake/palomar-tools
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.11"
+      - name: Install validator dependencies
+        run: python3 -m pip install --require-hashes -r .lake/palomar-tools/requirements.txt
+      - name: Validate Palomar metadata and project layout
+        run: |
+          python3 scripts/check-lean-sources.py
+          PYTHONPATH=.lake/palomar-tools python3 - <<'PY'
+          from pathlib import Path
+          from scripts.submission_contract import load_formalization_metadata
+          from scripts.source_requirements import inspect_lean_sources
+          from scripts.verify_submission import (
+              load_comparator_config, manifest_packages, repository_license_file,
+              supported_toolchain,
+          )
+          root = Path.cwd()
+          load_formalization_metadata(root / "formalization.yaml")
+          config = load_comparator_config(root / "comparator.json")
+          manifest_packages(root)
+          repository_license_file(root)
+          canonical_license = Path("/usr/share/common-licenses/Apache-2.0").read_text()
+          assert "".join((root / "LICENSE").read_text().split()) == "".join(canonical_license.split())
+          supported_toolchain((root / "lean-toolchain").read_text().strip())
+          _, issues = inspect_lean_sources(root)
+          assert not issues, issues
+          challenge = (root / "Challenge.lean").read_bytes()
+          assert len(challenge) <= 100 * 1024
+          assert len(challenge.splitlines()) <= 1000
+          print("Palomar local contracts passed; full registry verification is still required.")
+          PY
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check-lean-sources.py
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: true
+      - name: Install Comparator's sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Compare all twelve results with Lean, NanoDa, and con-ron
+        run: bash scripts/verify-comparator.sh
+
+  paper-and-numerics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.11"
+      - name: Run numerical regression and exact mathematical checks
+        run: |
+          python3 -m unittest discover -s code -p 'test_*.py'
+          python3 scripts/check-math.py
+          python3 code/model_failures.py > /tmp/model_failures.txt
+          diff -u data/model_failures.txt /tmp/model_failures.txt
+          gcc -O2 -Wall -Wextra -Werror -o /tmp/fixed_denominator code/fixed_denominator.c -lm
+      - name: Build the paper and compare its text with the committed PDF
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-base texlive-latex-recommended texlive-fonts-recommended lmodern poppler-utils
+          pdftotext -layout paper/pierce-length-mean.pdf /tmp/paper-before.txt
+          cd paper
+          pdflatex -interaction=nonstopmode -halt-on-error pierce-length-mean.tex
+          pdflatex -interaction=nonstopmode -halt-on-error pierce-length-mean.tex
+          pdflatex -interaction=nonstopmode -halt-on-error pierce-length-mean.tex
+          pdftotext -layout pierce-length-mean.pdf /tmp/paper-after.txt
+          diff -u /tmp/paper-before.txt /tmp/paper-after.txt

@@ -1,5 +1,9 @@
-import PierceLengthMean.Window
-import PierceLengthMean.Potential
+module
+
+public import PierceLengthMean.Window
+public import PierceLengthMean.Potential
+
+@[expose] public section
 
 /-! # The counting lemmas (paper, Lemma 7 and the counting in Proposition 10) -/
 

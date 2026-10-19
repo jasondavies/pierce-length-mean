@@ -1,4 +1,8 @@
-import PierceLengthMean.Defs
+module
+
+public import PierceLengthMean.Defs
+
+@[expose] public section
 
 /-! # Basic properties of the remainder chain (paper, Lemma 4) -/
 

@@ -3,6 +3,12 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
 \usepackage[margin=1in]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={A uniform lower bound for the mean length of finite Pierce expansions},
+  pdfauthor={Jason Davies},
+  pdfsubject={Mean length of finite Pierce expansions and Lean formalization},
+  pdfkeywords={Pierce expansions, mean length, number theory, Lean}
+}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -161,7 +167,9 @@ which is $(-1)^{r+1}m_{r+1}$. At $r=L$ we have $m_{L+1}=0$.
 \end{proof}
 
 Let $\mu$ be Lebesgue measure on $(0,1)$. For $x\in(0,1)$ with Pierce digits $q_1<q_2<\cdots$
-put $Q_d(x)=q_1\cdots q_d$. Since $q_1\ge1$, $Q_d(x)$ is nondecreasing in $d$. For a
+put $Q_d(x)=q_1\cdots q_d$. If the expansion terminates after $L$ digits, set
+$Q_d(x)=Q_L(x)$ for $d\ge L$; this convention on a null set does not affect the integrals
+below. Since $q_1\ge1$, $Q_d(x)$ is nondecreasing in $d$. For a
 strictly increasing string $\mathbf q$ of length $k$, the \emph{cylinder} $C(\mathbf q)$ is the
 set of $x\in(0,1)$ whose first $k$ digits are $\mathbf q$.
 
@@ -309,7 +317,9 @@ which is at most $a e^{-\eta_c\sqrt\ell}$ for $a\ge a_0(c)$.
 \begin{remark}
 None of the constants above depend on the arithmetic of $a$. The only property of the set
 $\{b/a\}$ used is its spacing $1/a$. The theorem therefore applies to every $a$, prime or highly
-composite, and also to any subset of numerators, such as those coprime to $a$.
+composite. The same absolute exceptional-set bound holds after restricting to any subset
+of numerators. A corresponding mean bound requires that this error be small relative to
+the subset's size, as it is for the coprime numerators in Corollary~\ref{cor:mean}.
 \end{remark}
 
 \section{Digit occupancy}\label{sec:occ}
@@ -382,9 +392,14 @@ Summing Proposition~\ref{prop:occ} over $r\le\exp(0.4\sqrt{\ln a})$ gives only
 $Q(a)\ge(0.4-o(1))\sqrt{\ln a}$. So Theorem~\ref{thm:main} is stronger as a bound on the mean.
 Proposition~\ref{prop:occ} instead gives the distribution of small digits.
 
-The quantity $\mathrm{occ}_a(r)$ is the first moment bounded in \cite[App.~A]{mangerel} by
-$O(a\log r/r)$, for $a\ge\exp(10(\log r)^{2+\delta})$. Proposition~\ref{prop:occ} gives an
-asymptotic formula, with no factor $\log r$, in the wider range $\ln r\le0.4\sqrt{\ln a}$.
+Mangerel \cite[App.~A]{mangerel} bounds a related first moment by $O(a\log r/r)$, for
+$a\ge\exp(10(\log r)^{2+\delta})$ and sufficiently large $r$ in terms of $\delta>0$.
+His sum counts chains reaching a remainder $m$ in the open interval
+$(a/(r+1),a/r)$ after a nonempty prefix of digits below $r$. These chains form a subset of
+those counted by $\mathrm{occ}_a(r)$, which also allows $r$ to be the first digit and includes
+the terminating endpoint $m=a/r$ when it is integral. Thus Proposition~\ref{prop:occ}
+improves the upper bound for that first moment and gives an asymptotic formula for the full
+occupancy, with no factor $\log r$, in the wider range $\ln r\le0.4\sqrt{\ln a}$.
 
 \section{An exact gcd structure}\label{sec:gcd}
 
@@ -494,7 +509,7 @@ $|E(a)-\text{mean}|\le1.7$. The relative difference is at most $6\%$ when $\ln a
 most $2\%$ when $\ln a\ge100$. It is larger only for the smallest highly composite numbers,
 for example $11\%$ for $a=5040$.
 
-\begin{table}[h]\centering
+\begin{table}[ht]\centering
 \begin{tabular}{lrrrr}\toprule
 $a$ & $\ln a$ & sampled mean of $L$ & model $E(a)$ & mean$/\ln a$\\\midrule
 prime $\approx10^{20}$ & 46.4 & 46.03 (0.12) & 47.48 (0.12) & 0.992\\
@@ -521,7 +536,7 @@ as Table~\ref{tab:fail} shows. All primality claims there are proved by trial di
 the prime $a=35279$, where $a+1=2^4\cdot3^2\cdot5\cdot7^2$, the exact mean gives
 $Q(a)/\ln a=1.92$.
 
-\begin{table}[h]\centering
+\begin{table}[ht]\centering
 \begin{tabular}{lrrrr}\toprule
 $a$ & $\ln a$ & sampled mean of $L$ & model $E(a)$ & mean$/\ln a$\\\midrule
 $\mathrm{lcm}(1,\dots,30)-1$ (prime) & 28.5 & 39.99 (0.17) & 29.49 & 1.404\\
@@ -558,9 +573,12 @@ and Lemma~\ref{lem:gcd} have been formalized in Lean~4 \cite{lean4} with Mathlib
 \cite{mathlib}. Proposition~\ref{prop:occ}
 is formalized with explicit constants: the implied constant is $2+4e^3$ for all $a\ge e^{13}$.
 The measure-theoretic statements Lemma~\ref{lem:real}(ii)--(iii) and Lemma~\ref{lem:moment} are
-not formalized as stated; they are replaced as described below. The formalization accompanies this paper. It has no \texttt{sorry}, and the main
+not formalized as stated; they are replaced as described below. The formalization accompanies this paper.
+The proof development has no \texttt{sorry}, and the main
 theorems depend only on Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice},
-\texttt{Quot.sound}). The statements are about the integer remainder chain itself, and
+\texttt{Quot.sound}). A separate \texttt{Challenge.lean} restates the submitted results
+using only Mathlib and deliberate proof holes; \texttt{Solution.lean} imports the completed
+proofs for comparison with those statements. The statements are about the integer remainder chain itself, and
 $Q(a)$ is defined exactly as in the introduction. The formalization also proves that this chain
 computes the Pierce expansion in its standard normalization. For $1\le b\le a$ it shows
 $b/a=\sum_{i<L}(-1)^i/(q_1\cdots q_{i+1})$, that the digits strictly increase, and that the

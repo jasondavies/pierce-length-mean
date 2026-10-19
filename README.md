@@ -32,6 +32,11 @@ an explicit family of highly divisible a.
 | `code/test_numerics.py` | regression checks for the numerical tools |
 | `PierceLengthMean/` | Lean 4 / Mathlib formalization of all proved results |
 | `BLUEPRINT.md` | proof plan for the formalization |
+| `Challenge.lean`, `Solution.lean`, `comparator.json` | independent statements and their Palomar proof comparison |
+| `Axioms.lean` | axiom audit of the twelve submitted results |
+| `formalization.yaml` | sources, authorship, automation, review, and scope metadata |
+| `scripts/check-math.py` | independent exact checks of expansions, gcd identities, and counting bounds |
+| `PUBLICATION.md` | publication review, reproduction commands, and remaining submission steps |
 
 ## Reproducing
 
@@ -61,6 +66,7 @@ Run the regression checks from the repository root (Python 3 and GCC required):
 
 ```sh
 python3 -m unittest discover -s code -p 'test_*.py'
+python3 scripts/check-math.py
 ```
 
 ## Lean formalization
@@ -76,12 +82,25 @@ python3 -m unittest discover -s code -p 'test_*.py'
 All the main theorems depend only on the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`.
 
+`Challenge.lean` independently restates twelve results using only Mathlib. Its twelve
+deliberate proof holes are confined to that statement module; `Solution.lean` imports
+the completed proofs without importing Challenge. All source modules use Lean's module
+system. `lake build` also builds Challenge, Solution, and the axiom audit.
+
 The build uses Lean v4.35.0 and Mathlib v4.35.0:
 
 ```sh
 lake exe cache get   # fetch prebuilt Mathlib
 lake build
+bash scripts/verify-comparator.sh  # Linux and bubblewrap required
 ```
+
+Comparator checks the independent statements and their proofs with Lean, NanoDa, and
+con-ron. Use an ordinary checkout with project-local dependencies for this check: a
+`.lake/packages` symlink to another workspace is not visible inside its sandbox.
+GitHub Actions runs the build, comparison, metadata checks, numerical regressions,
+exact mathematical checks, and paper build. These local checks do not replace Palomar's
+verification and editorial review at the final public commit.
 
 The formal proofs avoid measure theory. Section 7 of the paper explains how they differ from the
 written proofs.

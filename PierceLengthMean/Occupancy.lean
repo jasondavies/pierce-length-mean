@@ -1,4 +1,8 @@
-import PierceLengthMean.Count
+module
+
+public import PierceLengthMean.Count
+
+@[expose] public section
 
 /-! # Digit occupancy (paper, Proposition 10) -/
 

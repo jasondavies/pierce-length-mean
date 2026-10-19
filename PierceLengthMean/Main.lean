@@ -1,4 +1,8 @@
-import PierceLengthMean.Count
+module
+
+public import PierceLengthMean.Count
+
+@[expose] public section
 
 /-! # Main results (paper, Theorem 1 and Corollary 2) -/
 

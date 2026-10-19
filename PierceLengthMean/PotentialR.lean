@@ -1,4 +1,8 @@
-import PierceLengthMean.Strings
+module
+
+public import PierceLengthMean.Strings
+
+@[expose] public section
 
 /-!
 # Weighted sums over digit strings with digits capped at `r` (paper, Proposition 10)

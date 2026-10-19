@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PierceLengthMean.lower_tail",
+    "PierceLengthMean.mean_lower",
+    "PierceLengthMean.mean_lower_coprime",
+    "PierceLengthMean.occupancy",
+    "PierceLengthMean.occupancy_explicit",
+    "PierceLengthMean.gcd_step",
+    "PierceLengthMean.cc_dvd_mod",
+    "PierceLengthMean.stop_iff",
+    "PierceLengthMean.budget",
+    "PierceLengthMean.pierce_expansion",
+    "PierceLengthMean.digit_strictMonoOn",
+    "PierceLengthMean.last_digit_gap"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

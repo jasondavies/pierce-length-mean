@@ -1,2 +1,6 @@
-import PierceLengthMean.PotentialW
-import PierceLengthMean.PotentialR
+module
+
+public import PierceLengthMean.PotentialW
+public import PierceLengthMean.PotentialR
+
+@[expose] public section

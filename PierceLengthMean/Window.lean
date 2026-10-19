@@ -1,4 +1,8 @@
-import PierceLengthMean.Chain
+module
+
+public import PierceLengthMean.Chain
+
+@[expose] public section
 
 /-! # Counting numerators in cylinders
 

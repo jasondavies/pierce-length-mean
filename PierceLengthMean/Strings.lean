@@ -1,4 +1,8 @@
-import PierceLengthMean.Defs
+module
+
+public import PierceLengthMean.Defs
+
+@[expose] public section
 
 /-! # Strictly increasing digit strings with bounded product (paper, Lemma 6) -/
 

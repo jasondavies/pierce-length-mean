@@ -1,4 +1,8 @@
-import PierceLengthMean.Chain
+module
+
+public import PierceLengthMean.Chain
+
+@[expose] public section
 
 /-!
 # `len` is the length of the standard Pierce expansion

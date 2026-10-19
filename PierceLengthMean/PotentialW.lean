@@ -1,4 +1,8 @@
-import PierceLengthMean.Strings
+module
+
+public import PierceLengthMean.Strings
+
+@[expose] public section
 
 /-!
 # Weighted sums over digit strings: the moment bounds

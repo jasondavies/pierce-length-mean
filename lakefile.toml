@@ -1,6 +1,6 @@
 name = "pierce_length_mean"
 version = "0.1.0"
-defaultTargets = ["PierceLengthMean"]
+defaultTargets = ["PierceLengthMean", "Challenge", "Solution", "Axioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -12,3 +12,12 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "PierceLengthMean"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Axioms"

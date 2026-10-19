@@ -1,4 +1,8 @@
-import PierceLengthMean.Main
-import PierceLengthMean.Occupancy
-import PierceLengthMean.Gcd
-import PierceLengthMean.Expansion
+module
+
+public import PierceLengthMean.Main
+public import PierceLengthMean.Occupancy
+public import PierceLengthMean.Gcd
+public import PierceLengthMean.Expansion
+
+@[expose] public section
