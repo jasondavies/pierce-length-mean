@@ -134,7 +134,9 @@ fidelity:
     The paper uses one-based indexing; Lean uses zero-based indexing. The
     total Lean remainder sequence restarts after zero because a mod 0 = a;
     len counts only positive terms before the first zero, and expansion
-    statements restrict indices accordingly. The measure-theoretic moment
+    statements restrict indices accordingly. The gcd recurrence and stopping
+    criterion (gcd_step, stop_iff) need no such restriction and are stated for
+    every index, slightly more generally than Lemma 11. The measure-theoretic moment
     argument is replaced by an explicit potential-function induction with a
     weaker polynomial factor that yields the same final bounds. The coprime
     proof uses an elementary totient lower bound instead of Rosser–Schoenfeld.

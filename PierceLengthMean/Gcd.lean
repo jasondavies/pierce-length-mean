@@ -74,7 +74,7 @@ lemma cc_dvd_mod {a b i : ℕ} (ha : 0 < a) : cc a b i ∣ AA a b i % mu a b i :
   exact (Nat.dvd_add_right (Dvd.dvd.mul_left hq _)).mp hA
 
 /-- Lemma 11(i). -/
-theorem gcd_step {a b i : ℕ} (ha : 0 < a) (_hm : rem a b i ≠ 0) :
+theorem gcd_step {a b i : ℕ} (ha : 0 < a) :
     gg a b (i + 1) = gg a b i * cc a b i ∧ AA a b (i + 1) = AA a b i / cc a b i ∧
       mu a b (i + 1) = (AA a b i % mu a b i) / cc a b i ∧ digit a b i = AA a b i / mu a b i := by
   have hcop := coprime_mu_AA (b := b) (i := i) ha
@@ -89,7 +89,7 @@ theorem gcd_step {a b i : ℕ} (ha : 0 < a) (_hm : rem a b i ≠ 0) :
   · rw [mu, hgg, rem_succ_eq_mod, mul_comm (gg a b i), Nat.mul_div_mul_right _ _ (gg_pos ha)]
 
 /-- Lemma 11(ii). -/
-theorem stop_iff {a b i : ℕ} (ha : 0 < a) (_hm : rem a b i ≠ 0) :
+theorem stop_iff {a b i : ℕ} (ha : 0 < a) :
     rem a b (i + 1) = 0 ↔ mu a b i = 1 := by
   have hcop := coprime_mu_AA (b := b) (i := i) ha
   rw [rem_succ_eq_mod]
@@ -116,7 +116,7 @@ theorem budget {a b : ℕ} (hb : 1 ≤ b) (hba : b ≤ a) :
       rw [Finset.mem_range] at hi
       have hm : rem a b i ≠ 0 := (rem_pos_of_lt_len (by omega)).ne'
       have hm' : rem a b (i + 1) ≠ 0 := (rem_pos_of_lt_len (by omega)).ne'
-      obtain ⟨-, -, hmu, -⟩ := gcd_step ha hm
+      obtain ⟨-, -, hmu, -⟩ := gcd_step (b := b) (i := i) ha
       have hr : AA a b i % mu a b i = mu a b (i + 1) * cc a b i := by
         rw [hmu, Nat.div_mul_cancel (cc_dvd_mod ha)]
       have h1 : (0 : ℝ) < mu a b i := by exact_mod_cast mu_pos ha hm
@@ -127,8 +127,7 @@ theorem budget {a b : ℕ} (hb : 1 ≤ b) (hba : b ≤ a) :
       ring
     rw [Finset.sum_congr rfl key, Finset.sum_range_sub']
     have hlast : mu a b (len a b - 1) = 1 := by
-      have hm : rem a b (len a b - 1) ≠ 0 := (rem_pos_of_lt_len (by omega)).ne'
-      refine (stop_iff ha hm).mp ?_
+      refine (stop_iff (b := b) (i := len a b - 1) ha).mp ?_
       rw [Nat.sub_add_cancel hL]; exact rem_len a b
     rw [hlast]; simp
   · apply Real.log_le_log (by exact_mod_cast hmu0)

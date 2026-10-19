@@ -20,6 +20,7 @@ The random model and the paper's conjecture are not part of this submission.
 Indexing starts at zero here and at one in the paper. `rem` is only used up to
 the first zero in the expansion results: Lean defines `a % 0 = a`, so the total
 sequence restarts after that zero. The recursively defined `len` stops there.
+`gcd_step` and `stop_iff` need no such restriction: they hold at every index.
 -/
 
 @[expose] public section
@@ -98,7 +99,7 @@ theorem occupancy_explicit (a : ℕ) (ha : ⌈exp 13⌉₊ ≤ a) (r : ℕ) (hr 
   sorry
 
 /-- Lemma 11(i): exact gcd, reduced denominator, reduced remainder, and quotient recurrences. -/
-theorem gcd_step {a b i : ℕ} (ha : 0 < a) (_hm : rem a b i ≠ 0) :
+theorem gcd_step {a b i : ℕ} (ha : 0 < a) :
     gg a b (i + 1) = gg a b i * cc a b i ∧ AA a b (i + 1) = AA a b i / cc a b i ∧
       mu a b (i + 1) = (AA a b i % mu a b i) / cc a b i ∧ digit a b i = AA a b i / mu a b i := by
   sorry
@@ -108,7 +109,7 @@ lemma cc_dvd_mod {a b i : ℕ} (ha : 0 < a) : cc a b i ∣ AA a b i % mu a b i :
   sorry
 
 /-- Lemma 11(ii): a positive term is the last term exactly when its reduced remainder is one. -/
-theorem stop_iff {a b i : ℕ} (ha : 0 < a) (_hm : rem a b i ≠ 0) :
+theorem stop_iff {a b i : ℕ} (ha : 0 < a) :
     rem a b (i + 1) = 0 ↔ mu a b i = 1 := by
   sorry
 
