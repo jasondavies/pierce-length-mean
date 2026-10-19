@@ -74,7 +74,7 @@ def verify_prime_certificate(cert):
     Leaves are proved by trial division. Otherwise a certified prime q divides
     n-1, q*q > n, w**(n-1) = 1 mod n, and gcd(w**((n-1)/q)-1, n) = 1.
     Every prime divisor of n must then be 1 mod q and exceed sqrt(n).
-    See Brillhart, Lehmer and Selfridge (1975), Section 3:
+    See Brillhart, Lehmer and Selfridge (1975), Theorem 4 and Corollary 1:
     https://doi.org/10.1090/S0025-5718-1975-0384673-1.
     """
     if not isinstance(cert, dict): return False
