@@ -44,7 +44,7 @@ sources:
     authors: ["Jeffrey O. Shallit"]
     type: paper
     id: "https://doi.org/10.1080/00150517.1986.12429786"
-    location: "Fibonacci Quarterly 24 (1986), 22–40, Theorems 1, 2, 14, 15"
+    location: "Fibonacci Quarterly 24 (1986), 22–40, Theorems 1, 2, 14–16"
     relationship: other
     note: >-
       Source of the standard normalization and real-cylinder facts used in
@@ -65,7 +65,20 @@ sources:
     id: "https://doi.org/10.48550/arXiv.2211.08374"
     location: "arXiv:2211.08374 (2022)"
     relationship: background
-    note: "Bounds on the maximum length, distinct from the mean considered here."
+    note: >-
+      Improved maximum-length upper bound and a uniform maximum-length lower
+      bound. The latter order already appears in Kešelj's 1996 report below.
+      These bounds concern the maximum, distinct from the mean considered here.
+  - title: "Length of finite Pierce series: theoretical analysis and numerical computations"
+    authors: ["Vlado Kešelj"]
+    type: report
+    id: "https://cs.uwaterloo.ca/research/tr/1996/21/cs-96-21.pdf"
+    location: "University of Waterloo Technical Report CS-96-21 (1996), Theorems 2–3"
+    relationship: background
+    note: >-
+      Earlier uniform maximum-length lower bound of order log(a)/log(log(a)),
+      an upper bound O(a^(1/3) log(a)^(1/3)), and numerical computations.
+      No DOI was found; the institutional report is the citation target.
   - title: "Approximate formulas for some functions of prime numbers"
     authors: ["J. Barkley Rosser", "Lowell Schoenfeld"]
     type: paper

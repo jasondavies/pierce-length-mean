@@ -48,7 +48,7 @@ not been performed.
 | Table 2 | Entire nine-row model-failure dataset reproduced, including certified trial-division factorizations and the exact mean |
 | Superior highly composite model | All five stored model-only rows reproduced |
 | Exhaustive C results | All six stored denominator runs reproduced; strict compiler warnings and undefined-behavior sanitizer passed |
-| Bibliography and PDF links | All fourteen entries cited; no missing citation keys; all fourteen DOI targets present in the PDF |
+| Bibliography and PDF links | The original fourteen entries passed; the follow-up audit below expands this to twenty-one cited entries, eighteen with verified DOIs |
 
 The build reports the twelve expected Challenge proof-hole warnings and existing
 unused-variable linter warnings. The original proof bodies are unchanged by the
@@ -69,11 +69,71 @@ asymptotic conjecture. The code's samples exclude `b = a`; the formal average
 includes that single numerator, whose length is one. The exact mean in the
 last model-failure row includes it.
 
-The literature check revisited the stated mean bound, the cited metric facts,
-and Mangerel's first moment. The later
-[Baraskar–Vukusic preprint](https://arxiv.org/abs/2508.20853) concerns sets of
-remainders at fixed iteration depths; it does not state an improved mean-length
-bound. This search is not an exhaustive novelty determination.
+## Follow-up literature and DOI audit
+
+Checked on October 19, 2026, from commit `3640333`. The search covered
+finite Pierce lengths, mean and maximum length, alternating Engel expansions,
+first Ostrogradsky expansions, digit products, metric deviations, and iterated
+remainder sets. It followed references from Shallit, Erdős–Shallit,
+Chase–Pandey, Mangerel, and recent papers, and checked author and institutional
+pages for later versions. Primary texts were inspected for the specific claims
+below. This is a literature search, not an exhaustive novelty determination.
+
+Seven references have been added at the points where they are relevant:
+
+| Source | Finding and treatment |
+|---|---|
+| [Kešelj (1996), CS-96-21](https://cs.uwaterloo.ca/research/tr/1996/21/cs-96-21.pdf) | Theorems 2–3, printed pp. 15 and 18, give a logarithmically refined cubic-root upper bound and a uniform maximum-length lower bound of order `log(a)/log(log(a))`. The latter predates Chase–Pandey's Theorem 1.2. Corrected the introduction's attribution; the report also contains numerical work. |
+| [Quas (2014), MathOverflow answer](https://mathoverflow.net/a/164184) | Earlier heuristic replacing the next remainder by `floor(U m)`. Credited at the start of the random-model section; the paper adds gcd gains and exponent depletion. |
+| [Fang (2015)](https://doi.org/10.1016/j.jnt.2015.04.008) | Metric large and moderate deviations for alternating Engel expansions. Added context beside the digit-growth discussion, distinguishing the real-variable setting from the fixed-denominator counting problem. The publisher abstract and bibliographic record were available; the full article was not accessible in this audit, so no detailed theorem equivalence is claimed. |
+| [Ahn (2023)](https://doi.org/10.4171/JFG/142) | Lemma 4.8 counts increasing strings of fixed length with bounded product. Cited beside the all-length Rankin count; it is related prior work, not a claimed source for the identical estimate. The paper also confirms the alternating-Engel terminology. |
+| [Baraskar–Vukusic (2025)](https://doi.org/10.48550/arXiv.2508.20853) | Studies sets of distinct iterated remainders, including their relation to Pierce length. Added to the introduction. |
+| [Baraskar–Gokhale–Jain–Kieżun (2026)](https://doi.org/10.48550/arXiv.2609.24412) | Proves nonconvergence of normalized remainder-set sizes at each fixed depth at least two. Added the September 2026 follow-up and explained that these sets discard starting-point multiplicities. |
+| [Shallit's research updates](https://cs.uwaterloo.ca/~shallit/talks.html) | Reports an unpublished `n^(3/10)` upper bound. Included explicitly as an unpublished report, without implying a published proof or DOI. The maintainer confirmed this is separate from his ongoing `pierce-length-bound` work. |
+
+Shallit's Theorem 16 now directly supports the almost-sure digit-growth law in
+the square-root-scale remark. The earlier citations to his Theorems 1, 2, 14
+and 15 were checked against the original text. Erdős–Shallit's Theorem 7 and
+the expectation on p. 44, Chase–Pandey's Theorems 1.1–1.2, and Mangerel's
+Appendix A were rechecked. The distinction between Mangerel's nonempty-prefix,
+open-interval count and full digit occupancy remains explicit. The Palomar
+metadata now records Kešelj's earlier result as well.
+
+All **eighteen DOI records** in the revised bibliography were retrieved from
+Crossref (fourteen journal, proceedings, or book records) or DataCite (four
+arXiv records) and matched to the cited works. Existing DOI identifiers were
+correct. Published records are used for Ahn and Fang; the four arXiv works
+retain explicitly labelled preprint citations because no journal version was
+identified. Moschovakis remains dated 2019, matching the book's copyright and
+first-publication statement and the author's copy, despite Crossref's 2018
+online/print date fields.
+
+The three references without DOIs are the Kešelj technical report, the Quas
+answer, and Shallit's web updates. The report's author/institutional listings
+and a Crossref title/author search yielded no matching DOI. The web references
+have direct URLs and access dates. No identifier was guessed or substituted
+from an unrelated record. All twenty-one bibliography entries are cited, and
+the rebuilt PDF contains all eighteen DOI targets with no undefined citations.
+
+The broader search also considered the following adjacent directions:
+
+- [Viader–Bibiloni–Paradís (1999)](https://doi.org/10.4064/aa-91-2-107-115):
+  metric digit-gap restrictions for Engel and Pierce expansions.
+- [Ahn's Hausdorff-dimension work](https://arxiv.org/abs/2304.14162):
+  exceptional real-digit growth sets.
+- [Lu–Long–Shang (2026)](https://doi.org/10.1016/j.jmaa.2025.130019):
+  limit laws and fractal properties for digit gaps (publisher abstract checked).
+- [Ahn's September 2026 leap-year preprint](https://arxiv.org/abs/2609.30919)
+  and [his October 2026 category-transfer preprint](https://arxiv.org/abs/2610.00946):
+  digit-product fluctuations and topological transfer, respectively (abstracts checked).
+
+These results concern different quantities and are recorded here rather than
+added as unused bibliography entries. No earlier improvement of the uniform
+`Omega(log log a)` **mean-length** bound was identified. This conclusion is
+limited to the literature located and the accessible texts. The unpublished
+upper-bound proof has not been independently examined here; the maintainer's
+ongoing upper-bound refinement should receive a separate stable citation when
+available. Neither affects the attribution of the mean bound to Erdős–Shallit.
 
 ## Reproduce the checks
 

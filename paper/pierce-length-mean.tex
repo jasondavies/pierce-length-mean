@@ -54,7 +54,8 @@ Every real $x\in(0,1]$ has an essentially unique \emph{Pierce expansion}
 x=\frac1{q_1}-\frac1{q_1q_2}+\frac1{q_1q_2q_3}-\cdots,\qquad 1\le q_1<q_2<\cdots,
 \]
 obtained by iterating $x_0=x$, $q_{i}=\lfloor 1/x_{i-1}\rfloor$, $x_i=1-q_ix_{i-1}$ until some
-$x_i=0$ \cite{shallit1986}. The expansion is finite exactly when $x$ is rational. For
+$x_i=0$ \cite{shallit1986}. This representation is also called an \emph{alternating Engel
+expansion} \cite{fang2015,ahn2023}. The expansion is finite exactly when $x$ is rational. For
 $x=b/a$ with integers $1\le b\le a$ the iteration takes a simple integer form. Put $m_1=b$ and
 $m_{i+1}=a\bmod m_i$. Then $x_{i-1}=m_i/a$ and $q_i=\lfloor a/m_i\rfloor$, and the expansion
 stops when the remainder sequence reaches $0$. We write
@@ -74,11 +75,20 @@ Q(a)=\frac1a\sum_{b=1}^{a}L(b,a).
 \]
 Here our $L(b,a)$ is their $P(b,a)$, and our $Q(a)$ is their $Q(a)$. They proved
 $Q(a)=\Omega(\log\log a)$ \cite[Thm.~7]{es1991}, and remarked that ``this result is rather weak,
-as it seems likely that $Q(b)=\Omega(\log b)$'' \cite[p.~44]{es1991}. Chase and Pandey
-\cite{chasepandey} improved the upper bound for $P(a)$ to $O(a^{1/3-2/177+\varepsilon})$ and
-showed $P(a)\gg\log a/\log\log a$ for every large $a$. The latter is a statement about one long
-expansion. It does not bound the mean, since a single long expansion contributes only $O(P(a)/a)$
-to $Q(a)$. We are not aware of any improvement of the $\Omega(\log\log a)$ bound for the mean.
+as it seems likely that $Q(b)=\Omega(\log b)$'' \cite[p.~44]{es1991}. Ke\v{s}elj
+\cite[Thms.~2--3]{keselj1996} obtained $P(a)=O(a^{1/3}(\log a)^{1/3})$ and
+$P(a)\ge(1-o(1))\log a/\log\log a$ for every large $a$, together with numerical computations.
+Chase and Pandey \cite[Thms.~1.1--1.2]{chasepandey} later improved the upper bound to
+$O(a^{1/3-2/177+\varepsilon})$ and also proved the uniform lower bound
+$P(a)\gg\log a/\log\log a$. Shallit's research page \cite{shallitupdates} reports a further
+$a^{3/10}$ upper bound as unpublished work.
+The lower bounds for $P(a)$ are statements about one long
+expansion. They do not bound the mean, since a single long expansion contributes only $O(P(a)/a)$
+to $Q(a)$. Baraskar and Vukusic \cite{baraskarvukusic2025} study the sizes of sets of
+distinct remainders at fixed iteration depths; Baraskar, Gokhale, Jain and Kie\.{z}un
+\cite{baraskaretal2026} prove that their normalized sizes fail to converge at every fixed
+depth at least two. These set sizes do not count starting numerators with multiplicity.
+We are not aware of any earlier improvement of the $\Omega(\log\log a)$ bound for the mean.
 
 Our main result controls the lower tail of $L(\cdot,a)$ uniformly in $a$.
 
@@ -117,13 +127,17 @@ of a uniform real number. A coupling with independent uniform variables bounds t
 probability.
 
 \begin{remark}[The constant $\sqrt2$]\label{rem:constant}
-For a uniform real $x$ the $i$-th Pierce digit is typically of size $e^{i}$. This follows from
-the independence of digit events in Lemma~\ref{lem:real}(iii): the number of digits below $R$ is
-about $\ln R$. So the cylinder of the first $d$ digits has length about $e^{-d^2/2}$, which drops
+For a uniform real $x$, $\ln q_i/i\to1$ almost surely \cite[Thm.~16]{shallit1986}.
+This follows from the independence of digit events in Lemma~\ref{lem:real}(iii): the number
+of digits below $R$ is about $\ln R$. So the cylinder of the first $d$ digits has length
+about $e^{-d^2/2}$, which drops
 below the spacing $1/a$ when $d\approx\sqrt{2\ln a}$. Theorem~\ref{thm:main} is exactly the
 statement that rationals cannot terminate before this depth, except for a small exceptional set.
 Beyond that depth almost every rational is alone in its cylinder, and real-variable arguments no
-longer apply. So $\sqrt2$ is the natural limit of the method. It is not expected to be the true
+longer apply. So $\sqrt2$ is the natural limit of the method. Fang \cite{fang2015} proves
+large and moderate deviation principles for real alternating Engel expansions. Here we need a
+bound for the product of successive digits and a count on each fixed-denominator rational grid.
+The square-root scale is not expected to be the true
 order of $Q(a)$; see Section~\ref{sec:model}.
 \end{remark}
 
@@ -214,7 +228,8 @@ Parts (i)--(iii) are due to Shallit \cite[Thms.~1, 2, 14, 15]{shallit1986}; we i
 short proofs for completeness.
 
 Let $S(X)$ be the number of strictly increasing strings of positive integers with product at
-most $X$, including the empty string.
+most $X$, including the empty string. A related count with the length fixed appears in
+\cite[Lem.~4.8]{ahn2023}; the following elementary estimate sums over all lengths.
 
 \begin{lemma}\label{lem:S}
 For $X\ge1$ and every $\varepsilon>0$, $S(X)\le X^{1+\varepsilon}e^{1+1/\varepsilon}$.
@@ -445,7 +460,10 @@ factors the gains shorten the expansions.
 
 \section{A random model and numerical evidence}\label{sec:model}
 
-Lemma~\ref{lem:gcd} suggests the following model, in which the shrinks are replaced by
+The uniform random-shrink heuristic already appears in Quas's answer to Shallit
+\cite{quas2014}, which models the next remainder as $\lfloor Um\rfloor$ with $U$ uniform
+on $(0,1)$. Our model supplements that heuristic with arithmetic gains and depletion of
+prime exponents, using Lemma~\ref{lem:gcd}. In it, the shrinks are replaced by
 independent $\mathrm{Exp}(1)$ variables and the digits by random integers. Start from
 $\ln\mu=\ln a+\ln U$, with $U$ uniform on $(0,1)$ (modelling $\mu_1\approx b$), and with the
 exponents $e_p$ of $a=\prod p^{e_p}$. At each step:
@@ -623,6 +641,16 @@ accompanying code. The author has reviewed the paper and takes full responsibili
 content.
 
 \begin{thebibliography}{99}
+\bibitem{ahn2023} M.~W.~Ahn, On the error-sum function of Pierce expansions,
+\emph{J. Fractal Geom.} \textbf{10} (2023), 389--421,
+\href{https://doi.org/10.4171/JFG/142}{doi:10.4171/JFG/142}.
+\bibitem{baraskaretal2026} O.~Baraskar, P.~Gokhale, S.~Jain and A.~Kie\.{z}un,
+Asymptotic behavior of iterated sets of remainders, preprint,
+\href{https://arxiv.org/abs/2609.24412}{arXiv:2609.24412} (2026),
+\href{https://doi.org/10.48550/arXiv.2609.24412}{doi:10.48550/arXiv.2609.24412}.
+\bibitem{baraskarvukusic2025} O.~Baraskar and I.~Vukusic, Bounds for sets of remainders,
+preprint, \href{https://arxiv.org/abs/2508.20853}{arXiv:2508.20853} (2025),
+\href{https://doi.org/10.48550/arXiv.2508.20853}{doi:10.48550/arXiv.2508.20853}.
 \bibitem{brillhart1975} J.~Brillhart, D.~H.~Lehmer and J.~L.~Selfridge, New primality
 criteria and factorizations of $2^m\pm1$, \emph{Math. Comp.} \textbf{29} (1975), 620--647,
 \href{https://doi.org/10.1090/S0025-5718-1975-0384673-1}{doi:10.1090/S0025-5718-1975-0384673-1}.
@@ -636,6 +664,12 @@ language, in \emph{Automated Deduction---CADE 28}, Lecture Notes in Computer Sci
 \bibitem{es1991} P.~Erd\H{o}s and J.~O.~Shallit, New bounds on the length of finite Pierce and
 Engel series, \emph{J. Th\'eor. Nombres Bordeaux} \textbf{3} (1991), 43--53,
 \href{https://doi.org/10.5802/jtnb.41}{doi:10.5802/jtnb.41}.
+\bibitem{fang2015} L.~Fang, Large and moderate deviation principles for alternating
+Engel expansions, \emph{J. Number Theory} \textbf{156} (2015), 263--276,
+\href{https://doi.org/10.1016/j.jnt.2015.04.008}{doi:10.1016/j.jnt.2015.04.008}.
+\bibitem{keselj1996} V.~Ke\v{s}elj, \emph{Length of finite Pierce series: theoretical analysis
+and numerical computations}, Technical Report CS-96-21, University of Waterloo, 1996,
+\href{https://cs.uwaterloo.ca/research/tr/1996/21/cs-96-21.pdf}{institutional report}.
 \bibitem{mangerel} A.~P.~Mangerel, On Shusterman's Goldbach-type problem for sign patterns of
 the Liouville function, preprint, \href{https://arxiv.org/abs/2412.17199}{arXiv:2412.17199}
 (2024), \href{https://doi.org/10.48550/arXiv.2412.17199}{doi:10.48550/arXiv.2412.17199}.
@@ -652,6 +686,9 @@ Complexity}, Lecture Notes in Logic 48, Cambridge University Press, 2019,
 \bibitem{pierce1929} T.~A.~Pierce, On an algorithm and its use in approximating roots of
 algebraic equations, \emph{Amer. Math. Monthly} \textbf{36} (1929), 523--525,
 \href{https://doi.org/10.1080/00029890.1929.11987017}{doi:10.1080/00029890.1929.11987017}.
+\bibitem{quas2014} A.~Quas, Answer to J.~Shallit, ``Improving known bounds for Pierce
+expansions; cash prize'', MathOverflow, April~24, 2014,
+\url{https://mathoverflow.net/a/164184} (accessed October~19, 2026).
 \bibitem{ramanujan1915} S.~Ramanujan, Highly composite numbers, \emph{Proc. London Math.
 Soc.} (2) \textbf{14} (1915), 347--409,
 \href{https://doi.org/10.1112/plms/s2_14.1.347}{doi:10.1112/plms/s2\_14.1.347}.
@@ -664,6 +701,9 @@ functions of prime numbers, \emph{Illinois J. Math.} \textbf{6} (1962), 64--94,
 \bibitem{shallit1986} J.~O.~Shallit, Metric theory of Pierce expansions, \emph{Fibonacci
 Quarterly} \textbf{24} (1986), 22--40,
 \href{https://doi.org/10.1080/00150517.1986.12429786}{doi:10.1080/00150517.1986.12429786}.
+\bibitem{shallitupdates} J.~O.~Shallit, Recent talks by Jeffrey O.~Shallit,
+updates on the Pierce expansion problem,
+\url{https://cs.uwaterloo.ca/~shallit/talks.html} (accessed October~19, 2026).
 \bibitem{wald1944} A.~Wald, On cumulative sums of random variables, \emph{Ann. Math.
 Statist.} \textbf{15} (1944), 283--296,
 \href{https://doi.org/10.1214/aoms/1177731235}{doi:10.1214/aoms/1177731235}.
