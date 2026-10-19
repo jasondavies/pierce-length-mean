@@ -2,16 +2,16 @@ module
 
 public import PierceLengthMean.Count
 
-@[expose] public section
-
 /-! # Main results (paper, Theorem 1 and Corollary 2) -/
+
+@[expose] public section
 
 open Real Filter
 
 namespace PierceLengthMean
 
 /-- Polynomials are eventually dominated by exponentials. -/
-lemma poly_le_exp {A B C η : ℝ} (_hA : 0 ≤ A) (hB : 0 ≤ B) (hC : 0 ≤ C) (hη : 0 < η) :
+lemma poly_le_exp {A B C η : ℝ} (hB : 0 ≤ B) (hC : 0 ≤ C) (hη : 0 < η) :
     ∀ᶠ s : ℝ in atTop, A * s ^ 2 + B * s + C ≤ exp (η * s) := by
   filter_upwards [eventually_ge_atTop 1, eventually_ge_atTop (6 * (A + B + C) / η ^ 3)]
     with s h1 h2
@@ -198,7 +198,7 @@ lemma lower_tail_of_one_le {c : ℝ} (hc1 : 1 ≤ c) (hc : c < √2) :
     have := min_le_right (θ * κ / 2) 1; rw [hη]; linarith
   have hev : ∀ᶠ s : ℝ in atTop,
       3 ≤ s ∧ 0 * s ^ 2 + c * exp C * s + (exp C + 2) ≤ exp (η * s) :=
-    (eventually_ge_atTop 3).and (poly_le_exp le_rfl (by positivity) (by positivity) hη0)
+    (eventually_ge_atTop 3).and (poly_le_exp (by positivity) (by positivity) hη0)
   obtain ⟨a₀, ha₀⟩ := eventually_atTop.1 ((tendsto_sqrt_log.eventually hev).and
     (eventually_ge_atTop 1))
   refine ⟨η, hη0, a₀, fun a ha => ?_⟩
@@ -337,7 +337,7 @@ theorem mean_lower {c : ℝ} (hc : c < √2) :
   obtain ⟨η, hη, a₀, h⟩ := lower_tail hc'
   have hc'0 : 0 ≤ c' := by linarith [le_max_right c 0]
   have hev : ∀ᶠ s : ℝ in atTop, 0 * s ^ 2 + 0 * s + c' / δ ≤ exp (η * s) :=
-    poly_le_exp le_rfl le_rfl (by positivity) hη
+    poly_le_exp le_rfl (by positivity) hη
   filter_upwards [tendsto_sqrt_log.eventually hev, eventually_ge_atTop a₀,
     eventually_ge_atTop 1] with a hdom ha₀ ha1
   have hapos : (0 : ℝ) < a := by exact_mod_cast ha1
@@ -361,7 +361,7 @@ theorem mean_lower_coprime {c : ℝ} (hc : c < √2) :
   have hl2 : 0 < log (2 : ℝ) := Real.log_pos (by norm_num)
   have hev : ∀ᶠ s : ℝ in atTop,
       c' / δ / log 2 * s ^ 2 + 0 * s + c' / δ ≤ exp (η * s) :=
-    poly_le_exp (by positivity) le_rfl (by positivity) hη
+    poly_le_exp le_rfl (by positivity) hη
   filter_upwards [tendsto_sqrt_log.eventually hev, eventually_ge_atTop a₀,
     eventually_ge_atTop 1] with a hdom ha₀ ha1
   set s := √(log (a : ℝ)) with hs_def

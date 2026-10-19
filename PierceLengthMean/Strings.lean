@@ -2,9 +2,9 @@ module
 
 public import PierceLengthMean.Defs
 
-@[expose] public section
-
 /-! # Strictly increasing digit strings with bounded product (paper, Lemma 6) -/
+
+@[expose] public section
 
 namespace PierceLengthMean
 
@@ -54,7 +54,7 @@ lemma sum_rpow_le_aux (ε : ℝ) (hε : 0 < ε) : ∀ N : ℕ, 1 ≤ N →
 lemma sum_rpow_le (ε : ℝ) (hε : 0 < ε) (N : ℕ) :
     ∑ m ∈ Finset.Ioc 0 N, (m : ℝ) ^ (-(1 + ε)) ≤ 1 + 1 / ε := by
   rcases Nat.eq_zero_or_pos N with rfl | hN
-  · simp; positivity
+  · rw [Finset.Ioc_self, Finset.sum_empty]; positivity
   · have := sum_rpow_le_aux ε hε N hN
     have : 0 ≤ (N : ℝ) ^ (-ε) / ε := by positivity
     linarith

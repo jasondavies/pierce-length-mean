@@ -10,6 +10,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <ctype.h>
 #include <errno.h>
 #include <limits.h>
 #include <stdint.h>
@@ -38,7 +39,8 @@ int main(int argc, char **argv) {
     char *end;
     errno = 0;
     long a = strtol(argv[1], &end, 10);
-    if (errno != 0 || end == argv[1] || *end != '\0' || a < 2) {
+    /* strtol alone would accept leading whitespace and a '+' sign; require plain digits. */
+    if (!isdigit((unsigned char)argv[1][0]) || errno != 0 || end == argv[1] || *end != '\0' || a < 2) {
         fprintf(stderr, "Invalid denominator: expected an integer a >= 2.\n");
         return EXIT_FAILURE;
     }

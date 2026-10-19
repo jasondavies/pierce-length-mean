@@ -2,8 +2,6 @@ module
 
 public import Mathlib
 
-@[expose] public section
-
 /-!
 # Pierce expansions with a fixed denominator: definitions
 
@@ -11,6 +9,8 @@ For integers `1 ≤ b ≤ a` the Pierce expansion of `b / a` is computed by the 
 `m₀ = b`, `m_{i+1} = a mod m_i` (0-indexed here), with digits `q_i = ⌊a / m_i⌋`.
 `len a b` is the number of positive terms, the paper's `L(b, a)`.
 -/
+
+@[expose] public section
 
 namespace PierceLengthMean
 

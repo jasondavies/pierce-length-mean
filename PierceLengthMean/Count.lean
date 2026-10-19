@@ -3,34 +3,27 @@ module
 public import PierceLengthMean.Window
 public import PierceLengthMean.Potential
 
-@[expose] public section
-
 /-! # The counting lemmas (paper, Lemma 7 and the counting in Proposition 10) -/
+
+@[expose] public section
 
 namespace PierceLengthMean
 
 /-! ## Helper lemmas -/
 
-lemma cnt_pre_zero' (a b : ℕ) : pre a b 0 = [] := by simp [pre]
+lemma cnt_pre_zero (a b : ℕ) : pre a b 0 = [] := by simp [pre]
 
 lemma cnt_mem_pre {a b k x : ℕ} : x ∈ pre a b k ↔ ∃ i < k, digit a b i = x := by
   simp [pre]
 
-lemma cnt_pre_prod_pos {a b k : ℕ} (hba : b ≤ a) (hk : k ≤ len a b) :
-    0 < (pre a b k).prod := by
-  apply List.prod_pos
-  intro x hx
-  obtain ⟨i, hi, rfl⟩ := cnt_mem_pre.1 hx
-  exact digit_pos hba (lt_of_lt_of_le hi hk)
-
 lemma cnt_pre_prod_succ_real (a b k : ℕ) :
-    ((pre a b (k+1)).prod : ℝ) = ((pre a b k).prod : ℝ) * (digit a b k : ℝ) := by
+    ((pre a b (k + 1)).prod : ℝ) = ((pre a b k).prod : ℝ) * (digit a b k : ℝ) := by
   rw [pre_succ, List.prod_append, List.prod_singleton]; push_cast; ring
 
 lemma cnt_getLastD_lt_digit {a b k : ℕ} (hba : b ≤ a) (hk : k < len a b) :
     (pre a b k).getLastD 0 < digit a b k := by
   cases k with
-  | zero => rw [cnt_pre_zero']; exact digit_pos hba hk
+  | zero => rw [cnt_pre_zero]; exact digit_pos hba hk
   | succ j => rw [pre_getLastD (Nat.succ_pos j)]; exact digit_lt_digit hk
 
 lemma cnt_succ_le_digit {a b : ℕ} (hba : b ≤ a) :
@@ -42,23 +35,23 @@ lemma cnt_succ_le_digit {a b : ℕ} (hba : b ≤ a) :
       omega
 
 lemma cnt_first_cross {a b i : ℕ} {X : ℝ} (hX : 1 ≤ X)
-    (h : X < ((pre a b (i+1)).prod : ℝ)) :
-    ∃ k ≤ i, ((pre a b k).prod : ℝ) ≤ X ∧ X < ((pre a b (k+1)).prod : ℝ) := by
+    (h : X < ((pre a b (i + 1)).prod : ℝ)) :
+    ∃ k ≤ i, ((pre a b k).prod : ℝ) ≤ X ∧ X < ((pre a b (k + 1)).prod : ℝ) := by
   classical
-  obtain ⟨k, hk, hmin⟩ : ∃ k, X < ((pre a b (k+1)).prod : ℝ) ∧
-      ∀ j < k, ¬ X < ((pre a b (j+1)).prod : ℝ) :=
-    have he : ∃ k, X < ((pre a b (k+1)).prod : ℝ) := ⟨i, h⟩
+  obtain ⟨k, hk, hmin⟩ : ∃ k, X < ((pre a b (k + 1)).prod : ℝ) ∧
+      ∀ j < k, ¬ X < ((pre a b (j + 1)).prod : ℝ) :=
+    have he : ∃ k, X < ((pre a b (k + 1)).prod : ℝ) := ⟨i, h⟩
     ⟨Nat.find he, Nat.find_spec he, fun j hj => Nat.find_min he hj⟩
   refine ⟨k, ?_, ?_, hk⟩
   · by_contra hc; exact hmin i (by omega) h
   · cases k with
-    | zero => simp [cnt_pre_zero', hX]
+    | zero => simp [cnt_pre_zero, hX]
     | succ j => exact not_lt.1 (hmin j (Nat.lt_succ_self j))
 
 lemma cnt_max_lt_digit {a b k : ℕ} {X : ℝ} (hX : 0 ≤ X) (hba : b ≤ a) (hk : k < len a b)
-    (hlt : X < ((pre a b (k+1)).prod : ℝ)) :
+    (hlt : X < ((pre a b (k + 1)).prod : ℝ)) :
     max ⌊X / ((pre a b k).prod : ℝ)⌋₊ ((pre a b k).getLastD 0) < digit a b k := by
-  have hP : (0 : ℝ) < ((pre a b k).prod : ℝ) := by exact_mod_cast cnt_pre_prod_pos hba hk.le
+  have hP : (0 : ℝ) < ((pre a b k).prod : ℝ) := by exact_mod_cast window_pre_prod_pos hba hk.le
   refine max_lt ?_ (cnt_getLastD_lt_digit hba hk)
   rw [Nat.floor_lt (div_nonneg hX hP.le), div_lt_iff₀ hP]
   rw [cnt_pre_prod_succ_real] at hlt
@@ -82,12 +75,12 @@ lemma cnt_sort_chain {s : Finset ℕ} {r : ℕ} (hr : 1 ≤ r) (hs : s ⊆ Finse
     · rcases List.mem_append.1 hx with h | h
       · exact (hmem x h).1
       · simp at h; omega
-    · simp at hy; subst hy; exact (hmem x hx).2
+    · rw [List.mem_singleton] at hy; subst hy; exact (hmem x hx).2
 
 lemma cnt_sort_mem_Str {s : Finset ℕ} {r : ℕ} {X : ℝ} (hr : 1 ≤ r)
     (hs : s ⊆ Finset.Ioo 0 r) (hX : (∏ x ∈ s, (x : ℝ)) * r ≤ X) :
     s.sort (· ≤ ·) ∈ Str X 0 1 (r + 1) := by
-  apply mem_Str X _ 0 1 (r+1) le_rfl (cnt_sort_chain hr hs).1
+  apply mem_Str X _ 0 1 (r + 1) le_rfl (cnt_sort_chain hr hs).1
   · rw [Finset.length_sort]
     have := Finset.card_le_card hs
     simp at this; omega
@@ -101,7 +94,7 @@ lemma cnt_mem_Icc_of_filter {a b : ℕ} {P : ℕ → Prop} [DecidablePred P]
     (h : b ∈ (Finset.Icc 1 a).filter P) : 1 ≤ b ∧ b ≤ a ∧ P b := by
   rw [Finset.mem_filter, Finset.mem_Icc] at h; exact ⟨h.1.1, h.1.2, h.2⟩
 
-/-- Lemma 7, with `a μ(Q_d > X)` in first-crossing form. -/
+/-- Lemma 7, with `a ℙ(Q_d > X)` in first-crossing form. -/
 theorem count_le (a d : ℕ) (X : ℝ) (hX : 1 ≤ X) :
     ((((Finset.Icc 1 a).filter fun b => len a b ≤ d).card : ℕ) : ℝ) ≤
       a * ∑ p ∈ Str X 0 1 d, wt X 0 1 p + 2 * ((Str X 0 1 (d + 1)).card : ℝ) := by
@@ -130,20 +123,20 @@ theorem count_le (a d : ℕ) (X : ℝ) (hX : 1 ≤ X) :
       · rw [Finset.mem_filter, pre_length]
         have hT := cnt_max_lt_digit (by linarith) hba hkL hlt
         exact ⟨Finset.mem_Icc.2 ⟨hb1, hba⟩, hkL, rfl, hT,
-          le_trans (digit_le hkL) (le_max_right _ _)⟩
-  have hA : A.card ≤ (Str X 0 1 (d+1)).card := by
+          le_trans (digit_le a b k) (le_max_right _ _)⟩
+  have hA : A.card ≤ (Str X 0 1 (d + 1)).card := by
     apply Finset.card_le_card_of_injOn (fun b => pre a b (len a b))
     · intro b hb
       rw [Finset.mem_coe, Finset.mem_filter] at hb
       obtain ⟨hb1, hba, hbd⟩ := cnt_mem_Icc_of_filter hb.1
-      apply mem_Str X _ 0 1 (d+1) le_rfl (pre_isChain hba le_rfl)
+      apply mem_Str X _ 0 1 (d + 1) le_rfl (pre_isChain hba le_rfl)
       · rw [pre_length]; omega
       · simpa using hb.2
     · intro b hb b' hb' h
       rw [Finset.mem_coe, Finset.mem_filter] at hb hb'
       obtain ⟨hb1, hba, -⟩ := cnt_mem_Icc_of_filter hb.1
       obtain ⟨hb1', hba', -⟩ := cnt_mem_Icc_of_filter hb'.1
-      exact eq_of_pre_len_eq hb1 hb1' hba hba' h
+      exact eq_of_pre_len_eq hba h
   have hW : ∀ p ∈ Str X 0 1 d, ((W p).card : ℝ) ≤ a * wt X 0 1 p + 1 := by
     intro p _
     have h := window_card_le a p (T p) (max (T p) a) (le_max_left _ _)
@@ -169,16 +162,16 @@ theorem count_le (a d : ℕ) (X : ℝ) (hX : 1 ≤ X) :
     Finset.sum_le_sum hW
   rw [Finset.sum_add_distrib, ← Finset.mul_sum] at h3
   simp only [Finset.sum_const, nsmul_eq_mul, mul_one] at h3
-  have h4 : ((Str X 0 1 d).card : ℝ) ≤ (Str X 0 1 (d+1)).card := by
+  have h4 : ((Str X 0 1 d).card : ℝ) ≤ (Str X 0 1 (d + 1)).card := by
     exact_mod_cast Finset.card_le_card (Str_mono X 0 1 d)
-  have h5 : (A.card : ℝ) ≤ (Str X 0 1 (d+1)).card := by exact_mod_cast hA
+  have h5 : (A.card : ℝ) ≤ (Str X 0 1 (d + 1)).card := by exact_mod_cast hA
   linarith
 
 
 lemma cnt_short_card_le (X : ℝ) (r : ℕ) (hr : 1 ≤ r) :
     ((Finset.Ioo 0 r).powerset.filter
         (fun s : Finset ℕ => ¬ X < (∏ x ∈ s, (x : ℝ)) * r)).card ≤
-      (Str X 0 1 (r+1)).card := by
+      (Str X 0 1 (r + 1)).card := by
   apply Finset.card_le_card_of_injOn (fun s => s.sort (· ≤ ·))
   · intro s hs
     rw [Finset.mem_coe, Finset.mem_filter, Finset.mem_powerset] at hs
@@ -210,18 +203,18 @@ theorem occ_le (a r : ℕ) (X : ℝ) (hX : 1 ≤ X) (hr : 1 ≤ r) :
   let Wl : List ℕ → Finset ℕ := fun p => (Finset.Icc 1 a).filter fun b =>
     p.length < len a b ∧ pre a b p.length = p ∧ T p < digit a b p.length ∧
       digit a b p.length ≤ r
-  have hsub : O ⊆ SH.biUnion Ws ∪ (Str X 0 1 (r+1)).biUnion Wl := by
+  have hsub : O ⊆ SH.biUnion Ws ∪ (Str X 0 1 (r + 1)).biUnion Wl := by
     intro b hb
     obtain ⟨hb1, hba, i, hi, hdi⟩ := cnt_mem_Icc_of_filter hb
     have hchain := pre_isChain hba hi.le
-    by_cases hsm : X < ((pre a b (i+1)).prod : ℝ)
+    by_cases hsm : X < ((pre a b (i + 1)).prod : ℝ)
     · apply Finset.mem_union_right
       obtain ⟨k, hk, hle, hlt⟩ := cnt_first_cross hX hsm
       have hkL : k < len a b := by omega
       have hir := cnt_succ_le_digit hba hi
       rw [Finset.mem_biUnion]
       refine ⟨pre a b k, ?_, ?_⟩
-      · apply mem_Str X _ 0 1 (r+1) le_rfl (pre_isChain hba hkL.le)
+      · apply mem_Str X _ 0 1 (r + 1) le_rfl (pre_isChain hba hkL.le)
         · rw [pre_length]; omega
         · simpa using hle
       · rw [Finset.mem_filter, pre_length]
@@ -261,7 +254,7 @@ theorem occ_le (a r : ℕ) (X : ℝ) (hX : 1 ≤ X) (hr : 1 ≤ r) :
     have e1 : 1 / (r : ℝ) - 1 / ((r : ℝ) + 1) = 1 / ((r : ℝ) * (r + 1)) := by
       field_simp; ring
     rw [e1, div_mul_div_comm, mul_one, mul_one_div, mul_assoc]
-  have hWl : ∀ p ∈ Str X 0 1 (r+1), ((Wl p).card : ℝ) ≤ a * wtR X r 0 1 p + 1 := by
+  have hWl : ∀ p ∈ Str X 0 1 (r + 1), ((Wl p).card : ℝ) ≤ a * wtR X r 0 1 p + 1 := by
     intro p _
     have h := window_card_le a p (T p) r (min_le_right _ _)
     refine le_trans h ?_
@@ -269,11 +262,11 @@ theorem occ_le (a r : ℕ) (X : ℝ) (hX : 1 ≤ X) (hr : 1 ≤ r) :
         wtR X r 0 1 p = 1 / (p.prod : ℝ) * (1 / ((T p : ℝ) + 1) - 1 / ((r : ℝ) + 1)) := by
       simp only [wtR, T, Nat.cast_one, one_mul, Nat.cast_zero, zero_add]
     rw [hw]; apply le_of_eq; ring
-  have h1 : O.card ≤ ∑ s ∈ SH, (Ws s).card + ∑ p ∈ Str X 0 1 (r+1), (Wl p).card :=
+  have h1 : O.card ≤ ∑ s ∈ SH, (Ws s).card + ∑ p ∈ Str X 0 1 (r + 1), (Wl p).card :=
     (Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans
       (Nat.add_le_add Finset.card_biUnion_le Finset.card_biUnion_le))
   have h2 : ((O.card : ℕ) : ℝ) ≤ ∑ s ∈ SH, ((Ws s).card : ℝ) +
-      ∑ p ∈ Str X 0 1 (r+1), ((Wl p).card : ℝ) := by
+      ∑ p ∈ Str X 0 1 (r + 1), ((Wl p).card : ℝ) := by
     exact_mod_cast h1
   have h3 := Finset.sum_le_sum hWs
   have h4 := Finset.sum_le_sum hWl
@@ -285,7 +278,8 @@ theorem occ_le (a r : ℕ) (X : ℝ) (hX : 1 ≤ X) (hr : 1 ≤ r) :
     intro s _ _
     have : 0 ≤ ∏ x ∈ s, (x : ℝ) := Finset.prod_nonneg fun _ _ => Nat.cast_nonneg _
     positivity
-  have h6 : (SH.card : ℝ) ≤ (Str X 0 1 (r+1)).card := by exact_mod_cast cnt_short_card_le X r hr
+  have h6 : (SH.card : ℝ) ≤ (Str X 0 1 (r + 1)).card := by
+    exact_mod_cast cnt_short_card_le X r hr
   have ha : (0:ℝ) ≤ a := Nat.cast_nonneg _
   have h7 := mul_le_mul_of_nonneg_left h5 ha
   rw [mul_one_div] at h7
@@ -351,7 +345,8 @@ theorem occ_ge (a r : ℕ) (X t : ℝ) (hX : 1 ≤ X) (ht : 0 ≤ t) (hr : 1 ≤
       (fun q : Finset ℕ => X < (∏ x ∈ q, (x : ℝ)) * r)]
     have := long_sum_le X t (by linarith) ht r hr
     linarith
-  have h6 : (SH.card : ℝ) ≤ (Str X 0 1 (r+1)).card := by exact_mod_cast cnt_short_card_le X r hr
+  have h6 : (SH.card : ℝ) ≤ (Str X 0 1 (r + 1)).card := by
+    exact_mod_cast cnt_short_card_le X r hr
   have ha : (0:ℝ) ≤ a := Nat.cast_nonneg _
   have h7 := mul_le_mul_of_nonneg_left h5 ha
   rw [mul_sub, mul_one_div] at h7

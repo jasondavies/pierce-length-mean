@@ -2,9 +2,9 @@ module
 
 public import PierceLengthMean.Count
 
-@[expose] public section
-
 /-! # Digit occupancy (paper, Proposition 10) -/
+
+@[expose] public section
 
 open Real
 

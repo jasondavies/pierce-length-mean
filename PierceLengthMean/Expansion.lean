@@ -2,8 +2,6 @@ module
 
 public import PierceLengthMean.Chain
 
-@[expose] public section
-
 /-!
 # `len` is the length of the standard Pierce expansion
 
@@ -13,6 +11,8 @@ last two differ by at least `2`. This is the normalization under which finite Pi
 expansions are unique (Shallit 1986), so `len a b` is the Pierce length `L(b, a)` of
 Erdős–Shallit.
 -/
+
+@[expose] public section
 
 namespace PierceLengthMean
 
@@ -70,15 +70,15 @@ theorem last_digit_gap {a b : ℕ} (hba : b ≤ a) (h : 2 ≤ len a b) :
   have h0 : rem a b (k + 2) = 0 := by
     have := rem_len a b; rwa [show len a b = k + 2 by omega] at this
   have hlt : rem a b (k + 1) < rem a b k := by
-    show a % rem a b k < rem a b k; exact Nat.mod_lt _ hm
+    change a % rem a b k < rem a b k; exact Nat.mod_lt _ hm
   -- `m_{k+1}` divides `a`, and `a = q m_k + m_{k+1}`
   have hdvd : rem a b (k + 1) ∣ a := Nat.dvd_of_mod_eq_zero h0
   obtain ⟨c, hc⟩ := hdvd
   have hdiv : a = digit a b k * rem a b k + rem a b (k + 1) := by
-    show a = a / rem a b k * rem a b k + a % rem a b k
+    change a = a / rem a b k * rem a b k + a % rem a b k
     exact (Nat.div_add_mod' a (rem a b k)).symm
   have hq1 : digit a b (k + 1) = c := by
-    show a / rem a b (k + 1) = c
+    change a / rem a b (k + 1) = c
     exact Nat.div_eq_of_eq_mul_left hm1 (by rw [Nat.mul_comm]; exact hc)
   rw [hq1]
   -- `c m' = q m + m'` with `m > m'`, so `c - 1 = q m / m' > q`

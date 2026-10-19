@@ -1,8 +1,9 @@
 """Exact check of the fixed-denominator counting inequality (Lemma 7 of the paper):
-   #{1 <= b < a : L(a,b) <= d} <= a*mu(Q_d > X) + 2 S(X),   and the same for hitting depth h(a,b) <= d,
-where L = Pierce length of b/a, mu = Lebesgue measure on (0,1), Q_d = product of the first d Pierce digits,
+   #{1 <= b < a : L(a,b) <= d} <= a*P(Q_d > X) + 2 S(X),   and the same for hitting depth h(a,b) <= d,
+where L = Pierce length of b/a, P = Lebesgue measure on (0,1), Q_d = product of the first d Pierce digits,
 S(X) = #{finite strictly increasing strings of positive integers (incl. empty) with product <= X}.
-mu(Q_d > X) is computed exactly as the total length of first-crossing intervals, using Shallit (1986):
+Lemma 7 counts 1 <= b <= a; this script omits b = a (L = 1), and scripts/check-math.py checks the
+inclusive form. P(Q_d > X) is computed exactly as the total length of first-crossing intervals, using Shallit (1986):
 cylinder of prefix (q_1..q_k) has length 1/(Q_k (q_k+1)); next digit j > q_k has conditional probability
 (q_k+1)/(j(j+1)), so P(next digit > T | prefix) = (q_k+1)/(T+1) for integer T >= q_k.
 Usage: python3 fixed_a_inequality_check.py"""
@@ -24,7 +25,7 @@ def S(X):
 
 def mu_cross(X, d):
     tot = F(0)
-    for Q, last, k in strings_upto(X, d - 1):
+    for Q, last, _ in strings_upto(X, d - 1):
         T = X // Q                       # crossing: next digit > X/Q  <=>  next digit >= T+1
         if T <= last:                    # every next digit crosses
             tot += F(1, Q * (last + 1))

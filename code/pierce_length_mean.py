@@ -2,10 +2,12 @@
 
 L(a,b) = number of positive terms of m_1 = b, m_{i+1} = a mod m_i (Erdos-Shallit's P(b,a)).
 
-Model (Section 6 of the paper): mu = m/gcd(m,a), A = a/gcd(m,a). Each step: ln mu drops by an Exp(1)
-variable (the Pierce shrink) plus v_p*ln p for each p | A, where v_p is the p-adic valuation of
-a "random" digit (P(v_p >= j) = p^-j), capped by the remaining exponent of p in A (depletion).
-Step 1 uses the gcd of b with a in the same way. L = number of steps until mu = 1.
+Model (Section 6 of the paper): mu = m/gcd(m,a), A = a/gcd(m,a). Start from ln mu = ln a + ln U
+(modelling m_1 = b). Each step: from the second step on, ln mu drops by an Exp(1) variable (the
+Pierce shrink); at every step it also drops by v_p*ln p for each p | A, where v_p is the p-adic
+valuation of a "random" digit (P(v_p >= j) = p^-j), capped by the remaining exponent of p in A
+(depletion). At step 1 these gains model gcd(b, a). L = number of steps until ln mu <= 0 (mu = 1),
+with a 1e-9 tolerance for rounding.
 
 Usage: python3 pierce_length_mean.py FAMILY [samples]
   FAMILY in: lcm, hcn, tuned, primes, pow2, shcn_model
@@ -102,9 +104,9 @@ def prime_family():
         result.append((e, cert['n']))
     return result
 
-def row(label, f, S, rng, with_truth=True):
+def row(label, f, S, rng):
     a = value(f); la = math.log(a); H = h(f)
-    t = truth(a, S, rng) if with_truth else float('nan')
+    t = truth(a, S, rng)
     m = model(f, max(S, 2000), rng)
     print(f"{label:>22} | ln a {la:9.1f} | mean {t:8.2f} | model {m:8.2f} | mean/ln a {t/la:6.3f} | "
           f"ln a/(1+h) {la/(1+H):8.2f} | mean/(ln a/lnln a) {t/(la/math.log(la)):5.2f}", flush=True)
@@ -127,7 +129,8 @@ def positive_samples(value):
     return samples
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('family', choices=('lcm', 'hcn', 'tuned', 'primes', 'pow2', 'shcn_model'))
     parser.add_argument('samples', nargs='?', type=positive_samples,
                         help='sample count for every row (omit for published defaults)')

@@ -2,13 +2,13 @@ module
 
 public import PierceLengthMean.Chain
 
-@[expose] public section
-
 /-! # Counting numerators in cylinders
 
 The integer form of "an interval of length `ℓ` contains at most `aℓ + 1` fractions with
 denominator `a`" (upper bound), and the exact description of cylinders (lower bound).
 -/
+
+@[expose] public section
 
 namespace PierceLengthMean
 
@@ -106,7 +106,11 @@ theorem window_card_le (a : ℕ) (p : List ℕ) (T U : ℕ) (hTU : T ≤ U) :
   rw [hF, Finset.mem_filter, Finset.mem_Icc] at hb
   obtain ⟨⟨_, hba⟩, hlen, hpre, hT, hU⟩ := hb
   have hconv := conv_identity a b k
-  have hcQ : cQ (digit a b) k = ((p.prod : ℕ) : ℤ) := by rw [cQ_eq_prod, hpre]
+  have hcQ : cQ (digit a b) k = ((p.prod : ℕ) : ℤ) := by
+    rw [← cQ_getD_prod]
+    apply cQ_congr
+    intro i hi
+    rw [← pre_getD hi, hpre]
   have hcP : cP (digit a b) k = P := by
     apply cP_congr
     intro i hi
@@ -129,20 +133,6 @@ theorem window_card_le (a : ℕ) (p : List ℕ) (T U : ℕ) (hTU : T ≤ U) :
   constructor
   · rw [div_le_iff₀ (by positivity)]; linarith
   · rw [le_div_iff₀ (by positivity)]; linarith
-
-lemma cQ_getD_prod :
-    ∀ p : List ℕ, cQ (fun i => p.getD i 0) p.length = ((p.prod : ℕ) : ℤ) := by
-  intro p
-  induction p using List.reverseRecOn with
-  | nil => simp [cQ]
-  | append_singleton l x ih =>
-    rw [List.length_append, List.length_singleton, cQ]
-    have h1 : cQ (fun i => (l ++ [x]).getD i 0) l.length = cQ (fun i => l.getD i 0) l.length := by
-      apply cQ_congr
-      intro i hi
-      simp [List.getElem?_append_left hi]
-    rw [h1, ih]
-    simp [List.prod_append, mul_comm]
 
 /-- The signed remainders `μ_i = (-1)^i (B Q_i - a P_i)` attached to a digit string. -/
 def cylMu (a : ℕ) (q : ℕ → ℕ) (B : ℤ) (i : ℕ) : ℤ :=

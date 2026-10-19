@@ -14,8 +14,10 @@ The paper also proves:
 - an asymptotic formula for how often a given digit r ≤ exp(0.4√ln a) occurs;
 - an exact gcd identity for the expansion.
 
-It also states a random model, supported numerically, that predicts Q(a) ≍ ln a/ln ln a along
-an explicit family of highly divisible a.
+It also states a random model, supported numerically, that suggests Q(a) ≍ ln a/ln ln a along
+an explicit family of highly divisible a, if the model is accurate there. The model does not
+apply to every denominator: it fails for primes p ≡ ±1 modulo a highly divisible number of
+comparable size (Table 2). The model and its conjecture are not formalized.
 
 ## Contents
 
@@ -23,11 +25,11 @@ an explicit family of highly divisible a.
 |---|---|
 | `paper/pierce-length-mean.tex`, `.pdf` | the paper |
 | `code/pierce_length_mean.py` | sampled mean of L(b, a) and the random model (Table 1); seed fixed |
-| `code/fixed_a_inequality_check.py` | exact check of the counting inequality (Lemma 7) using cylinder lengths |
+| `code/fixed_a_inequality_check.py` | exact check of the counting inequality (Lemma 7) using cylinder lengths, over 1 ≤ b < a |
 | `code/fixed_denominator.c` | exhaustive run over all b < a: length histogram, lower-tail counts, digit occupancy (Proposition 10) |
-| `data/` | outputs of the above |
 | `code/table_se.py` | standard errors for Table 1, replaying the exact draws of `pierce_length_mean.py` (→ `data/table_se.txt`) |
 | `code/model_failures.py` | denominators where the random model fails, Table 2 (→ `data/model_failures.txt`) |
+| `data/` | outputs of the scripts above |
 | `data/prime_certificates.json` | exact prime denominators and recursive Pocklington certificates |
 | `code/test_numerics.py` | regression checks for the numerical tools |
 | `PierceLengthMean/` | Lean 4 / Mathlib formalization of all proved results |
@@ -46,17 +48,19 @@ an explicit family of highly divisible a.
 Run from the repository root:
 
 ```sh
-(cd paper && pdflatex pierce-length-mean.tex && pdflatex pierce-length-mean.tex)
+(cd paper && export SOURCE_DATE_EPOCH=1792368000 FORCE_SOURCE_DATE=1 &&
+  for pass in 1 2 3; do pdflatex pierce-length-mean.tex || exit; done)
 cd code
 python3 pierce_length_mean.py primes > ../data/primes.txt  # also: pow2, lcm, hcn, tuned, shcn_model
 python3 fixed_a_inequality_check.py > ../data/fixed_a_inequality_check.txt
 gcc -O2 -o fixed_denominator fixed_denominator.c -lm && ./fixed_denominator 1000003
 ```
 
-The first command rewrites the committed `paper/pierce-length-mean.pdf`. Its text is
-reproducible, and CI compares it, but the file's bytes (timestamps and PDF ID) change.
-`tuned` is the slowest family, dominated by the y = 1000 case; it still finishes in well under a
-minute on a current machine. The sampling scripts draw numerators
+The first command rewrites the committed `paper/pierce-length-mean.pdf`. Three passes are needed
+for the PDF outline, and the fixed `SOURCE_DATE_EPOCH` makes the output byte-identical to the
+committed file with the same TeX Live (2023, as on Ubuntu 24.04). CI compares the PDF text.
+`shcn_model` is the slowest family; every family finishes in well under a minute on a current
+machine. The sampling scripts draw numerators
 uniformly from 1 ≤ b < a, and `fixed_denominator` enumerates 1 ≤ b < a. The paper's counts use
 1 ≤ b ≤ a; the difference is the single numerator b = a, which has L = 1. `data/fixed_a_1e6.txt` collects
 `fixed_denominator` runs for a = 1000003, 2^20, 720720, 997920, 1081080 and 999983.

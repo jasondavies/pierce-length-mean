@@ -35,9 +35,9 @@ def main():
     rng = random.Random(20261016)
     L20 = lcm_upto(20)
     rows = [(f"lcm(1..{n}) - 1", lcm_upto(n) - 1) for n in (30, 40)]
-    rows += [(f"prime = -1 mod lcm(1..20)", p) for p in first_prime(5000 * L20 - 1, L20, 2)]
-    rows += [(f"prime = +1 mod lcm(1..20)", p) for p in first_prime(5000 * L20 + 1, L20, 2)]
-    rows += [(f"prime (generic)", p) for p in first_prime(5000 * L20 + 12345, 2, 2)]
+    rows += [("prime = -1 mod lcm(1..20)", p) for p in first_prime(5000 * L20 - 1, L20, 2)]
+    rows += [("prime = +1 mod lcm(1..20)", p) for p in first_prime(5000 * L20 + 1, L20, 2)]
+    rows += [("prime (generic)", p) for p in first_prime(5000 * L20 + 12345, 2, 2)]
     for label, a in rows:
         f = pm.factor(a)
         m, se = sampled(a, 3000, rng)

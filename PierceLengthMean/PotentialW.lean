@@ -2,8 +2,6 @@ module
 
 public import PierceLengthMean.Strings
 
-@[expose] public section
-
 /-!
 # Weighted sums over digit strings: the moment bounds
 
@@ -13,6 +11,8 @@ normalized by the measure of the state. `sum_wt_le` is the moment bound of Lemma
 by a potential-function induction. The analogues for digits capped at `r` are in
 `PotentialR`.
 -/
+
+@[expose] public section
 
 namespace PierceLengthMean
 
@@ -190,7 +190,7 @@ lemma B_le_gen (lam : ℝ) (hlam : 0 ≤ lam) : ∀ (n k : ℕ), lam * n ≤ 1 /
       Real.exp (lam * n * (n + 1) / 2 + n * (lam * n) ^ 2) := by
   intro n
   induction n with
-  | zero => intro k _; simp [B]; rw [div_self (by positivity)]
+  | zero => intro k _; simp [B, div_self (by positivity : (k : ℝ) + 1 ≠ 0)]
   | succ n ih =>
     intro k h
     push_cast at h
@@ -231,7 +231,10 @@ theorem sum_wt_le (X lam : ℝ) (hX : 0 < X) (hlam : 0 ≤ lam) :
         ((P : ℝ) / X) ^ lam * ((j : ℝ) + 1) ^ (lam * n) * B lam k n := by
   intro n
   induction n with
-  | zero => intro j k P _ _ _; simp [Str, B]; positivity
+  | zero =>
+    intro j k P _ _ _
+    simp only [Str, Finset.sum_empty, CharP.cast_eq_zero, mul_zero, Real.rpow_zero, mul_one, B]
+    positivity
   | succ n ih =>
     intro j k P hkj hP hlamn
     have hP0 : (0:ℝ) < P := by exact_mod_cast hP

@@ -19,7 +19,7 @@
 \emergencystretch=2em
 \title{A uniform lower bound for the mean length\\of finite Pierce expansions}
 \author{Jason Davies}
-\date{October 16, 2026}
+\date{October 19, 2026}
 \begin{document}
 \maketitle
 
@@ -43,7 +43,7 @@ for generic primes, roughly $0.36$--$0.39\ln a$ for highly composite numbers, an
 $\ln a/\ln\ln a$ along an explicit family. If the model is accurate there, the last would
 contradict the 1991 expectation. The model does not apply to every denominator: numerically,
 for primes $p\equiv\pm1$ modulo a highly divisible number of comparable size, $Q(p)/\ln p$ is
-far from $1$. The main results are formally
+far from~$1$. The main results are formally
 verified in Lean~4.
 \end{abstract}
 
@@ -64,7 +64,7 @@ stops when the remainder sequence reaches $0$. We write
 L(b,a)=\#\{i\ge1:m_i>0\}
 \]
 for the number of terms. The iteration $m_{i+1}=a\bmod m_i$, with the dividend $a$ held fixed,
-also underlies Pratt's nondeterministic algorithm for coprimeness \cite[\S2E]{moschovakis2019},
+also appears, as one of the nondeterministic steps, in Pratt's algorithm for coprimeness \cite[\S2E]{moschovakis2019},
 and Pierce expansions with a fixed denominator appear in an analytic setting in
 \cite{mangerel}; see especially \cite[App.~A]{mangerel}.
 The iteration was studied as an iteration of the division algorithm in \cite{mays1987}.
@@ -81,8 +81,9 @@ as it seems likely that $Q(b)=\Omega(\log b)$'' \cite[p.~44]{es1991}. Ke\v{s}elj
 $P(a)\ge(1-o(1))\log a/\log\log a$ for every large $a$, together with numerical computations.
 Chase and Pandey \cite[Thms.~1.1--1.2]{chasepandey} later improved the upper bound to
 $O(a^{1/3-2/177+\varepsilon})$ and also proved the uniform lower bound
-$P(a)\gg\log a/\log\log a$. Shallit's research page \cite{shallitupdates} reports a further
-$a^{3/10}$ upper bound as unpublished work.
+$P(a)\gg\log a/\log\log a$. Erd\H{o}s and Shallit had shown $P(a)>c\log a$ for infinitely many $a$,
+using $a=\mathrm{lcm}(1,\dots,n)-1$ \cite[Thm.~6]{es1991}. Shallit's talks page \cite{shallitupdates} reports a further
+$a^{3/10}$ upper bound, attributed there to an LLM, as unpublished work.
 The lower bounds for $P(a)$ are statements about one long
 expansion. They do not bound the mean, since a single long expansion contributes only $O(P(a)/a)$
 to $Q(a)$. Baraskar and Vukusic \cite{baraskarvukusic2025} study the sizes of sets of
@@ -128,11 +129,11 @@ of a uniform real number. A coupling with independent uniform variables bounds t
 probability.
 
 \begin{remark}[The constant $\sqrt2$]\label{rem:constant}
-For a uniform real $x$, $\ln q_i/i\to1$ almost surely \cite[Thm.~16]{shallit1986}.
+For a uniform real $x$, $\ln q_i/i\to1$ almost surely \cite[Thm.~16 and the remark after it]{shallit1986}.
 This follows from the independence of digit events in Lemma~\ref{lem:real}(iii): the number
 of digits below $R$ is about $\ln R$. So the cylinder of the first $d$ digits has length
 about $e^{-d^2/2}$, which drops
-below the spacing $1/a$ when $d\approx\sqrt{2\ln a}$. Theorem~\ref{thm:main} is exactly the
+below the spacing $1/a$ when $d\approx\sqrt{2\ln a}$. Theorem~\ref{thm:main} is essentially the
 statement that rationals cannot terminate before this depth, except for a small exceptional set.
 Beyond that depth almost every rational is alone in its cylinder, and real-variable arguments no
 longer apply. So $\sqrt2$ is the natural limit of the method. Fang \cite{fang2015} proves
@@ -179,7 +180,9 @@ fixed $a$ the digit string determines $b$.
 (i) From $a=q_im_i+m_{i+1}$ and $0<m_{i+1}<m_i$ we get $a/m_{i+1}>q_i+1$, so
 $q_{i+1}\ge q_i+1$.
 (ii) The case $r=0$ reads $0=-m_1+b$. Assuming the identity for $r-1$,
-$aP_r-bQ_r=q_r(aP_{r-1}-bQ_{r-1})+(-1)^{r-1}a=(-1)^{r}q_rm_r+(-1)^{r-1}a=(-1)^{r-1}(a-q_rm_r)$,
+\[
+aP_r-bQ_r=q_r(aP_{r-1}-bQ_{r-1})+(-1)^{r-1}a=(-1)^{r}q_rm_r+(-1)^{r-1}a=(-1)^{r-1}(a-q_rm_r),
+\]
 which is $(-1)^{r+1}m_{r+1}$. At $r=L$ we have $m_{L+1}=0$.
 \end{proof}
 
@@ -240,9 +243,12 @@ For $X\ge1$ and every $\varepsilon>0$, $S(X)\le X^{1+\varepsilon}e^{1+1/\varepsi
 
 \begin{proof}
 For $\varepsilon>0$, Rankin's trick \cite{rankin1938} gives
-$S(X)\le X^{1+\varepsilon}\sum_{\mathbf q}Q_{\mathbf q}^{-1-\varepsilon}
+\[
+S(X)\le X^{1+\varepsilon}\sum_{\mathbf q}Q_{\mathbf q}^{-1-\varepsilon}
 =X^{1+\varepsilon}\prod_{n\ge1}(1+n^{-1-\varepsilon})\le X^{1+\varepsilon}e^{\zeta(1+\varepsilon)}
-\le X^{1+\varepsilon}e^{1+1/\varepsilon}$, since $\zeta(1+\varepsilon)\le1+1/\varepsilon$.
+\le X^{1+\varepsilon}e^{1+1/\varepsilon},
+\]
+since $\zeta(1+\varepsilon)\le1+1/\varepsilon$.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
@@ -286,15 +292,15 @@ For integers $d\ge1$ and real $0<\lambda<1/d$,
 Let $U_1,U_2,\dots$ be independent and uniform on $(0,1)$, set $\tilde q_0=0$ and
 $\tilde q_r=\lfloor(\tilde q_{r-1}+1)/U_r\rfloor$. Given $\tilde q_{r-1}=j$, the probability that
 $\tilde q_r=k$ (for $k>j$) is $\frac{j+1}k-\frac{j+1}{k+1}=\frac{j+1}{k(k+1)}$. By
-Lemma~\ref{lem:real}(ii), $(\tilde q_r)$ therefore has the law of the Pierce digits of a uniform real.
+Lemma~\ref{lem:real}(ii), $(\tilde q_r)$ therefore has the law of the Pierce digits of a uniform real,
+so $Q_d$ has the law of $\tilde Q_d=\tilde q_1\cdots\tilde q_d$.
 
 Since the digits strictly increase from $\tilde q_1\ge1$, we have $\tilde q_{r-1}+1\ge r$, hence
 $(\tilde q_{r-1}+1)/U_r\ge r$ and
 \[
 \tilde q_r+1\le\frac{\tilde q_{r-1}+1}{U_r}+1\le\frac{\tilde q_{r-1}+1}{U_r}\Bigl(1+\frac1r\Bigr).
 \]
-By induction $\tilde q_r+1\le(r+1)\prod_{i\le r}U_i^{-1}$. So $Q_d$ has the law of
-$\tilde Q_d=\tilde q_1\cdots\tilde q_d$, and multiplying over $r\le d$,
+By induction $\tilde q_r+1\le(r+1)\prod_{i\le r}U_i^{-1}$. Multiplying over $r\le d$,
 \[
 \tilde Q_d\le\prod_{r\le d}(\tilde q_r+1)\le(d+1)!\prod_{i=1}^{d}U_i^{-(d-i+1)}.
 \]
@@ -402,8 +408,11 @@ $1\le\rho\le0.4\sqrt\ell$, then
 \le2\exp\bigl(-(1.25-0.4(e-1))\sqrt\ell\bigr)\le2e^{-\sqrt\ell/2}.
 \]
 Finally, Lemma~\ref{lem:S} with $\varepsilon=\frac12$ gives $S(\sqrt a)\le e^3a^{3/4}$. Since
-$r+1\le2e^{0.4\sqrt\ell}$, this yields $2(r+1)S(\sqrt a)/a\le4e^3\exp(-\ell/4+0.4\sqrt\ell)$, which
-is at most $4e^3e^{-\sqrt\ell/2}$ once $\sqrt\ell\ge3.6$.
+$r+1\le2e^{0.4\sqrt\ell}$, this yields
+\[
+\frac{2(r+1)S(\sqrt a)}{a}\le4e^3\exp\bigl(-\ell/4+0.4\sqrt\ell\bigr),
+\]
+which is at most $4e^3e^{-\sqrt\ell/2}$ once $\sqrt\ell\ge3.6$.
 Dividing the bound of Step~2 by $a/(r+1)$ proves the proposition.
 \end{proof}
 
@@ -447,14 +456,20 @@ g_{i+1}=\gcd(a-q_im_i,a)=\gcd(q_im_i,a)=g_i\gcd(q_i\mu_i,A_i)=g_ic_i.
 Dividing $m_{i+1}=a-q_im_i$ by $g_{i+1}$ gives $\mu_{i+1}=(A_i-q_i\mu_i)/c_i$, and
 $q_i=\lfloor a/m_i\rfloor=\lfloor A_i/\mu_i\rfloor$. Next, $m_{i+1}=0$ iff $m_i\mid a$, iff
 $\mu_i\mid A_i$, iff $\mu_i=1$. Finally (iii) telescopes, since
-$\ln\mu_i-\ln\mu_{i+1}=\ln(\mu_i/(A_i\bmod\mu_i))+\ln c_i$ and $\mu_L=1$.
+\[
+\ln\mu_i-\ln\mu_{i+1}=\ln\frac{\mu_i}{A_i\bmod\mu_i}+\ln c_i
+\]
+and $\mu_L=1$.
 \end{proof}
+
+By (i), $m_{i+1}=(A_i\bmod\mu_i)\,g_i$, so $\mu_i/(A_i\bmod\mu_i)=m_i/m_{i+1}=x_{i-1}/x_i$ is the
+shrinking factor of the real Pierce map at the $i$-th step.
 
 Each step thus spends part of the budget $\ln\mu_1\le\ln a$ in two ways.
 \begin{itemize}
 \item A \emph{Pierce shrink} $\ln(\mu_i/(A_i\bmod\mu_i))$. In the model below we approximate
 this by an $\mathrm{Exp}(1)$ variable. This is a modelling assumption: even for uniform
-$x_0\in(0,1)$, the ratio $x_1/x_0=1/x_0-\lfloor1/x_0\rfloor$ is not uniform.
+$x_0\in(0,1)$, the ratio \mbox{$x_1/x_0=1/x_0-\lfloor1/x_0\rfloor$} is not uniform.
 \item An \emph{arithmetic gain} $\ln c_i$, from the primes that the digit $q_i$ shares with what
 remains of $a$.
 \end{itemize}
@@ -474,12 +489,12 @@ exponents $e_p$ of $a=\prod p^{e_p}$. At each step:
 \begin{itemize}
 \item from the second step on, subtract an independent $\mathrm{Exp}(1)$ variable from $\ln\mu$;
 \item for each prime $p$ with remaining exponent $e_p>0$, draw $v_p$ with
-$\Pr(v_p\ge j)=p^{-j}$ (the $p$-adic valuation of a random integer), truncated at $e_p$, then
+$\mathbb P(v_p\ge j)=p^{-j}$ (the $p$-adic valuation of a random integer), truncated at $e_p$, then
 subtract $v_p\ln p$ from $\ln\mu$ and replace $e_p$ by $e_p-v_p$;
 \item stop if $\ln\mu\le0$.
 \end{itemize}
 Let $E(a)$ be the expected number of steps. The gains drawn at the first step, where no shrink
-is subtracted, play the role of $g_1=\gcd(b,a)$, so that afterwards $\ln\mu$ models
+is subtracted, play the role of $g_1=\gcd(b,a)$, so that after step $i$ the variable $\ln\mu$ models
 $\ln\mu_i$; those at step $i\ge2$ model $c_{i-1}$. By Lemma~\ref{lem:gcd}(ii), the number of
 steps then models $L(b,a)$.
 
@@ -509,8 +524,8 @@ $0.385$, with no downward trend. These superior highly composite inputs use the 
 formula of \cite[\S33]{ramanujan1915}. The sampled means for the highly composite numbers of
 Table~\ref{tab} are close to this range.
 \item Along $a=\prod_{p\le y}p^{\max(1,\mathrm{round}(y/(p-1)))}$ (``tuned'' $a$; here
-$\mathrm{round}$ rounds halves to the even integer, which affects a few exponents for each $y$
-used here), the
+$\mathrm{round}$ rounds halves to the even integer, as in Python; compared with rounding halves
+up, this lowers the exponent of $41$ for $y=100$ and those of $17$ and $401$ for $y=1000$), the
 model suggests $E(a)\asymp\ln a/\ln\ln a$. Heuristically, $h(a)\approx\sum_{p\le y}\ln p/(p-1)\approx\ln y$ and
 $\ln a\approx\sum_{p\le y}y\ln p/(p-1)\approx y\ln y$, so $\ln a/(1+h(a))\approx y\approx\ln a/\ln\ln a$.
 Over about $y$ steps the expected consumption of $p$ is about $y/(p-1)$, which matches its
@@ -520,12 +535,12 @@ distinguish this rate from nearby ones such as $\ln a/(\ln\ln a)^{1.1}$.
 
 If Conjecture~\ref{conj} holds along this tuned family and the model indeed has
 $E(a)\asymp\ln a/\ln\ln a$ there, then $Q(a)=o(\ln a)$ there. This is
-contrary to the expectation recorded in \cite{es1991}, where $Q(b)=\Omega(\log b)$ is meant as
+contrary to the expectation recorded in \cite{es1991}, where the bound $Q(b)=\Omega(\log b)$ is meant as
 a lower bound $Q(b)\gg\log b$ for all large $b$, as in their Theorem~7. Since $Q(p)\sim\ln p$
 is expected for almost all primes, there is no contradiction with the weaker reading ``infinitely often''.
 
 Table~\ref{tab} compares the model with the sampled mean of $L(b,a)$ over independent uniform
-$1\le b<a$. Omitting $b=a$, for which $L=1$, changes the mean by $O(P(a)/a)$, which is negligible. We used $3000$ samples per row, except for the tuned family with $y=300$ ($800$
+numerators~$b$ with $1\le b<a$. Omitting $b=a$, for which $L=1$, changes the mean by $O(P(a)/a)$, which is negligible. We used $3000$ samples per row, except for the tuned family with $y=300$ ($800$
 samples) and $y=1000$ ($200$ samples). The model was estimated with at least $2000$ samples,
 and the random seed was fixed. The prime denominators are fixed in the accompanying data;
 the code verifies recursive Pocklington certificates for them before sampling, using the
@@ -559,14 +574,15 @@ $y=100,300,1000$.}\label{tab}
 
 \paragraph{Limits of the model.} The model sees $a$ only through $\gcd(m_i,a)$, but the
 remainder $a\bmod m_i$ also depends on $a\pm1$. If $m_i\mid a+1$ then $a\bmod m_i=m_i-1$, so
-$\mu$ barely shrinks. If $m_i\mid a-1$ then $a\bmod m_i=1$, and the chain stops at the next
+the remainder barely shrinks. If $m_i\mid a-1$ then $a\bmod m_i=1$, and the chain stops at the next
 step. Denominators with $a\pm1$ divisible by many small numbers therefore defeat the model,
 as Table~\ref{tab:fail} shows. All primality claims there are proved by trial division. For
 the prime $a=35279$, where $a+1=2^4\cdot3^2\cdot5\cdot7^2$, the exact mean gives
 $Q(a)/\ln a=1.92$. In Table~\ref{tab:fail} the modulus $\mathrm{lcm}(1,\dots,20)$, with
 logarithm $19.3$, is comparable in size to the primes, with logarithm $27.8$. Primes
 $p\equiv\pm1$ modulo a fixed number have positive relative density, so the second part of
-Conjecture~\ref{conj} predicts that this effect fades as $p$ grows with the modulus fixed.
+Conjecture~\ref{conj} predicts that, for almost all such $p$, this effect fades as $p$ grows
+with the modulus fixed. Theorem~6 of \cite{es1991} uses the same mechanism, with $a=\mathrm{lcm}(1,\dots,n)-1$.
 
 \begin{table}[ht]\centering
 \begin{tabular}{lrrrr}\toprule
@@ -578,7 +594,8 @@ prime $1163962800001\equiv+1$ & 27.8 & 23.56 (0.09) & 28.72 & 0.848\\
 prime $1163962812347$ (generic) & 27.8 & 28.43 (0.09) & 28.61 & 1.023\\
 prime $35279$ (exact mean) & 10.5 & 20.10 & 11.59 & 1.920\\\bottomrule
 \end{tabular}
-\caption{Denominators where Conjecture~\ref{conj} does not extend. Congruences are modulo
+\caption{Denominators where Conjecture~\ref{conj} does not extend, with a generic prime of the
+same size for comparison; a selection of the rows in the accompanying data. Congruences are modulo
 $\mathrm{lcm}(1,\dots,20)$; $\mathrm{lcm}(1,\dots,40)-1=393191\cdot13588641289$. Standard errors in
 parentheses.}\label{tab:fail}
 \end{table}
@@ -604,8 +621,8 @@ Theorem~\ref{thm:main}, both parts of Corollary~\ref{cor:mean}, Proposition~\ref
 and Lemma~\ref{lem:gcd} have been formalized in Lean~4 \cite{lean4} with Mathlib
 \cite{mathlib}. Proposition~\ref{prop:occ}
 is formalized with explicit constants: the implied constant is $2+4e^3$ for all $a\ge e^{13}$.
-The measure-theoretic statements Lemma~\ref{lem:real}(ii)--(iii) and Lemma~\ref{lem:moment} are
-not formalized as stated; they are replaced as described below. The formalization accompanies this paper.
+The measure-theoretic statements Lemma~\ref{lem:real}(ii)--(iii), Lemma~\ref{lem:count} and
+Lemma~\ref{lem:moment} are not formalized as stated; they are replaced as described below. The formalization accompanies this paper.
 The proof development has no \texttt{sorry}, and the main
 theorems depend only on Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice},
 \texttt{Quot.sound}). For independent checking, the formalized statements are also given in a
@@ -649,7 +666,8 @@ of Proposition~\ref{prop:occ}.
 This work was carried out with substantial assistance from AI systems. Anthropic's Claude,
 working in Claude Code, was used to explore proof strategies, write and check proofs, draft
 and revise the text, write the numerical code, and produce the Lean formalization. OpenAI's GPT-6
-Pro was used for independent assessment and review. The main results are formally
+Pro was used for independent assessment and review, and OpenAI Codex for repository reviews,
+citation checks and corrections. The main results are formally
 verified in Lean~4 (Section~\ref{sec:lean}), and every numerical claim is reproducible from the
 accompanying code. The author has reviewed the paper and takes full responsibility for its
 content.
@@ -663,7 +681,9 @@ Asymptotic behavior of iterated sets of remainders, preprint,
 \href{https://arxiv.org/abs/2609.24412}{arXiv:2609.24412} (2026),
 \href{https://doi.org/10.48550/arXiv.2609.24412}{doi:10.48550/arXiv.2609.24412}.
 \bibitem{baraskarvukusic2025} O.~Baraskar and I.~Vukusic, Bounds for sets of remainders,
-preprint, \href{https://arxiv.org/abs/2508.20853}{arXiv:2508.20853} (2025),
+\emph{J. Integer Seq.} \textbf{29} (2026), Article~26.1.4,
+\url{https://cs.uwaterloo.ca/journals/JIS/VOL29/Vukusic/vukusic2.html};
+preprint \href{https://arxiv.org/abs/2508.20853}{arXiv:2508.20853} (2025),
 \href{https://doi.org/10.48550/arXiv.2508.20853}{doi:10.48550/arXiv.2508.20853}.
 \bibitem{brillhart1975} J.~Brillhart, D.~H.~Lehmer and J.~L.~Selfridge, New primality
 criteria and factorizations of $2^m\pm1$, \emph{Math. Comp.} \textbf{29} (1975), 620--647,

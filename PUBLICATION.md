@@ -37,7 +37,7 @@ not been performed.
 |---|---|
 | Lean v4.35.0 / pinned Mathlib build | Passed, including Challenge, Solution, and Axioms |
 | Axiom audit | All twelve submitted results use only `propext`, `Classical.choice`, and/or `Quot.sound` |
-| Sandboxed Comparator | All twelve accepted by Lean, NanoDa, and con-ron; con-ron checked 20,302 declarations |
+| Sandboxed Comparator | All twelve accepted by Lean, NanoDa, and con-ron; con-ron checked 20,295 declarations at the final review tip |
 | Independent Challenge | Mathlib-only import; full definitions; twelve intentional theorem holes; below 300 lines and 32 KiB |
 | Palomar local contracts | Metadata, source modules, configuration, nine dependency pins, and supported toolchain passed |
 | Root license | `LICENSE` is the canonical Apache-2.0 text up to whitespace and matches the metadata |
@@ -50,9 +50,9 @@ not been performed.
 | Exhaustive C results | All six stored denominator runs reproduced; strict compiler warnings and undefined-behavior sanitizer passed |
 | Bibliography and PDF links | The original fourteen entries passed; the follow-up audit below expands this to twenty-one cited entries, eighteen with verified DOIs |
 
-The build reports the twelve expected Challenge proof-hole warnings and existing
-unused-variable linter warnings. The original proof bodies are unchanged by the
-module-system migration. The rebuilt PDF has no LaTeX warnings.
+The build reports only the twelve expected Challenge proof-hole warnings. The
+original proof bodies are unchanged by the module-system migration. The rebuilt
+PDF has no LaTeX warnings.
 
 The statement review checked quantifier order and uniformity in the denominator,
 the inclusive numerator range `1 ≤ b ≤ a`, the coprime averaging denominator,
@@ -68,6 +68,31 @@ and maximum relative differences of 5.602% for `log(a) ≥ 20` and 1.636% for
 asymptotic conjecture. The code's samples exclude `b = a`; the formal average
 includes that single numerator, whose length is one. The exact mean in the
 last model-failure row includes it.
+
+## Second review pass
+
+A second full review on October 19, 2026 (Claude Code), in two rounds on the
+`review-fixes` branch, again found no error in any proof or formal statement.
+It changed the following.
+
+- **Paper.** Qualified the abstract's claims about the tuned family and the
+  Table 2 primes. Made the `o(ln a)` consequence conditional on the model
+  heuristic. Stated the conjecture's families precisely. Explained the model's
+  first step and the rounding convention, and added the fixed-modulus caveat for
+  Table 2. Reduced notation clashes (`ℙ` for Lebesgue measure). Added
+  Erdős–Shallit's Theorem 6 and the journal version of Baraskar–Vukusic.
+  Corrected several wordings and line breaks. Updated the date.
+- **Lean.** `gcd_step` and `stop_iff` no longer take the unused hypothesis
+  `rem a b i ≠ 0`; they hold at every index, and Challenge.lean matches.
+  Removed duplicate and dead internal lemmas and unused internal hypotheses,
+  applied Mathlib style fixes, and wrapped lines to 100 characters. Brought
+  BLUEPRINT.md up to date. No public statement other than those two changed.
+- **Repository.** Pinned CI to `ubuntu-24.04` and push builds to `main`;
+  replaced `assert`-based checks; corrected timings, the Comparator path below,
+  and the numerical-code docstrings; made the PDF build reproducible.
+
+The Lean build, axiom audit, and sandboxed Comparator check in the table above
+were rerun on the final tip of that branch.
 
 ## Follow-up literature and DOI audit
 
@@ -87,9 +112,9 @@ Seven references have been added at the points where they are relevant:
 | [Quas (2014), MathOverflow answer](https://mathoverflow.net/a/164184) | Earlier heuristic replacing the next remainder by `floor(U m)`. Credited at the start of the random-model section; the paper adds gcd gains and exponent depletion. |
 | [Fang (2015)](https://doi.org/10.1016/j.jnt.2015.04.008) | Metric large and moderate deviations for alternating Engel expansions. Added context beside the digit-growth discussion, distinguishing the real-variable setting from the fixed-denominator counting problem. The publisher abstract and bibliographic record were available; the full article was not accessible in this audit, so no detailed theorem equivalence is claimed. |
 | [Ahn (2023)](https://doi.org/10.4171/JFG/142) | Lemma 4.8 counts increasing strings of fixed length with bounded product. Cited beside the all-length Rankin count; it is related prior work, not a claimed source for the identical estimate. The paper also confirms the alternating-Engel terminology. |
-| [Baraskar–Vukusic (2025)](https://doi.org/10.48550/arXiv.2508.20853) | Studies sets of distinct iterated remainders, including their relation to Pierce length. Added to the introduction. |
+| [Baraskar–Vukusic (2026)](https://cs.uwaterloo.ca/journals/JIS/VOL29/Vukusic/vukusic2.html) | Studies sets of distinct iterated remainders, including their relation to Pierce length. Added to the introduction. Now published in J. Integer Seq. 29 (2026), Article 26.1.4, which has no DOI; the paper cites the journal version and keeps the arXiv DOI. |
 | [Baraskar–Gokhale–Jain–Kieżun (2026)](https://doi.org/10.48550/arXiv.2609.24412) | Proves nonconvergence of normalized remainder-set sizes at each fixed depth at least two. Added the September 2026 follow-up and explained that these sets discard starting-point multiplicities. |
-| [Shallit's research updates](https://cs.uwaterloo.ca/~shallit/talks.html) | Reports an unpublished `n^(3/10)` upper bound. Included explicitly as an unpublished report, without implying a published proof or DOI. The maintainer confirmed this is separate from his ongoing `pierce-length-bound` work. |
+| [Shallit's talks page](https://cs.uwaterloo.ca/~shallit/talks.html) | Reports an unpublished `n^(3/10)` upper bound, attributed there to an LLM. Included explicitly as an unpublished report, without implying a published proof or DOI. The maintainer confirmed this is separate from his ongoing `pierce-length-bound` work. |
 
 Shallit's Theorem 16 now directly supports the almost-sure digit-growth law in
 the square-root-scale remark. The earlier citations to his Theorems 1, 2, 14
@@ -102,9 +127,10 @@ metadata now records Kešelj's earlier result as well.
 All **eighteen DOI records** in the revised bibliography were retrieved from
 Crossref (fourteen journal, proceedings, or book records) or DataCite (four
 arXiv records) and matched to the cited works. Existing DOI identifiers were
-correct. Published records are used for Ahn and Fang; the four arXiv works
-retain explicitly labelled preprint citations because no journal version was
-identified. Moschovakis remains dated 2019, matching the book's copyright and
+correct. Published records are used for Ahn and Fang, and the second review
+pass found the journal version of Baraskar–Vukusic, which is now cited alongside
+its arXiv DOI. The other three arXiv works retain explicitly labelled preprint
+citations because no journal version was identified. Moschovakis remains dated 2019, matching the book's copyright and
 first-publication statement and the author's copy, despite Crossref's 2018
 online/print date fields.
 
@@ -147,8 +173,10 @@ lake env lean Axioms.lean
 bash scripts/verify-comparator.sh
 python3 -m unittest discover -s code -p 'test_*.py'
 python3 scripts/check-math.py
-(cd paper && pdflatex -interaction=nonstopmode -halt-on-error pierce-length-mean.tex &&
-  pdflatex -interaction=nonstopmode -halt-on-error pierce-length-mean.tex)
+(cd paper && export SOURCE_DATE_EPOCH=1792368000 FORCE_SOURCE_DATE=1 &&
+  for pass in 1 2 3; do
+    pdflatex -interaction=nonstopmode -halt-on-error pierce-length-mean.tex || exit
+  done)
 ```
 
 Python needs only its standard library. The C tests require GCC. PDF generation
@@ -179,13 +207,17 @@ python3 code/model_failures.py > "$repro_dir/model_failures.txt"
 diff -u data/model_failures.txt "$repro_dir/model_failures.txt"
 python3 code/fixed_a_inequality_check.py > "$repro_dir/fixed_a_inequality_check.txt"
 diff -u data/fixed_a_inequality_check.txt "$repro_dir/fixed_a_inequality_check.txt"
+rm -r "$repro_dir"
 )
 ```
 
 The subshell keeps `set -eu` from exiting an interactive shell when a `diff` fails.
+On failure the temporary directory is kept for inspection.
 
-The whole block takes one to two minutes on a current machine; the tuned family and
-`table_se.py` are the slowest steps. The regression suite reproduces
+The whole block takes about a minute on a current machine; `shcn_model` is the
+slowest step, followed by `table_se.py` and `tuned`. The outputs were checked on
+glibc x86-64 with Python 3.10–3.12; the model's floating-point logarithms could
+differ on other platforms. The regression suite reproduces
 `data/fixed_a_1e6.txt`, so a separate C-data command is unnecessary.
 
 The workflow in `.github/workflows/ci.yml` runs the faster checks on each push
@@ -210,7 +242,7 @@ The project lives at the repository root. Use the conventional paths:
 | Public GitHub repository | To be created by the maintainer |
 | Commit | Full 40-character SHA after committing and pushing these changes |
 | Project path | Leave blank (repository root) |
-| Comparator config path | Leave blank (`comparator.json`) |
+| Comparator config path | `comparator.json` (must be entered explicitly; the validator rejects a blank path) |
 | Metadata path | Leave blank (`formalization.yaml`) |
 | Responsible author and maintainer | Jason Davies |
 | Scope | Twelve declarations listed in `comparator.json`; no random-model conjecture |
@@ -220,8 +252,9 @@ Remaining steps:
 1. Review the mathematical statements and the authorship, AI-use, and review
    disclosures in `formalization.yaml`; the existing paper records author
    self-review, but this pass does not constitute independent human review.
-2. Commit the prepared files, create a public GitHub repository, push the exact
-   snapshot, and check CI. Record the full result of `git rev-parse HEAD`.
+2. Merge the `review-fixes` branch into `main`, create a public GitHub
+   repository, push the exact snapshot, and check CI. Record the full result of
+   `git rev-parse HEAD`.
 3. Submit that public snapshot through Palomar, complete its authorization
    process, and retain the status-page link. Palomar's full mechanical and
    editorial checks remain outstanding; the local checks do not certify that

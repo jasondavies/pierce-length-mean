@@ -2,9 +2,9 @@ module
 
 public import PierceLengthMean.Chain
 
-@[expose] public section
-
 /-! # The gcd structure of the chain (paper, Lemma 11) -/
+
+@[expose] public section
 
 namespace PierceLengthMean
 
@@ -25,24 +25,24 @@ lemma rem_eq_mu_mul (a b i : ℕ) : rem a b i = mu a b i * gg a b i :=
 lemma a_eq_AA_mul (a b i : ℕ) : a = AA a b i * gg a b i :=
   (Nat.div_mul_cancel (Nat.gcd_dvd_right _ _)).symm
 
-lemma coprime_mu_AA {a b i : ℕ} (_ha : 0 < a) : Nat.Coprime (mu a b i) (AA a b i) :=
-  Nat.coprime_div_gcd_div_gcd (gg_pos _ha)
+lemma coprime_mu_AA {a b i : ℕ} (ha : 0 < a) : Nat.Coprime (mu a b i) (AA a b i) :=
+  Nat.coprime_div_gcd_div_gcd (gg_pos ha)
 
-lemma mu_pos {a b i : ℕ} (_ha : 0 < a) (hm : rem a b i ≠ 0) : 0 < mu a b i := by
+lemma mu_pos {a b i : ℕ} (hm : rem a b i ≠ 0) : 0 < mu a b i := by
   have := rem_eq_mu_mul a b i
   rcases Nat.eq_zero_or_pos (mu a b i) with h | h
   · rw [h, zero_mul] at this; exact absurd this hm
   · exact h
 
 lemma digit_eq_div {a b i : ℕ} (ha : 0 < a) : digit a b i = AA a b i / mu a b i := by
-  show a / rem a b i = _
+  change a / rem a b i = _
   calc a / rem a b i = (AA a b i * gg a b i) / (mu a b i * gg a b i) := by
         rw [← a_eq_AA_mul, ← rem_eq_mu_mul]
     _ = _ := Nat.mul_div_mul_right _ _ (gg_pos ha)
 
 lemma rem_succ_eq_mod (a b i : ℕ) :
     rem a b (i + 1) = (AA a b i % mu a b i) * gg a b i := by
-  show a % rem a b i = _
+  change a % rem a b i = _
   calc a % rem a b i = (AA a b i * gg a b i) % (mu a b i * gg a b i) := by
         rw [← a_eq_AA_mul, ← rem_eq_mu_mul]
     _ = _ := Nat.mul_mod_mul_right _ _ _
@@ -107,7 +107,7 @@ theorem budget {a b : ℕ} (hb : 1 ≤ b) (hba : b ≤ a) :
       Real.log (mu a b 0) ∧ Real.log (mu a b 0) ≤ Real.log a := by
   have ha : 0 < a := by omega
   have hL := len_pos (a := a) hb
-  have hmu0 : 0 < mu a b 0 := mu_pos ha (by show b ≠ 0; omega)
+  have hmu0 : 0 < mu a b 0 := mu_pos (by change b ≠ 0; omega)
   refine ⟨?_, ?_⟩
   · have key : ∀ i ∈ Finset.range (len a b - 1),
         (Real.log ((mu a b i : ℝ) / ((AA a b i % mu a b i : ℕ) : ℝ)) + Real.log (cc a b i)) =
@@ -119,8 +119,8 @@ theorem budget {a b : ℕ} (hb : 1 ≤ b) (hba : b ≤ a) :
       obtain ⟨-, -, hmu, -⟩ := gcd_step (b := b) (i := i) ha
       have hr : AA a b i % mu a b i = mu a b (i + 1) * cc a b i := by
         rw [hmu, Nat.div_mul_cancel (cc_dvd_mod ha)]
-      have h1 : (0 : ℝ) < mu a b i := by exact_mod_cast mu_pos ha hm
-      have h2 : (0 : ℝ) < mu a b (i + 1) := by exact_mod_cast mu_pos ha hm'
+      have h1 : (0 : ℝ) < mu a b i := by exact_mod_cast mu_pos hm
+      have h2 : (0 : ℝ) < mu a b (i + 1) := by exact_mod_cast mu_pos hm'
       have h3 : (0 : ℝ) < cc a b i := by exact_mod_cast cc_pos ha
       rw [hr]; push_cast
       rw [Real.log_div h1.ne' (by positivity), Real.log_mul h2.ne' h3.ne']

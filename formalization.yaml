@@ -107,12 +107,14 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["Claude (version not recorded)"]
+      models: ["Claude (version not recorded)", "Claude Opus 5.5"]
       framework: "Claude Code"
       tool_setup: >-
         As disclosed in the paper: exploration of proof strategies, writing
         and checking proofs, drafting and revising the text, numerical code,
-        and Lean formalization.
+        and Lean formalization. Claude Opus 5.5 carried out the October 19, 2026
+        second repository review and its corrections; the development versions
+        were not recorded.
     - method: other
       models: ["GPT-6 Pro"]
       tool_setup: "Independent assessment and review, as disclosed in the paper."
@@ -125,8 +127,8 @@ automation:
   notes: >-
     The paper reports that Jason Davies reviewed it and takes responsibility
     for its content. This metadata records that self-review without claiming
-    independent human peer review. Exact Claude versions, prompts, costs, and
-    elapsed development time were not recorded. Kernel checking is distinct
+    independent human peer review. Exact Claude versions used during
+    development, prompts, costs, and elapsed development time were not recorded. Kernel checking is distinct
     from mathematical review of the statements, provenance, and originality.
 
 fidelity:
@@ -145,12 +147,15 @@ fidelity:
 
 review:
   status: "agent-reviewed"
-  reviewers: ["OpenAI Codex", "GPT-6 Pro"]
+  reviewers: ["OpenAI Codex", "GPT-6 Pro", "Claude Code (Claude Opus 5.5)"]
   notes: >-
     GPT-6 Pro assessment and author self-review are reported in the paper.
     The October 19, 2026 Codex publication review checks the paper against the
     Lean definitions and theorem signatures, reproduces numerical data, audits
-    axioms, and prepares the independent statement comparison. Detailed checks
+    axioms, and prepares the independent statement comparison. A second
+    review the same day in Claude Code rechecked the proofs, citations, Lean
+    statements (including a sandboxed Comparator run), numerics, and CI, and
+    corrected the findings recorded in PUBLICATION.md. Detailed checks
     and remaining publication steps are recorded in PUBLICATION.md. Palomar
     verification and editorial review remain outstanding. No external
     endorsement or independent human peer review is claimed.

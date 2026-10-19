@@ -2,11 +2,11 @@ module
 
 public import PierceLengthMean.Strings
 
-@[expose] public section
-
 /-!
 # Weighted sums over digit strings with digits capped at `r` (paper, Proposition 10)
 -/
+
+@[expose] public section
 
 namespace PierceLengthMean
 
@@ -65,8 +65,7 @@ lemma E_rec (t : ℝ) (r : ℕ) : ∀ d j, j + d = r →
   | zero =>
     intro j hj
     subst hj
-    simp [E]
-    rw [div_self (by positivity)]
+    simp [E, div_self (by positivity : (j : ℝ) + 1 ≠ 0)]
   | succ d ih =>
     intro j hj
     have hjr : j < r := by omega
@@ -84,12 +83,6 @@ lemma E_rec (t : ℝ) (r : ℕ) : ∀ d j, j + d = r →
     field_simp
     ring
 
-
-lemma Str_succ' (X : ℝ) (j P n : ℕ) : Str X j P (n + 1) =
-    insert [] ((Finset.Ioc j ⌊X / (P : ℝ)⌋₊).biUnion fun m =>
-      (Str X m (P * m) n).image (m :: ·)) := by
-  rw [Str]
-
 lemma le_getLastD_of_mem_Str (X : ℝ) :
     ∀ (n j P : ℕ) (p : List ℕ), p ∈ Str X j P n → j ≤ p.getLastD j := by
   intro n
@@ -97,23 +90,13 @@ lemma le_getLastD_of_mem_Str (X : ℝ) :
   | zero => intro j P p hp; simp [Str] at hp
   | succ n ih =>
     intro j P p hp
-    rw [Str_succ'] at hp
+    rw [Str] at hp
     simp only [Finset.mem_insert, Finset.mem_biUnion, Finset.mem_image, Finset.mem_Ioc] at hp
     rcases hp with rfl | ⟨m, ⟨hjm, _⟩, a, ha, rfl⟩
     · simp
     · rw [List.getLastD_cons]
       have := ih m (P * m) a ha
       omega
-
-lemma wtR_nonneg (X : ℝ) (r j P : ℕ) (p : List ℕ) : 0 ≤ wtR X r j P p := by
-  unfold wtR
-  apply mul_nonneg (by positivity)
-  rw [sub_nonneg]
-  apply one_div_le_one_div_of_le (by positivity)
-  have : (min (max ⌊X / ((P : ℝ) * p.prod)⌋₊ (p.getLastD j)) r) ≤ r := min_le_right _ _
-  have : ((min (max ⌊X / ((P : ℝ) * p.prod)⌋₊ (p.getLastD j)) r : ℕ) : ℝ) ≤ r := by
-    exact_mod_cast this
-  linarith
 
 lemma wtR_eq_zero (X : ℝ) (r j P : ℕ) (p : List ℕ) (h : r ≤ p.getLastD j) :
     wtR X r j P p = 0 := by
@@ -141,13 +124,13 @@ lemma wtR_cons (X : ℝ) (r j P m : ℕ) (p : List ℕ) :
   · simp [hp]
   field_simp
 
-theorem sum_wtR_le' (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) :
+theorem sum_wtR_le (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) :
     ∀ (n j P : ℕ), 1 ≤ P →
       ∑ p ∈ Str X j P n, wtR X r j P p ≤ ((P : ℝ) / X) ^ t * E t r j := by
   have hE : ∀ j, 0 ≤ E t r j := fun j => le_trans zero_le_one (E_nonneg_one_le t ht r j)
   intro n
   induction n with
-  | zero => intro j P hP; simp [Str]; exact mul_nonneg (by positivity) (hE j)
+  | zero => intro j P hP; simp only [Str, Finset.sum_empty]; exact mul_nonneg (by positivity) (hE j)
   | succ n ih =>
     intro j P hP
     rcases le_or_gt r j with hrj | hjr
@@ -226,7 +209,7 @@ theorem sum_wtR_le' (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) :
             apply le_mul_of_one_le_right hc
             nlinarith
         _ = _ := by ring
-    rw [Str_succ', Finset.sum_insert (by simp)]
+    rw [Str, Finset.sum_insert (by simp)]
     have htot : ∑ m ∈ Finset.Ioc j r, B m ≤ ((P : ℝ) / X) ^ t * E t r j := by
       simp only [hB]
       rw [← Finset.mul_sum]
@@ -236,7 +219,6 @@ theorem sum_wtR_le' (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) :
       linarith
     rw [← Finset.sum_filter_add_sum_filter_not (Finset.Ioc j r) (· ≤ T)] at htot
     linarith
-
 
 lemma E_zero_succ (t : ℝ) (r : ℕ) :
     E t (r + 1) 0 = E t r 0 *
@@ -290,13 +272,12 @@ lemma E_le_aux (t : ℝ) (ht0 : 0 < t) (ht1 : t ≤ 1) (r : ℕ) (hr : 1 ≤ r) 
       _ = 2 / (k + 1) * Real.exp ((k ^ t - 1) / t) := by
           rw [mul_assoc, ← Real.exp_add]; congr 2; field_simp; ring
 
-theorem E_le' (t : ℝ) (ht0 : 0 < t) (ht1 : t ≤ 1) (r : ℕ) (hr : 1 ≤ r) :
+theorem E_le (t : ℝ) (ht0 : 0 < t) (ht1 : t ≤ 1) (r : ℕ) (hr : 1 ≤ r) :
     E t r 0 ≤ Real.exp (((r : ℝ) ^ t - 1) / t - Real.log ((r : ℝ) + 1) + Real.log 2) := by
   rw [Real.exp_add, Real.exp_sub, Real.exp_log (by positivity), Real.exp_log (by norm_num)]
   have := E_le_aux t ht0 ht1 r hr
   calc E t r 0 ≤ 2 / ((r : ℝ) + 1) * Real.exp (((r : ℝ) ^ t - 1) / t) := this
     _ = _ := by field_simp
-
 
 lemma E_zero_mul (t : ℝ) (r : ℕ) :
     E t r 0 * ((r : ℝ) + 1) = ∏ k ∈ Finset.Ioc 0 r, (1 + (k : ℝ) ^ t / (k : ℝ)) := by
@@ -316,7 +297,8 @@ lemma prod_Ioc_one_add_inv (r : ℕ) :
     rw [Finset.prod_Ioc_succ_top (Nat.zero_le r), ih]
     push_cast; field_simp
 
-theorem total_sum_eq' (r : ℕ) (hr : 1 ≤ r) :
+/-- The cylinders `C(q, r)` have total measure `1 / (r + 1)`. -/
+theorem total_sum_eq (r : ℕ) (hr : 1 ≤ r) :
     ∑ q ∈ (Finset.Ioo (0 : ℕ) r).powerset, 1 / ((∏ x ∈ q, (x : ℝ)) * r * (r + 1)) =
       1 / ((r : ℝ) + 1) := by
   have hr0 : (0 : ℝ) < r := by exact_mod_cast hr
@@ -334,7 +316,8 @@ theorem total_sum_eq' (r : ℕ) (hr : 1 ≤ r) :
     exact h2
   rw [h3]; field_simp
 
-theorem long_sum_le' (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) (hr : 1 ≤ r) :
+/-- The cylinders `C(q, r)` with `∏ q · r > X` have total measure at most `X^{-t} E`. -/
+theorem long_sum_le (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) (hr : 1 ≤ r) :
     ∑ q ∈ (Finset.Ioo (0 : ℕ) r).powerset.filter
           (fun q : Finset ℕ => X < (∏ x ∈ q, (x : ℝ)) * r),
         1 / ((∏ x ∈ q, (x : ℝ)) * r * (r + 1)) ≤ X ^ (-t) * E t r 0 := by
@@ -399,27 +382,5 @@ theorem long_sum_le' (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) (hr : 1 �
         apply div_le_div_of_nonneg_right _ (by positivity)
         apply mul_le_mul_of_nonneg_left _ hXt
         linarith
-
-theorem sum_wtR_le (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) :
-    ∀ (n j P : ℕ), 1 ≤ P →
-      ∑ p ∈ Str X j P n, wtR X r j P p ≤ ((P : ℝ) / X) ^ t * E t r j := by
-  exact sum_wtR_le' X t hX ht r
-
-theorem E_le (t : ℝ) (ht0 : 0 < t) (ht1 : t ≤ 1) (r : ℕ) (hr : 1 ≤ r) :
-    E t r 0 ≤ Real.exp (((r : ℝ) ^ t - 1) / t - Real.log ((r : ℝ) + 1) + Real.log 2) := by
-  exact E_le' t ht0 ht1 r hr
-
-/-- The cylinders `C(q, r)` with `∏ q · r > X` have total measure at most `X^{-t} E`. -/
-theorem long_sum_le (X t : ℝ) (hX : 0 < X) (ht : 0 ≤ t) (r : ℕ) (hr : 1 ≤ r) :
-    ∑ q ∈ (Finset.Ioo (0 : ℕ) r).powerset.filter
-          (fun q : Finset ℕ => X < (∏ x ∈ q, (x : ℝ)) * r),
-        1 / ((∏ x ∈ q, (x : ℝ)) * r * (r + 1)) ≤ X ^ (-t) * E t r 0 := by
-  exact long_sum_le' X t hX ht r hr
-
-/-- The cylinders `C(q, r)` have total measure `1 / (r + 1)`. -/
-theorem total_sum_eq (r : ℕ) (hr : 1 ≤ r) :
-    ∑ q ∈ (Finset.Ioo (0 : ℕ) r).powerset, 1 / ((∏ x ∈ q, (x : ℝ)) * r * (r + 1)) =
-      1 / ((r : ℝ) + 1) := by
-  exact total_sum_eq' r hr
 
 end PierceLengthMean
