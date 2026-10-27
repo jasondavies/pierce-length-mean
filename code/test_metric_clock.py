@@ -91,6 +91,12 @@ class MetricClock(unittest.TestCase):
         self.assertEqual(grid, Fraction(127, 128))
         self.assertGreater(metric, Fraction(397, 400))
         self.assertGreater(metric, grid)
+        conditioned = actual['odd_conditioning_counterexample']
+        odd_grid = Fraction(**conditioned['grid_odd_capped_mean'])
+        odd_metric = Fraction(**conditioned['metric_given_V_zero_capped_mean'])
+        self.assertEqual(odd_grid, Fraction(59, 32))
+        self.assertLess(odd_metric, Fraction(18431, 10000))
+        self.assertGreater(odd_grid, odd_metric)
 
     def test_committed_comparison_data(self):
         root = Path(__file__).resolve().parents[1]

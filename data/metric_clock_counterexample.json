@@ -33,5 +33,20 @@
     11,
     7,
     2
-  ]
+  ],
+  "odd_conditioning_counterexample": {
+    "cap": 2,
+    "grid_odd_capped_mean": {
+      "numerator": 59,
+      "denominator": 32
+    },
+    "metric_given_V_zero_capped_mean": {
+      "numerator": 3242559987260202491818603,
+      "denominator": 1759325720391104564749050
+    },
+    "grid_minus_metric": {
+      "numerator": 19148955374344790999327,
+      "denominator": 28149211526257673035984800
+    }
+  }
 }

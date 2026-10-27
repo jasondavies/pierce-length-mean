@@ -99,13 +99,17 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
 - A new **unproved capped-mean comparison** with the continuous valuation
   clock would give the sharp upper coefficient `limsup Q_k/k <= alpha`.
   Its first cap is proved exactly, and every fixed cap is now proved for all
-  sufficiently large `k` (with a threshold depending on the cap). Exhaustive
+  sufficiently large `k` (with a threshold depending on the cap). A quantitative
+  version proves the comparison simultaneously for every cap up to
+  `(log k)^A`, for any fixed `A`, once `k` is sufficiently large. Exhaustive
   grid histograms and numerical model probabilities support all caps through
   `k=25`. The stronger stochastic
   domination is **false at k=7**, with an exact rational counterexample saved
   in `data/metric_clock_counterexample.json`. This clock retains the actual
   continuous digit/valuation dependence; it is distinct from the independent
-  renewal model below.
+  renewal model below. Conditioning on odd starting numerators also breaks
+  the second capped inequality at `k=7`, so a componentwise comparison on
+  initial valuation classes is unavailable.
 - A primitive-prime-divisor construction proves that the number of odd
   length-two numerators grows faster than every fixed power of `k`. Together
   with a metric-clock tail bound, this proves the fixed-cap result above.

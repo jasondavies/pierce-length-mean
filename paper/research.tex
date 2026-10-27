@@ -549,6 +549,20 @@ $93,35,23,13,11,7,2$. Thus the inequality between these two distribution
 functions has the opposite sign from stochastic domination. This does not
 contradict a comparison of capped means.
 
+Nor can the unconditional capped comparison be established by asserting the
+same inequality separately on the odd starting numerators. At $k=7$,
+another exact rational calculation gives
+\[
+ \E[\min(Y_7,2)\mid B\text{ odd}]
+ =\frac{59}{32}>\frac{18431}{10000}
+ >\E[\min(X_6,2)\mid V=0].
+\]
+The final expectation is exactly
+$2\E\min(X_6,2)-\E\min(X_5,2)$, by the geometric decomposition of $V$.
+This reverses even the second cap after conditioning, while leaving the
+unconditional conjecture open. It rules out a componentwise comparison
+on initial valuation classes as a proof of that conjecture.
+
 The exact rational certificate is in
 \path{data/metric_clock_counterexample.json}. It can be reproduced by
 \path{code/metric_clock.py}: at a digit $q$, retain probability $q/(q+1)$
@@ -656,12 +670,65 @@ On the other hand, Lemma~\ref{lem:clock-small-tail} gives
 Proposition~\ref{prop:superpoly-short} makes the first expression strictly
 larger for sufficiently large $k$. Subtract both deficits from $t$.
 \end{proof}
-The threshold $k_t$ depends on $t$. Taking $t$ to infinity after this
-statement is not valid for bounding the full mean: the argument gives no
-control when $t$ is comparable to $k$. In particular, success of every fixed
-cap does not establish Conjecture~\ref{conj:metric-cap} or the desired
-asymptotic. The proof uses rare, short trajectories rather than control of
-the typical length.
+The threshold $k_t$ depends on $t$. The following quantitative version permits
+some growing caps, but still does not reach caps comparable to $k$.
+
+\begin{proposition}[A uniform growing-cap criterion]\label{prop:growing-caps}
+Let $m>1$ be odd, put $u=\tau(m)$, and suppose $u\ge16$ and $k\ge9m^2$.
+Then the strict comparison in Theorem~\ref{thm:fixed-caps} holds
+simultaneously for all integers $2\le t\le u/8$.
+Consequently, for every fixed $A>0$, it holds simultaneously for
+\[
+ 2\le t\le(\log k)^A
+\]
+for all sufficiently large $k$.
+\end{proposition}
+\begin{proof}
+The coefficient bound in Lemma~\ref{lem:clock-small-tail} is explicit
+in $r$, even though that lemma's tail conclusion was stated for fixed $r$.
+For $r=t-1$, set
+$a_d=(d+1)^{2t-1}2^{-d}/(t-1)!$.
+Since $t\le u/8\le m/8\le k/8$, for every $d\ge k$,
+\[
+ \frac{a_{d+1}}{a_d}
+ =\frac12\left(1+\frac1{d+1}\right)^{2t-1}
+ \le\frac12e^{1/4}<\frac23.
+\]
+Hence, uniformly in the stated range,
+\[
+ 2^k\E(t-X_{k-1})_+
+ \le\frac{3t(k+1)^{2t-1}}{(t-1)!}
+ \le3t(2k)^{u/4}.
+\]
+The hypothesis $k\ge9m^2$ implies $k/(3m)\ge\sqrt{k}$.
+Proposition~\ref{prop:superpoly-short} therefore gives
+\[
+ 2^k\E(t-Y_k)_+\ge\frac{t-1}{8}k^{u/2}.
+\]
+The ratio of this lower bound to the preceding upper bound is at least
+\[
+ \frac{t-1}{24t}(k/2)^{u/4}
+ \ge\frac1{48}(k/2)^4>1,
+\]
+since $t\ge2$, $u\ge16$, and $k\ge9m^2\ge81$. This proves the criterion.
+
+For its consequence, fix an integer $s>A$ and a product $M$ of $s$
+distinct odd primes. For sufficiently large $k$, let
+\[
+ b=\left\lfloor\frac{\log k}{4\log M}\right\rfloor,
+ \qquad m=M^b.
+\]
+Then $m\le k^{1/4}$, so $k\ge9m^2$ eventually, and
+\[
+ \tau(m)=(b+1)^s
+ \ge\left(\frac{\log k}{4\log M}\right)^s.
+\]
+Thus $\tau(m)/8\ge(\log k)^A$ eventually. Apply the criterion separately
+at each $k$ with this choice of $m$.
+\end{proof}
+These caps are still $o(k)$. Success in this range does not establish
+Conjecture~\ref{conj:metric-cap} or the desired mean asymptotic. The proof
+uses rare, short trajectories rather than control of the typical length.
 
 \section{The random model can be solved, but is not the rational algorithm}
 The prediction of the coefficient can be justified within the proposed model

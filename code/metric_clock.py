@@ -52,9 +52,18 @@ def stochastic_counterexample():
     threshold = 5
     grid_cdf = Fraction(sum(count for length, count in histogram.items()
                             if length <= threshold), n)
-    metric_cdf = sum(clock_law(k-1, exact=True)[:threshold+1])
+    law = clock_law(k-1, exact=True)
+    metric_cdf = sum(law[:threshold+1])
     difference = metric_cdf-grid_cdf
     assert difference > 0
+    odd_grid_cap = Fraction(sum(min(len(list(trajectory(k, b)))-1, 2)
+                                for b in range(1, n, 2)), n//2)
+    previous = clock_law(k-2, exact=True)
+    # Conditioning the geometric initial valuation to zero gives
+    # Law(X_D | V=0) = 2 Law(X_D) - Law(X_(D-1)).
+    odd_metric_cap = (2*sum(min(i, 2)*weight for i, weight in enumerate(law))
+                      -sum(min(i, 2)*weight for i, weight in enumerate(previous)))
+    assert odd_grid_cap > odd_metric_cap
     def pair(value):
         return {"numerator": value.numerator, "denominator": value.denominator}
     return {"k": k, "denominator": n, "distance": k-1,
@@ -63,7 +72,11 @@ def stochastic_counterexample():
             "grid_cdf": pair(grid_cdf), "metric_cdf": pair(metric_cdf),
             "metric_minus_grid_cdf": pair(difference),
             "unique_length_seven_numerator": 93,
-            "trajectory": [row[0] for row in trajectory(k, 93)]}
+            "trajectory": [row[0] for row in trajectory(k, 93)],
+            "odd_conditioning_counterexample": {
+                "cap": 2, "grid_odd_capped_mean": pair(odd_grid_cap),
+                "metric_given_V_zero_capped_mean": pair(odd_metric_cap),
+                "grid_minus_metric": pair(odd_grid_cap-odd_metric_cap)}}
 
 
 def main():
