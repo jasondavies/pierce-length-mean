@@ -45,7 +45,8 @@ python3 code/occupation_limit.py 5 --exact > data/occupation_limit_exact.csv
 python3 code/metric_clock.py --counterexample > data/metric_clock_counterexample.json
 python3 code/clock_moments.py 20 > data/clock_moments.csv
 python3 code/band_sample.py > data/band_sample.csv
-python3 code/level_blocks.py 11 > data/level_blocks.csv
+python3 code/level_blocks.py 12 > data/level_blocks.csv
+python3 code/level_blocks.py --counterexamples > data/level_block_counterexamples.json
 cc -O3 -Wall -Wextra -Werror code/clock_comparison.c -lm -o build/clock_comparison
 build/clock_comparison 25 > data/clock_comparison.csv
 python3 -m unittest discover -s code -p 'test_*.py'
@@ -72,8 +73,9 @@ The ordinary test suite uses trial division and forward enumeration for its
 independent checks and does not require SymPy.
 
 The level-block calculation uses only exact integer arithmetic. Its data cover
-all original exponents at each fixed remaining level through 11, because the
-ancestor polynomials have finite degree. A slower independent check enumerates
+all original exponents at each fixed remaining level through 12, because the
+ancestor polynomials have finite degree. The level-12 calculation takes several
+minutes; the ordinary tests use smaller independent checks. A slower independent check enumerates
 the integer ancestors directly (about 79 million at level 11):
 
 ```sh
@@ -161,12 +163,20 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   each remaining-exponent level is bounded uniformly under its actual entry
   distribution, then `Q_k = O(k)`. The proposed bound of 3 is **unproved in
   general**. A finite residue recursion now verifies the stronger bound
-  `134/63` for every original exponent `k` at each level `2 <= K <= 11`.
+  `4430/2047` for every original exponent `k` at each level `2 <= K <= 12`.
   This is an all-`k` verification at those fixed levels: the proof bounds
   every possible ancestor exponent, and the exact coefficients stabilize
-  by exponent 101. A separate enumeration of 79,138,083 ancestors confirms
-  the level-11 counts. The unresolved step is a bound uniform in `K`;
+  by exponent 141. A separate enumeration of 79,138,083 ancestors confirms
+  the level-11 counts. The level-12 calculation counts over three billion
+  ancestors, with independent direct checks through original exponent 30.
+  The unresolved step is a bound uniform in `K`;
   the finite verification alone does not bound the full mean.
+- The full-grid entry means decrease with the original exponent in all
+  complete checks through level 12. A proposed proof by monotonicity within
+  the odd-input classes fails: at level 8, the conditioned mean increases
+  from `266/193` to `347/251` between original exponents 12 and 13. Both
+  forward enumeration and the ancestor calculation verify this exact
+  counterexample. It leaves the full-grid comparison open.
 - The candidate inequality `H(n) <= S(n)`, where
   `H(n) = sum_{m<=n} L(m,2n)` and `S(n) = sum_{m<=n} L(m,n)`, would imply
   `Q_k <= k/2 + 2^(-k)`. It survived the finite checks above, but is **unproved**.

@@ -10,6 +10,7 @@ remainder distribution. All counts and comparisons are integer-exact.
 import argparse
 from collections import Counter
 import csv
+import json
 from functools import lru_cache
 from fractions import Fraction
 import sys
@@ -120,8 +121,8 @@ def cumulative_rows(level, law):
 
 
 def rows(max_level):
-    if not 2 <= max_level <= 11:
-        raise ValueError('implemented reproduction range is 2..11')
+    if not 2 <= max_level <= 12:
+        raise ValueError('implemented reproduction range is 2..12')
     for level in range(2, max_level+1):
         engine = AncestorPolynomials((1 << level)//3)
         law = engine.entrance_law(level)
@@ -129,12 +130,63 @@ def rows(max_level):
         engine.count.cache_clear()
 
 
+def forward_entry_histogram(original_exponent, level, *, odd_only=True):
+    """Exhaustive forward check; intended for small exponents only."""
+    if not 2 <= level <= original_exponent:
+        raise ValueError('expected 2 <= level <= original exponent')
+    n = 1 << original_exponent
+    histogram = Counter()
+    for b in range(1, n+1, 2 if odd_only else 1):
+        m, count = b, 0
+        while m:
+            remainder = n % m
+            if remainder:
+                current = original_exponent-((m & -m).bit_length()-1)
+                if current < level:
+                    break
+                count += current == level
+            m = remainder
+        if count:
+            histogram[count] += 1
+    return histogram
+
+
+def entry_counterexamples():
+    """Exact counterexamples to monotonicity after conditioning on odd inputs."""
+    def pair(x):
+        return dict(numerator=x.numerator, denominator=x.denominator)
+
+    def row(k, level, odd_only=True):
+        histogram = forward_entry_histogram(k, level, odd_only=odd_only)
+        entries = sum(histogram.values())
+        visits = sum(j*n for j, n in histogram.items())
+        return dict(original_exponent=k, level=level,
+                    histogram=dict(sorted(histogram.items())),
+                    entries=entries, nonterminal_visits=visits,
+                    mean=pair(Fraction(visits, entries)),
+                    cdf_at_two=pair(Fraction(sum(n for j, n in histogram.items() if j <= 2), entries)))
+
+    mean_rows = [row(k, 8) for k in (12, 13)]
+    mean_increase = Fraction(**mean_rows[1]['mean'])-Fraction(**mean_rows[0]['mean'])
+    cdf_rows = [row(k, 7) for k in (9, 10)]
+    cdf_decrease = Fraction(**cdf_rows[0]['cdf_at_two'])-Fraction(**cdf_rows[1]['cdf_at_two'])
+    assert mean_increase == Fraction(205, 48443) > 0
+    assert cdf_decrease == Fraction(18, 1643) > 0
+    return dict(odd_input_mean_increase=dict(rows=mean_rows, increase=pair(mean_increase)),
+                odd_input_cdf_decrease=dict(rows=cdf_rows, decrease=pair(cdf_decrease)),
+                unconditioned_mean_comparison=[row(k, 8, odd_only=False) for k in (12, 13)])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('max_level', type=int, nargs='?', default=11)
+    parser.add_argument('max_level', type=int, nargs='?', default=12)
+    parser.add_argument('--counterexamples', action='store_true')
     args = parser.parse_args()
-    if not 2 <= args.max_level <= 11:
-        parser.error('implemented reproduction range is 2..11')
+    if args.counterexamples:
+        print(json.dumps(entry_counterexamples(), indent=2))
+        return
+    if not 2 <= args.max_level <= 12:
+        parser.error('implemented reproduction range is 2..12')
     writer = None
     for row in rows(args.max_level):
         if writer is None:

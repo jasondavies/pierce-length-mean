@@ -1126,20 +1126,21 @@ Only finitely many coefficients need checking, since they become constant
 after the numerator polynomial ends. This equivalence is not a proof of
 the required sign uniformly in $K$.
 
-\paragraph{Exact verification for every $k$ at levels $K\le11$.}
+\paragraph{Exact verification for every $k$ at levels $K\le12$.}
 The standard-library implementation \texttt{code/level\_blocks.py} computes
 these polynomials using integer residues and a bounded memoization cache.
 Cache eviction changes runtime, not the calculation. The resulting
 \path{data/level_blocks.csv} checks every cumulative coefficient sum and
 gives
 \[
- C_{k,K}\le\frac{134}{63}E_{k,K}<3E_{k,K}
- \qquad(k\ge K,\ 2\le K\le11).
+ C_{k,K}\le\frac{4430}{2047}E_{k,K}<3E_{k,K}
+ \qquad(k\ge K,\ 2\le K\le12).
 \]
-The maximum is attained at $k=K=7$. The last initial exponent with a
-nonzero new coefficient, for successive $K=2,\ldots,11$, is
+The maximum is attained at $k=K=12$. Restricting to $K\le11$ gives the
+sharper bound $134/63$, attained at $k=K=7$. The last initial exponent with
+a nonzero new coefficient, for successive $K=2,\ldots,12$, is
 \[
- 2,\ 3,\ 7,\ 11,\ 19,\ 29,\ 41,\ 55,\ 82,\ 101.
+ 2,\ 3,\ 7,\ 11,\ 19,\ 29,\ 41,\ 55,\ 82,\ 101,\ 141.
 \]
 All larger original exponents are covered by the stabilization proof,
 not by extrapolation. The computation also verifies, in this finite range
@@ -1151,11 +1152,71 @@ Checks compare the residue recursion with direct integer inverse trees,
 and compare the entrance laws with exhaustive forward trajectories on small
 grids. At $K=11$, a separate complete inverse-tree enumeration of
 79138083 ancestors agrees exactly with the residue calculation's entry
-and visit counts. These are exact finite computations supporting a proof
+and visit counts. At $K=12$, the residue computation counts 3127993703
+entry ancestors in total. Direct integer enumeration independently checks
+all 4468431 of them whose initial exponent is at most 30, agreeing in every
+block-length class and with every cumulative row through that exponent.
+The full $K=12$ result relies on the proved residue recursion rather than a
+separate enumeration of all three billion inputs.
+These are exact finite computations supporting a proof
 of the stated finite-level result, not a proof of the missing uniform
 block inequality. That uniform inequality would give a logarithmic upper
 bound, while a lower bound and the predicted coefficient would still need
 additional arguments.
+
+\subsection{A monotonicity route and a failed conditional shortcut}
+For fixed $K$, write $e_j=[z^j]\mathcal E_K$ and
+$c_j=[z^j]\mathcal C_K$. The conditional entry mean on the full grid is
+\[
+ R_{K+j,K}=\frac{\sum_{i=0}^j c_i}{\sum_{i=0}^j e_i}.
+\]
+An increase from $j$ to $j+1$ is excluded exactly when
+\[
+ c_{j+1}\sum_{i=0}^j e_i\le e_{j+1}\sum_{i=0}^j c_i.
+\]
+These inequalities hold in the complete calculations for $K\le12$.
+If they held for every $K$, then the proposed bound of three would reduce
+to bounding the initial odd-grid block mean $R_{K,K}$ by three.
+Neither unrestricted assertion is proved.
+
+The ratio $c_j/e_j$, when $e_j>0$, has a different meaning: it is the
+entry mean conditioned on an \emph{odd} starting numerator at exponent
+$K+j$. Requiring these ratios to be nonincreasing would be a sufficient
+but stronger monotonicity argument. That argument is false.
+
+\begin{proposition}[Odd-input entry means need not decrease]
+At remaining level $K=8$, condition on an odd starting numerator whose
+trajectory reaches that level nonterminally. The mean block length is
+$266/193$ at original exponent 12 and $347/251$ at original exponent 13.
+In particular it increases by $205/48443>0$.
+\end{proposition}
+\begin{proof}
+Exact forward enumeration gives the following entry histograms; the column
+$j$ counts inputs whose block has exactly $j$ nonterminal visits:
+\[
+\begin{array}{c|rrr|rr}
+\text{original exponent}&j=1&j=2&j=3&\text{entries}&\text{visits}\\\hline
+12&242&142&2&386&532\\
+13&312&188&2&502&694
+\end{array}
+\]
+Divide visits by entries and subtract. These integer counts are also the
+corresponding coefficients of the ancestor polynomials, giving an independent
+inverse calculation. Both checks are implemented in
+\texttt{code/test\_level\_blocks.py}; the certificate is in
+\path{data/level_block_counterexamples.json}.
+\end{proof}
+This does not refute the unconditioned monotonicity assertion. In the same
+example its two full-grid means are $1718/1147$ and $2412/1649$, in decreasing
+order. The distinction is necessary because adding the odd inputs at a new
+exponent compares their mean to the \emph{entire previous mixture}, not only
+to the previous odd-input class.
+
+The conditional stochastic version also fails: at $K=7$, the conditional
+probability of a block of length at most two falls from $29/31$ at original
+exponent 9 to $49/53$ at exponent 10. The entry histograms are respectively
+$(34,24,2,2)$ and $(66,32,6,2)$ for block lengths one through four.
+The same certificate and independent checks include this second example.
 
 \section{A possible route through doubling}
 \begin{proposition}[Reflection and the doubling gap]\label{prop:double}
