@@ -51,6 +51,7 @@ python3 code/ancestor_averages.py 6 > data/ancestor_averages.csv
 python3 code/ancestor_averages.py --counterexample > data/ancestor_counterexample.json
 python3 code/block_first_tail.py > data/block_metric_counterexample.json
 python3 code/shifted_caps.py > data/shifted_cap_certificates.json
+python3 code/odd_visit_weights.py > data/odd_visit_witnesses.json
 python3 code/mean_residuals.py > data/mean_residuals.csv
 cc -O3 -Wall -Wextra -Werror code/verify_block_first_tail.c -o build/verify_block_first_tail
 build/verify_block_first_tail
@@ -205,6 +206,15 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   out local substitutes for the summed entry comparison; they do not
   refute that comparison. Residue enumeration and direct integer inverse
   trees independently check the finite certificates.
+- An exact finite residue function now combines visits to the same odd
+  numerator over **all** denominator levels. A uniform bound
+  `Omega_q(r) <= C q` is equivalent to the harmonic probability bound
+  `P(visit mu) <= C/mu` and would imply `Q_k = O(k)`. This criterion remains
+  unproved. The constant 8 fails: a verified state at exponent 211 has
+  `mu * P(visit mu) = 8.8184446...`. Its 707 ancestors are counted by both
+  the residue recursion and direct integer inverse trees, with forward
+  checks. This finite counterexample does not rule out a larger constant
+  or a bound summed over a whole band.
 - Stochastic domination of entry block lengths by the real-input first-even
   law is also false: at initial level 28, the probability of a block longer
   than one is `93032786/134217727`, exceeding the metric value `log(2)` by

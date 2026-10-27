@@ -1495,6 +1495,134 @@ ancestors of $(9,77)$. Exact certificates and examples are recorded in
 current states and takes cumulative coefficients, rather than comparing
 individual polynomials at $z=1/2$.
 
+\subsection{Combining all states with the same odd numerator}
+
+A pointwise bound on the probability of visiting a given odd part would
+also imply a logarithmic upper bound. It must combine all possible
+remaining denominator exponents. The resulting quantity differs from the
+discounted polynomial $F_q(r;1/2)$ considered above.
+
+Put $P_q=\prod_{1\le a<q,\ a\text{ odd}}a$, with empty product one, and define
+\[
+ \Omega_q(r)=\sum_{v=0}^{\lfloor\log_2q\rfloor}
+       \sum_{j=0}^v[z^j]
+       F_{\lfloor q/2^v\rfloor}(2^v r;z).
+\]
+An integer representative of $r$ is used in this formula. Each argument
+of $F$ is reduced modulo its own odd factorial modulus.
+
+\begin{proposition}[Exact odd-part visit weights]\label{prop:odd-visit}
+The integer $\Omega_q(r)$ is well-defined for $r\bmod P_q$.
+For $N=2^k$ and odd $3\le\mu<N$, put
+$q=\lfloor N/\mu\rfloor$ and $r=\mu N^{-1}\bmod P_q$.
+Then exactly $\Omega_q(r)$ starting numerators in $\{1,\ldots,N\}$
+visit the odd part $\mu$. Thus
+\[
+ \Pr(\text{visit odd part }\mu)=\frac{\Omega_q(r)}N,
+ \qquad
+ Q_k=1+\frac1N\sum_{\substack{3\le\mu<N\\\mu\text{ odd}}}
+                  \Omega_{\lfloor N/\mu\rfloor}(\mu N^{-1}).
+\]
+Also $\Omega_{2h+1}(r)=\Omega_{2h}(r)$ for $h\ge1$.
+\end{proposition}
+\begin{proof}
+At physical state $2^v\mu$, the reduced exponent is $k-v$ and the
+current quotient is $\lfloor q/2^v\rfloor$. Its ancestors on the original
+grid are counted by the coefficients of its ancestor polynomial through
+exponent gain $v$. The possible physical states have
+$0\le v\le\lfloor\log_2q\rfloor$. The odd part strictly decreases on
+each nonterminal step, so no input visits two of these states. Summing
+these disjoint ancestor sets proves the count and the mean identity.
+
+For periodicity, the constant coefficient $[z^0]F_q(r;z)$ uses only odd
+reverse digits; its recursion is periodic modulo $P_q$. For all other
+terms, set $a=\lfloor q/2^v\rfloor\le\lfloor q/2\rfloor$. One has
+$M_a\mid P_q$: for every odd prime $p$, term by term in the prime-power
+valuation sum,
+\[
+ \left\lfloor\frac{q-1}{p^i}\right\rfloor-
+ \left\lfloor\frac{q-1}{2p^i}\right\rfloor
+ \ge\left\lfloor\frac{a-1}{p^i}\right\rfloor.
+\]
+Hence every displayed cumulative coefficient is unchanged when $r$ is
+increased by $P_q$. Finally the constant coefficients for cutoffs $2h$
+and $2h+1$ coincide, since their extra reverse digit is even, and all
+quotients $\lfloor q/2^v\rfloor$ with $v\ge1$ agree at these two cutoffs.
+\end{proof}
+
+\begin{proposition}[A sufficient harmonic bound and its exact criterion]
+There is an absolute constant $C$ such that
+\[
+ \Pr(\text{visit odd part }\mu)\le\frac C\mu
+ \quad\text{for every }k\text{ and odd }3\le\mu<2^k
+\]
+if and only if $\Omega_q(r)\le Cq$ for every $q$ and every residue
+$r\bmod P_q$. Either statement would give
+\[
+ Q_k\le\frac{C\log2}{2}\,k+O_C(1).
+\]
+Neither statement is proved for any absolute $C$.
+\end{proposition}
+\begin{proof}
+The residue bound implies the probability bound because $q\mu\le N$. Conversely, fix $q,r$, let $N=2^k\to\infty$, and
+choose the largest odd $\mu<N/q$ with $\mu\equiv rN\pmod{P_q}$.
+For sufficiently large $k$ it lies in $(N/(q+1),N/q)$ and satisfies
+$N/q-\mu\le2P_q$. It therefore realizes the specified quotient and
+residue, with $\mu/N\to1/q$. Applying the probability bound and passing
+to this limit gives $\Omega_q(r)/q\le C$. Finally sum $C/\mu$ over
+odd $3\le\mu<N$; this reciprocal sum is $\tfrac12\log N+O(1)$.
+\end{proof}
+
+The residue average is explicit, although replacing actual residues by
+this average remains unjustified. Proposition~\ref{prop:ancestor-average}
+and the divisibility just proved give
+\[
+ \overline\Omega_q=
+ \sum_{v=0}^{\lfloor\log_2q\rfloor}\sum_{j=0}^v[z^j]
+ \prod_{a<\lfloor q/2^v\rfloor}
+       \left(1+\frac{z^{v_2(a)}}{\operatorname{oddpart}(a)}\right).
+\]
+In the $v=0$ term only odd factors survive; in the other terms multiplication
+by $2^v$ preserves uniform residues. In particular the previously proved
+occupation profile has the alternative exact formula
+\[
+ f_d=\sum_{q=2^{d-1}}^{2^d-1}
+           \frac{\overline\Omega_q}{2q(q+1)}.
+\]
+To see this, group odd $\mu$ in the band by $q=\lfloor N/\mu\rfloor$.
+For fixed $q$, each residue class contains
+$N/(2P_q q(q+1))+O(1)$ such odd numerators. Apply the exact visit formula
+and let $k$ tend to infinity with $d$ fixed.
+
+\paragraph{An exact obstruction to small harmonic constants.}
+The constant eight does not work. At $k=211$, take
+\[
+ \mu=41048913290514820475510094389084725575729811493236683223574527.
+\]
+Here $q=80$. The numbers of ancestors of the physical states $2^v\mu$,
+for $v=0,\ldots,6$, are respectively
+\[
+ (534,82,20,60,8,2,1).
+\]
+Their sum is 707, and therefore
+\[
+ \mu\Pr(\text{visit odd part }\mu)=\frac{707\mu}{2^{211}}
+ =8.818444642790\ldots>8.
+\]
+The integer comparison $707\mu>8\cdot2^{211}$ certifies the strict sign.
+
+The program \texttt{code/odd\_visit\_weights.py} computes the counts by
+truncating the ancestor recursion at the relevant exponent budget, then
+independently enumerates the physical inverse trees. At a node $m$, this
+second calculation tests all $a<\lfloor N/m\rfloor$ for divisibility of
+$N-m$ and uses parent $(N-m)/a$; every recovered starting numerator is
+also checked by forward iteration. The small number of ancestors makes
+this feasible despite the large denominator. The certificates in
+\path{data/odd_visit_witnesses.json} are witnesses found by residue search,
+not claims of maximality. This finite example does not establish that
+$\sup_{q,r}\Omega_q(r)/q$ is infinite, and does not refute a bound summed
+over a complete odd-numerator band.
+
 \subsection{A metric stochastic bound fails already at the first tail}
 
 A possible replacement for the preceding pointwise comparisons would be
