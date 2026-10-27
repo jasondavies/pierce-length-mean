@@ -32,6 +32,8 @@ build/doubling all 50000 > data/doubling.txt
 build/doubling random 10000000 1000 20261027 >> data/doubling.txt
 cc -O3 -Wall -Wextra -Werror code/structured_doubling.c -o build/structured_doubling
 build/structured_doubling > data/structured_doubling.txt
+cc -O3 -Wall -Wextra -Werror code/selected_doubling.c -o build/selected_doubling
+build/selected_doubling 15417344
 cc -O3 -Wall -Wextra -Werror code/capped_doubling.c -o build/capped_doubling
 build/capped_doubling 100000 > data/capped_doubling.txt
 cc -O3 -Wall -Wextra -Werror code/paired_doubling.c -lm -o build/paired_doubling
@@ -41,6 +43,8 @@ build/occupation 27 > data/occupation.csv
 python3 code/occupation_limit.py 20 > data/occupation_limit.csv
 python3 code/occupation_limit.py 5 --exact > data/occupation_limit_exact.csv
 python3 code/metric_clock.py --counterexample > data/metric_clock_counterexample.json
+python3 code/clock_moments.py 20 > data/clock_moments.csv
+python3 code/band_sample.py > data/band_sample.csv
 cc -O3 -Wall -Wextra -Werror code/clock_comparison.c -lm -o build/clock_comparison
 build/clock_comparison 25 > data/clock_comparison.csv
 python3 -m unittest discover -s code -p 'test_*.py'
@@ -49,6 +53,9 @@ python3 -m unittest discover -s code -p 'test_*.py'
 The exponent-29 enumeration requires about 2 GiB of working memory. Every
 selected denominator in the doubling experiment is enumerated exactly;
 "random" there refers only to selecting which denominators to check.
+The 55 denominators in `data/selected_doubling.csv` were selected using
+paired sampling and then enumerated exactly. Pass their `n` values as arguments
+to `build/selected_doubling` to reproduce every recorded gap and capped check.
 
 With SymPy installed, short trajectories can be counted exactly beyond the
 range of full enumeration:
@@ -90,6 +97,16 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   defined constant `kappa`. This reaches square-root distance, **not** the
   order-`k` range needed for the full mean. Its resulting lower bound for the
   full mean is weaker than the previously known general lower bound.
+- **Proved Gaussian law for initial-band counts:** for each fixed
+  `0 < c < sqrt(2/log(2)) = 1.6986436005...`, let `D = floor(c sqrt(k))`
+  and count the actual trajectory's visits in bands `1..D`. Centering this
+  count at `alpha D` and dividing by `sqrt(sigma^2 D)` gives a standard
+  normal limit, where `sigma^2 = log(2)(1+2 log(2)^2)/(1+log(2))^3`.
+  The proof first analyzes the continuous clock, retaining the covariance
+  between digit counts and valuation gains, and then transfers its law to
+  the dyadic grid. This extends the range for **distributional** comparison;
+  it does not extend the mean estimate above or assert convergence of
+  actual variances. Samples through `k=16384` are separate finite checks.
 - An **existing result in the predecessor project** limits full-prefix
   coupling: its [digit-law transition draft](../pierce-length-mean/paper/digit-law-transition.pdf)
   proves a Gaussian transition in total variation near
@@ -115,6 +132,11 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   with a metric-clock tail bound, this proves the fixed-cap result above.
   It gives no control for caps proportional to `k`, which are needed for the
   full mean.
+- A limitation of the short-trajectory argument is now proved: for caps
+  `t = floor(theta k)` with fixed `theta > 0`, the entire contribution of
+  trajectories of length `o(log k)` is exponentially smaller than the
+  continuous clock's capped deficit. Those short trajectories cannot alone
+  prove the proposed comparison at linear caps; this does not refute it.
 - The independent random model is rigorously reduced to an ordinary renewal
   process and its predicted coefficient is proved within that model. The missing
   transfer to actual rational trajectories is stated explicitly.
@@ -132,6 +154,9 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   numerator. Neither result extends the comparison to unrestricted lengths.
 - Exact structured-denominator checks come closer to equality: at
   `n = 103 * 2^17`, the normalized doubling gap is about `-0.01471`.
+  Another 55 sample-guided selections were enumerated exactly; the closest
+  is `n = 941 * 2^14`, with gap `-105267` or about `-0.006828` per numerator.
+  Every cap also passed at these selected denominators.
   Paired sampling through exponent 62 shows fluctuations in consecutive
   mean increments; agreement of `Q_k/k` with the predicted constant does
   not justify assuming a limit for each increment.

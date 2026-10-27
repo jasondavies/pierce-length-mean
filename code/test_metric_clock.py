@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import unittest
 
+from clock_moments import clock_moments
 from dyadic import v2
 from metric_clock import clock_law, stochastic_counterexample
 from occupation_limit import limiting_profile
@@ -47,6 +48,18 @@ class MetricClock(unittest.TestCase):
                     direct = sum((Fraction(1, (1 << (v+1))*q*(q+1)*prod(previous))
                                   for q, previous, v in prefixes(d) if len(previous) == r), Fraction(0))
                     self.assertEqual(h, direct)
+
+    def test_prefix_derivative_moments_against_full_law(self):
+        exact = clock_moments(6, exact=True)
+        approximate = clock_moments(6)
+        for d in range(7):
+            law = clock_law(d, exact=True)
+            mean = sum(i*p for i, p in enumerate(law))
+            var = sum((i-mean)**2*p for i, p in enumerate(law))
+            third = sum((i-mean)**3*p for i, p in enumerate(law))
+            self.assertEqual(exact[d], (mean, var, third))
+            for x, y in zip(exact[d], approximate[d]):
+                self.assertAlmostEqual(float(x), y, places=12)
 
     def test_exact_mass_mean_and_empty_clock(self):
         profile = limiting_profile(5, exact=True)

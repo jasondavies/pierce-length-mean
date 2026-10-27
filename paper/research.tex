@@ -15,7 +15,8 @@
 \maketitle
 \paragraph{Status.} The main problem remains unsolved. The results below include
 exact reductions, a proved iterated occupation limit with the predicted
-constant, and uniform occupation estimates through square-root distance.
+constant, uniform occupation estimates through square-root distance, and
+a Gaussian limit law for counts in an initial square-root collection of bands.
 The uniformity needed for the full mean asymptotic remains unproved.
 Computations are finite evidence. No result here has received independent
 review.
@@ -730,6 +731,219 @@ These caps are still $o(k)$. Success in this range does not establish
 Conjecture~\ref{conj:metric-cap} or the desired mean asymptotic. The proof
 uses rare, short trajectories rather than control of the typical length.
 
+\begin{proposition}[Bounded-length witnesses cannot reach linear caps]
+\label{prop:short-barrier}
+Fix $\theta>0$, put $t_k=\lfloor\theta k\rfloor$, and let $r_k$ be
+positive integers with $r_k=o(\log k)$. Then
+\[
+ \frac{\E\bigl[(t_k-Y_k)_+
+       \mathbf1_{\{\ell_{2^k}(B)\le r_k\}}\bigr]}
+      {\E(t_k-X_{k-1})_+}\longrightarrow0
+\]
+exponentially in $k$. Thus, at caps proportional to $k$, trajectories of
+length at most $r_k$ cannot by themselves supply the deficit required by
+Conjecture~\ref{conj:metric-cap}.
+\end{proposition}
+\begin{proof}
+Put $\Delta(N)=\max_{1\le m\le N}\tau(m)$. The elementary bound
+\[
+ \Delta(N)\le\exp\{O(\log N/\log\log N)\}
+\]
+can be obtained without a prime-number theorem. Prime powers with
+$p\le\sqrt{\log N}$ contribute at most
+$O(\sqrt{\log N}\log\log N)$ to $\log\tau(m)$: there are at most
+$\sqrt{\log N}$ such primes and each exponent is at most
+$\log N/\log2$. For larger primes, use $e+1\le2^e$ and
+$\sum e\le2\log N/\log\log N$.
+
+For fixed denominator $N$, a positive predecessor $b$ of a remainder
+$0<a<N$ is a divisor of $N-a$. There are at most $\Delta(N)$ choices;
+the state $N$ has no predecessor.
+At $N=2^k$ there are $k+1$ terminal positive states. Reversing at most
+$r-1$ edges therefore bounds the number of numerators of length at most
+$r$ by
+\[
+ r(k+1)\Delta(2^k)^{r-1}.
+\]
+For $r=r_k=o(\log k)$ this is $\exp(o(k))$. The numerator in the
+claimed ratio is consequently at most $\exp(-k\log2+o(k))$.
+
+In contrast, fix $0<a<\min\{\theta/\alpha,1\}$ and put
+$d=\lfloor ak\rfloor$. Conditional on $V\ge k-1-d$, the geometric
+memoryless property gives exactly the law $X_d$ for $X_{k-1}$.
+Therefore
+\[
+ \E(t_k-X_{k-1})_+
+ \ge 2^{-(k-1-d)}\E(t_k-X_d)_+
+ \ge 2^{-(k-1-d)}(t_k-\E X_d).
+\]
+The last factor is $(\theta-\alpha a)k+O(1)>0$ by
+Theorem~\ref{thm:profile}. The ratio is at most
+$\exp(-ak\log2+o(k))$, proving the assertion.
+This only bounds the contribution of the specified short trajectories;
+it neither bounds the full grid deficit from above nor refutes the
+capped-mean conjecture.
+\end{proof}
+
+\subsection{Gaussian fluctuations of the initial occupation count}
+The same clock also gives a limit law for an observable of the actual
+rational trajectories. This observable counts visits in a growing initial
+collection of bands; it is not the full length. The small-digit count
+central limit theorem in the predecessor draft \cite{daviestransition}
+uses a deterministic digit cutoff. The statistic below instead stops at a
+cutoff that depends on the accumulated digit valuations.
+
+Put $L=\log2$ and define
+\[
+ \sigma^2=\frac{L(1+2L^2)}{(1+L)^3}
+ =\alpha(1-2\alpha+3\alpha^2)>0.
+\]
+For uniform $B\in\{1,\ldots,2^k\}$, let $U_{k,D}$ be the number of
+nonterminal visits whose band distance is at most $D$. Thus
+$\E U_{k,D}=\sum_{d=1}^D T_{k,d}$.
+
+\begin{theorem}[Gaussian initial occupation counts]\label{thm:band-clt}
+As $D\to\infty$, the continuous valuation clock satisfies
+\[
+ \frac{X_D-\alpha D}{\sigma\sqrt D}
+ \ \xrightarrow{\mathrm{law}}\ \mathcal N(0,1).
+\]
+For every fixed $0<c<\sqrt{2/\log2}$, put
+$D=\lfloor c\sqrt{k}\rfloor$. There is $\eta_c>0$ such that
+\[
+ d_{\mathrm{TV}}\bigl(\mathcal L(U_{k,D}),\mathcal L(X_D)\bigr)
+ =O_c(e^{-\eta_c\sqrt{k}}).
+\]
+Consequently the actual dyadic trajectories satisfy
+\[
+ \frac{U_{k,D}-\alpha D}{\sigma\sqrt D}
+ \ \xrightarrow{\mathrm{law}}\ \mathcal N(0,1)
+ \qquad(k\to\infty).
+\]
+\end{theorem}
+The wider constant $\sqrt{2/\log2}=1.6986436005\ldots$ here applies to
+convergence of laws. It does not extend the mean estimate in
+Theorem~\ref{thm:uniform-profile}, since total variation does not control
+an unbounded statistic without a tail estimate. Neither the theorem nor
+its variance parameter asserts a variance asymptotic for $U_{k,D}$.
+
+\begin{proof}
+First work with the independent continuous digit indicators. For $t\ge0$,
+write
+\[
+ N(t)=\sum_{q\le e^t}I_q,\qquad
+ W(t)=\sum_{q\le e^t}v_2(q)I_q.
+\]
+For $j=0,1,2,3$, direct harmonic summation gives
+\begin{equation}\label{eq:marked-harmonic}
+ \sum_{q\le x}\frac{v_2(q)^j}{q+1}=c_j\log x+O_j(1),
+ \qquad(c_0,c_1,c_2,c_3)=(1,1,3,13),
+\end{equation}
+where the weight for $j=0$ is identically one. To verify this for $j>0$,
+use
+$v^j=\sum_{h=1}^v(h^j-(h-1)^j)$ and
+\[
+ \sum_{\substack{q\le x\\2^h\mid q}}\frac1{q+1}
+ =2^{-h}H_{\lfloor x/2^h\rfloor}+O(4^{-h}).
+\]
+Insert the harmonic-number asymptotic for $2^h\le x$. The coefficient
+of $\log x$ is
+$\sum_{h\ge1}(h^j-(h-1)^j)2^{-h}
+ =\sum_{v\ge0}v^j2^{-v-1}=c_j$.
+The constant terms, truncation tails, and errors are bounded in total.
+Also $\sum_q(1+v_2(q)^j)/(q+1)^2<\infty$. Hence
+\[
+ \E N(t)=t+O(1),\quad \E W(t)=t+O(1),\qquad
+ \operatorname{Cov}\begin{pmatrix}N(t)\\W(t)\end{pmatrix}
+ =t\begin{pmatrix}1&1\\1&3\end{pmatrix}+O(1).
+\]
+For every fixed linear combination of these two centered sums, the sum
+of third absolute moments of its independent summands is $O(t)$ by
+\eqref{eq:marked-harmonic}. The Lyapunov central limit theorem and
+Cramer--Wold therefore give
+\begin{equation}\label{eq:joint-digit-clt}
+ \frac1{\sqrt t}\begin{pmatrix}N(t)-t\\W(t)-t\end{pmatrix}
+ \xrightarrow{\mathrm{law}}
+ \mathcal N\left(0,\begin{pmatrix}1&1\\1&3\end{pmatrix}\right).
+\end{equation}
+In particular, the covariance between counts and valuation gains must
+be retained; treating them as independent would give the wrong constant.
+
+Here are the details needed to pass to a random cutoff. For each fixed
+$A>0$, Kolmogorov's maximal inequality, applied separately on either side
+of $t$, implies, uniformly for $|s-t|\le A\sqrt t$,
+\begin{equation}\label{eq:local-increments}
+ N(s)-N(t)=s-t+o_{\Pr}(\sqrt t),\qquad
+ W(s)-W(t)=s-t+o_{\Pr}(\sqrt t).
+\end{equation}
+Indeed, the variances of the centered increments across either half of
+this window are $O_A(\sqrt t)$, by the preceding covariance estimates.
+Their expectations differ from $s-t$ by $O(1)$ uniformly.
+
+Let $C(s)=s+LW(s)$ and
+$T_y=\inf\{s\ge0:C(s)>y\}$, and put $t=y/(1+L)$.
+Monotonicity of $C$, \eqref{eq:joint-digit-clt}, and
+\eqref{eq:local-increments} first show $T_y-t=O_{\Pr}(\sqrt t)$:
+evaluate $C$ at $t\pm A\sqrt t$ and then let $A$ increase.
+On that window, $C(s)$ differs uniformly by $o_{\Pr}(\sqrt t)$ from
+$(1+L)s+L(W(t)-t)$. Inverting this increasing affine approximation gives
+\[
+ T_y-t=-\alpha(W(t)-t)+o_{\Pr}(\sqrt t),
+\]
+including possible jumps of $C$. A second use of
+\eqref{eq:local-increments} yields
+\[
+ N(T_y)-t=(N(t)-t)-\alpha(W(t)-t)+o_{\Pr}(\sqrt t).
+\]
+Set $y=LD$, so $t=\alpha D$. Equation~\eqref{eq:joint-digit-clt}
+gives a centered Gaussian limit with variance
+$\alpha(1-2\alpha+3\alpha^2)D$ for this stopped count.
+
+To relate it to $X_D$, define the count with the unrounded pre-jump clock
+\[
+ J(y)=\sum_q I_q\,
+ \mathbf1_{\{\log q+L\sum_{a<q}v_2(a)I_a\le y\}}.
+\]
+The counts $J(y)$ and $N(T_y)$ differ by at most one, since any boundary
+ambiguity is confined to the crossing digit. Because
+$0<Lb(q)-\log q\le L$, conditional on $V=v$ one has
+\[
+ J(L(D-v-1))\le X_D\le J(L(D-v)).
+\]
+For each fixed $M$, on the event $V\le M$ this sandwiches $X_D$
+between the counts at $L(D-M-1)$ and $LD$. Both have the Gaussian limit
+just proved, with the same centering at scale $\sqrt D$.
+Finally let $M\to\infty$, using $\Pr(V>M)=2^{-M-1}$.
+This proves the clock limit without substituting an independent-increment
+renewal model for the actual digit law.
+
+For the finite-grid transfer, use the joint record $(V,S)$, its good sets,
+and the notation in the proof of Theorem~\ref{thm:uniform-profile}.
+Collapse all outcomes with $V\ge D$ to a single symbol. That symbol has
+the same mass $2^{-D}$ in both laws. On the good outcomes with $V<D$,
+the sum of absolute mass discrepancies is at most $2DM/2^k$.
+The grid's bad mass is at most the continuous bad mass plus this amount.
+It follows, after applying the count observable, that
+\[
+ d_{\mathrm{TV}}\bigl(\mathcal L(U_{k,D}),\mathcal L(X_D)\bigr)
+ \le\frac{2DM}{2^k}+\Pr(P(S)>2^{\beta k}).
+\]
+Unlike the estimate for means, no factor $Q=2^D$ is needed here.
+The same product moment therefore gives, for $s>1$ and $0<\beta<1/s$,
+\[
+ d_{\mathrm{TV}}
+ \ll_{s,\lambda} D2^{-(1-\beta s)k}
+ +\exp\left\{-\frac{\lambda\beta k}{D}
+ +\left(\frac{e^\lambda-1}{\lambda}-1\right)D\log2\right\}.
+\]
+Since $\lambda/((e^\lambda-1)/\lambda-1)\to2$ as
+$\lambda\downarrow0$, any $c<\sqrt{2/\log2}$ permits a small fixed
+$\lambda>0$, then $\beta<1$ close to one, and $s>1$ close to one,
+for which both terms decay exponentially in $\sqrt k$ at
+$D=\lfloor c\sqrt k\rfloor$. Total variation transfers the clock's
+Gaussian limit to $U_{k,D}$.
+\end{proof}
+
 \section{The random model can be solved, but is not the rational algorithm}
 The prediction of the coefficient can be justified within the proposed model
 without any assumption about its agreement with the arithmetic trajectories.
@@ -1040,6 +1254,18 @@ The two occupation-weighted drift estimates at $k=4096$ are $1.00027$ for
 $v_2(q)$ and $1.00171$ for the logarithmic shrink. These are sampled estimates,
 not bounds. The exact budget identity is checked numerically as a diagnostic.
 
+For the Gaussian band-count theorem, \texttt{code/clock\_moments.py}
+computes the first three moments by differentiating the prefix products.
+It agrees in exact rational arithmetic with the separate full-distribution
+recursion through distance six. \texttt{code/band\_sample.py} samples the
+actual integer trajectories, stopping once their band distance exceeds
+$D=\lfloor1.5\sqrt k\rfloor$. With 20000 uniform numerators each at
+$k=256,1024,4096,16384$, the empirical CDF discrepancies from the stated
+Gaussian limit are approximately $0.1117,0.0728,0.0603,0.0401$.
+These are finite sampled diagnostics, not error bounds. In particular,
+observed sample variances do not add a proved variance asymptotic to
+Theorem~\ref{thm:band-clt}.
+
 The mean doubling conjecture survived exact checks for every $n\le50000$
 and 1000 pseudorandom $n\le10^7$. These finite checks are separate from the
 sampled large-denominator experiment: each selected $n$ in the doubling test
@@ -1054,6 +1280,17 @@ is at $n=13500416=103\cdot2^{17}$:
 This is substantially closer to equality than the dyadic examples of similar
 size. Separately, \texttt{code/capped\_doubling.c} verifies all capped
 comparisons for every $n\le100000$.
+
+A further 55 denominators were selected using paired sampling and then
+fully enumerated by \texttt{code/selected\_doubling.c}. All capped
+comparisons passed. The closest gap among these cases is
+\[
+ n=15417344=941\cdot2^{14},\qquad H(n)-S(n)=-105267,
+\]
+whose normalized value is $-0.006827829748\ldots$.
+The exact results are in \path{data/selected_doubling.csv}; selecting
+candidates by noisy estimates does not affect the subsequent exhaustive
+integer checks, but these remain finite evidence for an unproved conjecture.
 
 \texttt{code/paired\_doubling.c} uses one million uniformly sampled
 numerators for each $n=2^k$, $29\le k\le62$. It estimates the signed gap by

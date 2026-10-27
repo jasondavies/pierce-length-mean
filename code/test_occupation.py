@@ -5,6 +5,7 @@ from math import prod
 from pathlib import Path
 import unittest
 
+from band_sample import band_count
 from dyadic import trajectory, v2
 from occupation_limit import limiting_profile
 
@@ -51,6 +52,15 @@ def selected_set_interval(selected, cutoff):
 
 
 class Occupation(unittest.TestCase):
+    def test_band_count_against_full_trajectories(self):
+        for k in range(2, 10):
+            for b in range(1, (1 << k)+1):
+                visits = [k-(mu.bit_length()-1)
+                          for _, _, remainder, mu, _ in trajectory(k, b) if remainder]
+                for distance in range(k):
+                    self.assertEqual(band_count(k, b, distance),
+                                     sum(d <= distance for d in visits))
+
     def test_profile_against_literal_subsets(self):
         exact = limiting_profile(5, exact=True)
         self.assertEqual(exact[1:4], [Fraction(1, 4), Fraction(3, 8), Fraction(293, 720)])
