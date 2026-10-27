@@ -1,5 +1,6 @@
 """Independent exact checks of the mathematical reductions and counterexamples."""
 from fractions import Fraction
+from math import isqrt
 from collections import defaultdict
 from pathlib import Path
 import csv
@@ -75,6 +76,54 @@ class Reductions(unittest.TestCase):
                          sum(general_lengths(40)[1:8]), 1)
         self.assertEqual(sum(x >= 5 for x in general_lengths(128)[1:65]), 3)
         self.assertEqual(sum(x >= 5 for x in general_lengths(64)[1:]), 2)
+        self.assertEqual(sum(general_lengths(16)), 31)
+        self.assertEqual(sum(general_lengths(1 << 16)[1:17]), 32)
+
+    def test_mersenne_numerators_and_first_three_caps(self):
+        for k in range(2, 129):
+            for a in range(2, k+1):
+                self.assertEqual(length(k, (1 << a)-1), 2)
+        for k in range(1, 15):
+            n = 1 << k
+            a = general_lengths(n)
+            b = general_lengths(2*n)
+            odd_twos = sum(x == 2 for x in b[1::2])
+            self.assertGreaterEqual(odd_twos, k)
+            h_twos = sum(x == 2 for x in b[1:n+1])
+            s_twos = sum(x == 2 for x in a[1:])
+            self.assertEqual(h_twos-s_twos, odd_twos-k)
+            for cap in range(1, 4):
+                self.assertLessEqual(sum(min(x, cap) for x in b[1:n+1]),
+                                     sum(min(x, cap) for x in a[1:]))
+
+    def test_capped_histogram_identity(self):
+        # Verify the C checker's cumulative-count formula independently against
+        # directly capped lengths. This is a finite check, not the conjecture.
+        for n in range(1, 301):
+            a = general_lengths(n)[1:]
+            b = general_lengths(2*n)[1:n+1]
+            for cap in range(1, max(a+b)+2):
+                direct = sum(min(x, cap) for x in b)-sum(min(x, cap) for x in a)
+                counted = sum(sum(x <= j for x in a)-sum(x <= j for x in b)
+                              for j in range(1, cap))
+                self.assertEqual(direct, counted)
+
+    def test_binary_repunit_family(self):
+        def tau(n):
+            return sum(2-(d*d == n) for d in range(1, isqrt(n)+1) if n % d == 0)
+        for k in range(2, 80):
+            numerators = []
+            predicted = 0
+            for a in range(1, k//2+1):
+                u = k//a
+                predicted += u-1-(tau(u+1)-2 if k % a else 0)
+                for r in range(2, u+1):
+                    if k % (a*r) <= (r-1)*a:
+                        b = sum(1 << (a*j) for j in range(r))
+                        self.assertEqual(length(k, b), 2)
+                        numerators.append(b)
+            self.assertEqual(len(numerators), predicted)
+            self.assertEqual(len(set(numerators)), predicted)
 
     def test_committed_exact_data(self):
         path = Path(__file__).resolve().parents[1] / "data" / "exact.csv"

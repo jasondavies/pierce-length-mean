@@ -29,6 +29,12 @@ python3 code/certificates.py > data/counterexamples.json
 cc -O3 -Wall -Wextra -Werror code/doubling.c -o build/doubling
 build/doubling all 50000 > data/doubling.txt
 build/doubling random 10000000 1000 20261027 >> data/doubling.txt
+cc -O3 -Wall -Wextra -Werror code/structured_doubling.c -o build/structured_doubling
+build/structured_doubling > data/structured_doubling.txt
+cc -O3 -Wall -Wextra -Werror code/capped_doubling.c -o build/capped_doubling
+build/capped_doubling 100000 > data/capped_doubling.txt
+cc -O3 -Wall -Wextra -Werror code/paired_doubling.c -lm -o build/paired_doubling
+build/paired_doubling > data/paired_doubling.csv
 python3 -m unittest discover -s code -p 'test_*.py'
 ```
 
@@ -54,8 +60,21 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
 - The candidate inequality `H(n) <= S(n)`, where
   `H(n) = sum_{m<=n} L(m,2n)` and `S(n) = sum_{m<=n} L(m,n)`, would imply
   `Q_k <= k/2 + 2^(-k)`. It survived the finite checks above, but is **unproved**.
+- A stronger comparison caps every individual length at the same integer.
+  It holds in exhaustive checks for every `n <= 100000` and every cap.
+  **The first three caps are proved for dyadic denominators**, using the
+  length-two trajectories of the Mersenne numerators `2^a - 1`.
+  The next cap and an induction to all caps remain unproved.
+- Exact structured-denominator checks come closer to equality: at
+  `n = 103 * 2^17`, the normalized doubling gap is about `-0.01471`.
+  Paired sampling through exponent 62 shows fluctuations in consecutive
+  mean increments; agreement of `Q_k/k` with the predicted constant does
+  not justify assuming a limit for each increment.
 - The pointwise shortcut `L(b,2^k) <= k` is **false**: at `k=29`, numerator
   `390601287` has length 31. Several stronger coupling shortcuts also fail.
+  Domination for arbitrary power-of-two multipliers on a fixed numerator
+  range fails too: the sums on `1 <= m <= 16` are 32 at denominator 65536
+  and 31 at denominator 16.
 - Sampled means through `k=4096` support the predicted coefficient. Samples
   do not settle the asymptotic, either drift limit, or the doubling inequality.
 

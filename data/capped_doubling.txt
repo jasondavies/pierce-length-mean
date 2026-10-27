@@ -1,0 +1,1 @@
+Exact capped-mean check passed for every 1<=n<=100000 and every cap.
