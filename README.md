@@ -47,6 +47,8 @@ python3 code/clock_moments.py 20 > data/clock_moments.csv
 python3 code/band_sample.py > data/band_sample.csv
 python3 code/level_blocks.py 12 > data/level_blocks.csv
 python3 code/level_blocks.py --counterexamples > data/level_block_counterexamples.json
+python3 code/ancestor_averages.py 6 > data/ancestor_averages.csv
+python3 code/ancestor_averages.py --counterexample > data/ancestor_counterexample.json
 cc -O3 -Wall -Wextra -Werror code/clock_comparison.c -lm -o build/clock_comparison
 build/clock_comparison 25 > data/clock_comparison.csv
 python3 -m unittest discover -s code -p 'test_*.py'
@@ -177,6 +179,15 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   from `266/193` to `347/251` between original exponents 12 and 13. Both
   forward enumeration and the ancestor calculation verify this exact
   counterexample. It leaves the full-grid comparison open.
+- The discounted ancestor polynomial has exact uniform residue average
+  `q`, but some realizable residues have weight at least
+  `(2/3) q log_2(q) - O(q)`. Consequently a uniform pointwise bound by a
+  constant times this average is impossible. Pointwise visit-to-entry
+  ratios approach 4 along an explicit sequence, and an exact state
+  `(K, mu) = (9, 77)` already has ratio `45/11 > 4`. These results rule
+  out local substitutes for the summed entry comparison; they do not
+  refute that comparison. Residue enumeration and direct integer inverse
+  trees independently check the finite certificates.
 - The candidate inequality `H(n) <= S(n)`, where
   `H(n) = sum_{m<=n} L(m,2n)` and `S(n) = sum_{m<=n} L(m,n)`, would imply
   `Q_k <= k/2 + 2^(-k)`. It survived the finite checks above, but is **unproved**.

@@ -1218,6 +1218,160 @@ exponent 9 to $49/53$ at exponent 10. The entry histograms are respectively
 $(34,24,2,2)$ and $(66,32,6,2)$ for block lengths one through four.
 The same certificate and independent checks include this second example.
 
+\subsection{Residue averages and a pointwise obstruction}
+
+For any residue $r$ modulo $M_q$, write $A_q(r;z)$ for the recursion
+in Proposition~\ref{prop:ancestor-polynomial} with only the first reverse
+edge restricted to an even digit, together with its constant term one.
+Thus $A_{K,\mu}(z)=A_q(\mu2^{-K}\bmod M_q;z)$.
+There is also the identity
+\[
+ \mathcal C_K(z)=\sum_{\substack{1<\mu<2^K\\\mu\text{ odd}}}
+ F_{\lfloor2^K/\mu\rfloor}(\mu2^{-K};z).
+\]
+Indeed each ancestor counted on the right contributes once for every
+nonterminal visit in its level-$K$ block. On the left the same ancestor
+is counted at its unique entry, with weight equal to that block length.
+
+\begin{proposition}[Uniform residue average]\label{prop:ancestor-average}
+With a bar denoting the uniform average over $r\bmod M_q$, one has
+\[
+ \overline F_q(z)=\prod_{1\le a<q}
+ \left(1+\frac{z^{v_2(a)}}{\operatorname{oddpart}(a)}\right).
+\]
+Consequently
+\[
+ \overline F_q(1/2)=q,\qquad
+ \overline A_q(1/2)=1+\left\lfloor\frac{q-1}{2}\right\rfloor.
+\]
+These are averages over all residues; they do not assert uniformity of
+residues selected by actual dyadic states.
+\end{proposition}
+\begin{proof}
+For $a=2^vu$, the condition $r\equiv1\pmod u$ has probability $1/u$.
+On this class, $2^{-v}(1-r)/u$ is uniform modulo $M_a$, because
+$uM_a\mid M_q$. Averaging the recursion therefore gives
+\[
+ \overline F_q(z)=1+\sum_{a<q}\frac{z^{v_2(a)}}{\operatorname{oddpart}(a)}
+ \overline F_a(z).
+\]
+Subtract the same equation with $q$ replaced by $q-1$ to obtain the
+product. At $z=1/2$ its factors are $1+1/a$, giving $q$.
+Each averaged branch then contributes $\overline F_a(1/2)/a=1$;
+restricting the first edge to even $a$ proves the second formula.
+\end{proof}
+
+\begin{proposition}[Unbounded excess over the residue average]
+Put $g(q)=F_q(0;1/2)$. For $q\ge2$ and $h=\lfloor\log_2(q-1)\rfloor$,
+\[
+ h+2\le g(q)\le 2^h+1.
+\]
+Furthermore
+\[
+ F_q(1;1/2)\ge\frac23 q\log_2q-O(q).
+\]
+In particular no absolute constant $C$ satisfies $F_q(r;1/2)\le Cq$
+for every $q,r$. The residues giving this obstruction occur at actual
+nonterminal dyadic states.
+\end{proposition}
+\begin{proof}
+At residue zero the allowed first reverse digits are precisely powers
+of two. For $j\ge1$, let $T_j(z)$ count the canonical ancestors of the
+terminal state $1/2^j$ by their exponent gain. Its preceding digit must
+be at most $2^j-2$: the digit $2^j-1$ would return to the same state and
+is inadmissible in the canonical expansion. Hence, with dyadic arguments
+understood modulo the appropriate odd factorial,
+\[
+ T_j(z)=F_{2^j-1}(2^{-j};z),\qquad
+ F_{2^j}(2^{-j};z)=2T_j(z).
+\]
+The second identity includes the additional formal branch $a=2^j-1$,
+whose child has value $2^{-j}$ and cutoff $2^j-1$. The root at zero and
+the branch $a=1$ each contribute one, so
+\[
+ g(q)=2+2\sum_{\substack{j\ge1\\2^j<q}}2^{-j}T_j(1/2).
+\]
+In particular $g$ is constant on each interval $2^h<q\le2^{h+1}$.
+
+The sum $\sum_{j=1}^h2^{-j}T_j(1/2)$ is the total weight $2^{-H}$
+of reduced dyadic fractions with denominator $2^H$ whose last digit is
+at most $2^h$. All odd fractions of exponents $1\le H\le h$ qualify;
+at each exponent their total weight is $2^{H-1}2^{-H}=1/2$.
+Conversely such a fraction has all its distinct digits at most $2^h$.
+Its full valuation budget, including the terminal digit, gives
+$H\le v_2((2^h)!)=2^h-1$. The total available weight over these exponents
+is at most $(2^h-1)/2$. These two bounds prove the estimates for $g$,
+including $h=0$ by the empty sum.
+
+At residue one every first branch is allowed and its child residue is
+zero, whence
+\[
+ F_q(1;1/2)=1+\sum_{a<q}2^{-v_2(a)}g(a).
+\]
+The lower bound just proved gives $g(a)\ge\log_2a-O(1)$. Also
+\[
+ \sum_{a\le x}2^{-v_2(a)}
+ =\sum_{v\ge0}2^{-v}
+ \left(\left\lfloor\frac{x}{2^v}\right\rfloor-
+       \left\lfloor\frac{x}{2^{v+1}}\right\rfloor\right)
+ =\frac23x+O(1).
+\]
+Partial summation now gives the claimed lower bound for $F_q(1;1/2)$.
+For each fixed $q\ge2$, choose $K$ so large that
+$(2^K/(q+1),2^K/q)$ has length greater than $2M_q$.
+It contains an odd $\mu\equiv2^K\pmod{M_q}$, which realizes residue one
+at an actual nonterminal state of current quotient $q$.
+\end{proof}
+
+Even a pointwise comparison between the discounted visit and entry
+polynomials cannot use the conjectured summed bound of three.
+
+\begin{proposition}[Pointwise visit-to-entry obstruction]
+For $q_h=2^h+1$,
+\[
+ \frac{F_{q_h}(1;1/2)}{A_{q_h}(1;1/2)}=4+O(2^{-h}).
+\]
+A pointwise bound of four is false as well: at the actual state
+$(K,\mu)=(9,77)$, the discounted ratio is $45/11>4$.
+\end{proposition}
+\begin{proof}
+Write $g_j=g(2^{j-1}+1)$. For $j\ge2$, $g$ is constant on the digit
+block $2^{j-1}<a\le2^j$. The total weights $2^{-v_2(a)}$ of its odd and
+even digits are, respectively,
+\[
+ 2^{j-2},\qquad \frac{2^{j-2}-2^{-j}}3.
+\]
+The odd weight exceeds three times the even weight by $2^{-j}$.
+Treating the digits one and two separately gives the exact identity
+\[
+ F_{q_h}(1;1/2)-4A_{q_h}(1;1/2)
+ =-5+\sum_{j=2}^h2^{-j}g_j.
+\]
+Here $g_j\le1+2^{j-1}$ bounds the sum by $O(h)$, whereas $g_h\ge h+1$
+and the last block's even weight is at least $2^{h-4}$ for $h\ge2$.
+Thus $A_{q_h}(1;1/2)\ge(h+1)2^{h-4}$, proving the ratio limit with
+its stated error.
+
+For the small counterexample, $q=\lfloor512/77\rfloor=6$ and
+$77\cdot512^{-1}\equiv1\pmod{15}$. The exact polynomials are
+\[
+ F_6(1;z)=6+6z+6z^2+6z^3,\qquad
+ A_6(1;z)=1+2z+2z^2+2z^3.
+\]
+Evaluation at $1/2$ gives $45/4$ and $11/4$.
+\end{proof}
+
+The tests in \texttt{code/test\_ancestor\_averages.py} enumerate all
+residues through $q=10$ to check the average identities, check the endpoint
+and ratio identities through $q=65$, check terminal weights by forward
+enumeration through denominator $2^{15}$, and independently enumerate integer
+ancestors of $(9,77)$. Exact certificates and examples are recorded in
+\path{data/ancestor_counterexample.json} and
+\path{data/ancestor_averages.csv}. These pointwise obstructions do
+\emph{not} disprove $C_{k,K}\le3E_{k,K}$: that inequality sums different
+current states and takes cumulative coefficients, rather than comparing
+individual polynomials at $z=1/2$.
+
 \section{A possible route through doubling}
 \begin{proposition}[Reflection and the doubling gap]\label{prop:double}
 For every $n\ge1$, let $H(n)=\sum_{m=1}^n\ell_{2n}(m)$. Then
