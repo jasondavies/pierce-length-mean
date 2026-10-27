@@ -321,6 +321,76 @@ The equivalent generating-polynomial identity is
 It follows by the same reflection argument; it does not by itself establish
 the sign of the capped differences.
 
+\subsection{Exact short-length counts beyond enumerable grids}
+Write $V_r(K)=\{1\le\mu<2^K:\mu\text{ odd},\ \ell_{2^K}(\mu)=r\}$,
+$O_r(K)=|V_r(K)|$, and let $C_r(K)$ count all numerators of length $r$ at
+denominator $2^K$. Scaling gives $C_r(K)=C_r(K-1)+O_r(K)$ for $K\ge1$.
+
+\begin{proposition}[Length two and multiplicative order]
+For odd $1<\mu<2^K$, put $a=\lfloor\log_2\mu\rfloor$ and let
+$h=\operatorname{ord}_{\mu}(2)$. Then
+\[
+ \mu\in V_2(K)\quad\Longleftrightarrow\quad K\bmod h\le a.
+\]
+\end{proposition}
+\begin{proof}
+Length two means that the first remainder is a power $2^s<\mu$, so
+$0\le s\le a$ and $2^K\equiv2^s\pmod\mu$. Also $2^h-1\ge\mu$,
+which implies $h\ge a+1$. Thus $K\equiv s\pmod h$ is equivalent to
+$K\bmod h=s\le a$. Conversely that condition makes the first remainder
+$2^s$, which divides $2^K$ and gives a second, terminal division.
+\end{proof}
+This characterization makes the dependence on the exponent explicit.
+It does not give preservation of short trajectories under doubling: for
+example, $\ell_{64}(5)=2$ but $\ell_{128}(5)=3$.
+
+\begin{proposition}[Sparse counts and the fourth cap]\label{prop:sparse}
+For $K\ge1$,
+\[
+ O_3(K)=\sum_{h=1}^K\ \sum_{\mu\in V_2(h)}
+ \#\{d\mid 2^h-\mu:\ d>2^{K-h}\mu\}.
+\]
+With $n=2^{K-1}$, the exact fourth-cap difference is
+\[
+ H_4(n)-S_4(n)
+ =-\left[O_2(K)+O_3(K)-\sum_{h=1}^{K-1}O_2(h)-(K-1)\right].
+\]
+\end{proposition}
+\begin{proof}
+The reverse graph in Proposition~\ref{prop:reverse} gives exactly the first
+formula, writing the predecessor numerator as the complementary divisor
+$d=(2^h-\mu)/u$. Different targets cannot generate the same parent, since
+each state has a unique forward successor. No independence or average
+divisor estimate is used.
+
+For the second formula, let $h_j$ count length-$j$ entries among
+$\ell_{2n}(m)$ for $m\le n$. Reflection gives
+$h_1=K$, $h_2=C_2(K)-(K-1)$, and $h_3=C_3(K)-h_2$.
+The corresponding counts at denominator $n$ are $C_j(K-1)$.
+Subtract the capped sums $4n-3h_1-2h_2-h_3$ and
+$4n-3C_1(K-1)-2C_2(K-1)-C_3(K-1)$, and use scaling.
+\end{proof}
+
+\texttt{code/short\_counts.py} implements these formulas. It generates
+$V_2$ by reversing terminal states $(h,1)$, then counts the parents of
+$V_2$ without storing all of $V_3$. Small complementary divisors are checked
+directly; the remaining factorizations are obtained with SymPy, checked by
+multiplication and primality testing. All factored integers are below $2^{64}$,
+within the installed primality routine's deterministic range. Independent
+forward enumeration checks the resulting counts through exponent 18.
+
+The exact computation verifies the fourth cap for $n=2^{K-1}$ throughout
+$1\le K\le64$. At $K=64$, it gives
+\[
+ O_2(64)=6551,\quad O_3(64)=422500,\quad C_2(63)=65256,
+ \quad H_4(2^{63})-S_4(2^{63})=-363732.
+\]
+These are finite exact counts, not sampled estimates, and not a proof for
+arbitrary $K$. They also illustrate the limitation of fixed caps: this gap
+is tiny relative to the $2^{63}$ starting numerators. Controlling any fixed
+collection of short lengths does not control the bulk of the length
+distribution required for the mean.
+
 \section{Counterexamples to tempting shortcuts}
 \begin{itemize}
 \item The pointwise bound $\ell_{2^k}(b)\le k$ is false:

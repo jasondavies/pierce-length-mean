@@ -6,6 +6,7 @@ from pathlib import Path
 import csv
 import unittest
 from dyadic import length, trajectory, reduced_step, predecessors, v2
+from short_counts import short_counts
 
 
 def real_length(x):
@@ -138,6 +139,42 @@ class Reductions(unittest.TestCase):
                 self.assertEqual(sum(values), int(row["total"]))
                 self.assertEqual(sum(values[1::2]), int(row["odd_total"]))
                 self.assertEqual(max(values), int(row["max_length"]))
+
+    def test_sparse_short_counts(self):
+        def trial_divisors(n):
+            ds = set()
+            for d in range(1, isqrt(n)+1):
+                if n % d == 0:
+                    ds.update((d, n//d))
+            return sorted(ds)
+        second, third = short_counts(16, divisors=trial_divisors)
+        for k in range(1, 17):
+            forward = general_lengths(1 << k)
+            self.assertEqual(second[k], {b for b in range(1, 1 << k, 2)
+                                         if forward[b] == 2})
+            self.assertEqual(third[k], sum(forward[b] == 3
+                                          for b in range(1, 1 << k, 2)))
+
+    def test_committed_short_counts(self):
+        path = Path(__file__).resolve().parents[1] / "data" / "short_counts.csv"
+        with path.open() as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([int(r["k"]) for r in rows], list(range(1, 65)))
+        old_second = 0
+        for row in rows:
+            k, o2, o3 = (int(row[f]) for f in ("k", "odd_length2", "odd_length3"))
+            self.assertEqual(old_second, int(row["total_length2_previous"]))
+            margin = o2+o3-old_second-(k-1)
+            self.assertEqual(margin, int(row["cap4_margin"]))
+            if k <= 18:
+                forward = general_lengths(1 << k)
+                previous = general_lengths(1 << (k-1))
+                self.assertEqual(o2, sum(x == 2 for x in forward[1::2]))
+                self.assertEqual(o3, sum(x == 3 for x in forward[1::2]))
+                direct = sum(min(x, 4) for x in forward[1:(1 << (k-1))+1])
+                direct -= sum(min(x, 4) for x in previous[1:])
+                self.assertEqual(direct, -margin)
+            old_second += o2
 
 
 if __name__ == "__main__":

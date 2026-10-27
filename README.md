@@ -19,6 +19,7 @@ studies the full dyadic trajectories rather than only their short prefixes.
 
 Python 3 and a C compiler are sufficient for the experiments. See the scripts in
 `code/`. Exact enumeration and sampled estimates are reported separately.
+The optional sparse short-length counter additionally uses SymPy.
 
 ```sh
 mkdir -p build
@@ -41,6 +42,19 @@ python3 -m unittest discover -s code -p 'test_*.py'
 The exponent-29 enumeration requires about 2 GiB of working memory. Every
 selected denominator in the doubling experiment is enumerated exactly;
 "random" there refers only to selecting which denominators to check.
+
+With SymPy installed, short trajectories can be counted exactly beyond the
+range of full enumeration:
+
+```sh
+python3 code/short_counts.py 64 > data/short_counts.csv
+```
+
+This uses the reverse divisor graph, with checked integer factorizations, to
+count odd numerators of lengths two and three. It verifies cap four for every
+dyadic denominator through `2^63`; it does not compute the full mean there.
+The ordinary test suite uses trial division and forward enumeration for its
+independent checks and does not require SymPy.
 
 The research notebook is `paper/research.tex` and `paper/research.pdf`:
 
@@ -65,6 +79,10 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   **The first three caps are proved for dyadic denominators**, using the
   length-two trajectories of the Mersenne numerators `2^a - 1`.
   The next cap and an induction to all caps remain unproved.
+- The fourth cap now has a sparse exact divisor-count formula and finite
+  verification through denominator `2^63`. The notebook also characterizes
+  length-two trajectories by the multiplicative order of 2 modulo the odd
+  numerator. Neither result extends the comparison to unrestricted lengths.
 - Exact structured-denominator checks come closer to equality: at
   `n = 103 * 2^17`, the normalized doubling gap is about `-0.01471`.
   Paired sampling through exponent 62 shows fluctuations in consecutive
