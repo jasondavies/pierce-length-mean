@@ -731,6 +731,129 @@ These caps are still $o(k)$. Success in this range does not establish
 Conjecture~\ref{conj:metric-cap} or the desired mean asymptotic. The proof
 uses rare, short trajectories rather than control of the typical length.
 
+\subsection{A larger cap range and an obstruction to shifted lower comparisons}
+
+The choice of the odd parameter in Proposition~\ref{prop:superpoly-short}
+can be improved using primorials. Throughout this subsection logarithms are
+natural, and for fixed $0<c<\log2$ put
+\[
+ R_c(k)=\left\lfloor\exp\left(\frac{c\log k}{\log\log k}\right)\right\rfloor
+ \qquad(k>e).
+\]
+This grows faster than every fixed power of $\log k$, while remaining
+$k^{o(1)}$.
+
+\begin{proposition}[A stronger uniform short-trajectory count]
+\label{prop:primorial-short}
+For every fixed $0<c<\log2$ and $A>0$, one has
+\[
+ O_2(k)\ge k^{A R_c(k)}
+\]
+for all sufficiently large $k$. In particular,
+\[
+ \liminf_{k\to\infty}
+ \frac{\log\log O_2(k)\,\log\log k}{\log k}\ge\log2.
+\]
+\end{proposition}
+\begin{proof}
+Choose $\eta\in(0,1/2)$ such that $c<(1-2\eta)\log2$, and put
+$y=(1-2\eta)\log k$ and $m=\prod_{3\le p\le y}p$, the product over odd
+primes. The prime number theorem, in the forms
+$\vartheta(y)\sim y$ and $\pi(y)\sim y/\log y$ (see, for example,
+\cite{pnt}), gives
+\[
+ \log m=(1-2\eta+o(1))\log k,\qquad
+ \log\tau(m)=((1-2\eta)\log2+o(1))
+                 \frac{\log k}{\log\log k}.
+\]
+Thus $m\le k^{1-\eta}$ eventually, $k\ge3m$, and
+$\tau(m)/R_c(k)\to\infty$. Applying the explicit bound of
+Proposition~\ref{prop:superpoly-short}, which holds for every admissible
+pair $(k,m)$, yields
+\[
+ \log O_2(k)
+ \ge \tau(m)\log\frac{k}{3m}-\log8
+ \ge \frac\eta2\tau(m)\log k-\log8
+ \ge A R_c(k)\log k
+\]
+eventually. Taking two logarithms and then letting $c\uparrow\log2$
+proves the final assertion.
+\end{proof}
+
+\begin{theorem}[Shifted capped comparisons in a larger range]
+\label{thm:shifted-caps}
+For every fixed $0<c<\log2$, all sufficiently large $k$ satisfy,
+simultaneously for integers $2\le t\le R_c(k)$ and $0\le s\le R_c(k)$,
+\[
+ \E\min(Y_k,t)<\E\min(X_{k-1-s},t).
+\]
+In particular the original metric-clock comparison holds through cap
+$R_c(k)$ by taking $s=0$.
+\end{theorem}
+\begin{proof}
+Put $R=R_c(k)$ and $D=k-1-s$. Since $R=k^{o(1)}$, eventually
+$D\ge8R$ throughout the indicated range. The explicit coefficient bound
+in Lemma~\ref{lem:clock-small-tail}, with $r=t-1$, is
+\[
+ h_{t-1,d}\le a_d:=\frac{(d+1)^{2t-1}}{(t-1)!}\,2^{-d}.
+\]
+For $d\ge D+1$ its consecutive ratios are at most $2/3$, because
+\[
+ \frac{a_{d+1}}{a_d}
+ =\frac12\left(1+\frac1{d+1}\right)^{2t-1}
+ \le\frac12\exp\left(\frac{2t-1}{d+1}\right)<\frac23.
+\]
+Consequently
+\[
+ 2^k\E(t-X_D)_+
+ \le\frac{3t\,2^s(D+2)^{2t-1}}{(t-1)!}
+ \le3R\,2^R(k+1)^{2R-1}
+ \le k^{3R}
+\]
+for sufficiently large $k$, uniformly in $s,t$. On the other hand,
+Proposition~\ref{prop:primorial-short} with $A=4$ gives
+\[
+ 2^k\E(t-Y_k)_+\ge(t-1)O_2(k)\ge k^{4R}.
+\]
+Subtracting the two deficits from $t$ proves the result.
+\end{proof}
+
+This also identifies a limitation of a possible lower-bound strategy.
+Even reducing the clock horizon by as much as $R_c(k)$ cannot make
+\emph{all} its capped means lie below those of $Y_k$: cap two has the
+opposite sign for every such shift once $k$ is sufficiently large.
+In particular a fixed, logarithmic, or fixed-power-of-logarithm shift
+cannot repair that lower comparison. This does not rule out a bound on
+the uncapped mean with a bounded or sublinear error.
+
+The theorem excludes cap one deliberately. When $s\ge1$, the exact
+zero-count formula gives
+\[
+ \Pr(X_{k-1-s}=0)=\frac{k+1-s}{2^{k-s}}
+ >\frac{k+1}{2^k}=\Pr(Y_k=0),
+\]
+so the capped inequality at one goes in the reverse direction. Thus the
+shifted conclusion is not an increasing-concave-order assertion.
+
+A finite version needs no asymptotic prime estimates. If $m>1$ is odd,
+$u=\tau(m)$, $k\ge3m$, $T\ge2$, $S\ge0$, $k-1-S\ge8T$, and
+\begin{equation}\label{eq:shifted-certificate}
+ k^u>24T\,2^S(k+1)^{2T-1}(3m)^u,
+\end{equation}
+then the same comparison holds for every $2\le t\le T$, $0\le s\le S$.
+Indeed the arithmetic deficit, multiplied by $2^k$, is at least
+$\tfrac18(k/(3m))^u$, while the metric deficit is at most
+$3T2^S(k+1)^{2T-1}$. The integer inequality compares these two bounds.
+\texttt{code/shifted\_caps.py} verifies this sufficient criterion, including
+\[
+ (k,m,T,S)=(10^6,945,3,10),\qquad
+ (10^{12},255255,8,512).
+\]
+The exact ratios are saved in \path{data/shifted_cap_certificates.json}.
+These are certificates for analytic bounds, not enumeration of grids of
+size $2^k$. The growing cap range is still $o(k)$ and does not establish
+the comparison at linear caps or the target mean asymptotic.
+
 \begin{proposition}[Bounded-length witnesses cannot reach linear caps]
 \label{prop:short-barrier}
 Fix $\theta>0$, put $t_k=\lfloor\theta k\rfloor$, and let $r_k$ be
@@ -1777,6 +1900,28 @@ standard errors $0.002085$ and $0.002549$. The full data are in
 that the consecutive increments have already stabilized. They do not refute
 the asymptotic for $Q_k/k$, which concerns their long-run average.
 
+A larger sampling run in \texttt{code/mean\_residuals.py} measures the
+additive discrepancy $Q_k-\alpha k$ more accurately. The recorded sums and
+squared sums of the integer lengths are in \path{data/mean_residuals.csv}.
+The estimated residuals and their estimated standard errors are
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$k$ & samples & mean minus $\alpha k$ & standard error\\\midrule
+64&500000&$-0.507229$&0.005775\\
+128&500000&$-0.585112$&0.008340\\
+256&500000&$-0.616648$&0.011908\\
+512&500000&$-0.754176$&0.016853\\
+1024&200000&$-0.748604$&0.037906\\
+2048&50000&$-0.748908$&0.107288\\
+4096&20000&$-0.914967$&0.240157\\\bottomrule
+\end{tabular}
+\end{center}
+The larger samples do not support inferring a substantial downward drift
+from the earlier 2000-sample rows. They also do not distinguish a bounded
+additive correction from a sufficiently slow unbounded one. Standard errors
+are sampling diagnostics, not rigorous error bounds or evidence of a proved
+variance asymptotic. None of these estimates proves the leading coefficient.
+
 The immediate proof tasks are (i) prove a uniform block bound in
 Proposition~\ref{prop:block-criterion}, (ii) control the signed doubling
 correction in Proposition~\ref{prop:double}, and (iii) derive
@@ -1800,5 +1945,8 @@ small Pierce digits, research draft, October 22, 2026. Predecessor project,
 Primitive prime divisors and the $n$th cyclotomic polynomial,
 \emph{J. Aust. Math. Soc.} \textbf{102} (2017), 122--135,
 \url{https://doi.org/10.1017/S1446788715000269}.
+\bibitem{pnt} M.~Eberl and L.~C.~Paulson, The Prime Number Theorem,
+\emph{Archive of Formal Proofs}, September 19, 2018,
+\url{https://isa-afp.org/entries/Prime_Number_Theorem.html}.
 \end{thebibliography}
 \end{document}

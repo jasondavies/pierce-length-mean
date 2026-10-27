@@ -50,6 +50,8 @@ python3 code/level_blocks.py --counterexamples > data/level_block_counterexample
 python3 code/ancestor_averages.py 6 > data/ancestor_averages.csv
 python3 code/ancestor_averages.py --counterexample > data/ancestor_counterexample.json
 python3 code/block_first_tail.py > data/block_metric_counterexample.json
+python3 code/shifted_caps.py > data/shifted_cap_certificates.json
+python3 code/mean_residuals.py > data/mean_residuals.csv
 cc -O3 -Wall -Wextra -Werror code/verify_block_first_tail.c -o build/verify_block_first_tail
 build/verify_block_first_tail
 cc -O3 -Wall -Wextra -Werror code/clock_comparison.c -lm -o build/clock_comparison
@@ -140,8 +142,10 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   clock would give the sharp upper coefficient `limsup Q_k/k <= alpha`.
   Its first cap is proved exactly, and every fixed cap is now proved for all
   sufficiently large `k` (with a threshold depending on the cap). A quantitative
-  version proves the comparison simultaneously for every cap up to
-  `(log k)^A`, for any fixed `A`, once `k` is sufficiently large. Exhaustive
+  version now proves the comparison simultaneously for every cap up to
+  `exp(c log(k)/log(log(k)))`, for any fixed `0 < c < log(2)`, once `k`
+  is sufficiently large. This exceeds every fixed power of `log(k)`, but
+  remains sublinear. Exhaustive
   grid histograms and numerical model probabilities support all caps through
   `k=25`. The stronger stochastic
   domination is **false at k=7**, with an exact rational counterexample saved
@@ -151,10 +155,20 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   the second capped inequality at `k=7`, so a componentwise comparison on
   initial valuation classes is unavailable.
 - A primitive-prime-divisor construction proves that the number of odd
-  length-two numerators grows faster than every fixed power of `k`. Together
-  with a metric-clock tail bound, this proves the fixed-cap result above.
+  length-two numerators grows faster than every fixed power of `k`. A
+  primorial choice strengthens this: for any fixed `0 < c < log(2)` and
+  `A > 0`, the count is eventually at least `k^(A R)`, where
+  `R = floor(exp(c log(k)/log(log(k))))`. Together with a clock-tail bound,
+  this proves the growing-cap result above.
   It gives no control for caps proportional to `k`, which are needed for the
   full mean.
+- The same growing-cap comparison holds for caps `2..R` even after reducing
+  the metric clock horizon by any integer `0..R`. This prevents a reverse
+  comparison of **all** capped means from supplying a lower bound with a
+  fixed or polylogarithmic horizon shift: cap two has the wrong sign.
+  It does not rule out a bounded error for the uncapped mean. Integer
+  certificates in `data/shifted_cap_certificates.json` verify finite
+  sufficient criteria without enumerating the enormous grids.
 - A limitation of the short-trajectory argument is now proved: for caps
   `t = floor(theta k)` with fixed `theta > 0`, the entire contribution of
   trajectories of length `o(log k)` is exponentially smaller than the
@@ -223,8 +237,11 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   Domination for arbitrary power-of-two multipliers on a fixed numerator
   range fails too: the sums on `1 <= m <= 16` are 32 at denominator 65536
   and 31 at denominator 16.
-- Sampled means through `k=4096` support the predicted coefficient. Samples
-  do not settle the asymptotic, either drift limit, or the doubling inequality.
+- Larger samples now estimate the additive residual `Q_k - alpha*k`, with
+  raw integer moments saved in `data/mean_residuals.csv`. It is near `-0.75`
+  at exponents 512, 1024, and 2048. These data do not distinguish a bounded
+  correction from a sufficiently slow unbounded one. Samples do not settle
+  the asymptotic, either drift limit, or the doubling inequality.
 
 Neither bound needed for `Q_k = Theta(k)` has been proved here beyond the
 previously known general results. The next tasks are to prove a uniform
