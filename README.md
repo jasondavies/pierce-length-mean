@@ -1,0 +1,73 @@
+# Pierce lengths at powers of two
+
+Research started October 27, 2026. The main problem is **unsolved in this repository**.
+
+For `N = 2^k`, iterate `m <- N mod m` from a uniformly chosen integer
+`1 <= b <= N`, counting the final division. Write `Q_k` for the mean length.
+The target is to prove or refute
+
+    Q_k ~ k log(2)/(1 + log(2)).
+
+The first milestone is `Q_k = Theta(k)`. Numerical agreement is not a proof.
+No independence assumption on successive remainders is accepted as a theorem.
+
+The predecessor project is `../pierce-length-mean`, whose general square-root
+lower bound and arithmetic identity motivate this investigation. This repository
+studies the full dyadic trajectories rather than only their short prefixes.
+
+## Reproduction
+
+Python 3 and a C compiler are sufficient for the experiments. See the scripts in
+`code/`. Exact enumeration and sampled estimates are reported separately.
+
+```sh
+mkdir -p build
+cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
+build/exact 29 > data/exact.csv
+python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
+python3 code/certificates.py > data/counterexamples.json
+cc -O3 -Wall -Wextra -Werror code/doubling.c -o build/doubling
+build/doubling all 50000 > data/doubling.txt
+build/doubling random 10000000 1000 20261027 >> data/doubling.txt
+python3 -m unittest discover -s code -p 'test_*.py'
+```
+
+The exponent-29 enumeration requires about 2 GiB of working memory. Every
+selected denominator in the doubling experiment is enumerated exactly;
+"random" there refers only to selecting which denominators to check.
+
+The research notebook is `paper/research.tex` and `paper/research.pdf`:
+
+```sh
+cd paper
+pdflatex -interaction=nonstopmode -halt-on-error research.tex
+pdflatex -interaction=nonstopmode -halt-on-error research.tex
+```
+
+## Current findings
+
+- Exact reductions: odd-numerator decomposition, arithmetic budget, reverse
+  divisor graph, and the identity governing the change when a denominator doubles.
+- The independent random model is rigorously reduced to an ordinary renewal
+  process and its predicted coefficient is proved within that model. The missing
+  transfer to actual rational trajectories is stated explicitly.
+- The candidate inequality `H(n) <= S(n)`, where
+  `H(n) = sum_{m<=n} L(m,2n)` and `S(n) = sum_{m<=n} L(m,n)`, would imply
+  `Q_k <= k/2 + 2^(-k)`. It survived the finite checks above, but is **unproved**.
+- The pointwise shortcut `L(b,2^k) <= k` is **false**: at `k=29`, numerator
+  `390601287` has length 31. Several stronger coupling shortcuts also fail.
+- Sampled means through `k=4096` support the predicted coefficient. Samples
+  do not settle the asymptotic, either drift limit, or the doubling inequality.
+
+Neither bound needed for `Q_k = Theta(k)` has been proved here beyond the
+previously known general results. The next task is to control the signed
+doubling correction or the occupation-weighted drift; see the notebook.
+
+## References
+
+- Erdős–Shallit (1991), https://doi.org/10.5802/jtnb.41
+- Ahn (2026), https://arxiv.org/abs/2610.26594
+- Shallit (1986), https://www.mathstat.dal.ca/FQ/Scanned/24-1/shallit.pdf
+
+Research and code are being developed with OpenAI Codex. Provisional arguments
+must not be described as independently reviewed or formally verified.

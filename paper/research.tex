@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\emergencystretch=2em
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{Pierce lengths at powers of two: research notebook}
+\author{Research with OpenAI Codex}
+\date{October 27, 2026}
+\begin{document}
+\maketitle
+\paragraph{Status.} The main problem remains unsolved. The propositions below
+are elementary exact reductions, not a proof of the conjectured asymptotic.
+Computations are finite evidence. No result here has received independent review.
+
+\section{Problem and conventions}
+Let $\ell_n(b)$ count the positive remainders in the iteration
+$m_0=b$, $m_{i+1}=n\bmod m_i$, including the final division producing zero.
+Set $\ell_n(0)=0$ and
+\[
+ S(n)=\sum_{b=1}^n\ell_n(b),\quad Q(n)=S(n)/n,\quad Q_k=Q(2^k).
+\]
+The primary target is the following prediction of the arithmetic random model
+in the predecessor project \texttt{pierce-length-mean}.
+\begin{conjecture}\label{conj:main}
+As $k\to\infty$,
+\[
+ Q_k\sim\alpha k,\qquad
+ \alpha=\frac{\log2}{1+\log2}=0.4093838908503587\ldots.
+\]
+\end{conjecture}
+The first milestone is $Q_k\asymp k$. The general lower bound
+$Q(n)\ge\sqrt{2\log n}-3(\log n)^{1/4}-11$ follows from Ahn
+\cite{ahn}; it does not establish this milestone.
+
+\section{Exact reductions}
+\begin{proposition}[Reduction to odd numerators]
+For $k\ge1$, write
+$M_k=2^{1-k}\sum_{1\le b<2^k,\ b\ \mathrm{odd}}\ell_{2^k}(b)$.
+Then $Q_0=1$ and
+\[
+ Q_k=\tfrac12 Q_{k-1}+\tfrac12 M_k
+ =2^{-k}+\sum_{j=1}^k2^{j-k-1}M_j.
+\]
+For any fixed $c$, $Q_k\sim ck$ if and only if $M_k\sim ck$.
+\end{proposition}
+\begin{proof}
+Scaling both numerator and denominator by the same integer preserves every
+step of the chain. The even numerators contribute $S(2^{k-1})$, and the odd
+numerators contribute $2^{k-1}M_k$. Iteration proves the second formula.
+The reverse implication of the asymptotic follows from the geometric sum,
+by splitting at a fixed large index; the forward implication follows from
+$M_k=2Q_k-Q_{k-1}$.
+\end{proof}
+
+\begin{proposition}[Exact arithmetic budget]\label{prop:budget}
+Fix $n=2^k$ and a numerator $b$. At a nonterminal state $m_i$, put
+$g_i=2^{v_2(m_i)}$, $A_i=n/g_i$, $\mu_i=m_i/g_i$, and
+$q_i=\lfloor A_i/\mu_i\rfloor$. Then
+\[
+ v_2(m_{i+1})-v_2(m_i)=v_2(q_i),\qquad
+ \log\mu_i-\log\mu_{i+1}
+ =\log(m_i/m_{i+1})+v_2(q_i)\log2.
+\]
+The terminal state has $\mu=1$. Consequently, with sums over nonterminal steps,
+\[
+ \sum_i\left[\log(m_i/m_{i+1})+v_2(q_i)\log2\right]
+ =\log\bigl(b/2^{v_2(b)}\bigr).
+\]
+\end{proposition}
+\begin{proof}
+$\mu_i$ is odd and coprime to $A_i$. Since $\mu_i>1$ before termination,
+$q_i<A_i$ and $v_2(q_i)<\log_2 A_i$. Thus
+$v_2(A_i-q_i\mu_i)=v_2(q_i)$, proving the first identity.
+Divide the remainder by its power of two and take logarithms to prove the
+second identity. A positive odd $\mu_i$ divides $A_i$ exactly when
+$\mu_i=1$. Telescoping now proves the budget identity.
+\end{proof}
+
+For uniformly random $b\in\{1,\ldots,2^k\}$, define
+\[
+ B_k=\E\log\bigl(b/2^{v_2(b)}\bigr),\quad
+ G_k=\E\sum_{i<\ell-1}v_2(q_i),\quad
+ R_k=\E\sum_{i<\ell-1}\log(m_i/m_{i+1}).
+\]
+The indexing here starts at zero; there are $\ell-1$ nonterminal steps.
+\begin{proposition}[A precise sufficient drift theorem]\label{prop:drift}
+Writing $n=2^k$, one has
+\[
+ B_k=\frac{\log(n!)}n-(1-1/n)\log2
+ =k\log2-1-\log2+O(k2^{-k}),\qquad B_k=R_k+(\log2)G_k.
+\]
+In particular, if
+\[
+ \frac{G_k}{Q_k-1}\longrightarrow1,
+ \qquad\frac{R_k}{Q_k-1}\longrightarrow1,
+\]
+then Conjecture~\ref{conj:main} holds.
+More weakly, uniform positive upper and lower bounds on
+\[
+ \frac{R_k+(\log2)G_k}{Q_k-1}
+\]
+imply $Q_k\asymp k$.
+\end{proposition}
+\begin{proof}
+$\E v_2(b)=\sum_{j=1}^k2^{-j}=1-2^{-k}$. This gives the first exact
+formula; Stirling's estimate gives the expansion. Average
+Proposition~\ref{prop:budget} and divide by $Q_k-1$.
+\end{proof}
+The hypotheses are \emph{not proved}. In particular, uniformity of $b$ at time
+zero does not imply uniformity of a remainder at a later time. The normalization
+by $Q_k-1$ is occupation-weighted: it counts all nonterminal visits across all
+starting numerators, rather than averaging a separate ratio along each chain.
+One does not need full independence to prove the two drift limits; suitable
+marginal equidistribution with control of unbounded tails would suffice.
+
+\begin{proposition}[Exact reverse graph]\label{prop:reverse}
+Represent a reduced dyadic state by $(K,\mu)$, with
+$1\le\mu<2^K$ odd. All nonterminal predecessor states with exponent at most
+$k$ are precisely
+\[
+ \left(K+v,\frac{2^K-\mu}{u}\right),\qquad
+ u\mid 2^K-\mu,\quad v\ge0,\quad K+v\le k,\quad
+ \frac{2^K-\mu}{u}>2^v\mu.
+\]
+The corresponding digit is $2^v u$; every divisor $u$ here is odd.
+\end{proposition}
+\begin{proof}
+For a predecessor $(K+v,\nu)$, write its digit $q=2^v u$ with $u$ odd.
+The remainder equation after removing its power of two is
+$2^K=u\nu+\mu$. The remainder must be strictly smaller than the original
+numerator, giving $2^v\mu<\nu$. Conversely these two conditions give
+$2^{K+v}=(2^v u)\nu+2^v\mu$ with remainder strictly between zero and $\nu$,
+so the division and reduction return exactly $(K,\mu)$.
+\end{proof}
+This replaces trajectories by a divisor-weighted directed graph. It is exact,
+but bounding its path counts by those of an independent branching process
+would require a separate theorem. The reverse-graph implementation is checked
+against exhaustive forward transitions through exponent nine.
+
+\section{The random model can be solved, but is not the rational algorithm}
+The prediction of the coefficient can be justified within the proposed model
+without any assumption about its agreement with the arithmetic trajectories.
+Put $c=\log2$. Let $E_i$ be independent exponential variables of mean one,
+and let $Z_i$ be independent geometric variables with
+$\Pr(Z_i=j)=2^{-j-1}$ for $j=0,1,\ldots$, independent of the $E_i$.
+\begin{proposition}[Model hitting time]
+The power-of-two model described in the predecessor manuscript has exactly
+the same stopping time as
+\[
+ T_k=\min\{r\ge1:\sum_{i=1}^r(E_i+cZ_i)\ge kc\}.
+\]
+Consequently
+\[
+ \frac{kc}{1+c}\le\E T_k\le\frac{kc+1+2c}{1+c},
+ \qquad \E T_k=\alpha k+O(1).
+\]
+\end{proposition}
+\begin{proof}
+The initial numerator term $-\log U$ is exponential of mean one. Together
+with the first geometric gain it forms the first increment; each later step
+supplies one further independent exponential and geometric increment.
+Capping the accumulated geometric gain at $k$ does not change the stopping
+time: the first draw that would exhaust the remaining exponent already makes
+the total cost at least $kc$, even with the cap.
+
+Let $X=E+cZ$, so $\E X=1+c$. Its mean excess over any threshold $y\ge0$,
+conditional on $X>y$, is at most $1+2c$. To see this, condition on whether
+$cZ\le y$. In that case the exponential memoryless property gives excess
+mean one. In the other case, if $r=\lfloor y/c\rfloor+1$, the conditional
+mean of $Z$ given $Z\ge r$ is $r+1$. Thus the mean excess is at most $1+2c$.
+Conditioning on the history immediately before crossing transfers this bound
+to the renewal overshoot. The stopping time is integrable because $X_i\ge E_i$,
+so it is bounded by the number of exponential arrivals needed to cross $kc$,
+whose expectation is $kc+1$. Wald's identity then gives the two bounds.
+\end{proof}
+The gap between this proposition and Conjecture~\ref{conj:main} is the entire
+arithmetic dependence problem. Neither the geometric valuation law nor the
+exponential shrink law is asserted for the actual trajectory. In particular,
+this proposition is not a solution of the power-of-two problem.
+
+\section{A possible route through doubling}
+\begin{proposition}[Reflection and the doubling gap]\label{prop:double}
+For every $n\ge1$, let $H(n)=\sum_{m=1}^n\ell_{2n}(m)$. Then
+\[
+ S(2n)=2H(n)+n-1,
+ \qquad Q(2n)-Q(n)=\frac12-\frac1{2n}+\frac{H(n)-S(n)}n.
+\]
+Thus $H(n)\le S(n)$ for all powers of two would imply
+\[
+ Q_k\le k/2+2^{-k}\quad(k\ge0).
+\]
+\end{proposition}
+\begin{proof}
+For $1\le m<n$, the numerator $2n-m$ has first digit one and remainder
+$m$, so $\ell_{2n}(2n-m)=1+\ell_{2n}(m)$. Both $n$ and $2n$ have length
+one. Pairing proves the identity. Apply it to $n=2^j$ and sum from
+$j=0$ to $k-1$; $Q_0=1$ and the geometric correction sum is $1-2^{-k}$.
+\end{proof}
+
+\begin{conjecture}[Candidate doubling inequality]\label{conj:double}
+$H(n)\le S(n)$ for every positive integer $n$.
+\end{conjecture}
+This stronger conjecture is suggested by the experiments below, not established
+by them. Its restriction to powers of two is already sufficient for a useful
+upper bound. A further lower bound $H(2^k)-S(2^k)\ge-c2^k$ with a fixed
+$c<1/2$ for all sufficiently large $k$ would give the matching lower order.
+
+Here is an exact description of the obstacle. Put
+$d_n(m)=\ell_{2n}(m)-\ell_n(m)$ and $r=n\bmod m$.
+If $r<m/2$, then $2n\bmod m=2r$, and scaling gives $d_n(m)=0$.
+If $r\ge m/2$, put $s=2r-m$. Then
+\[
+ d_n(m)=d_n(s)+\ell_n(s)-\ell_n(r).
+\]
+Here $s=0$ is allowed, with both length functions zero at zero. In particular,
+the correction has no termwise sign. Summing it with the multiplicities
+generated by these recursive paths is the remaining problem in this route.
+
+\section{Counterexamples to tempting shortcuts}
+\begin{itemize}
+\item The pointwise bound $\ell_{2^k}(b)\le k$ is false:
+$k=29$, $b=390601287$ gives length $31$. The complete trajectory is
+recorded in \texttt{data/counterexamples.json}.
+\item The stronger local bound $\ell_{2^k}(m)\le\lceil\log_2m\rceil$ is
+already false at $k=16$, $m=29$: the chain is
+$29,25,11,9,7,2,0$, of length six.
+\item Pointwise domination $\ell_{2n}(m)\le\ell_n(m)$ for $m\le n$ is
+false: $n=17$, $m=9$ gives lengths five and three.
+\item Domination of all truncated prefix sums is false: at $n=40$,
+$\sum_{m=1}^7(\ell_{80}(m)-\ell_{40}(m))=1$.
+\item Stochastic domination of length under uniform $1\le m\le n$ is
+false: at $n=64$, three inputs have $\ell_{128}(m)\ge5$, whereas only
+two have $\ell_{64}(m)\ge5$.
+\end{itemize}
+These failures do not disprove the mean doubling conjecture. They rule out
+several short coupling and induction arguments for it.
+
+\section{An auxiliary real-input computation}
+For Lebesgue-uniform real input, let $T$ be the position of the first even
+Pierce digit. Shallit's independence law \cite{shallit} implies
+\[
+ \E(T-1)=\sum_{r=0}^{\infty}\frac1{2r+2}
+       \prod_{j=1}^r\frac{2j}{2j+1}=\frac{\pi^2}{8}.
+\]
+Indeed, $\prod_{j=1}^r2j/(2j+1)=\frac12\int_0^1t^r(1-t)^{-1/2}\,dt$.
+Summing the nonnegative integrands and substituting $u=\sqrt{1-t}$ gives
+$\int_0^1[-\log u]/(1-u^2)\,du=\sum_{j\ge0}(2j+1)^{-2}$.
+Thus $\E T=1+\pi^2/8$.
+This is a consequence of the known real-input independence law, not a new
+independence assertion for rational trajectories. In particular, it does not
+prove bounded expected waiting time for an even digit after an arbitrary
+rational stopping time, nor justify restarting with a uniform law.
+
+\section{Computational evidence and next proof tasks}
+\texttt{code/exact.c} computes every length for $1\le k\le29$ by the exact
+integer recurrence $\ell_n(b)=1+\ell_n(n\bmod b)$. It records exact totals,
+odd-numerator totals, and a maximizing numerator. The largest run uses all
+$536870912$ numerators. In particular $Q_{29}=11.706654900685\ldots$.
+
+\texttt{code/dyadic.py} samples numerators inclusively and uniformly with a
+fixed seed. With 2000 independent numerators for each row it gives:
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$k$ & mean length & standard error & mean$/k$\\\midrule
+64 &25.6600&0.0898&0.400938\\
+256&103.9185&0.1851&0.405932\\
+1024&417.9040&0.3755&0.408109\\
+4096&1674.9410&0.7539&0.408921\\\bottomrule
+\end{tabular}
+\end{center}
+The two occupation-weighted drift estimates at $k=4096$ are $1.00027$ for
+$v_2(q)$ and $1.00171$ for the logarithmic shrink. These are sampled estimates,
+not bounds. The exact budget identity is checked numerically as a diagnostic.
+
+The mean doubling conjecture survived exact checks for every $n\le50000$
+and 1000 pseudorandom $n\le10^7$. These finite checks are separate from the
+sampled large-denominator experiment: each selected $n$ in the doubling test
+is exhaustively enumerated.
+
+The immediate proof tasks are (i) control the signed doubling correction in
+Proposition~\ref{prop:double}, and (ii) derive occupation-weighted drift
+estimates without substituting a uniform state distribution. Neither task is
+resolved. A successful proof of (i) alone would give a logarithmic upper bound;
+the lower bound and the asymptotic constant would still require additional work.
+
+\begin{thebibliography}{9}
+\bibitem{ahn} M.~W.~Ahn, Uniform lower bounds for the average length of finite
+Pierce expansions (2026), \url{https://arxiv.org/abs/2610.26594}.
+\bibitem{es} P.~Erd\H{o}s and J.~O.~Shallit, New bounds on the length of finite
+Pierce and Engel series (1991), \url{https://doi.org/10.5802/jtnb.41}.
+\bibitem{shallit} J.~O.~Shallit, Metric theory of Pierce expansions (1986),
+\url{https://www.mathstat.dal.ca/FQ/Scanned/24-1/shallit.pdf}.
+\end{thebibliography}
+\end{document}
