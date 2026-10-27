@@ -1,0 +1,37 @@
+{
+  "k": 7,
+  "denominator": 128,
+  "distance": 6,
+  "nonterminal_threshold": 5,
+  "grid_nonterminal_histogram": {
+    "0": 8,
+    "1": 28,
+    "2": 44,
+    "3": 32,
+    "4": 12,
+    "5": 3,
+    "6": 1
+  },
+  "grid_cdf": {
+    "numerator": 127,
+    "denominator": 128
+  },
+  "metric_cdf": {
+    "numerator": 4781918657579758329135335883280777100608390697,
+    "denominator": 4817324759669684513000402024355239430474300000
+  },
+  "metric_minus_grid_cdf": {
+    "numerator": 8916990379972905570997998963251912738684663,
+    "denominator": 19269299038678738052001608097420957721897200000
+  },
+  "unique_length_seven_numerator": 93,
+  "trajectory": [
+    93,
+    35,
+    23,
+    13,
+    11,
+    7,
+    2
+  ]
+}

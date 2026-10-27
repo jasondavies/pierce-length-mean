@@ -1,0 +1,80 @@
+"""Exact checks for the continuous clock and the failed stochastic ordering."""
+import csv
+from fractions import Fraction
+import json
+from pathlib import Path
+import unittest
+
+from dyadic import v2
+from metric_clock import clock_law, stochastic_counterexample
+from occupation_limit import limiting_profile
+from test_occupation import selected_set_interval
+
+
+class MetricClock(unittest.TestCase):
+    def test_exact_mass_mean_and_empty_clock(self):
+        profile = limiting_profile(5, exact=True)
+        for d in range(6):
+            law = clock_law(d, exact=True)
+            self.assertEqual(sum(law), 1)
+            self.assertEqual(sum(count*weight for count, weight in enumerate(law)), sum(profile[1:d+1]))
+            self.assertEqual(law[0], Fraction(d+2, 1 << (d+1)))
+            for cap in (1, 2, 3):
+                expected = [Fraction(0)]*(cap+1)
+                for count, weight in enumerate(law):
+                    expected[min(count, cap)] += weight
+                observed = clock_law(d, exact=True, cap=cap)
+                observed += [Fraction(0)]*(len(expected)-len(observed))
+                self.assertEqual(observed, expected)
+
+    def test_against_literal_pattern_intervals(self):
+        for d in range(1, 4):
+            cutoff = (1 << d)-1
+            direct = [Fraction(0)]*(cutoff+1)
+            direct[0] = Fraction(1, 1 << d)
+            for mask in range(1 << cutoff):
+                selected = [q for q in range(1, cutoff+1) if mask & (1 << (q-1))]
+                lo, hi = selected_set_interval(selected, cutoff)
+                for v in range(d):
+                    accumulated, count = v, 0
+                    for q in selected:
+                        count += q.bit_length()+accumulated <= d
+                        accumulated += v2(q)
+                    direct[count] += (hi-lo)/Fraction(1 << (v+1))
+            law = clock_law(d, exact=True)
+            law += [Fraction(0)]*(len(direct)-len(law))
+            self.assertEqual(law, direct)
+
+    def test_stochastic_counterexample_certificate(self):
+        root = Path(__file__).resolve().parents[1]
+        saved = json.loads((root/'data/metric_clock_counterexample.json').read_text())
+        actual = json.loads(json.dumps(stochastic_counterexample()))
+        self.assertEqual(saved, actual)
+        grid = Fraction(**actual['grid_cdf'])
+        metric = Fraction(**actual['metric_cdf'])
+        self.assertEqual(grid, Fraction(127, 128))
+        self.assertGreater(metric, Fraction(397, 400))
+        self.assertGreater(metric, grid)
+
+    def test_committed_comparison_data(self):
+        root = Path(__file__).resolve().parents[1]
+        with (root/'data/exact.csv').open() as stream:
+            totals = {int(row['k']): int(row['total']) for row in csv.DictReader(stream)}
+        with (root/'data/clock_comparison.csv').open() as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual([int(row['k']) for row in rows], list(range(2, 26)))
+        for row in rows:
+            k = int(row['k'])
+            self.assertAlmostEqual(float(row['grid_nonterminal_mean']), totals[k]/(1 << k)-1, places=12)
+            self.assertAlmostEqual(float(row['model_mass']), 1.0, places=11)
+            # This only checks the reported finite floating-point evidence.
+            self.assertGreaterEqual(float(row['capped_min_difference_after_one']), -1e-12)
+            if k <= 7:
+                law = clock_law(k-1, exact=True)
+                cap = int(row['maximum_nonterminal'])
+                expected = sum(min(count, cap)*weight for count, weight in enumerate(law))
+                self.assertAlmostEqual(float(row['model_mean_capped_at_grid_max']), float(expected), places=12)
+
+
+if __name__ == '__main__':
+    unittest.main()

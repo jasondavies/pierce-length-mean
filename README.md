@@ -40,6 +40,9 @@ cc -O3 -Wall -Wextra -Werror code/occupation.c -o build/occupation
 build/occupation 27 > data/occupation.csv
 python3 code/occupation_limit.py 20 > data/occupation_limit.csv
 python3 code/occupation_limit.py 5 --exact > data/occupation_limit_exact.csv
+python3 code/metric_clock.py --counterexample > data/metric_clock_counterexample.json
+cc -O3 -Wall -Wextra -Werror code/clock_comparison.c -lm -o build/clock_comparison
+build/clock_comparison 25 > data/clock_comparison.csv
 python3 -m unittest discover -s code -p 'test_*.py'
 ```
 
@@ -93,6 +96,14 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   `log(q) = sqrt(2 log(N))`. This is cited as an obstruction, not claimed as
   new here. It does **not** refute the mean prediction; a successful transfer
   must use less information than the complete digit record.
+- A new **unproved capped-mean comparison** with the continuous valuation
+  clock would give the sharp upper coefficient `limsup Q_k/k <= alpha`.
+  Its first cap is proved exactly. Exhaustive grid histograms and numerical
+  model probabilities support all caps through `k=25`. The stronger stochastic
+  domination is **false at k=7**, with an exact rational counterexample saved
+  in `data/metric_clock_counterexample.json`. This clock retains the actual
+  continuous digit/valuation dependence; it is distinct from the independent
+  renewal model below.
 - The independent random model is rigorously reduced to an ordinary renewal
   process and its predicted coefficient is proved within that model. The missing
   transfer to actual rational trajectories is stated explicitly.

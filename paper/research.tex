@@ -483,6 +483,87 @@ of the entire digit record at the required scales. Extending the occupation
 estimate must retain less information than that record or exploit additional
 arithmetic cancellation; full-record independence cannot be transferred there.
 
+\subsection{A comparison that would give the sharp upper coefficient}
+Let $X_D$ be the total number of visits in bands $1,\ldots,D$ in the
+continuous valuation-clock law used above. Explicitly, choose independent
+$V$ and $I_q$ with $\Pr(V=v)=2^{-v-1}$ and
+$\Pr(I_q=1)=1/(q+1)$, and set
+\[
+ X_D=\sum_{q\ge1} I_q\,
+ \mathbf1_{\{b(q)+V+\sum_{a<q}v_2(a)I_a\le D\}}.
+\]
+Only $q<2^D$ can contribute, $X_0=0$, and
+$\E X_D=\sum_{d=1}^D f_d$. This is the continuous Pierce digit law with
+its actual digit valuations, not the separate independent-increment renewal
+model in the next section. Write $Y_k=\ell_{2^k}(B)-1$ for uniform $B$.
+
+\begin{proposition}[The first cap agrees exactly]
+For every $k\ge1$,
+\[
+ \Pr(Y_k=0)=\Pr(X_{k-1}=0)=\frac{k+1}{2^k}.
+\]
+Consequently $\E\min(Y_k,1)=\E\min(X_{k-1},1)$.
+\end{proposition}
+\begin{proof}
+The $k+1$ powers of two are exactly the inputs whose first remainder is zero.
+For the continuous clock, $V\ge D$ already forces $X_D=0$.
+Conditional on $V=v<D$, zero visits means no selected digit less than
+$2^{D-v}$, an event of probability
+\[
+ \prod_{q=1}^{2^{D-v}-1}\frac q{q+1}=2^{-(D-v)}.
+\]
+Thus $\Pr(X_D=0)=2^{-D}+D2^{-D-1}$. Set $D=k-1$; the same formula
+includes $D=0$.
+\end{proof}
+
+\begin{conjecture}[Comparison of capped means with the metric clock]
+\label{conj:metric-cap}
+For every $k,t\ge1$,
+\[
+ \E\min(Y_k,t)\le\E\min(X_{k-1},t).
+\]
+\end{conjecture}
+If true, letting $t$ increase gives
+\[
+ Q_k\le1+\sum_{d=1}^{k-1}f_d
+ =\alpha k+1-\alpha+\kappa+O(\rho^k).
+\]
+In particular this would prove $\limsup Q_k/k\le\alpha$ and the
+logarithmic upper bound. It would not prove the corresponding lower bound.
+Only the first cap has been proved here; no induction to later caps is known.
+The grid histograms have been exhaustively enumerated through $k=25$, and
+floating-point evaluation of the metric clock supports every cap in that
+range. Those numerical signs are evidence, not a proof of the conjecture.
+
+\paragraph{A stronger stochastic comparison is false.}
+One cannot prove this conjecture by asserting $Y_k\le_{\rm st}X_{k-1}$.
+At $k=7$, exact rational computation gives
+\[
+ \Pr(Y_7\le5)=\frac{127}{128}
+ <\frac{397}{400}<\Pr(X_6\le5).
+\]
+The sole grid input with length seven is $93$, with positive remainders
+$93,35,23,13,11,7,2$. Thus the inequality between these two distribution
+functions has the opposite sign from stochastic domination. This does not
+contradict a comparison of capped means.
+
+The exact rational certificate is in
+\path{data/metric_clock_counterexample.json}. It can be reproduced by
+\path{code/metric_clock.py}: at a digit $q$, retain probability $q/(q+1)$
+at the current state $(s,j)$, and send probability $1/(q+1)$ to
+$(s+v_2(q),j+1)$. A state is absorbed with count $j$ once $b(q)+s>D$;
+this cost cannot decrease at later digits. Initially $(s,j)=(v,0)$ has
+mass $2^{-v-1}$ for $v<D$, and count zero already has absorbed mass
+$2^{-D}$. Processing the finitely many $q<2^D$ gives the entire law
+using rational arithmetic.
+
+The larger comparison in \path{code/clock_comparison.c} uses exact integer
+grid histograms and double-precision metric probabilities. Counts at least
+64 are collected in one bucket; this preserves every capped expectation
+reported, since all grid maxima in the experiment are below 64. Once the
+cap reaches the grid maximum, larger caps cannot reverse a successful
+comparison. The data are in \path{data/clock_comparison.csv}.
+
 \section{The random model can be solved, but is not the rational algorithm}
 The prediction of the coefficient can be justified within the proposed model
 without any assumption about its agreement with the arithmetic trajectories.
