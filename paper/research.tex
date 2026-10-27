@@ -985,6 +985,178 @@ arithmetic dependence problem. Neither the geometric valuation law nor the
 exponential shrink law is asserted for the actual trajectory. In particular,
 this proposition is not a solution of the power-of-two problem.
 
+\section{An exact finite-state formulation of a logarithmic upper bound}
+Here a \emph{level} is the remaining denominator exponent $K$ in the
+reduced state $(K,\mu)$, not the odd-numerator band distance $d$ used above.
+A nonterminal odd quotient preserves $K$; an even quotient strictly decreases
+it. Thus every trajectory visits a given level in at most one consecutive
+block. Let $E_{k,K}$ count the inputs on the full grid of denominator $2^k$
+that make a nonterminal visit at level $K$, and let $C_{k,K}$ count all their
+nonterminal visits there. Both counts are zero for $K>k$.
+
+\begin{proposition}[A block criterion for a logarithmic upper bound]
+\label{prop:block-criterion}
+One has
+\[
+ Q_k=1+2^{-k}\sum_{K=2}^k C_{k,K},\qquad
+ \sum_{K=2}^k E_{k,K}\le(k-1)2^k.
+\]
+Consequently, a constant $A$ such that $C_{k,K}\le A E_{k,K}$ for every
+$k\ge K\ge2$ would imply $Q_k\le1+A(k-1)$.
+\end{proposition}
+\begin{proof}
+Each nonterminal visit has exactly one remaining exponent $K\ge2$.
+Each input enters a given such level at most once, because the exponent
+cannot increase. Summing these two facts proves the identities and bound.
+\end{proof}
+For example, the inequality $C_{k,K}\le3E_{k,K}$ would suffice. It is
+\emph{not proved for all levels}. Unlike an independent restart assumption,
+this criterion uses the actual distribution at entry into each level.
+A bound for a uniformly chosen odd numerator alone would not suffice.
+
+For odd $1<\mu<2^K$, let $J_K(\mu)$ be the number of nonterminal visits
+before leaving level $K$, starting from $(K,\mu)$. It includes the exiting
+even-quotient division if there is one, but excludes the final division
+at an odd numerator of one. With $J_K(1)=0$, its exact recursion is
+\[
+ J_K(\mu)=
+ \begin{cases}
+ 1+J_K(2^K\bmod\mu),&\lfloor2^K/\mu\rfloor\text{ odd},\\
+ 1,&\lfloor2^K/\mu\rfloor\text{ even}.
+ \end{cases}
+\]
+
+\begin{proposition}[Finite ancestry at a fixed reduced state]
+\label{prop:finite-ancestry}
+Fix $(K,\mu)$ with $\mu>1$ odd, and put $q=\lfloor2^K/\mu\rfloor$.
+Every reduced dyadic ancestor $(H,\nu)$ of this state satisfies
+\[
+ H\le K+v_2((q-1)!)=K+q-1-s_2(q-1),
+\]
+where $s_2$ counts binary ones, including $s_2(0)=0$.
+In particular, for each fixed $K$, the integer counts $E_{k,K}$ and
+$C_{k,K}$ eventually become constant as $k$ increases. One valid
+stabilization threshold is
+\[
+ K+v_2\bigl((\lfloor2^K/3\rfloor-1)!\bigr).
+\]
+\end{proposition}
+\begin{proof}
+All preceding quotients are distinct positive integers smaller than $q$.
+Their valuation sum is exactly $H-K$, by Proposition~\ref{prop:budget},
+and is at most the valuation of $(q-1)!$. The binary-digit formula for
+this factorial valuation follows by summing $\sum_{h\ge1}\lfloor(q-1)/2^h\rfloor$.
+For fixed $K$, all possible nonterminal targets have $\mu\ge3$.
+There are therefore only finitely many possible reduced ancestors, with
+the stated bound on their exponents. An ancestor $(H,\nu)$ occurs on the
+full grid exactly once whenever $k\ge H$, as numerator $2^{k-H}\nu$.
+After every such ancestor is included, increasing $k$ merely doubles these
+numerators and changes neither count.
+\end{proof}
+This proves that fixed small remaining exponents contribute only
+$O_K(2^{-k})$ to the mean. It does not control a range of $K$ growing with
+$k$, which is what Proposition~\ref{prop:block-criterion} requires.
+
+The finite ancestors can be counted without constructing all their
+numerators. Write $M_q$ for the odd part of $(q-1)!$, with $M_1=1$.
+For a dyadic rational $x$, reduction modulo the odd integer $M_q$ is
+well-defined, since two is invertible modulo $M_q$.
+
+\begin{proposition}[Exact ancestor polynomials]\label{prop:ancestor-polynomial}
+There are polynomials $F_q(r;z)$, for residues $r$ modulo $M_q$, with
+nonnegative integer coefficients such that the ancestors of a nonterminal
+state with current quotient $q$ and value $x=\mu/2^K$ are counted by
+$F_q(x\bmod M_q;z)$: the coefficient of $z^j$ counts ancestors of exponent
+$K+j$, including the state itself. They obey the finite recursion
+\[
+ F_q(r;z)=1+
+ \sum_{\substack{1\le a<q\\r\equiv1\pmod{u}}}
+ z^v F_a\left(2^{-v}\frac{1-r}{u}\bmod M_a;z\right),
+ \qquad a=2^v u,\quad u\text{ odd}.
+\]
+In particular $F_1=1$. Division by $u$ in this expression is performed
+on an integer representative satisfying the congruence, before reduction
+modulo $M_a$.
+\end{proposition}
+\begin{proof}
+The inverse branch with preceding digit $a<q$ is $x'=(1-x)/a$.
+It is admissible because $x<1/q\le1/(a+1)$; equality in the first
+inequality cannot occur for a nonterminal reduced dyadic state.
+It is dyadic exactly when $u\mid2^K-\mu$, equivalently $r\equiv1\pmod u$.
+Its reduced exponent is $K+v$, since $2^K-\mu$ is odd. Moreover
+$uM_a\mid M_q$, so the displayed child residue is independent of the
+chosen representative of $r$.
+
+The current quotient strictly decreases on every inverse step, so the
+recursion terminates. Different inverse prefixes give different ancestors:
+the forward trajectory is unique and cannot revisit the same reduced state.
+Summing the disjoint branches and the empty prefix proves the formula.
+\end{proof}
+
+For an entry at $(K,\mu)$ from a larger exponent, the immediately preceding
+quotient must be even. Therefore its entry-ancestor polynomial is
+\[
+ A_{K,\mu}(z)=1+
+ \sum_{\substack{2\le a<q,\ a\text{ even}\\r\equiv1\pmod u}}
+ z^v F_a\left(2^{-v}\frac{1-r}{u}\bmod M_a;z\right),
+ \quad q=\lfloor2^K/\mu\rfloor,\ r=\mu2^{-K}\bmod M_q.
+\]
+Define
+\[
+ \mathcal E_K(z)=\sum_{\substack{1<\mu<2^K\\\mu\text{ odd}}}A_{K,\mu}(z),
+ \qquad
+ \mathcal C_K(z)=\sum_{\substack{1<\mu<2^K\\\mu\text{ odd}}}
+ J_K(\mu)A_{K,\mu}(z).
+\]
+Then the exact full-grid counts are
+\[
+ E_{k,K}=\sum_{j=0}^{k-K}[z^j]\mathcal E_K(z),\qquad
+ C_{k,K}=\sum_{j=0}^{k-K}[z^j]\mathcal C_K(z).
+\]
+Only the first reverse edge is restricted to be even; all earlier quotients
+are allowed. Every ancestor at a higher exponent has a unique crossing
+into level $K$, so different entry targets give disjoint sets of inputs.
+This counts each entry once rather than once for every visit within its block.
+In particular, for each fixed $K$, the proposed bound of three is equivalent
+to nonnegativity of every coefficient of
+\[
+ \frac{3\mathcal E_K(z)-\mathcal C_K(z)}{1-z}.
+\]
+Only finitely many coefficients need checking, since they become constant
+after the numerator polynomial ends. This equivalence is not a proof of
+the required sign uniformly in $K$.
+
+\paragraph{Exact verification for every $k$ at levels $K\le11$.}
+The standard-library implementation \texttt{code/level\_blocks.py} computes
+these polynomials using integer residues and a bounded memoization cache.
+Cache eviction changes runtime, not the calculation. The resulting
+\path{data/level_blocks.csv} checks every cumulative coefficient sum and
+gives
+\[
+ C_{k,K}\le\frac{134}{63}E_{k,K}<3E_{k,K}
+ \qquad(k\ge K,\ 2\le K\le11).
+\]
+The maximum is attained at $k=K=7$. The last initial exponent with a
+nonzero new coefficient, for successive $K=2,\ldots,11$, is
+\[
+ 2,\ 3,\ 7,\ 11,\ 19,\ 29,\ 41,\ 55,\ 82,\ 101.
+\]
+All larger original exponents are covered by the stabilization proof,
+not by extrapolation. The computation also verifies, in this finite range
+of levels, stochastic domination of the entry block length by its law at
+$k=K$; neither that stronger comparison nor the mean bound is asserted
+for unrestricted $K$.
+
+Checks compare the residue recursion with direct integer inverse trees,
+and compare the entrance laws with exhaustive forward trajectories on small
+grids. At $K=11$, a separate complete inverse-tree enumeration of
+79138083 ancestors agrees exactly with the residue calculation's entry
+and visit counts. These are exact finite computations supporting a proof
+of the stated finite-level result, not a proof of the missing uniform
+block inequality. That uniform inequality would give a logarithmic upper
+bound, while a lower bound and the predicted coefficient would still need
+additional arguments.
+
 \section{A possible route through doubling}
 \begin{proposition}[Reflection and the doubling gap]\label{prop:double}
 For every $n\ge1$, let $H(n)=\sum_{m=1}^n\ell_{2n}(m)$. Then
@@ -1302,13 +1474,14 @@ standard errors $0.002085$ and $0.002549$. The full data are in
 that the consecutive increments have already stabilized. They do not refute
 the asymptotic for $Q_k/k$, which concerns their long-run average.
 
-The immediate proof tasks are (i) control the signed doubling correction in
-Proposition~\ref{prop:double}, and (ii) derive occupation-weighted drift
-estimates without substituting a uniform state distribution. Neither task is
-resolved. A successful proof of (i) alone would give a logarithmic upper bound;
-the lower bound and the asymptotic constant would still require additional work.
-The capped comparison offers a more detailed formulation of (i), with only
-its first three dyadic caps currently proved.
+The immediate proof tasks are (i) prove a uniform block bound in
+Proposition~\ref{prop:block-criterion}, (ii) control the signed doubling
+correction in Proposition~\ref{prop:double}, and (iii) derive
+occupation-weighted drift estimates without substituting a uniform state
+distribution. None is resolved. Either (i) or (ii) would give a logarithmic
+upper bound; the lower bound and the asymptotic constant would still need
+additional work. The capped doubling comparison offers a more detailed
+formulation of (ii), with only its first three dyadic caps currently proved.
 
 \begin{thebibliography}{9}
 \bibitem{ahn} M.~W.~Ahn, Uniform lower bounds for the average length of finite
