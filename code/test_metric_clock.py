@@ -1,6 +1,7 @@
 """Exact checks for the continuous clock and the failed stochastic ordering."""
 import csv
 from fractions import Fraction
+from math import factorial, isqrt, prod
 import json
 from pathlib import Path
 import unittest
@@ -8,10 +9,45 @@ import unittest
 from dyadic import v2
 from metric_clock import clock_law, stochastic_counterexample
 from occupation_limit import limiting_profile
-from test_occupation import selected_set_interval
+from test_occupation import prefixes, selected_set_interval
 
 
 class MetricClock(unittest.TestCase):
+    def test_large_divisor_short_trajectory_construction(self):
+        def divisors(n):
+            result = set()
+            for d in range(1, isqrt(n)+1):
+                if n % d == 0:
+                    result.update((d, n//d))
+            return sorted(result)
+        for m in (3, 5, 7):
+            for k in range(3*m, 25):
+                t = (k//(3*m)).bit_length()-1
+                a = m << t
+                h = a*(k//a)
+                self.assertLess(2*k, 3*h)
+                self.assertLessEqual(h, k)
+                mersenne = (1 << h)-1
+                ds = divisors(mersenne)
+                large = [mu for mu in ds if mu*mu > mersenne]
+                self.assertEqual(2*len(large), len(ds))
+                self.assertGreaterEqual(Fraction(len(large)), Fraction(k, 3*m)**len(divisors(m))/8)
+                for mu in large:
+                    self.assertEqual((1 << k) % mu, 1 << (k-h))
+                    self.assertEqual((1 << k) % ((1 << k) % mu), 0)
+
+    def test_ordered_clock_coordinate_tail_bound(self):
+        laws = [clock_law(d, exact=True) for d in range(7)]
+        for d in range(1, 7):
+            for r in range(6):
+                h = sum(laws[d-1][:r+1])-sum(laws[d][:r+1])
+                self.assertGreaterEqual(h, 0)
+                self.assertLessEqual(h, Fraction((d+1)**(2*r+1), (1 << d)*factorial(r)))
+                if d <= 3:
+                    direct = sum((Fraction(1, (1 << (v+1))*q*(q+1)*prod(previous))
+                                  for q, previous, v in prefixes(d) if len(previous) == r), Fraction(0))
+                    self.assertEqual(h, direct)
+
     def test_exact_mass_mean_and_empty_clock(self):
         profile = limiting_profile(5, exact=True)
         for d in range(6):

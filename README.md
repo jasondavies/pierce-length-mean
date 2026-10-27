@@ -98,12 +98,19 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   must use less information than the complete digit record.
 - A new **unproved capped-mean comparison** with the continuous valuation
   clock would give the sharp upper coefficient `limsup Q_k/k <= alpha`.
-  Its first cap is proved exactly. Exhaustive grid histograms and numerical
-  model probabilities support all caps through `k=25`. The stronger stochastic
+  Its first cap is proved exactly, and every fixed cap is now proved for all
+  sufficiently large `k` (with a threshold depending on the cap). Exhaustive
+  grid histograms and numerical model probabilities support all caps through
+  `k=25`. The stronger stochastic
   domination is **false at k=7**, with an exact rational counterexample saved
   in `data/metric_clock_counterexample.json`. This clock retains the actual
   continuous digit/valuation dependence; it is distinct from the independent
   renewal model below.
+- A primitive-prime-divisor construction proves that the number of odd
+  length-two numerators grows faster than every fixed power of `k`. Together
+  with a metric-clock tail bound, this proves the fixed-cap result above.
+  It gives no control for caps proportional to `k`, which are needed for the
+  full mean.
 - The independent random model is rigorously reduced to an ordinary renewal
   process and its predicted coefficient is proved within that model. The missing
   transfer to actual rational trajectories is stated explicitly.

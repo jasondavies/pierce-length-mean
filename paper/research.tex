@@ -530,7 +530,9 @@ If true, letting $t$ increase gives
 \]
 In particular this would prove $\limsup Q_k/k\le\alpha$ and the
 logarithmic upper bound. It would not prove the corresponding lower bound.
-Only the first cap has been proved here; no induction to later caps is known.
+The first cap holds for every $k$. The argument below proves each fixed cap
+for all sufficiently large $k$, with a threshold depending on the cap.
+No bound uniform in caps of order $k$ is known.
 The grid histograms have been exhaustively enumerated through $k=25$, and
 floating-point evaluation of the metric clock supports every cap in that
 range. Those numerical signs are evidence, not a proof of the conjecture.
@@ -563,6 +565,103 @@ grid histograms and double-precision metric probabilities. Counts at least
 reported, since all grid maxima in the experiment are below 64. Once the
 cap reaches the grid maximum, larger caps cannot reverse a successful
 comparison. The data are in \path{data/clock_comparison.csv}.
+
+\begin{proposition}[Many very short dyadic trajectories]\label{prop:superpoly-short}
+Let $O_2(k)$ count odd numerators of length two at denominator $2^k$.
+For every fixed odd integer $m>1$ and every $k\ge3m$,
+\[
+ O_2(k)\ge\frac18\left(\frac{k}{3m}\right)^{\tau(m)}.
+\]
+Consequently, for every fixed $A>0$, $O_2(k)/k^A\to\infty$.
+\end{proposition}
+\begin{proof}
+We use the Bang--Zsigmondy theorem: for every integer $d>1$ other than
+$d=6$, $2^d-1$ has a prime divisor whose multiplicative order for two is
+exactly $d$; see, for example, \cite[p.~123]{glasby}.
+Thus $2^h-1$ has at least $\tau(h)-2$ distinct prime divisors, one for each
+divisor $d\mid h$ other than the possible exceptions one and six.
+These primes are distinct because their orders differ.
+
+Choose $t\ge0$ so that $a=m2^t\le k/3<2a$, and put
+$h=a\lfloor k/a\rfloor$. Then $2k/3<h\le k$ and
+$\tau(h)\ge\tau(a)=(t+1)\tau(m)$. The number of divisors of $2^h-1$
+is at least $2^{\tau(h)-2}$. At least half of them exceed
+$\sqrt{2^h-1}$: the number $2^h-1$ is not a square for $h\ge2$,
+and its divisors pair across its square root.
+Each such divisor $\mu$ exceeds $2^{k-h}$, since
+$2(k-h)\le h-1$. It is odd and satisfies
+\[
+ 2^k\bmod\mu=2^{k-h},
+\]
+so its Pierce length is exactly two. Hence
+\[
+ O_2(k)\ge 2^{(t+1)\tau(m)-3}
+ \ge\frac18\left(\frac{k}{3m}\right)^{\tau(m)}.
+\]
+Finally, odd integers have arbitrarily large divisor counts. Choose an odd
+$m$ with $\tau(m)>A$ and let $k$ tend to infinity.
+\end{proof}
+This count gives no positive-proportion assertion for the whole grid; no
+bound of logarithmic order for the full mean follows from it.
+
+\begin{lemma}[Fixed-count tails of the metric clock]\label{lem:clock-small-tail}
+For every fixed nonnegative integer $r$,
+\[
+ \Pr(X_D\le r)=O_r((D+1)^{2r+1}2^{-D}).
+\]
+\end{lemma}
+\begin{proof}
+Let $h_{r,d}$ be the probability that the $(r+1)$st selected digit has
+clock coordinate $d$. The finite-prefix formula gives, with
+$s(S)=\sum_{a\in S}v_2(a)$,
+\[
+ h_{r,d}=2^{-d-1}\sum_{q<2^d}\frac{2^{b(q)}}{q(q+1)}
+ \sum_{\substack{S\subset\{1,\ldots,q-1\},\ |S|=r\\
+                  s(S)\le d-b(q)}}\prod_{a\in S}\frac{2^{v_2(a)}}a.
+\]
+Drop the last restriction and bound the elementary symmetric sum by
+$W_q^r/r!$, where $W_q=\sum_{a<q}2^{v_2(a)}/a$.
+Writing $a=2^j u$ with $u$ odd shows, for $q<2^d$,
+\[
+ W_q\le\sum_{j=0}^{d-1}(1+(d-j)\log2)\le(d+1)^2.
+\]
+Also $2^{b(q)}\le2q$, so
+$\sum_{q<2^d}2^{b(q)}/(q(q+1))\le2d$.
+Therefore
+\[
+ h_{r,d}\le\frac{(d+1)^{2r+1}}{r!}\,2^{-d}.
+\]
+There are almost surely infinitely many selected digits, and their clock
+coordinates are nondecreasing. Thus $X_D\le r$ exactly when the
+$(r+1)$st coordinate exceeds $D$. Sum the last bound over $d>D$;
+the resulting geometric tail has the asserted polynomial factor.
+\end{proof}
+
+\begin{theorem}[Every fixed cap eventually agrees]\label{thm:fixed-caps}
+For each fixed integer $t\ge2$, there is $k_t$ such that
+\[
+ \E\min(Y_k,t)<\E\min(X_{k-1},t)\qquad(k\ge k_t).
+\]
+\end{theorem}
+\begin{proof}
+At least $O_2(k)$ starting numerators have $Y_k=1$, so
+\[
+ \E(t-Y_k)_+\ge (t-1)O_2(k)2^{-k}.
+\]
+On the other hand, Lemma~\ref{lem:clock-small-tail} gives
+\[
+ \E(t-X_{k-1})_+
+ \le t\Pr(X_{k-1}\le t-1)=O_t(k^{2t-1}2^{-k}).
+\]
+Proposition~\ref{prop:superpoly-short} makes the first expression strictly
+larger for sufficiently large $k$. Subtract both deficits from $t$.
+\end{proof}
+The threshold $k_t$ depends on $t$. Taking $t$ to infinity after this
+statement is not valid for bounding the full mean: the argument gives no
+control when $t$ is comparable to $k$. In particular, success of every fixed
+cap does not establish Conjecture~\ref{conj:metric-cap} or the desired
+asymptotic. The proof uses rare, short trajectories rather than control of
+the typical length.
 
 \section{The random model can be solved, but is not the rational algorithm}
 The prediction of the coefficient can be justified within the proposed model
@@ -917,5 +1016,9 @@ Pierce and Engel series (1991), \url{https://doi.org/10.5802/jtnb.41}.
 \bibitem{daviestransition} J.~Davies, A sharp transition in the joint law of
 small Pierce digits, research draft, October 22, 2026. Predecessor project,
 \path{pierce-length-mean/paper/digit-law-transition.tex}.
+\bibitem{glasby} S.~P.~Glasby, F.~L\"ubeck, A.~C.~Niemeyer and C.~E.~Praeger,
+Primitive prime divisors and the $n$th cyclotomic polynomial,
+\emph{J. Aust. Math. Soc.} \textbf{102} (2017), 122--135,
+\url{https://doi.org/10.1017/S1446788715000269}.
 \end{thebibliography}
 \end{document}
