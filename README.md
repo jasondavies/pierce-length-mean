@@ -78,6 +78,21 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   exponentially to `log(2)/(1+log(2))` as `d` grows. The proof retains the
   dependence between the Pierce digits and their valuations. **Exchanging these
   limits is unproved**, so this does not establish the mean asymptotic.
+- **Proved uniformity across a growing range:** for every fixed
+  `c < 0.9665940609...`, the sum of the absolute occupation errors over
+  `1 <= d <= floor(c sqrt(k))` decays exponentially in `sqrt(k)`.
+  The proof counts prefixes with small digit product and bounds the remaining
+  probability by a product moment. Thus the actual mean number of visits in
+  these bands is `alpha floor(c sqrt(k)) + kappa + o(1)`, with an explicitly
+  defined constant `kappa`. This reaches square-root distance, **not** the
+  order-`k` range needed for the full mean. Its resulting lower bound for the
+  full mean is weaker than the previously known general lower bound.
+- An **existing result in the predecessor project** limits full-prefix
+  coupling: its [digit-law transition draft](../pierce-length-mean/paper/digit-law-transition.pdf)
+  proves a Gaussian transition in total variation near
+  `log(q) = sqrt(2 log(N))`. This is cited as an obstruction, not claimed as
+  new here. It does **not** refute the mean prediction; a successful transfer
+  must use less information than the complete digit record.
 - The independent random model is rigorously reduced to an ordinary renewal
   process and its predicted coefficient is proved within that model. The missing
   transfer to actual rational trajectories is stated explicitly.
@@ -108,8 +123,9 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
 
 Neither bound needed for `Q_k = Theta(k)` has been proved here beyond the
 previously known general results. The next task is to control the signed
-doubling correction or establish uniform control of the occupation profile
-across a growing range of scales; see the notebook.
+doubling correction or extend the occupation estimate from square-root
+distance to the central bands at distances proportional to `k`; see the
+notebook.
 
 ## References
 

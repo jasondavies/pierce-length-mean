@@ -14,10 +14,11 @@
 \begin{document}
 \maketitle
 \paragraph{Status.} The main problem remains unsolved. The results below include
-exact reductions and a proved iterated occupation limit with the predicted
-constant. Exchanging the limits, as needed for the mean asymptotic, remains
-unjustified. Computations are finite evidence. No result here has received
-independent review.
+exact reductions, a proved iterated occupation limit with the predicted
+constant, and uniform occupation estimates through square-root distance.
+The uniformity needed for the full mean asymptotic remains unproved.
+Computations are finite evidence. No result here has received independent
+review.
 
 \section{Problem and conventions}
 Let $\ell_n(b)$ count the positive remainders in the iteration
@@ -318,6 +319,151 @@ without enumerating all preceding subsets; see
 \texttt{code/occupation\_limit.py}. The numerical value at distance twenty
 is $f_{20}=0.410206763440\ldots$, already close to $\alpha$.
 
+\subsection{Uniformity through square-root distance}
+The doubly exponential discrepancy bound in
+Lemma~\ref{lem:profile-formula} is not the limit of the prefix method.
+Truncating by the product of the selected digits gives the following
+unconditional estimate on a growing collection of bands.
+This adapts the product-truncation method used in the predecessor work and
+in Ahn~\cite{ahn} to the dyadic valuation-band observable; the product
+method itself is not claimed as new.
+
+\begin{theorem}[Uniform initial occupation profile]\label{thm:uniform-profile}
+Fix $\lambda>0$, $s>1$, and $0<\beta<1/s$. There is a constant
+$C_{s,\lambda}$ such that, for integers $1\le D<k$,
+\begin{align*}
+ \sum_{d=1}^D|T_{k,d}-f_d|
+ \le C_{s,\lambda}\left[
+ D\,2^{D-(1-\beta s)k}
+ +\exp\left\{-\frac{\lambda\beta k}{D}
+       +\frac{e^\lambda-1}{\lambda}D\log2\right\}\right].
+\end{align*}
+Define
+\[
+ c_* = \sup_{\lambda>0}
+ \frac{\lambda}{\sqrt{(e^\lambda-1)\log2}}
+ =0.9665940609\ldots.
+\]
+For every fixed $0<c<c_*$, there is $\eta_c>0$ such that, with
+$D=\lfloor c\sqrt{k}\rfloor$,
+\[
+ \sum_{d=1}^D|T_{k,d}-f_d|=O_c(e^{-\eta_c\sqrt{k}}).
+\]
+In particular, if $\kappa=\sum_{d\ge1}(f_d-\alpha)$, an absolutely
+convergent series, then
+\[
+ \sum_{d=1}^{\lfloor c\sqrt{k}\rfloor} T_{k,d}
+ =\alpha\lfloor c\sqrt{k}\rfloor+\kappa
+   +O_c(e^{-\eta'_c\sqrt{k}})
+\]
+for some $\eta'_c>0$.
+\end{theorem}
+This is a theorem about the actual dyadic grids. It controls only a
+sublinear number of bands, and its consequence for the full mean is weaker
+than the previously known lower bound quoted above.
+
+\begin{proof}
+Put $Q=2^D$, and record the set $S\subset\{1,\ldots,Q\}$ of all
+digits at most $Q$. Write $P(S)=\prod_{a\in S}a$, with the empty product
+equal to one. Under Lebesgue measure, the event that the recorded set is
+$S$ is an interval, up to its endpoints, of length
+\[
+ \frac{1}{(Q+1)P(S)}.
+\]
+Indeed, after the selected digits the current remainder is in
+$(0,1/(Q+1))$, and the inverse prefix map has slope of absolute value
+$1/P(S)$. Every selected increasing prefix is admissible on this interval.
+The intervals have disjoint interiors; their endpoint assignments do not
+affect their lengths. Equivalently, the membership indicators $I_a$ are
+independent with $\Pr(I_a=1)=1/(a+1)$, as can also be seen from
+\[
+ \frac{1}{(Q+1)P(S)}
+ =\prod_{a\in S}\frac{1}{a+1}
+  \prod_{\substack{a\le Q\\a\notin S}}\frac{a}{a+1}.
+\]
+
+Independently choose $V$ with $\Pr(V=v)=2^{-v-1}$. The limiting
+occupation vector in bands $1,\ldots,D$ is the expectation of the
+nonnegative vector $h(V,S)$ which records one visit in coordinate
+\[
+ b(q)+V+\sum_{\substack{a\in S\\a<q}}v_2(a)
+\]
+for each $q\in S$, provided that coordinate is at most $D$. Its
+$\ell^1$ norm is at most $Q$, and it is zero when $V\ge D$.
+Digits greater than $Q$ cannot contribute to this vector.
+
+For the finite grid, take $V=v_2(b)$ and the actual selected digit set of
+$b/2^k$. For $v<D$, this is the odd grid of denominator $2^{k-v}$.
+Its joint mass at $(v,S)$ differs from
+$2^{-v-1}/((Q+1)P(S))$ by at most $2^{1-k}$, by counting odd integers
+in the interval above. The bound allows either assignment of each endpoint.
+The total mass of $V\ge D$ is exactly $2^{-D}$ in both models.
+The same vector $h$ gives the actual nonterminal occupation counts: any
+terminal digit has coordinate $k+1>D$, by the valuation identity.
+
+Set $B=2^{\beta k}$, and call a selected set good if $P(S)\le B$.
+The number $M$ of good sets satisfies
+\[
+ M\le B^s\prod_{a\le Q}(1+a^{-s})
+ \le e^{\zeta(s)}B^s.
+\]
+Here the digit one causes no problem: its two possible membership choices
+are included in the factor $1+1^{-s}=2$.
+Summing the joint-mass discrepancies over good sets and $v<D$ gives
+at most $2DM/2^k$. The discrepancy in the total bad mass is at most
+the same quantity, because the two models have equal total mass in
+$V<D$. The triangle inequality for the occupation vectors therefore gives
+\begin{equation}\label{eq:product-split}
+ \sum_{d=1}^D|T_{k,d}-f_d|
+ \le 2Q\left(\frac{2DM}{2^k}+\Pr(P(S)>B)\right),
+\end{equation}
+where the probability on the right is in the independent-indicator model.
+This comparison does not assume independence on the finite grid.
+
+It remains to bound this last probability. Write $L=\log Q=D\log2$
+and $t=\lambda/L$. Independence gives
+\[
+ \log\E P(S)^t
+ \le\sum_{a\le Q}\frac{a^t-1}{a+1}
+ \le \left(\frac{e^\lambda-1}{\lambda}-1\right)L+O_\lambda(1).
+\]
+For the last estimate, replace $a+1$ by $a$ and compare with
+$\int_1^Q(x^t-1)\,dx/x=(e^\lambda-1)/t-\log Q$.
+The function $(x^t-1)/x$ is nonnegative and unimodal on this interval,
+with supremum at most $e^\lambda-1$, so the sum--integral error is
+bounded independently of $D$.
+Markov's inequality now yields
+\[
+ Q\Pr(P(S)>B)
+ \ll_\lambda
+ \exp\left\{-\frac{\lambda\beta k}{D}
+       +\frac{e^\lambda-1}{\lambda}D\log2\right\}.
+\]
+Insert this and the estimate for $M$ into~\eqref{eq:product-split}.
+This proves the quantitative bound.
+
+If $c<c_*$, choose $\lambda$ and then $\beta<1$ sufficiently close
+to one that $c^2<\lambda^2\beta/((e^\lambda-1)\log2)$.
+Choose $s>1$ sufficiently close to one that $\beta s<1$.
+Both terms in the bound decay exponentially in $\sqrt{k}$ when
+$D=\lfloor c\sqrt{k}\rfloor$.
+The supremum defining $c_*$ is attained at the positive solution
+$\lambda=1.5936242600\ldots$ of $e^\lambda(2-\lambda)=2$.
+Finally, sum Theorem~\ref{thm:profile} to obtain the assertion involving
+$\kappa$, reducing the exponential rate if necessary.
+\end{proof}
+
+\paragraph{An existing barrier to full-record coupling.}
+The predecessor draft \cite{daviestransition} already proves a stronger,
+finite Gaussian approximation for the total variation distance between the
+complete digit record through cutoff $Q$ on an integer grid of denominator
+$N$ and its continuous counterpart. In particular, at
+$Q=\lfloor\exp(a\sqrt{\log N})\rfloor$, this distance tends to zero,
+$1/2$, or one according as $a<\sqrt2$, $a=\sqrt2$, or $a>\sqrt2$.
+This is an existing result from that project, not a new result of this notebook.
+It concerns the full record and does not preclude agreement of a coarse
+statistic such as occupation or length beyond this threshold.
+
 \paragraph{The unresolved interchange of limits.}
 Equation~\eqref{eq:occupation-sum} sums a number of bands growing with $k$.
 Theorem~\ref{thm:profile} alone does not permit replacing those values by
@@ -328,8 +474,14 @@ $f_d$. For example, the still-unproved estimate
 would establish the desired mean asymptotic immediately. A uniform bound
 on all $T_{k,d}$, together with convergence to $f_d$ uniformly when
 $\varepsilon k\le d\le(1-\varepsilon)k$ for each fixed $\varepsilon>0$,
-would also suffice. Neither assertion is proved here. The explicit
-finite-prefix error $2^{2^d-k}$ is far too large in that range.
+would also suffice. Neither assertion is proved here.
+Theorem~\ref{thm:uniform-profile} improves the available uniformity to
+square-root distance, but does not reach those central bands. Its displayed
+bound becomes ineffective when $D$ is proportional to $k$.
+The existing full-record transition also rules out a strong approximation
+of the entire digit record at the required scales. Extending the occupation
+estimate must retain less information than that record or exploit additional
+arithmetic cancellation; full-record independence cannot be transferred there.
 
 \section{The random model can be solved, but is not the rational algorithm}
 The prediction of the coefficient can be justified within the proposed model
@@ -681,5 +833,8 @@ Pierce expansions (2026), \url{https://arxiv.org/abs/2610.26594}.
 Pierce and Engel series (1991), \url{https://doi.org/10.5802/jtnb.41}.
 \bibitem{shallit} J.~O.~Shallit, Metric theory of Pierce expansions (1986),
 \url{https://www.mathstat.dal.ca/FQ/Scanned/24-1/shallit.pdf}.
+\bibitem{daviestransition} J.~Davies, A sharp transition in the joint law of
+small Pierce digits, research draft, October 22, 2026. Predecessor project,
+\path{pierce-length-mean/paper/digit-law-transition.tex}.
 \end{thebibliography}
 \end{document}

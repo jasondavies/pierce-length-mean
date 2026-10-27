@@ -32,6 +32,24 @@ def prefix_grid_count(k, distance):
     return result
 
 
+def selected_digits(numerator, denominator, cutoff):
+    """Use integer division, independently of the inverse-cylinder formula."""
+    result = []
+    while numerator:
+        q, numerator = divmod(denominator, numerator)
+        if q > cutoff:
+            break
+        result.append(q)
+    return result
+
+
+def selected_set_interval(selected, cutoff):
+    lo, hi = Fraction(0), Fraction(1, cutoff+1)
+    for q in reversed(selected):
+        lo, hi = (1-hi)/q, (1-lo)/q
+    return lo, hi
+
+
 class Occupation(unittest.TestCase):
     def test_profile_against_literal_subsets(self):
         exact = limiting_profile(5, exact=True)
@@ -53,6 +71,67 @@ class Occupation(unittest.TestCase):
                         counts[k-(mu.bit_length()-1)] += 1
             for distance in range(1, min(3, k-1)+1):
                 self.assertEqual(prefix_grid_count(k, distance), counts[distance])
+
+    def test_selected_set_partition_and_grid_discrepancy(self):
+        # Includes endpoints where the canonical finite expansion is shorter.
+        for cutoff in range(1, 9):
+            sets = [[a for a in range(1, cutoff+1) if mask & (1 << (a-1))]
+                    for mask in range(1 << cutoff)]
+            widths = []
+            for selected in sets:
+                lo, hi = selected_set_interval(selected, cutoff)
+                width = hi-lo
+                self.assertEqual(width, Fraction(1, (cutoff+1)*prod(selected)))
+                mid = (lo+hi)/2
+                self.assertEqual(selected_digits(mid.numerator, mid.denominator, cutoff), selected)
+                widths.append(width)
+            self.assertEqual(sum(widths), 1)
+            for k in range(2, 9):
+                n = 1 << k
+                counts = {}
+                for b in range(1, n):
+                    v = v2(b)
+                    selected = selected_digits(b, n, cutoff)
+                    mask = sum(1 << (a-1) for a in selected)
+                    counts[v, mask] = counts.get((v, mask), 0)+1
+                for v in range(k):
+                    for mask, width in enumerate(widths):
+                        main = Fraction(n, 1 << (v+1))*width
+                        self.assertLessEqual(abs(counts.get((v, mask), 0)-main), 2)
+
+    def test_selected_set_cost_is_actual_occupation(self):
+        for k in range(2, 10):
+            n = 1 << k
+            for distance in range(1, min(5, k-1)+1):
+                for b in range(1, n+1):
+                    expected = [0]*(distance+1)
+                    for _, _, remainder, mu, _ in trajectory(k, b):
+                        if remainder:
+                            d = k-(mu.bit_length()-1)
+                            if d <= distance:
+                                expected[d] += 1
+                    observed = [0]*(distance+1)
+                    accumulated_v = v2(b)
+                    for q in selected_digits(b, n, 1 << distance):
+                        d = q.bit_length()+accumulated_v
+                        if d <= distance:
+                            observed[d] += 1
+                        accumulated_v += v2(q)
+                    self.assertEqual(observed, expected)
+
+    def test_selected_product_moments(self):
+        # Exact enumeration checks the independent-indicator moment formula,
+        # including the two different sets with the same empty/digit-one product.
+        for cutoff in range(1, 9):
+            for t in (1, 2):
+                direct = Fraction(0)
+                for mask in range(1 << cutoff):
+                    selected = [a for a in range(1, cutoff+1) if mask & (1 << (a-1))]
+                    p = prod(selected)
+                    lo, hi = selected_set_interval(selected, cutoff)
+                    direct += p**t*(hi-lo)
+                product = prod(Fraction(a+a**t, a+1) for a in range(1, cutoff+1))
+                self.assertEqual(direct, product)
 
     def test_exact_occupation_data(self):
         root = Path(__file__).resolve().parents[1]
