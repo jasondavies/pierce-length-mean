@@ -1372,6 +1372,94 @@ ancestors of $(9,77)$. Exact certificates and examples are recorded in
 current states and takes cumulative coefficients, rather than comparing
 individual polynomials at $z=1/2$.
 
+\subsection{A metric stochastic bound fails already at the first tail}
+
+A possible replacement for the preceding pointwise comparisons would be
+stochastic domination of the actual entry block length by the position $T$
+of the first even digit of a Lebesgue-uniform real input. Since
+$\E T=1+\pi^2/8$, this would give a uniform entry-mean bound.
+It is false even at the initial level, where no entrance bias from earlier
+levels is involved. The obstruction can be counted without constructing
+any ancestor polynomials.
+
+\begin{proposition}[Exact first-tail formula]\label{prop:block-first-tail}
+Let $N=2^K$, $K\ge2$, and let $J$ be the nonterminal block length under
+the entry law at $k=K$. Put
+\[
+ D(x)=\sum_{1\le m\le x}\left\lfloor\frac{x}{m}\right\rfloor,
+ \qquad \tau(n)=\#\{d>0:d\mid n\}.
+\]
+Then
+\[
+ \Pr(J>1)=
+ \frac{D(N)-3D(N/2)+2D(N/4)-\tau(N-1)+1}{N/2-1}.
+\]
+In particular, at $K=28$,
+\[
+ \Pr(J>1)=\frac{93032786}{134217727}
+          =\frac{13290398}{19173961}
+          >\log2+10^{-6}=\Pr(T>1)+10^{-6}.
+\]
+This refutes stochastic domination by $T$, but not a comparison of means
+or the proposed uniform bound of three.
+\end{proposition}
+\begin{proof}
+The entries at $k=K$ are precisely the odd states $3\le\mu<N$.
+Their blocks last longer than one nonterminal visit exactly when the first
+quotient $q=\lfloor N/\mu\rfloor$ is odd and $N\bmod\mu>1$.
+Let $B(N)$ count odd $\mu\le N$ with odd first quotient. The identity
+$\mathbf1_{a\text{ odd}}=a-2\lfloor a/2\rfloor$ gives the count for all
+$\mu$ as $D(N)-2D(N/2)$. Subtracting the same count over even $\mu$ gives
+\[
+ B(N)=D(N)-3D(N/2)+2D(N/4).
+\]
+An odd quotient cannot give zero remainder, since an odd divisor of a
+power of two is one and its quotient is even. Remainder one occurs
+precisely at divisors $\mu>1$ of $N-1$; their quotients are odd. There
+are $\tau(N-1)-1$ such states, proving the formula.
+
+At $N=2^{28}$ the three divisor sums are
+\[
+ D(N)=5251282902,\quad D(N/2)=2532608855,\quad D(N/4)=1219788256.
+\]
+Also $N-1=3\cdot5\cdot29\cdot43\cdot113\cdot127$, so $\tau(N-1)=64$.
+The sums can be computed exactly using
+\[
+ D(x)=2\sum_{m=1}^{\lfloor\sqrt{x}\rfloor}\lfloor x/m\rfloor
+      -\lfloor\sqrt{x}\rfloor^2.
+\]
+For the real input, the first digit is odd with probability
+$\sum_{q\text{ odd}}1/(q(q+1))=\log2$. Finally the positive series
+\[
+ \log2=2\sum_{j\ge0}\frac{1}{(2j+1)3^{2j+1}}
+\]
+truncated before $j=s$ has error at most
+$9/(4(2s+1)3^{2s+1})$. With $s=12$, rational arithmetic verifies
+that the displayed first-tail probability exceeds this upper bound by
+more than $10^{-6}$.
+\end{proof}
+
+The same formula separates the first-tail discrepancy into familiar
+arithmetic terms. Define
+$\Delta(x)=D(x)-x\log x-(2\gamma-1)x$, where $\gamma$ is Euler's constant.
+Then exactly
+\[
+ \Pr(J>1)-\log2=
+ \frac{\Delta(N)-3\Delta(N/2)+2\Delta(N/4)-\tau(N-1)+1+\log2}{N/2-1}.
+\]
+The elementary hyperbola estimate $\Delta(x)=O(\sqrt{x})$, together with
+$\tau(N-1)\le2\sqrt{N-1}$, gives
+$\Pr(J>1)=\log2+O(2^{-K/2})$. Thus this first tail converges to the
+metric value, but does not stay below it. This fixed-threshold estimate
+does not control the sum of all tails needed for an entry-mean bound.
+
+The certificate is in \path{data/block_metric_counterexample.json}.
+\texttt{code/block\_first\_tail.py} computes the divisor sums, independently
+counts odd first quotients by grouping quotient intervals, and provides
+rational bounds on $\log2$. The separate C program
+\texttt{code/verify\_block\_first\_tail.c} enumerates all $134217728$ odd
+numerators at exponent 28 and confirms both integer counts directly.
+
 \section{A possible route through doubling}
 \begin{proposition}[Reflection and the doubling gap]\label{prop:double}
 For every $n\ge1$, let $H(n)=\sum_{m=1}^n\ell_{2n}(m)$. Then

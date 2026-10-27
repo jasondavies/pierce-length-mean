@@ -49,6 +49,9 @@ python3 code/level_blocks.py 12 > data/level_blocks.csv
 python3 code/level_blocks.py --counterexamples > data/level_block_counterexamples.json
 python3 code/ancestor_averages.py 6 > data/ancestor_averages.csv
 python3 code/ancestor_averages.py --counterexample > data/ancestor_counterexample.json
+python3 code/block_first_tail.py > data/block_metric_counterexample.json
+cc -O3 -Wall -Wextra -Werror code/verify_block_first_tail.c -o build/verify_block_first_tail
+build/verify_block_first_tail
 cc -O3 -Wall -Wextra -Werror code/clock_comparison.c -lm -o build/clock_comparison
 build/clock_comparison 25 > data/clock_comparison.csv
 python3 -m unittest discover -s code -p 'test_*.py'
@@ -188,6 +191,13 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   out local substitutes for the summed entry comparison; they do not
   refute that comparison. Residue enumeration and direct integer inverse
   trees independently check the finite certificates.
+- Stochastic domination of entry block lengths by the real-input first-even
+  law is also false: at initial level 28, the probability of a block longer
+  than one is `93032786/134217727`, exceeding the metric value `log(2)` by
+  more than `10^(-6)`. An exact divisor-sum identity isolates the discrepancy
+  and proves convergence of this first tail at rate `O(2^(-K/2))`.
+  Independent enumeration of all odd numerators verifies the counterexample.
+  The mean comparison and a uniform bound of 3 remain open.
 - The candidate inequality `H(n) <= S(n)`, where
   `H(n) = sum_{m<=n} L(m,2n)` and `S(n) = sum_{m<=n} L(m,n)`, would imply
   `Q_k <= k/2 + 2^(-k)`. It survived the finite checks above, but is **unproved**.
