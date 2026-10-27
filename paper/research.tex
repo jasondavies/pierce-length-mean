@@ -6,15 +6,18 @@
 \newtheorem{proposition}{Proposition}
 \newtheorem{conjecture}{Conjecture}
 \newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
 \newcommand{\E}{\mathbb E}
 \title{Pierce lengths at powers of two: research notebook}
 \author{Research with OpenAI Codex}
 \date{October 27, 2026}
 \begin{document}
 \maketitle
-\paragraph{Status.} The main problem remains unsolved. The propositions below
-are elementary exact reductions, not a proof of the conjectured asymptotic.
-Computations are finite evidence. No result here has received independent review.
+\paragraph{Status.} The main problem remains unsolved. The results below include
+exact reductions and a proved iterated occupation limit with the predicted
+constant. Exchanging the limits, as needed for the mean asymptotic, remains
+unjustified. Computations are finite evidence. No result here has received
+independent review.
 
 \section{Problem and conventions}
 Let $\ell_n(b)$ count the positive remainders in the iteration
@@ -140,6 +143,193 @@ This replaces trajectories by a divisor-weighted directed graph. It is exact,
 but bounding its path counts by those of an independent branching process
 would require a separate theorem. The reverse-graph implementation is checked
 against exhaustive forward transitions through exponent nine.
+
+\section{A proved iterated occupation limit for the actual grids}
+This section concerns the actual rational algorithm, not an independent
+random replacement. For $1\le d<k$, define
+\[
+ T_{k,d}=2^{-k}\sum_{b=1}^{2^k}\sum_{i=0}^{\ell_{2^k}(b)-2}
+ \mathbf1_{\{2^{k-d}\le\mu_i<2^{k-d+1}\}},
+ \qquad \mu_i=m_i/2^{v_2(m_i)}.
+\]
+Thus $d$ measures the distance of an odd-numerator band below the initial
+denominator scale. Each nonterminal visit belongs to exactly one band, so
+\begin{equation}\label{eq:occupation-sum}
+ Q_k=1+\sum_{d=1}^{k-1}T_{k,d}.
+\end{equation}
+
+\begin{theorem}[Iterated occupation limit]\label{thm:profile}
+For every fixed $d\ge1$, the limit $f_d=\lim_{k\to\infty}T_{k,d}$ exists.
+There is a constant $0<\rho<1$ such that
+\[
+ f_d=\frac{\log2}{1+\log2}+O(\rho^d).
+\]
+In particular,
+\[
+ \lim_{d\to\infty}\lim_{k\to\infty}T_{k,d}
+ =\frac{\log2}{1+\log2}.
+\]
+The order of these limits is part of the statement.
+\end{theorem}
+We give the generating function and the analytic details of the proof.
+Write $b(q)=\lfloor\log_2q\rfloor+1$ and
+\[
+ A_q(z)=\prod_{1\le a<q}\left(1+\frac{z^{v_2(a)}}a\right),
+ \qquad A_1(z)=1.
+\]
+
+\begin{lemma}[Finite-prefix formula]\label{lem:profile-formula}
+The coefficients of
+\begin{equation}\label{eq:profile-gf}
+ F(z)=\frac1{2-z}\sum_{q\ge1}
+       \frac{z^{b(q)}A_q(z)}{q(q+1)}
+      =\sum_{d\ge1} f_d z^d
+\end{equation}
+are the fixed-distance limits in Theorem~\ref{thm:profile}. For $k>d$,
+\[
+ |T_{k,d}-f_d|\le 2^{2^d-k}.
+\]
+The series in~\eqref{eq:profile-gf} converges absolutely for $|z|<1$.
+\end{lemma}
+\begin{proof}
+First fix a possible current digit $q$ and a subset $S\subset\{1,\ldots,q-1\}$
+of preceding digits, written in increasing order. The current real remainder
+$x$ ranges over $(1/(q+1),1/q)$, and the inverse prefix map has absolute
+slope $1/\prod_{a\in S}a$. Every such increasing prefix is admissible on this
+open interval. Put $s=\sum_{a\in S}v_2(a)$.
+
+If the starting numerator has valuation $v$, the exact budget calculation
+gives $\mu_i/2^k=x/2^{v+s}$. Apart from endpoints, the whole digit interval
+therefore belongs to band $d$ precisely when
+\[
+ d=b(q)+s+v.
+\]
+For fixed $v<k$, the initial inputs of valuation $v$ are the odd grid of
+denominator $2^{k-v}$. Their number in the inverse-prefix interval equals
+\[
+ \frac{2^{k-v-1}}{q(q+1)\prod_{a\in S}a}+e,
+ \qquad |e|\le1.
+\]
+The open endpoints cause no omitted actual band visits: an endpoint makes
+the current reduced fraction the reciprocal of an integer, and on a dyadic
+grid its reduced odd numerator is one, outside all these bands.
+
+After dividing by $2^k$, the main term has weight
+$2^{-v-1}/(q(q+1)\prod_{a\in S}a)$. Summing these terms gives
+\eqref{eq:profile-gf}, since the initial valuation has generating function
+$\sum_{v\ge0}2^{-v-1}z^v=(2-z)^{-1}$ and the preceding subsets give $A_q(z)$.
+For fixed $d$, only $q<2^d$ occur, and $v=d-b(q)-s$ is uniquely determined
+by $(q,S)$ whenever it is nonnegative. The number of possible pairs is less
+than $2^{2^d}$, giving the stated discrepancy bound and hence the limit.
+
+Absolute convergence inside the unit disk follows from the product estimate
+in the next lemma: for $0<u<1$, the summand in absolute value is
+$O(q^{g(u)-2+\log_2u})$, where $g(u)=(2-u)^{-1}<1$.
+\end{proof}
+
+\begin{lemma}[Uniform product estimate]\label{lem:profile-product}
+Put $g(z)=(2-z)^{-1}$. Fix $1<R<\sqrt2$ and set
+$\delta=1-\log_2R>0$. There is a nonvanishing analytic function $C$ on
+$|z|<\sqrt2$, with $C(1)=1$, such that, uniformly for $|z|\le R$,
+\[
+ A_q(z)=C(z)q^{g(z)}\bigl(1+O_R(q^{-\delta})\bigr).
+\]
+\end{lemma}
+\begin{proof}
+The elementary identity
+$z^{v_2(a)}=1+(z-1)\sum_{h=1}^{v_2(a)}z^{h-1}$ gives
+\[
+ \sum_{a<q}\frac{z^{v_2(a)}}a
+ =H_{q-1}+(z-1)\sum_{h\ge1}\frac{z^{h-1}}{2^h}
+ H_{\lfloor(q-1)/2^h\rfloor},
+\]
+where $H_0=0$ and $\gamma$ is Euler's constant. Inserting
+$H_m=\log m+\gamma+O(1/m)$ for $m\ge1$,
+and summing the geometric tails, gives uniformly on this disk
+\[
+ \sum_{a<q}\frac{z^{v_2(a)}}a
+ =g(z)\log q+\gamma g(z)
+ -\frac{2(z-1)\log2}{(2-z)^2}+O_R(q^{-\delta}).
+\]
+For completeness, the harmonic-number errors with $2^h<q$ contribute
+$O(q^{-1}\sum_{h\le\log_2q}R^h)=O_R(q^{-\delta})$.
+The tails of the extended geometric sums have the same bound, since
+$\log q-h\log2$ is bounded by a constant times $1+h-\lfloor\log_2q\rfloor$
+there.
+
+The series
+\[
+ \sum_{a\ge1}\left[
+ \log\left(1+\frac{z^{v_2(a)}}a\right)-\frac{z^{v_2(a)}}a\right]
+\]
+converges locally uniformly on $|z|<\sqrt2$; its tail from $a\ge q$ is
+$O_R(q^{-1})$. Indeed, writing $a=2^h u$ with $u$ odd bounds the sum of
+the squared arguments by
+$O(q^{-1}\sum_{h\le\log_2q}(R^2/2)^h)+O(q^{2\log_2R-2})=O_R(q^{-1})$.
+All logarithms are analytic on this disk: for $a\ge2$ the argument added
+to one has modulus less than one, and the $a=1$ factor is the constant two.
+Combining the preceding two displays and exponentiating proves the claim.
+Finally, $A_q(1)=q$ identically, so $C(1)=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:profile}]
+Existence of the fixed-$d$ limit was proved in
+Lemma~\ref{lem:profile-formula}. To analyze its coefficients, group the
+sum in~\eqref{eq:profile-gf} into blocks $2^{h-1}\le q<2^h$. Define
+\[
+ J(z)=\frac{2^{g(z)-1}-1}{g(z)-1},\qquad J(1)=\log2.
+\]
+The quotient has a removable singularity. The product estimate, followed by
+comparison of a sum with its integral, gives
+\[
+ \sum_{q=2^{h-1}}^{2^h-1}\frac{A_q(z)}{q(q+1)}
+ =C(z)J(z)2^{(h-1)(g(z)-1)}
+ +O_R\bigl(2^{(h-1)(\Re g(z)-1-\delta)}\bigr).
+\]
+Choose $R>1$ sufficiently close to one that
+$R\,2^{g(R)-1-\delta}<1$; this is possible since its limiting value at
+$R=1$ is $1/2$. The summed error is then analytic on $|z|<R$. It follows
+that $F$ has a meromorphic continuation of the form
+\[
+ F(z)=\frac1{2-z}\left[
+ \frac{z C(z)J(z)}{1-z2^{g(z)-1}}+E(z)\right],
+ \qquad E\text{ analytic on }|z|<R.
+\]
+For $|z|\le1$, one has $|z2^{g(z)-1}|<1$ except at $z=1$:
+$\Re g(z)\le1$, with equality on the unit circle only at one.
+The denominator thus has only the simple zero $z=1$ in the closed unit
+disk, with derivative $-(1+\log2)$. Its numerator there is $\log2$.
+By compactness and isolation of this zero, for some $R_1>1$ the function
+\[
+ F(z)-\frac{\log2}{(1+\log2)(1-z)}
+\]
+is analytic on $|z|<R_1$. Cauchy's coefficient estimate on any intermediate
+circle of radius greater than one proves the exponential error term.
+\end{proof}
+
+The first limiting values are
+\[
+ f_1=\tfrac14,\qquad f_2=\tfrac38,\qquad
+ f_3=\tfrac{293}{720},\qquad
+ f_4=\tfrac{64233157}{151351200}.
+\]
+The recurrence for the coefficients of $A_q(z)/q$ computes the profile
+without enumerating all preceding subsets; see
+\texttt{code/occupation\_limit.py}. The numerical value at distance twenty
+is $f_{20}=0.410206763440\ldots$, already close to $\alpha$.
+
+\paragraph{The unresolved interchange of limits.}
+Equation~\eqref{eq:occupation-sum} sums a number of bands growing with $k$.
+Theorem~\ref{thm:profile} alone does not permit replacing those values by
+$f_d$. For example, the still-unproved estimate
+\[
+ \sum_{d=1}^{k-1}|T_{k,d}-f_d|=o(k)
+\]
+would establish the desired mean asymptotic immediately. A uniform bound
+on all $T_{k,d}$, together with convergence to $f_d$ uniformly when
+$\varepsilon k\le d\le(1-\varepsilon)k$ for each fixed $\varepsilon>0$,
+would also suffice. Neither assertion is proved here. The explicit
+finite-prefix error $2^{2^d-k}$ is far too large in that range.
 
 \section{The random model can be solved, but is not the rational algorithm}
 The prediction of the coefficient can be justified within the proposed model

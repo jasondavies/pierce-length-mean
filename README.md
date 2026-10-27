@@ -36,6 +36,10 @@ cc -O3 -Wall -Wextra -Werror code/capped_doubling.c -o build/capped_doubling
 build/capped_doubling 100000 > data/capped_doubling.txt
 cc -O3 -Wall -Wextra -Werror code/paired_doubling.c -lm -o build/paired_doubling
 build/paired_doubling > data/paired_doubling.csv
+cc -O3 -Wall -Wextra -Werror code/occupation.c -o build/occupation
+build/occupation 27 > data/occupation.csv
+python3 code/occupation_limit.py 20 > data/occupation_limit.csv
+python3 code/occupation_limit.py 5 --exact > data/occupation_limit_exact.csv
 python3 -m unittest discover -s code -p 'test_*.py'
 ```
 
@@ -68,6 +72,12 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
 
 - Exact reductions: odd-numerator decomposition, arithmetic budget, reverse
   divisor graph, and the identity governing the change when a denominator doubles.
+- **Proved iterated occupation limit for the actual rational grids:** at a fixed
+  distance `d` below the initial odd-numerator scale, the mean number of visits
+  converges as `k` grows to an explicitly computable `f_d`. Then `f_d` converges
+  exponentially to `log(2)/(1+log(2))` as `d` grows. The proof retains the
+  dependence between the Pierce digits and their valuations. **Exchanging these
+  limits is unproved**, so this does not establish the mean asymptotic.
 - The independent random model is rigorously reduced to an ordinary renewal
   process and its predicted coefficient is proved within that model. The missing
   transfer to actual rational trajectories is stated explicitly.
@@ -98,7 +108,8 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
 
 Neither bound needed for `Q_k = Theta(k)` has been proved here beyond the
 previously known general results. The next task is to control the signed
-doubling correction or the occupation-weighted drift; see the notebook.
+doubling correction or establish uniform control of the occupation profile
+across a growing range of scales; see the notebook.
 
 ## References
 
