@@ -52,6 +52,7 @@ python3 code/ancestor_averages.py --counterexample > data/ancestor_counterexampl
 python3 code/block_first_tail.py > data/block_metric_counterexample.json
 python3 code/shifted_caps.py > data/shifted_cap_certificates.json
 python3 code/odd_visit_weights.py > data/odd_visit_witnesses.json
+python3 code/harmonic_obstruction.py > data/harmonic_obstruction.json
 python3 code/mean_residuals.py > data/mean_residuals.csv
 cc -O3 -Wall -Wextra -Werror code/verify_block_first_tail.c -o build/verify_block_first_tail
 build/verify_block_first_tail
@@ -206,15 +207,17 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   out local substitutes for the summed entry comparison; they do not
   refute that comparison. Residue enumeration and direct integer inverse
   trees independently check the finite certificates.
-- An exact finite residue function now combines visits to the same odd
-  numerator over **all** denominator levels. A uniform bound
-  `Omega_q(r) <= C q` is equivalent to the harmonic probability bound
-  `P(visit mu) <= C/mu` and would imply `Q_k = O(k)`. This criterion remains
-  unproved. The constant 8 fails: a verified state at exponent 211 has
-  `mu * P(visit mu) = 8.8184446...`. Its 707 ancestors are counted by both
-  the residue recursion and direct integer inverse trees, with forward
-  checks. This finite counterexample does not rule out a larger constant
-  or a bound summed over a whole band.
+- An exact finite residue function combines visits to the same odd numerator
+  over **all** denominator levels. It now proves that the harmonic bound
+  `P(visit mu) <= C/mu` is **false for every fixed constant C**. A Chinese
+  remainder construction amplifies predecessor counts; averaging its
+  parameters yields a lower bound given by the divergent product
+  `product_{odd composite a < L} (1 + 1/a)`. Thus the maximum of
+  `Omega_q(r)/q` tends to infinity. Exact finite checks verify the averaging
+  and congruence steps. An illustrative state at exponent 211 has
+  `mu * P(visit mu) = 8.8184446...`, with all 707 ancestors independently
+  checked. This rules out pointwise harmonic domination as a route to the
+  upper bound; bounds summed over complete numerator bands remain open.
 - Stochastic domination of entry block lengths by the real-input first-even
   law is also false: at initial level 28, the probability of a block longer
   than one is `93032786/134217727`, exceeding the metric value `log(2)` by
