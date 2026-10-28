@@ -3368,10 +3368,12 @@ prove bounded expected waiting time for an even digit after an arbitrary
 rational stopping time, nor justify restarting with a uniform law.
 
 \section{Computational evidence and next proof tasks}
-\texttt{code/exact.c} computes every length for $1\le k\le29$ by the exact
+\texttt{code/exact.c} computes every length for $1\le k\le31$ by the exact
 integer recurrence $\ell_n(b)=1+\ell_n(n\bmod b)$. It records exact totals,
 odd-numerator totals, and a maximizing numerator. The largest run uses all
-$536870912$ numerators. In particular $Q_{29}=11.706654900685\ldots$.
+$2147483648$ numerators. In particular $Q_{31}=12.468324429821\ldots$.
+The independent source-weight graph sweep gives the same total length at
+every recorded exponent, including the two new grids at exponents 30 and 31.
 
 \texttt{code/dyadic.py} samples numerators inclusively and uniformly with a
 fixed seed. With 2000 independent numerators for each row it gives:

@@ -1,12 +1,13 @@
 /* Exact dynamic programming: f(b)=1+f(2^k mod b), f(0)=0.
- * Counts every numerator including b=2^k. No sampling. */
+ * Counts every numerator including b=2^k. No sampling.
+ * Optional maximum exponent 31 uses about 8 GiB. */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 
 int main(int argc, char **argv) {
     unsigned end = argc > 1 ? (unsigned)strtoul(argv[1], NULL, 10) : 24;
-    if (end < 1 || end > 29) return 2;
+    if (end < 1 || end > 31) return 2;
     puts("k,n,total,odd_total,mean,odd_mean,max_length,argmax");
     for (unsigned k=1; k<=end; ++k) {
         uint32_t n=UINT32_C(1)<<k, max=0, arg=0;

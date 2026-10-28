@@ -64,7 +64,7 @@ class BlockTailCounts(unittest.TestCase):
         generated = json.loads(json.dumps(report(self.saved)))
         saved = json.loads((ROOT/'data/block_tail_counterexamples.json').read_text())
         self.assertEqual(generated, saved)
-        self.assertEqual(generated['level_pairs'], 435)
+        self.assertEqual(generated['level_pairs'], 465)
         self.assertTrue(generated['all_means_at_most_three'])
         self.assertEqual(generated['full_grid_mean_increases'], [])
         self.assertGreater(2*tail(self.saved[23, 17], 4), tail(self.saved[23, 17], 3))

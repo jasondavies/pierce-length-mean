@@ -1,0 +1,55 @@
+{
+  "maximum_original_exponent": 31,
+  "global_half_tail_inequality_verified": true,
+  "largest_successive_tail_ratio": {
+    "ratio": "51/104",
+    "original_exponent": 30,
+    "at_least": 22
+  },
+  "fixed_generation_counterexamples": [
+    {
+      "original_exponent": 19,
+      "step": 0,
+      "histogram": {
+        "1": 161019,
+        "2": 215793,
+        "3": 78858,
+        "4": 35604,
+        "5": 17222,
+        "6": 8410,
+        "7": 4052,
+        "8": 1919,
+        "9": 830,
+        "10": 339,
+        "11": 137,
+        "12": 47,
+        "13": 20,
+        "14": 12,
+        "15": 5,
+        "16": 1
+      }
+    },
+    {
+      "original_exponent": 19,
+      "step": 1,
+      "histogram": {
+        "1": 287534,
+        "2": 126629,
+        "3": 57250,
+        "4": 27739,
+        "5": 13502,
+        "6": 6311,
+        "7": 2877,
+        "8": 1190,
+        "9": 460,
+        "10": 176,
+        "11": 55,
+        "12": 21,
+        "13": 12,
+        "14": 5,
+        "15": 1
+      }
+    }
+  ],
+  "scope": "Finite exact checks only; uniform aggregate contraction is unproved."
+}

@@ -24,7 +24,7 @@ The optional sparse short-length counter additionally uses SymPy.
 ```sh
 mkdir -p build
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
-build/exact 29 > data/exact.csv
+build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
 python3 code/certificates.py > data/counterexamples.json
 cc -O3 -Wall -Wextra -Werror code/doubling.c -o build/doubling
@@ -56,8 +56,10 @@ python3 code/band_sample.py > data/band_sample.csv
 python3 code/level_blocks.py 12 > data/level_blocks.csv
 python3 code/level_blocks.py --counterexamples > data/level_block_counterexamples.json
 cc -O3 -Wall -Wextra -Werror code/block_tail_counts.c -o build/block_tail_counts
-build/block_tail_counts --max 30 > data/block_tail_counts.csv # optional: 5 GiB memory
+build/block_tail_counts --max 31 > data/block_tail_counts.csv # optional: 10 GiB memory
 python3 code/block_tail_report.py > data/block_tail_counterexamples.json
+python3 code/block_tail_global.py > data/block_tail_global.csv
+python3 code/block_tail_global.py --counterexamples > data/block_tail_global.json
 build/block_tail_counts --direct 28 27 # independent literal trajectories; constant memory
 python3 code/ancestor_averages.py 6 > data/ancestor_averages.csv
 python3 code/ancestor_averages.py --counterexample > data/ancestor_counterexample.json
@@ -89,7 +91,7 @@ build/clock_comparison 25 > data/clock_comparison.csv
 python3 -m unittest discover -s code -p 'test_*.py'
 ```
 
-The exponent-29 enumeration requires about 2 GiB of working memory. Every
+The exponent-31 length enumeration requires about 8 GiB of working memory. Every
 selected denominator in the doubling experiment is enumerated exactly;
 "random" there refers only to selecting which denominators to check.
 The 55 denominators in `data/selected_doubling.csv` were selected using
@@ -298,10 +300,19 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   even at an initial level when `k=K=27`. Independent literal trajectories
   verify all three histogram witnesses. These examples refute neither the
   bound of three nor full-grid **mean** monotonicity. A new graph sweep
-  verifies both mean properties for all 435 pairs `2 <= K <= k <= 30`;
+  verifies both mean properties for all 465 pairs `2 <= K <= k <= 31`;
   this is finite evidence, not a uniform theorem. Full counts, proofs, and
   rational certificates are in `data/block_tail_counts.csv`,
   `data/block_tail_counterexamples.json`, and `paper/block-tails.tex`.
+- Summing entry tails over **all remaining levels** gives a weaker possible
+  route to a linear upper bound. If these aggregate tails halve after the
+  first step for every exponent, then `Q_k <= 1 + 3(k-1)`. The hypothesis
+  remains unproved, although exact counts verify it through exponent 31.
+  A proposed proof by checking each division time separately fails: at
+  exponent 19, the counts with remaining block lengths 13 and 14 at time
+  zero are 20 and 12. Independent literal trajectories and propagation of
+  source counts verify this obstruction. The aggregate certificate and
+  its precise finite scope are in `data/block_tail_global.json`.
 - The discounted ancestor polynomial has exact uniform residue average
   `q`, but some realizable residues have weight at least
   `(2/3) q log_2(q) - O(q)`. Consequently a uniform pointwise bound by a

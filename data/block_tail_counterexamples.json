@@ -1,6 +1,6 @@
 {
-  "maximum_original_exponent": 30,
-  "level_pairs": 435,
+  "maximum_original_exponent": 31,
+  "level_pairs": 465,
   "maximum_conditional_mean": "149956490/67108863",
   "all_means_at_most_three": true,
   "full_grid_mean_increases": [],

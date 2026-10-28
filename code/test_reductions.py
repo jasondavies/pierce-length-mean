@@ -130,9 +130,12 @@ class Reductions(unittest.TestCase):
         path = Path(__file__).resolve().parents[1] / "data" / "exact.csv"
         with path.open() as stream:
             rows = list(csv.DictReader(stream))
-        self.assertEqual([int(r["k"]) for r in rows], list(range(1, 30)))
+        self.assertEqual([int(r["k"]) for r in rows], list(range(1, 32)))
+        previous_total = 1
         for row in rows:
             k = int(row["k"])
+            self.assertEqual(int(row["odd_total"]), int(row["total"])-previous_total)
+            previous_total = int(row["total"])
             self.assertEqual(length(k, int(row["argmax"])), int(row["max_length"]))
             if k <= 16:
                 values = general_lengths(1 << k)

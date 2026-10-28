@@ -1,6 +1,6 @@
 /* Exact full-grid entrance histograms for every remaining dyadic level.
  * The graph sweep uses 5*2^k bytes (40 MiB at the default k=23;
- * 5 GiB at the optional maximum k=30). --direct uses constant memory
+ * 10 GiB at the optional maximum k=31). --direct uses constant memory
  * and independently follows each input's literal remainder trajectory.
  */
 #include <errno.h>
@@ -14,8 +14,8 @@ static unsigned exponent(const char *text) {
     char *end;
     errno = 0;
     unsigned long value = strtoul(text, &end, 10);
-    if (errno || !*text || *end || value < 2 || value > 30) {
-        fprintf(stderr, "exponents must be integers in 2..30\n");
+    if (errno || !*text || *end || value < 2 || value > 31) {
+        fprintf(stderr, "exponents must be integers in 2..31\n");
         exit(2);
     }
     return (unsigned)value;
@@ -32,7 +32,7 @@ static void sweep(unsigned k) {
     uint32_t n = UINT32_C(1) << k;
     uint8_t *block = calloc(n, sizeof(*block));
     uint32_t *sources = malloc((size_t)n * sizeof(*sources));
-    uint64_t visits[31][256] = {{0}};
+    uint64_t visits[32][256] = {{0}};
     if (!block || !sources) {
         fprintf(stderr, "allocation failed at exponent %u\n", k);
         free(block);
