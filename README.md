@@ -62,6 +62,7 @@ python3 code/block_tail_global.py > data/block_tail_global.csv
 python3 code/block_tail_global.py --counterexamples > data/block_tail_global.json
 python3 code/block_margin_certificate.py > data/block_margin_certificates.json
 python3 code/entry_quotient_obstruction.py > data/entry_quotient_obstruction.json
+python3 code/block_charge_certificate.py > data/block_charge_certificates.json
 build/block_tail_counts --direct 28 27 # independent literal trajectories; constant memory
 python3 code/ancestor_averages.py 6 > data/ancestor_averages.csv
 python3 code/ancestor_averages.py --counterexample > data/ancestor_counterexample.json
@@ -292,6 +293,19 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   full inverse polynomials and with literal forward entry counts.
   This does not prove monotonicity or a bound uniform in the remaining
   level `K`; the linear upper bound for `Q_k` is still open.
+- **An amortized criterion charges blocks to incoming exponent drops.**
+  The first block gets charge one; later blocks get the valuation of their
+  incoming even quotient. Total charge is at most `k-1` on every trajectory.
+  Thus a uniform inequality `visits <= B*charge` would imply
+  `Q_k <= 1+B*(k-1)`, and is weaker than a uniform mean bound per entry.
+  A cutoff on incoming quotients gives exact certificates for every original
+  exponent: bound 3 through remaining level 15, bound 4 at level 16, and
+  bound 6 at levels 17 and 18. These also hold separately on odd inputs.
+  This does **not** extend the unweighted entry-mean theorem beyond level 14.
+  The proof is in `paper/block-charge-certificates.tex`; full coefficient
+  arrays and independent trajectory/inverse-tree checks accompany the code.
+  A uniform charge inequality, including its initial-block special case,
+  remains unproved. Neither linear bound follows from these finite levels.
 - **Quotient-conditioned block means are unbounded on actual dyadic grids.**
   At `(H,K,a)=(17,14,200)`, conditioning on entry through quotient `a`
   gives 10 original inputs with block length one and 58 with length four,
