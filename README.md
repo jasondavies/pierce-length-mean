@@ -61,6 +61,7 @@ python3 code/block_tail_report.py > data/block_tail_counterexamples.json
 python3 code/block_tail_global.py > data/block_tail_global.csv
 python3 code/block_tail_global.py --counterexamples > data/block_tail_global.json
 python3 code/block_margin_certificate.py > data/block_margin_certificates.json
+python3 code/entry_quotient_obstruction.py > data/entry_quotient_obstruction.json
 build/block_tail_counts --direct 28 27 # independent literal trajectories; constant memory
 python3 code/ancestor_averages.py 6 > data/ancestor_averages.csv
 python3 code/ancestor_averages.py --counterexample > data/ancestor_counterexample.json
@@ -291,6 +292,19 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   full inverse polynomials and with literal forward entry counts.
   This does not prove monotonicity or a bound uniform in the remaining
   level `K`; the linear upper bound for `Q_k` is still open.
+- **Quotient-conditioned block means are unbounded on actual dyadic grids.**
+  At `(H,K,a)=(17,14,200)`, conditioning on entry through quotient `a`
+  gives 10 original inputs with block length one and 58 with length four,
+  hence mean `121/34 > 3`. Literal trajectories and inverse ancestor counts
+  independently verify the histogram. More generally, a congruence lift
+  isolates a single predecessor of an arbitrarily long block. This proves
+  unbounded conditional means even with `H=K+1` and `v_2(a)=1`.
+  Thus the proposed coefficient inequality cannot be proved by giving
+  every exact-entry-quotient group a nonnegative contribution. Conditioning
+  only on the quotient's valuation is a different question; neither that
+  bound nor the aggregate bound of three is refuted. The construction is
+  in `paper/entry-quotient-obstruction.tex`, with reproducible certificates
+  in `data/entry_quotient_obstruction.json`.
 - **Proved sharp dyadic divisibility of the Hankel invariants:** using
   [Davies's moment framework](https://hexagonmath.org/pdf/2610.00588v1),
   if the first `2r-2` remainders all have valuation `v`, then the positive

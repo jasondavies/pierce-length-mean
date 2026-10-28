@@ -1,0 +1,195 @@
+{
+  "small_counterexample": {
+    "original_exponent": 17,
+    "remaining_exponent": 14,
+    "entry_quotient": 200,
+    "parents": {
+      "653": 58,
+      "655": 10
+    },
+    "histogram": {
+      "1": 10,
+      "4": 58
+    },
+    "entries": 68,
+    "nonterminal_visits": 242,
+    "conditional_mean": "121/34",
+    "scope": "Identical for full-grid and odd-input entry laws."
+  },
+  "isolated_family": [
+    {
+      "requested_minimum": 2,
+      "odd_quotient_prefix": [
+        3,
+        5
+      ],
+      "base_exponent": 7,
+      "target_odd_numerator": 35,
+      "block_states": [
+        35,
+        23,
+        13,
+        11,
+        7
+      ],
+      "conditional_block_mean": 5,
+      "odd_predecessor": 93,
+      "exponent_period": 660,
+      "congruence_modulus": 10705695,
+      "remaining_exponent": 667,
+      "original_exponent": 668,
+      "entry_quotient_valuation": 1,
+      "entry_quotient_formula": "2*(2^667-35)/93",
+      "unique_predecessor_threshold": 8742
+    },
+    {
+      "requested_minimum": 3,
+      "odd_quotient_prefix": [
+        3,
+        5,
+        7
+      ],
+      "base_exponent": 9,
+      "target_odd_numerator": 141,
+      "block_states": [
+        141,
+        89,
+        67,
+        43,
+        39,
+        5
+      ],
+      "conditional_block_mean": 6,
+      "odd_predecessor": 371,
+      "exponent_period": 276276,
+      "congruence_modulus": 871845727935,
+      "remaining_exponent": 276285,
+      "original_exponent": 276286,
+      "entry_quotient_valuation": 1,
+      "entry_quotient_formula": "2*(2^276285-141)/371",
+      "unique_predecessor_threshold": 138012
+    },
+    {
+      "requested_minimum": 4,
+      "odd_quotient_prefix": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "base_exponent": 12,
+      "target_odd_numerator": 1127,
+      "block_states": [
+        1127,
+        715,
+        521,
+        449,
+        55
+      ],
+      "conditional_block_mean": 5,
+      "odd_predecessor": 2969,
+      "exponent_period": 25465440,
+      "congruence_modulus": 559659937641805,
+      "remaining_exponent": 25465452,
+      "original_exponent": 25465453,
+      "entry_quotient_valuation": 1,
+      "entry_quotient_formula": "2*(2^25465452-1127)/2969",
+      "unique_predecessor_threshold": 8817930
+    },
+    {
+      "requested_minimum": 5,
+      "odd_quotient_prefix": [
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "base_exponent": 16,
+      "target_odd_numerator": 18037,
+      "block_states": [
+        18037,
+        11425,
+        8411,
+        6659,
+        5605,
+        3881
+      ],
+      "conditional_block_mean": 6,
+      "odd_predecessor": 47499,
+      "exponent_period": 14947349319582120,
+      "congruence_modulus": 2385123567515039483907528975,
+      "remaining_exponent": 14947349319582136,
+      "original_exponent": 14947349319582137,
+      "entry_quotient_valuation": 1,
+      "entry_quotient_formula": "2*(2^14947349319582136-18037)/47499",
+      "unique_predecessor_threshold": 2256202500
+    },
+    {
+      "requested_minimum": 6,
+      "odd_quotient_prefix": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        13
+      ],
+      "base_exponent": 21,
+      "target_odd_numerator": 577181,
+      "block_states": [
+        577181,
+        365609,
+        269107,
+        213403,
+        176525,
+        155377,
+        77251,
+        11375
+      ],
+      "conditional_block_mean": 8,
+      "odd_predecessor": 1519971,
+      "exponent_period": 126675175563666542023200,
+      "congruence_modulus": 17758168811254977454393970255940512223621675375,
+      "remaining_exponent": 126675175563666542023221,
+      "original_exponent": 126675175563666542023222,
+      "entry_quotient_valuation": 1,
+      "entry_quotient_formula": "2*(2^126675175563666542023221-577181)/1519971",
+      "unique_predecessor_threshold": 2310313360812
+    },
+    {
+      "requested_minimum": 7,
+      "odd_quotient_prefix": [
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "base_exponent": 25,
+      "target_odd_numerator": 9234903,
+      "block_states": [
+        9234903,
+        5849723,
+        4305817,
+        3413713,
+        2831015,
+        2413267,
+        2181961,
+        825017
+      ],
+      "conditional_block_mean": 8,
+      "odd_predecessor": 24319529,
+      "exponent_period": 27123269871707477887652730729439653600,
+      "congruence_modulus": 21590868598886310074274639277728035083362471792083859994035,
+      "remaining_exponent": 27123269871707477887652730729439653625,
+      "original_exponent": 27123269871707477887652730729439653626,
+      "entry_quotient_valuation": 1,
+      "entry_quotient_formula": "2*(2^27123269871707477887652730729439653625-9234903)/24319529",
+      "unique_predecessor_threshold": 591439515101370
+    }
+  ],
+  "scope": "Conditional on the exact last even quotient; no aggregate mean counterexample."
+}
