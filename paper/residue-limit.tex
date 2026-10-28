@@ -391,11 +391,14 @@ fourth moment sums in \path{data/visit_moments_sample.csv}. At $q=4096$,
 estimated standard error $0.02483$; at $q=8192$, 1000 samples give
 $1.85056$ with estimated standard error $0.06503$. These diagnostics do
 not establish boundedness or convergence of the full second moments.
+Theorem~\ref{thm:full-visit-second-moment} below proves that those moments
+are in fact unbounded, growing at least as $\sqrt{\log q}$.
 They concern uniform residues, not the actual dyadic starting points.
 
 These theorems describe all fixed congruence projections and their
-compatible limit. They do \emph{not} prove $L^2$ or $L^1$ convergence
-of $\Omega_q/q$ to $cH$, nor any bound for the residual on the actual
+compatible limit. Full $L^2$ convergence is ruled out by the next theorem;
+$L^1$ convergence of $\Omega_q/q$ to $cH$ remains open, as does any bound
+for the residual on the actual
 points $\mu2^{-k}$. The dyadic rationals form a Haar-null subset of
 $\mathcal Z$, so the almost-sure statement alone gives no control there.
 In particular the main mean problem and both linear bounds remain open.

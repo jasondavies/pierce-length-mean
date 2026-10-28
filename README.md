@@ -83,6 +83,7 @@ python3 code/visit_mod_three.py 18 --baseline > data/visit_mod_three_baseline.cs
 python3 code/residue_profile.py > data/residue_profile.csv
 python3 code/residue_profile.py --moments > data/residue_moments.csv
 python3 code/visit_moments.py > data/visit_moments_sample.csv
+python3 code/visit_spectral.py > data/visit_spectral.csv
 python3 code/visit_discrepancy.py 20 > data/visit_discrepancy.csv
 python3 code/mean_residuals.py > data/mean_residuals.csv
 cc -O3 -Wall -Wextra -Werror code/verify_block_first_tail.c -o build/verify_block_first_tail
@@ -419,8 +420,8 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   convergent Romanoff sum `sum_{d odd} 1/(d ord_d(2))`.
   Every fixed-modulus baseline consequently has a constant correction
   `delta_m = c sum_{mu>=3 odd} (H_m(mu)-1)/mu`.
-  **Neither convergence of the full normalized visit weights to this
-  profile nor a transfer to the actual dyadic inputs is proved.**
+  **Full `L^2` convergence is false, as proved below. `L^1` convergence
+  and a transfer to the actual dyadic inputs remain unproved.**
   The new proofs are in `paper/residue-limit.tex`; independent exact checks
   cover affine transitions, ancestor counts, orbit moments, and conditional
   expectations under prime-power refinement.
@@ -440,6 +441,21 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   residues through quotient 8192 (about three minutes for the defaults).
   These samples do not prove a uniform second-moment bound and are not
   samples of actual dyadic trajectories.
+- **Proved divergence of the full residue second moment:**
+  `E_r[(Omega_q(r)/q)^2] >= c_0 sqrt(log(q))` for all sufficiently large
+  `q`, with an absolute `c_0 > 0`. Thus the full normalized visit weights
+  have no bounded second moment or `L^2` limit, even though every fixed
+  congruence projection converges to the compatible `L^2` profile above.
+  The proof retains a central valuation window, controls marked Fourier
+  coefficients uniformly for growing odd moduli, and uses positive
+  Ramanujan correlations to bound its energy from below. It is in
+  `paper/visit-second-moment.tex`. Independent checks compare marked
+  Fourier coefficients with complete ancestor periods, valuation masses
+  with exact visit counts, and spectral cross terms with literal character
+  sums. `data/visit_spectral.csv` contains finite reference-energy
+  diagnostics, not actual second moments or evidence of an asymptotic rate.
+  This theorem rules out a bounded-second-moment proof strategy; it does
+  not settle `L^1` convergence or either linear bound for the dyadic mean.
 - Stochastic domination of entry block lengths by the real-input first-even
   law is also false: at initial level 28, the probability of a block longer
   than one is `93032786/134217727`, exceeding the metric value `log(2)` by
