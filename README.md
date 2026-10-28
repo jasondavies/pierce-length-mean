@@ -60,6 +60,7 @@ build/block_tail_counts --max 31 > data/block_tail_counts.csv # optional: 10 GiB
 python3 code/block_tail_report.py > data/block_tail_counterexamples.json
 python3 code/block_tail_global.py > data/block_tail_global.csv
 python3 code/block_tail_global.py --counterexamples > data/block_tail_global.json
+python3 code/block_margin_certificate.py > data/block_margin_certificates.json
 build/block_tail_counts --direct 28 27 # independent literal trajectories; constant memory
 python3 code/ancestor_averages.py 6 > data/ancestor_averages.csv
 python3 code/ancestor_averages.py --counterexample > data/ancestor_counterexample.json
@@ -276,6 +277,20 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   ancestors, with independent direct checks through original exponent 30.
   The unresolved step is a bound uniform in `K`;
   the finite verification alone does not bound the full mean.
+- **One-sided certificates extend the bound of three through level 14,
+  for every original exponent.** They also prove this bound separately
+  for odd starting inputs at each exponent. The calculation keeps every
+  initial state and every potentially negative ancestor contribution to
+  `3*entries - visits`; it can omit other contributions because their signs
+  are known. All coefficients of the resulting lower-bound polynomials
+  are nonnegative for `2 <= K <= 14`. At level 14 the certificate has
+  degree 72 and uses ancestor quotients only through 277, avoiding a full
+  census of the much larger positive contributions. The proof and full
+  integer arrays are in `paper/block-margin-certificates.tex` and
+  `data/block_margin_certificates.json`. Tests compare coefficients with
+  full inverse polynomials and with literal forward entry counts.
+  This does not prove monotonicity or a bound uniform in the remaining
+  level `K`; the linear upper bound for `Q_k` is still open.
 - **Proved sharp dyadic divisibility of the Hankel invariants:** using
   [Davies's moment framework](https://hexagonmath.org/pdf/2610.00588v1),
   if the first `2r-2` remainders all have valuation `v`, then the positive
