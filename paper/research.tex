@@ -87,7 +87,7 @@ $\mu_i=1$. Telescoping now proves the budget identity.
 
 For uniformly random $b\in\{1,\ldots,2^k\}$, define
 \[
- B_k=\E\log\bigl(b/2^{v_2(b)}\bigr),\quad
+ \mathcal B_k=\E\log\bigl(b/2^{v_2(b)}\bigr),\quad
  G_k=\E\sum_{i<\ell-1}v_2(q_i),\quad
  R_k=\E\sum_{i<\ell-1}\log(m_i/m_{i+1}).
 \]
@@ -95,8 +95,8 @@ The indexing here starts at zero; there are $\ell-1$ nonterminal steps.
 \begin{proposition}[A precise sufficient drift theorem]\label{prop:drift}
 Writing $n=2^k$, one has
 \[
- B_k=\frac{\log(n!)}n-(1-1/n)\log2
- =k\log2-1-\log2+O(k2^{-k}),\qquad B_k=R_k+(\log2)G_k.
+ \mathcal B_k=\frac{\log(n!)}n-(1-1/n)\log2
+ =k\log2-1-\log2+O(k2^{-k}),\qquad \mathcal B_k=R_k+(\log2)G_k.
 \]
 In particular, if
 \[
@@ -121,6 +121,47 @@ by $Q_k-1$ is occupation-weighted: it counts all nonterminal visits across all
 starting numerators, rather than averaging a separate ratio along each chain.
 One does not need full independence to prove the two drift limits; suitable
 marginal equidistribution with control of unbounded tails would suffice.
+
+\begin{proposition}[A one-sided valuation-drift criterion]
+\label{prop:one-sided-drift}
+For a uniform odd input at denominator $2^H$, let $J_H$ be the base-two
+logarithm of the terminal quotient, and write
+\[
+ \Delta_H=\E\sum_{\text{nonterminal }i}(1-v_2(q_i)).
+\]
+Then the exact identity
+\[
+ \Delta_H=M_H-1-H+\E J_H
+\]
+holds. If $\Delta_H\le C$ for every $H\ge1$, then
+\[
+ Q_k\le k-1+C+(2-C)2^{-k}.
+\]
+In particular, any uniform upper bound on $\Delta_H$ would establish a
+linear upper bound for the full mean. Such a bound is not proved here.
+\end{proposition}
+\begin{proof}
+The full quotient-valuation budget is $H$. Its terminal term is $J_H$,
+so the nonterminal sum is $H-J_H$, proving the identity. Since $J_H\ge1$,
+one has $M_H\le H+C$. The odd-input decomposition gives
+\[
+ Q_k=2^{-k}+\sum_{H=1}^k2^{H-k-1}M_H.
+\]
+Insert the upper bound and use
+$\sum_{H=1}^k H2^{H-k-1}=k-1+2^{-k}$ and
+$\sum_{H=1}^k2^{H-k-1}=1-2^{-k}$.
+\end{proof}
+
+The exact data through $H=27$ give $0\le\Delta_H\le19/16$, with the
+maximum at $H=7$. Paired samples at larger exponents also give small mean
+drifts: for example $-0.20184$ with estimated standard error $0.09121$ at
+$H=1024$, and $0.0898$ with estimated standard error $0.40677$ at $H=4096$.
+These are finite observations, not a proof of boundedness or convergence.
+The files \path{data/valuation_drift_exact.csv} and
+\path{data/valuation_drift_sample.csv} retain exact totals or raw integer
+sample moments. Theorem~\ref{thm:prefix-valuation-drift} below proves a
+constant drift on the controlled initial bands, but the remaining drift
+is not bounded uniformly.
 
 \begin{proposition}[Exact reverse graph]\label{prop:reverse}
 Represent a reduced dyadic state by $(K,\mu)$, with
@@ -452,6 +493,91 @@ The supremum defining $c_*$ is attained at the positive solution
 $\lambda=1.5936242600\ldots$ of $e^\lambda(2-\lambda)=2$.
 Finally, sum Theorem~\ref{thm:profile} to obtain the assertion involving
 $\kappa$, reducing the exponential rate if necessary.
+\end{proof}
+
+\begin{theorem}[Valuation drift on the controlled initial bands]
+\label{thm:prefix-valuation-drift}
+Let $Z_{k,D}$ be the sum of $1-v_2(q_i)$ over nonterminal visits in
+bands $1,\ldots,D$. For every fixed $0<c<c_*$ and
+$D=\lfloor c\sqrt{k}\rfloor$, under either the full-grid law or the
+uniform odd-input law,
+\[
+ \E Z_{k,D}=C_0+O_c(e^{-\eta_c\sqrt{k}})
+\]
+for some $\eta_c>0$. Here, writing $s_2(n)$ for the number of binary ones,
+\begin{align*}
+ C_0&=\sum_{q\ge1}\frac{1-v_2(q)}{q+1}
+     =\sum_{q\ge1}\frac{s_2(q)}{(q+1)(q+2)}\\
+    &=\sum_{j\ge0}\int_0^1\frac{x^{2^j}}{1+x^{2^j}}\,dx,
+ \qquad 0.812426711415<C_0<0.812426711416.
+\end{align*}
+The first series is conditionally convergent. This is a limit of
+expectations, not a claim that the random drift converges. The result does not bound
+the drift in bands $D+1,\ldots,k-1$.
+\end{theorem}
+\begin{proof}
+In the continuous model, mark each selected digit $q$ with cost
+$c(q)=1-v_2(q)$. The generating function of expected band costs is
+\[
+ \Psi(z)=\frac1{2-z}\sum_{q\ge1}
+             \frac{c(q)z^{b(q)}A_q(z)}{q(q+1)}.
+\]
+For odd initial inputs, where the initial valuation is zero, the
+corresponding function is $\Psi_{\rm odd}(z)=(2-z)\Psi(z)$.
+These formulas follow from the same finite-prefix enumeration as
+\eqref{eq:profile-gf}; no new independence assumption is used.
+
+The binary identity $c(q)=s_2(q)-s_2(q-1)$ supplies cancellation.
+On each block $2^{m-1}\le q<2^m$, partial sums of $c(q)$ have absolute
+value at most $m$. Put $a_q(z)=A_q(z)/(q(q+1))$. The product recurrence
+gives the exact difference
+\[
+ a_{q+1}(z)-a_q(z)
+       =\frac{A_q(z)(z^{v_2(q)}-2)}{q(q+1)(q+2)}.
+\]
+For $|z|\le R$ with $1<R<\sqrt2$, the product estimate therefore gives
+$|a_q(z)|\ll_R q^{g(R)-2}$ and
+$|a_{q+1}(z)-a_q(z)|\ll_R q^{g(R)+\log_2R-3}$.
+Summation by parts on each dyadic block bounds its contribution to
+$\Psi_{\rm odd}(z)$ by
+\[
+ O_R\!\left(m\bigl[R^2 2^{g(R)-2}\bigr]^m\right).
+\]
+The base tends to $1/2$ as $R\downarrow1$. Choosing $R>1$ sufficiently
+close to one shows that both drift generating functions are analytic
+on a disk larger than the unit disk. Their coefficients consequently
+decay exponentially. Their values at one agree, and $A_q(1)=q$ gives
+the first series for $C_0$. Summation by parts using $s_2(q)=O(\log q)$
+gives its positive second expression.
+
+To obtain the integral expression, use
+\[
+ \sum_{q\ge0}s_2(q)x^q
+ =\frac1{1-x}\sum_{j\ge0}\frac{x^{2^j}}{1+x^{2^j}},\qquad 0<x<1,
+\]
+which follows by summing the contribution of each binary digit.
+Multiply by $1-x$ and integrate; all terms are nonnegative.
+For the displayed rational enclosure, expand
+\[
+ \int_0^1\frac{x^n}{1+x^n}\,dx
+ =\sum_{l\ge0}\frac1{2^{l+1}}
+          \frac{l!n^l}{\prod_{a=1}^{l+1}(an+1)}.
+\]
+This follows by the positive geometric expansion in $(1-x^n)/2$.
+Keeping $0\le j\le J$ and $0\le l<L$ gives a rational lower bound
+with remaining error at most $2^{-J}+2^{1-L}$. Exact rational evaluation
+at $J=L=48$ gives the enclosure recorded in
+\path{data/valuation_drift_constant.json}.
+
+Finally apply the good-product/bad-product comparison from
+Theorem~\ref{thm:uniform-profile}. On the recorded digits $q\le2^D$,
+$|c(q)|\le D$, so the marked occupation vector has norm at most $D2^D$.
+This only multiplies the previous error bound by $D$, which is absorbed
+by decreasing the positive exponential rate. For the odd-input law,
+set the initial valuation to zero and use the same odd-grid cylinder
+count; the number of good cells is smaller, and the same range $c<c_*$
+applies. Summing the exponentially decaying limiting band costs proves
+the claim for both laws.
 \end{proof}
 
 \paragraph{An existing barrier to full-record coupling.}

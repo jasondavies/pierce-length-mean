@@ -55,6 +55,9 @@ python3 code/entry_ratio_obstruction.py > data/entry_ratio_obstruction.json
 python3 code/terminal_mass.py 9 > data/terminal_mass.csv
 cc -O3 -Wall -Wextra -Werror code/terminal_distribution.c -o build/terminal_distribution
 build/terminal_distribution 27 > data/terminal_distribution.csv
+python3 code/valuation_drift.py --exact > data/valuation_drift_exact.csv
+python3 code/valuation_drift.py --constant > data/valuation_drift_constant.json
+python3 code/valuation_drift.py > data/valuation_drift_sample.csv
 python3 code/block_first_tail.py > data/block_metric_counterexample.json
 python3 code/shifted_caps.py > data/shifted_cap_certificates.json
 python3 code/odd_visit_weights.py > data/odd_visit_witnesses.json
@@ -117,6 +120,17 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
 
 ## Current findings
 
+- A **one-sided valuation-drift criterion** would establish a linear upper
+  bound: if the mean of `nonterminal steps - total valuation gain` on every
+  odd grid is at most a constant `C`, then
+  `Q_k <= k-1+C+(2-C)2^(-k)`. This condition is **unproved**. Exact drifts
+  through exponent 27 have maximum `19/16`; paired samples through 4096
+  remain small, but do not prove a uniform bound. On the controlled first
+  `floor(c sqrt(k))` bands (`c < c_*`), the mean drift is now **proved** to
+  converge exponentially to a constant in
+  `(0.812426711415, 0.812426711416)`, for both odd and full-grid inputs.
+  The proof uses the binary identity `1-v_2(q) = s_2(q)-s_2(q-1)`.
+  The remaining-band drift is the unresolved step in this approach.
 - Exact reductions: odd-numerator decomposition, arithmetic budget, reverse
   divisor graph, and the identity governing the change when a denominator doubles.
 - **Proved iterated occupation limit for the actual rational grids:** at a fixed
