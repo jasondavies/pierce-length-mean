@@ -1716,6 +1716,123 @@ For fixed $q$, each residue class contains
 $N/(2P_q q(q+1))+O(1)$ such odd numerators. Apply the exact visit formula
 and let $k$ tend to infinity with $d$ fixed.
 
+\begin{theorem}[Asymptotic residue average]\label{thm:visit-average}
+Write $W_0=0$ and $W_q=\overline\Omega_q$ for $q\ge1$. Then $W_q$ is
+nondecreasing and
+\[
+ W_q\sim cq,\qquad c=\frac{2}{1+\log2}.
+\]
+This concerns uniform residues, not the actual dyadic residues in
+Proposition~\ref{prop:odd-visit}.
+\end{theorem}
+\begin{proof}
+Put $B_q(z)=A_q(2z)$. The average formula above reads
+\[
+ W_q=\sum_{v\ge0}\sum_{j=0}^v[z^j]B_{\lfloor q/2^v\rfloor}(z),
+\]
+where terms with $q<2^v$ are zero. The coefficients of $B_q$ are
+nonnegative and nondecreasing in $q$, proving monotonicity. Let
+$b_q=W_q-W_{q-1}\ge0$. For $\Re s>1$, unfolding the Mellin integral gives
+\begin{align*}
+ H(s):=\sum_{q\ge1}\frac{b_q}{q^s}
+ &=s\int_1^\infty W_{\lfloor x\rfloor}x^{-s-1}\,dx\\
+ &=\frac{1}{1-2^{-s}}\sum_{q\ge1}
+ A_q(2^{1-s})\bigl(q^{-s}-(q+1)^{-s}\bigr).
+\end{align*}
+Indeed, substitute $x=2^v u$ in each summand of the integral and use
+$\sum_{v\ge j}2^{-vs}=2^{-js}/(1-2^{-s})$. For real $s>1$, Tonelli's
+theorem applies, and Lemma~\ref{lem:profile-product} makes the resulting
+series finite: $g(2^{1-s})<1<s$. This also proves absolute convergence
+throughout the stated half-plane and justifies the complex identity.
+
+Set $w=2^{1-s}$. The product estimate and
+$q^{-s}-(q+1)^{-s}=s q^{-s-1}+O_s(q^{-\Re s-2})$ give
+\[
+ H(s)=\frac{sC(w)}{1-2^{-s}}\zeta(s+1-g(w))+R(s).
+\]
+The remainder $R$ is holomorphic in a neighborhood of every point of
+$\Re s=1$. To check this directly, fix $1<R_0<\sqrt2$ and use the product
+estimate on $|w|\le R_0$. The two remainder series are locally dominated by
+$q^{\Re g(w)-\Re s-1-\delta}$ and
+$q^{\Re g(w)-\Re s-2}$, with $\delta=1-\log_2R_0>0$.
+On the boundary $|w|=1$ one has $\Re g(w)\le1$, so both converge locally
+across it.
+
+The only pole of the displayed main term on this boundary is at $s=1$.
+In fact $s=g(w)$ there requires $\Re g(w)=1$, hence $w=1$ and $g(w)=1$,
+and then $s=1$. The derivative of $s-g(2^{1-s})$ at one is $1+\log2$.
+Since $C(1)=1$, the residue is $2/(1+\log2)=c$. Thus
+$H(s)-c/(s-1)$ has an analytic extension across every point of
+$\Re s=1$. The Wiener--Ikehara theorem for nonnegative Dirichlet
+coefficients (for example, \cite[Theorem~1.1]{korevaar}) yields
+$\sum_{q\le x}b_q\sim cx$, as required.
+\end{proof}
+
+\begin{proposition}[Averaged baseline and the remaining discrepancy]
+\label{cor:visit-discrepancy}
+Let $N=2^k$, and define
+\begin{align*}
+ B_k&=1+\frac1N\sum_{\substack{3\le\mu<N\\\mu\ \mathrm{odd}}}
+                         W_{\lfloor N/\mu\rfloor},\\
+ E_k&=\frac1N\sum_{\substack{3\le\mu<N\\\mu\ \mathrm{odd}}}
+ \left[\Omega_{\lfloor N/\mu\rfloor}(\mu N^{-1})
+                         -W_{\lfloor N/\mu\rfloor}\right].
+\end{align*}
+Then $Q_k=B_k+E_k$ exactly, and
+\[
+ B_k=\alpha k+\beta+o(1),\qquad
+ \beta=\kappa+1+\frac{\gamma+\log2-2}{1+\log2},
+ \qquad \kappa=\sum_{d\ge1}(f_d-\alpha),
+\]
+where $\gamma$ is Euler's constant. Consequently the target
+$Q_k\sim\alpha k$ is equivalent to $E_k=o(k)$.
+\end{proposition}
+\begin{proof}
+The exact identity follows from the odd-part visit formula. Put
+$h_N(t)=W_{\lfloor N/t\rfloor}/N$ for $1\le t\le N$ and zero for $t>N$.
+This function is nonincreasing, and Theorem~\ref{thm:visit-average} gives
+$h_N(t)\to c/t$ for fixed $t$, as well as a uniform bound
+$h_N(t)\le C_0/t$. By the preceding formula for $f_d$,
+\[
+ M_k:=\sum_{d=1}^k f_d
+ =\sum_{q=1}^{N-1}\frac{W_q}{2q(q+1)}
+ =\frac12\int_1^\infty h_N(t)\,dt.
+\]
+The endpoint $t=1$ has no effect on this integral. Subtracting it from
+$B_k-1=\sum_{j\ge1}h_N(2j+1)$ and partitioning $[2,\infty)$ into
+the intervals $[2j,2j+2]$, we obtain
+\[
+ B_k-1-M_k=-\frac12\int_1^2h_N(t)\,dt
+ +\sum_{j\ge1}\left[h_N(2j+1)
+                 -\frac12\int_{2j}^{2j+2}h_N(t)\,dt\right].
+\]
+By monotonicity the sum of the absolute values of the bracketed terms
+with $j>J$ is at most
+$\sum_{j>J}(h_N(2j)-h_N(2j+2))=h_N(2J+2)\le C_0/(2J+2)$.
+Hence the limit can be passed through this series. The limit divided by
+$c$ is
+\[
+ \lim_{J\to\infty}\left[
+ \sum_{j=1}^J\frac1{2j+1}-\frac12\log(2J+2)\right]
+ =\frac{\gamma+\log2}{2}-1.
+\]
+Finally Theorem~\ref{thm:profile} gives
+$M_k=\alpha k+\kappa+O(\rho^k)$ for some $\rho<1$.
+\end{proof}
+
+The signed error $E_k$ has not been bounded by $o(k)$ here.
+Nor does the uniform-residue asymptotic control its absolute version:
+Theorem~\ref{thm:no-harmonic} rules out every uniform pointwise bound
+$\Omega_q(r)\le Cq$, although $W_q/q\to c$. The computation
+\path{code/visit_average.py} evaluates $W_q$ through $q=2^{20}$ using
+truncated Bernoulli products. It gives $W_{2^{20}}/2^{20}\approx1.18217355$,
+compared with $c\approx1.18123222$. The saved
+\path{data/visit_average.csv} also compares $B_k$ with exact finite-grid
+means through $k=20$. Floating-point agreement is a diagnostic only;
+the theorem above is analytic. The tests independently compare the product
+algorithm with exact rational products, the continuum identity with the
+occupation-profile calculation, and $E_k$ with direct forward trajectories.
+
 \paragraph{An exact obstruction to small harmonic constants.}
 The constant eight does not work. At $k=211$, take
 \[
@@ -2198,5 +2315,7 @@ Primitive prime divisors and the $n$th cyclotomic polynomial,
 \bibitem{pnt} M.~Eberl and L.~C.~Paulson, The Prime Number Theorem,
 \emph{Archive of Formal Proofs}, September 19, 2018,
 \url{https://isa-afp.org/entries/Prime_Number_Theorem.html}.
+\bibitem{korevaar} J.~Korevaar, Ikehara-type theorem involving boundedness
+(2008), \url{https://arxiv.org/abs/0807.0537}.
 \end{thebibliography}
 \end{document}

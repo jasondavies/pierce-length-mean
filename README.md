@@ -53,6 +53,7 @@ python3 code/block_first_tail.py > data/block_metric_counterexample.json
 python3 code/shifted_caps.py > data/shifted_cap_certificates.json
 python3 code/odd_visit_weights.py > data/odd_visit_witnesses.json
 python3 code/harmonic_obstruction.py > data/harmonic_obstruction.json
+python3 code/visit_average.py 20 > data/visit_average.csv
 python3 code/mean_residuals.py > data/mean_residuals.csv
 cc -O3 -Wall -Wextra -Werror code/verify_block_first_tail.c -o build/verify_block_first_tail
 build/verify_block_first_tail
@@ -218,6 +219,16 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   `mu * P(visit mu) = 8.8184446...`, with all 707 ancestors independently
   checked. This rules out pointwise harmonic domination as a route to the
   upper bound; bounds summed over complete numerator bands remain open.
+- **Proved asymptotic for the uniform residue average:**
+  `W_q = average_r Omega_q(r) ~ 2q/(1 + log(2))`. A Mellin transform and
+  the Wiener--Ikehara theorem establish the limit. Replacing each actual
+  visit weight by this average gives a baseline `B_k = alpha k + beta + o(1)`,
+  with an explicit constant `beta` in the paper. The exact identity
+  `Q_k = B_k + E_k` isolates the signed arithmetic discrepancy `E_k`.
+  The original conjecture is equivalent to `E_k = o(k)`, which remains
+  **unproved**. This result concerns averaged residues and does not assert
+  uniformity of the actual dyadic states. Computations through `q = 2^20`
+  and independent exact small-case checks accompany the analytic proof.
 - Stochastic domination of entry block lengths by the real-input first-even
   law is also false: at initial level 28, the probability of a block longer
   than one is `93032786/134217727`, exceeding the metric value `log(2)` by
