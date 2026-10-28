@@ -51,6 +51,7 @@ python3 code/clock_drift.py --sample > data/clock_drift_sample.csv
 cc -O3 -Wall -Wextra -Werror code/full_drift_square.c -o build/full_drift_square
 build/full_drift_square > data/full_drift_square.csv
 python3 code/prefix_drift_period.py > data/prefix_drift_period.json
+python3 code/dyadic_hankel.py > data/dyadic_hankel.json
 python3 code/band_sample.py > data/band_sample.csv
 python3 code/level_blocks.py 12 > data/level_blocks.csv
 python3 code/level_blocks.py --counterexamples > data/level_block_counterexamples.json
@@ -267,6 +268,17 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   ancestors, with independent direct checks through original exponent 30.
   The unresolved step is a bound uniform in `K`;
   the finite verification alone does not bound the full mean.
+- **Proved sharp dyadic divisibility of the Hankel invariants:** using
+  [Davies's moment framework](https://hexagonmath.org/pdf/2610.00588v1),
+  if the first `2r-2` remainders all have valuation `v`, then the positive
+  integer invariant `I_r` is divisible by `2^(v+r-1)`. An explicit binary
+  construction attains exactly that valuation for **every rank**, even
+  with arbitrarily long following blocks of odd quotients. Thus parity
+  alone does not force a larger divisor at high rank or in a longer block.
+  The proof is in `paper/dyadic-hankel.tex`; certificates through rank 10
+  are independently checked using the full positive tail measure and
+  rational determinants. This does not control the source-weighted mean
+  of the block lengths, which remains the missing upper-bound step.
 - The full-grid entry means decrease with the original exponent in all
   complete checks through level 12. A proposed proof by monotonicity within
   the odd-input classes fails: at level 8, the conditioned mean increases
