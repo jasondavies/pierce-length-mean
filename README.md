@@ -287,6 +287,23 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   linear bounds for the full mean are still open. Exact marked counts
   through `k=27`, literal digit-subset enumeration, and forward trajectories
   independently check the finite calculations.
+- **Proved stability under congruence conditioning:** for every odd modulus
+  `m`, conditioning the baseline on the actual residue modulo `m` changes
+  it by at most `(m-1) C_W/3`, uniformly in `k`, where
+  `C_W = sup_q W_q/q <= 2`. The elementary bound `W_q <= 2q - 1` follows
+  by coupling the nested independent-digit sums in the residue average.
+  Thus every fixed modulus, and even any
+  sequence of odd moduli `m_k = o(k)`, preserves the leading coefficient
+  `alpha`. These are conditional residue averages, not actual visit weights.
+- **Proved constant correction for the modulo-three baseline:** replacing
+  `W_q` by the conditional average `V_q(mu 2^(-k) mod 3)` changes the full
+  baseline by a quantity converging to
+  `c/8 * (log(3)/2 - 1) = -0.06654676286...`.
+  Summation by parts gives a uniform `O(1/A)` bound on the contribution
+  from odd numerators `mu >= A`; the remaining finite sum determines the
+  limit. Thus the persistent modulo-three bias changes the constant term
+  but does not change the coefficient `alpha`. The residual discrepancy
+  after this correction is still unproved to be sublinear.
 - Stochastic domination of entry block lengths by the real-input first-even
   law is also false: at initial level 28, the probability of a block longer
   than one is `93032786/134217727`, exceeding the metric value `log(2)` by

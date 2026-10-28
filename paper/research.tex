@@ -2290,6 +2290,128 @@ quadratic deviations.
 
 \end{proof}
 
+\begin{lemma}[An elementary uniform bound for the averaged visit weight]
+\label{lem:averaged-visit-upper}
+For every integer $q\ge1$, one has $W_q\le2q-1$.
+\end{lemma}
+\begin{proof}
+On one probability space take independent $I_a$ with
+$\Pr(I_a=1)=1/(a+1)$ and set $S_t=\sum_{a<t}v_2(a)I_a$. The product
+identity gives $\mathbb E w^{S_t}=A_t(w)/t$. Averaging the definition of
+$\Omega_q$ and putting $H=\lfloor\log_2q\rfloor$ therefore gives
+\[
+ W_q=\sum_{v=0}^H\left\lfloor\frac q{2^v}\right\rfloor
+     \mathbb E\left[2^{S_{\lfloor q/2^v\rfloor}}
+                \boldsymbol1_{S_{\lfloor q/2^v\rfloor}\le v}\right].
+\]
+For a fixed outcome, $s_v=S_{\lfloor q/2^v\rfloor}$ is nonincreasing
+in $v$, and $s_H=0$. Let $v_0$ be the first $v$ with $s_v\le v$.
+For $v\ge v_0$ the terms $2^{s_v-v}$ decrease by at least a factor
+of two at each step, and the first is at most one. Hence
+\[
+ \sum_{v=0}^H2^{s_v-v}\boldsymbol1_{s_v\le v}
+ \le 2-2^{-(H-v_0)}\le2-2^{-H}.
+\]
+Since $\lfloor q/2^v\rfloor\le q/2^v$, the preceding two displays imply
+$W_q\le q(2-2^{-H})\le2q-1$. This coupling concerns the independent
+model used to average residues; it is not an independence assumption on
+actual dyadic trajectories.
+\end{proof}
+
+\begin{lemma}[Uniform bound for congruence-conditioned baselines]
+\label{lem:conditional-baseline-bound}
+For an odd integer $m\ge1$, let $V_q^{(m)}(r)$ be the average of
+$\Omega_q(t)$ conditional on $t\equiv r\pmod m$, taken over a common
+multiple of $m$ and the period of $\Omega_q$. Put
+\[
+ B_k^{(m)}=1+2^{-k}\sum_{\substack{3\le\mu<2^k\\\mu\ \mathrm{odd}}}
+ V_{\lfloor2^k/\mu\rfloor}^{(m)}(\mu2^{-k}\bmod m),\qquad
+ C_W=\sup_{q\ge1}W_q/q\le2.
+\]
+For every odd $A\ge3$ and $N=2^k$,
+\begin{align}
+ &\left|\frac1N\sum_{\substack{A\le\mu<N\\\mu\ \mathrm{odd}}}
+ \left[V_{\lfloor N/\mu\rfloor}^{(m)}(\mu N^{-1})
+                     -W_{\lfloor N/\mu\rfloor}\right]\right|
+ \le \frac{(m-1)C_W}{A}.\label{eq:conditional-baseline-tail}
+\end{align}
+Consequently $|B_k^{(m)}-B_k|\le(m-1)C_W/3$ for all $k,m$.
+For fixed $m$ this gives $B_k^{(m)}=\alpha k+O_m(1)$; more generally,
+$B_k^{(m_k)}/k\to\alpha$ for any sequence of odd moduli $m_k=o(k)$.
+These statements concern the conditional averages, not the actual visit
+weights.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:averaged-visit-upper} bounds $C_W$. Conditional averages
+are nonnegative and nondecreasing in $q$, and
+$\sum_{r=0}^{m-1}V_q^{(m)}(r)=mW_q$. Rewrite the sum in
+\eqref{eq:conditional-baseline-tail} as
+\[
+ \sum_{r=0}^{m-1}\sum_{\substack{A\le\mu<N\\\mu\ \mathrm{odd}}}
+ \left(\boldsymbol1_{\mu N^{-1}\equiv r\ (m)}-\frac1m\right)
+ \frac{V_{\lfloor N/\mu\rfloor}^{(m)}(r)}N.
+\]
+Along successive odd integers the coefficient in parentheses has period
+$m$, zero mean, and partial sums of absolute value at most $(m-1)/m$,
+regardless of the starting point and of $k$. The remaining factor is
+nonnegative and nonincreasing in $\mu$. Summation by parts bounds the
+absolute value by
+\[
+ \frac{m-1}{mN}\sum_{r=0}^{m-1}V_{\lfloor N/A\rfloor}^{(m)}(r)
+ =\frac{m-1}{N}W_{\lfloor N/A\rfloor}
+ \le\frac{(m-1)C_W}{A}
+\]
+when $A<N$; the sum is empty otherwise. Take $A=3$ and use the
+asymptotic for $B_k$ to obtain the remaining assertions.
+\end{proof}
+
+\begin{proposition}[The modulo-three baseline changes only the constant]
+\label{prop:mod-three-baseline-constant}
+Define the conditional baseline
+\[
+ B_k^{(3)}=1+2^{-k}\sum_{\substack{3\le\mu<2^k\\\mu\ \mathrm{odd}}}
+ V_{\lfloor2^k/\mu\rfloor}(\mu2^{-k}\bmod3).
+\]
+Then
+\[
+ B_k^{(3)}-B_k\longrightarrow
+ \delta_3:=\frac{c}{8}\left(\frac{\log3}{2}-1\right)
+          =-0.06654676286\ldots,
+ \qquad c=\frac2{1+\log2}.
+\]
+In particular $B_k^{(3)}=\alpha k+\beta+\delta_3+o(1)$.
+The residual $Q_k-B_k^{(3)}$ is $o(k)$ if and only if $E_k=o(k)$;
+neither assertion is established by this proposition.
+\end{proposition}
+\begin{proof}
+Put $N=2^k$. Lemma~\ref{lem:conditional-baseline-bound} with $m=3$
+gives a uniform $2C_W/A$ bound for the part of $B_k^{(3)}-B_k$
+with odd $\mu\ge A$.
+
+For each fixed odd $\mu\ge3$, Theorem~\ref{thm:mod-three-visits} gives
+\[
+ \frac{V_{\lfloor N/\mu\rfloor}(\mu N^{-1})
+                     -W_{\lfloor N/\mu\rfloor}}N
+ \longrightarrow\frac{c}{8\mu}
+                       (1-3\boldsymbol1_{3\mid\mu}).
+\]
+Although $N^{-1}\bmod3$ alternates with $k$, the two nonzero residue
+classes have the same limit, so this convergence holds without selecting
+a subsequence. First take $k\to\infty$ in the finite sum $\mu<A$ and
+then $A\to\infty$, using \eqref{eq:conditional-baseline-tail}. This proves
+\[
+ \lim_{k\to\infty}(B_k^{(3)}-B_k)
+ =\frac c8\sum_{\substack{\mu\ge3\\\mu\ \mathrm{odd}}}
+                  \frac{1-3\boldsymbol1_{3\mid\mu}}\mu.
+\]
+The series is taken in increasing order of $\mu$. With
+$H_{\mathrm{odd}}(x)=\sum_{1\le m\le x,\ m\ \mathrm{odd}}1/m$, its
+partial sum before removing $\mu=1$ is
+$H_{\mathrm{odd}}(x)-H_{\mathrm{odd}}(x/3)$, which tends to
+$(\log3)/2$. Removing that term gives the claimed constant.
+The baseline asymptotic and the assertion about the residual follow.
+\end{proof}
+
 \begin{theorem}[Arithmetic occupation and cancellation on initial bands]
 \label{thm:marked-profile}
 Let $T^{(3)}_{k,d}$ be the mean number of visits in band $d$ whose odd
@@ -2416,8 +2538,9 @@ The separate baseline experiment
 \path{data/visit_mod_three_baseline.csv} replaces each $W_q$ by
 $V_q(\mu2^{-k}\bmod3)$. At $k=18$ this lowers the baseline by about
 $0.06618$, leaving signed discrepancy about $-0.53493$. Thus the finite
-comparison improves after retaining the residue, but it does not settle
-the size of the remaining discrepancy.
+comparison improves after retaining the residue.
+Proposition~\ref{prop:mod-three-baseline-constant} proves that this correction
+converges to $\delta_3$, but does not settle the size of the remaining discrepancy.
 These results do not rule out $D_k=o(k)$ or cancellation giving $E_k=o(k)$, and
 neither estimate is proved here. Separately,
 \path{code/visit_discrepancy.py} computes all actual odd-part visit counts

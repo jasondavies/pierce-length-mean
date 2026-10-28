@@ -61,6 +61,22 @@ def rows(max_k):
                    predicted_lower_bound=c/6)
 
 
+def correction_limit():
+    """Proved limiting change in the full modulo-three baseline."""
+    return (log(3)/2-1)/(4*(1+log(2)))
+
+
+def baseline_correction(k, values, first_odd=3):
+    """Signed conditional-minus-unconditional sum, optionally restricted."""
+    if k < 1 or first_odd < 3 or first_odd % 2 == 0:
+        raise ValueError('expected k >= 1 and an odd cutoff >= 3')
+    n = 1 << k
+    inverse = pow(n, -1, 3)
+    return fsum(values[(mu*inverse) % 3][n//mu]
+                -fsum(values[r][n//mu] for r in range(3))/3
+                for mu in range(first_odd, n, 2))/n
+
+
 def baseline_rows(max_k):
     values = conditional_weights(max(1, (1 << max_k)//3))
     root = Path(__file__).resolve().parents[1]
@@ -69,14 +85,15 @@ def baseline_rows(max_k):
                   for row in csv.DictReader(stream)}
     for k in range(1, max_k+1):
         n = 1 << k
-        inverse = pow(n, -1, 3)
         plain = 1+fsum(sum(values[r][n//mu] for r in range(3))/3
                        for mu in range(3, n, 2))/n
-        conditioned = 1+fsum(values[(mu*inverse) % 3][n//mu]
-                             for mu in range(3, n, 2))/n
+        correction = baseline_correction(k, values)
+        conditioned = plain+correction
         yield dict(k=k, actual_mean=actual[k], unconditioned_baseline=plain,
-                   conditioned_baseline=conditioned, correction=conditioned-plain,
-                   remaining_signed_discrepancy=actual[k]-conditioned)
+                   conditioned_baseline=conditioned, correction=correction,
+                   remaining_signed_discrepancy=actual[k]-conditioned,
+                   proved_correction_limit=correction_limit(),
+                   correction_minus_limit=correction-correction_limit())
 
 
 def main():
