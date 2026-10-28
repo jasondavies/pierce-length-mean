@@ -46,6 +46,10 @@ python3 code/occupation_mod_three.py 18 > data/occupation_mod_three_limit.csv
 build/occupation 27 --mod-three > data/occupation_mod_three.csv
 python3 code/metric_clock.py --counterexample > data/metric_clock_counterexample.json
 python3 code/clock_moments.py 20 > data/clock_moments.csv
+python3 code/clock_drift.py > data/clock_drift_moments.csv
+python3 code/clock_drift.py --sample > data/clock_drift_sample.csv
+cc -O3 -Wall -Wextra -Werror code/full_drift_square.c -o build/full_drift_square
+build/full_drift_square > data/full_drift_square.csv
 python3 code/band_sample.py > data/band_sample.csv
 python3 code/level_blocks.py 12 > data/level_blocks.csv
 python3 code/level_blocks.py --counterexamples > data/level_block_counterexamples.json
@@ -136,6 +140,35 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   `(0.812426711415, 0.812426711416)`, for both odd and full-grid inputs.
   The proof uses the binary identity `1-v_2(q) = s_2(q)-s_2(q-1)`.
   The remaining-band drift is the unresolved step in this approach.
+- **Proved second moments for the initial drift:** in the continuous digit
+  model the drift is a stopped martingale plus a correction bounded between
+  zero and two. Its variance is `2 alpha D + 2 kappa_V + C_2 + o(1)`,
+  with explicit convergent constants. This variance asymptotic transfers
+  to actual dyadic trajectories for `D = floor(c sqrt(k))` when
+  `c < 0.8293936688...`, under either the full-grid or odd-input law.
+  The joint Gaussian limit of visit count and drift holds in the larger
+  range `c < sqrt(2/log(2))`; their limiting covariance per band is
+  `2 alpha^2`. An exponential upper-tail bound for the continuous drift
+  transfers in that larger range with an exponentially small additive error.
+  These are initial-band results: **no full-trajectory martingale or drift
+  bound has been established**. Exact cylinder calculations check the
+  stopped-martingale identity and continuous moments; separate integer
+  trajectory samples through exponent 16384 retain raw paired moments.
+- A related **unproved full-trajectory criterion** is
+  `E(drift^2) <= C E(nonterminal length) + C'`, with fixed constants.
+  Together with the valuation budget, this would give
+  `Q_k <= k + O(sqrt(k))`. Exact enumeration verifies the stronger candidate
+  with `C=2, C'=0` under both full-grid and odd-input laws for every
+  `k <= 25`. This is finite evidence, not a proof for all exponents.
+  The default C experiment uses about 256 MiB of memory; its raw integer
+  totals are saved in `data/full_drift_square.csv`.
+  The analogous bound on arbitrary odd initial segments is **false for
+  every fixed pair of constants**: a congruence construction keeps mean
+  nonterminal length at most two while squared drift grows without bound.
+  A small factor-two counterexample occurs at denominator 4096 restricted
+  to the 61 odd numerators at most 121 (squared-drift total 253 versus
+  twice the nonterminal-count total 242). This does not refute the proposed
+  bound on complete grids.
 - Exact reductions: odd-numerator decomposition, arithmetic budget, reverse
   divisor graph, and the identity governing the change when a denominator doubles.
 - **Proved iterated occupation limit for the actual rational grids:** at a fixed

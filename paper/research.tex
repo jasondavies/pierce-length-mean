@@ -153,6 +153,79 @@ $\sum_{H=1}^k H2^{H-k-1}=k-1+2^{-k}$ and
 $\sum_{H=1}^k2^{H-k-1}=1-2^{-k}$.
 \end{proof}
 
+\begin{proposition}[A second-moment criterion for a linear upper bound]
+\label{prop:full-drift-second-moment}
+For a uniform full-grid input, let $L_k=\ell_{2^k}(b)-1$ and
+$\mathcal Z_k=\sum_{\mathrm{nonterminal}\ i}(1-v_2(q_i))$.
+If there are constants $C>0$ and $C'\ge0$ such that
+\[
+ \E\mathcal Z_k^2\le C\E L_k+C'\qquad(k\ge1),
+\]
+then $Q_k\le k+O(\sqrt k)$. The same conclusion follows if this
+second-moment hypothesis holds under the uniform odd-input law instead.
+The hypothesis is not proved.
+\end{proposition}
+\begin{proof}
+The nonterminal valuation sum is at most $k$, so with $t=\E L_k$
+one has $t\le k+\E\mathcal Z_k\le k+\sqrt{Ct+C'}$.
+For $t>k$, solving this quadratic inequality gives
+\[
+ t\le k+\frac C2+\sqrt{Ck+C'+\frac{C^2}4}.
+\]
+The case $t\le k$ is immediate. Add one for the final division.
+The identical argument on odd inputs gives $M_k\le k+O(\sqrt k)$;
+the geometric odd-input decomposition then gives the assertion for $Q_k$.
+\end{proof}
+
+Exact enumeration in \path{data/full_drift_square.csv} verifies the
+candidate inequality
+\[
+ \E\mathcal Z_k^2\le2\E L_k
+\]
+for both input laws at every $1\le k\le25$. For instance, at $k=25$
+the full-grid totals are $494540755$ for squared drift and $617398182$
+for twice the nonterminal count, over $33554432$ inputs.
+The file \path{code/full_drift_square.c} computes these totals with integer
+arithmetic. Literal forward trajectories independently check the small
+cases, and all recorded first moments agree with the previous enumeration.
+This finite inequality is not asserted for unrestricted $k$.
+The stopped-martingale result in Theorem~\ref{thm:drift-variance} proves an
+analogous second-moment relation for the continuous clock and transfers it
+only to controlled initial bands, not to $\mathcal Z_k$.
+
+The candidate cannot be strengthened uniformly to initial segments of
+numerators. Already at $k=12$, the 61 odd inputs $1\le b\le121$ have
+121 nonterminal visits in total and squared-drift total 253, so the
+factor-two inequality fails on this restricted population.
+
+\begin{proposition}[No uniform second-moment bound on odd initial segments]
+There are no constants $C,C'\ge0$ such that
+$\E\mathcal Z_k^2\le C\E L_k+C'$ for every law uniform on the odd
+integers in $[1,M]$, with $M<2^k$.
+\end{proposition}
+\begin{proof}
+Fix $j\ge2$, put $n_0=2^j$, and take an odd $M\ge n_0^2$.
+Let $T$ be the least common multiple of the orders of two modulo the odd
+integers from 3 through $M$. Choose $k\equiv j\pmod T$ sufficiently
+large that $2^k>M$. Then $2^k\equiv n_0\pmod b$ for every odd $b\le M$.
+For each odd $n_0<b\le M$, the trajectory consists of $b,n_0,0$,
+and its single nonterminal quotient has valuation $j$. Thus
+$L_k=1$ and $\mathcal Z_k=1-j$ on these inputs.
+For $b\le n_0$, every remainder is smaller than its predecessor, so
+$L_k\le n_0-1$ without any further comparison theorem. Averaging gives
+\[
+ \E L_k\le1+\frac{n_0^2}{M+1}\le2,\qquad
+ \E\mathcal Z_k^2\ge
+ \left(1-\frac{n_0}{M+1}\right)(j-1)^2.
+\]
+Let $j\to\infty$. This disproves every fixed choice of $C,C'$ on such
+initial segments, while leaving the full-grid and full odd-grid
+criterion open. Modular-exponentiation checks in
+\path{code/test_clock_drift.py} verify both the small counterexample
+and finite instances of the construction without expanding enormous
+powers of two.
+\end{proof}
+
 The exact data through $H=27$ give $0\le\Delta_H\le19/16$, with the
 maximum at $H=7$. Paired samples at larger exponents also give small mean
 drifts: for example $-0.20184$ with estimated standard error $0.09121$ at
@@ -1248,6 +1321,221 @@ for which both terms decay exponentially in $\sqrt k$ at
 $D=\lfloor c\sqrt k\rfloor$. Total variation transfers the clock's
 Gaussian limit to $U_{k,D}$.
 \end{proof}
+
+\subsection{A stopped martingale for valuation drift}
+The continuous digit law has a useful cancellation that is stronger than a
+bounded mean. It gives a second-moment estimate, and a transfer to the actual
+grid in a smaller initial range. None of the following estimates controls the
+remaining bands of a full rational trajectory.
+
+Write $c(q)=1-v_2(q)$ and $p_q=1/(q+1)$. Let $I_q$ be the independent
+continuous digit indicators and let $V$ be the independent initial valuation,
+with $\Pr(V=v)=2^{-v-1}$ for the full-grid model, or $V=0$ for the odd model.
+Set
+\[
+ H_{q,D}=\mathbf1_{\{V+b(q)+\sum_{a<q}v_2(a)I_a\le D\}},\qquad
+ Z_D=\sum_q c(q)I_qH_{q,D},\qquad X_D=\sum_q I_qH_{q,D}.
+\]
+The notation $X_D$ agrees with the earlier continuous clock; for the odd
+model use the same definition with $V=0$. The indicators $H_{q,D}$ form a
+prefix in $q$ and are measurable before $I_q$ is revealed.
+
+\begin{theorem}[Second moments of the initial valuation drift]
+\label{thm:drift-variance}
+The ordered series
+\[
+ C_2=\sum_{q\ge1}\left(\frac{q(1-v_2(q))^2}{(q+1)^2}
+                         -\frac2{q+1}\right)
+\]
+converges. For either continuous clock, as $D\to\infty$,
+\[
+ \operatorname{Var}(Z_D)
+ =2\E X_D+C_2+O\left(\frac{\log D}{\sqrt D}\right).
+\]
+In particular, put $\kappa_V=\kappa$ for the full-grid model and
+$\kappa_V=\kappa+\alpha$ for the odd model. Then
+\[
+ \operatorname{Var}(Z_D)
+ =2\alpha D+2\kappa_V+C_2
+       +O\left(\frac{\log D}{\sqrt D}\right).
+\]
+For actual dyadic trajectories, let $Z_{k,D}$ be the initial-band drift
+from Theorem~\ref{thm:prefix-valuation-drift}. For every fixed
+\[
+ 0<c<c_{\mathrm{var}}:=\frac2{\sqrt{(e^2+1)\log2}}
+ =0.8293936688\ldots,\qquad D=\lfloor c\sqrt k\rfloor,
+\]
+the same variance asymptotic holds with $Z_D$ replaced by $Z_{k,D}$,
+under the corresponding full-grid or odd-input law.
+\end{theorem}
+\begin{proof}
+For fixed $D$, write the exact decomposition
+\[
+ Z_D=\mathcal M_D+\mathcal A_D,\qquad
+ \mathcal M_D=\sum_q H_{q,D}c(q)(I_q-p_q),\qquad
+ \mathcal A_D=\sum_q H_{q,D}c(q)p_q.
+\]
+All sums are finite, since $H_{q,D}=0$ for $q\ge2^D$.
+Predictability and independence give
+\begin{equation}\label{eq:drift-martingale-bracket}
+ \E\mathcal M_D=0,\qquad
+ \E\mathcal M_D^2
+ =\E\sum_q H_{q,D}c(q)^2p_q(1-p_q).
+\end{equation}
+This is a stopped martingale in the digit index, not an assertion of
+independent steps for the rational algorithm.
+
+Let $R_D$ be the final index with $H_{q,D}=1$, or zero if there is none.
+The binary summation identity used for $C_0$ gives, uniformly for $R\ge0$,
+\[
+ \sum_{q\le R}c(q)p_q
+ =C_0+O\left(\frac{\log(R+2)}{R+1}\right).
+\]
+Also
+\[
+ \sum_{q\le R}v_2(q)=R-s_2(R),\qquad
+ \sum_{q\le R}v_2(q)^2=3R+O(\log^2(R+2)).
+\]
+Consequently $a(q)=v_2(q)^2-2v_2(q)-1$ has partial sums
+$O(\log^2(R+2))$. Since
+\[
+ c(q)^2p_q(1-p_q)-2p_q
+ =\frac{a(q)}{q+1}-\frac{c(q)^2}{(q+1)^2},
+\]
+summation by parts proves convergence of $C_2$, with tail
+$O(\log^2(R+2)/(R+1))$.
+
+For $D\ge16$, on $V\le D/2$ one has $R_D\ge\lfloor D/4\rfloor$.
+Indeed $b(q)+\sum_{a<q}v_2(a)\le b(q)+q-1\le D/2$ for all
+$q\le\lfloor D/4\rfloor$. The complementary event has probability
+$O(2^{-D/2})$, and is absent in the odd model. The preceding tail bounds give
+\[
+ \|\mathcal A_D-C_0\|_2=O(\log D/D),\qquad
+ \E\mathcal M_D^2=2\E X_D+C_2+O(\log^2D/D).
+\]
+Here $\E\sum_q H_{q,D}p_q=\E X_D$ again uses predictability.
+The established clock mean is $\E X_D=\alpha D+\kappa_V+O(\rho^D)$,
+for some $\rho<1$. For the odd model this follows by multiplying the
+profile generating function by $2-z$, which changes the constant by
+$\alpha$. Cauchy--Schwarz now bounds
+$\E[\mathcal M_D(\mathcal A_D-C_0)]$ by $O(\log D/\sqrt D)$.
+Taking variances proves the two continuous statements.
+
+For the finite-grid comparison, use the joint-record good-product estimate
+in the proof of Theorem~\ref{thm:band-clt}. The recorded drift has absolute
+value at most $D2^D$. Multiplying the total variation estimate by its
+squared bound gives, for $s>1$, $0<\beta<1/s$, and $\lambda>0$,
+\begin{align*}
+ |\E Z_{k,D}^2-\E Z_D^2|
+ &\ll_{s,\lambda}D^3 4^D2^{-(1-\beta s)k}\\
+ &\quad+D^2\exp\left\{-\frac{\lambda\beta k}{D}
+ +\left(\frac{e^\lambda-1}{\lambda}+1\right)D\log2\right\}.
+\end{align*}
+The odd-grid cylinder comparison changes only absolute factors.
+Take $\lambda=2$. For $c<c_{\mathrm{var}}$, choose $\beta<1$
+sufficiently close to one and then $s>1$ with $\beta s<1$. Both errors
+are $O_c(e^{-\eta_c\sqrt k})$ at $D=\lfloor c\sqrt k\rfloor$.
+The first moments already agree to this accuracy by
+Theorem~\ref{thm:prefix-valuation-drift}, since $c_{\mathrm{var}}<c_*$.
+This proves the variance transfer.
+\end{proof}
+
+\begin{corollary}[An upper tail for the initial drift]
+There is an absolute constant $C>0$ such that, for either continuous clock,
+all $D\ge1$ and $x>0$,
+\[
+ \Pr(Z_D\ge2+x)
+ \le\exp\left\{-\frac{x^2}{4D\log2+2C+2x/3}\right\}.
+\]
+For actual dyadic inputs with $D=\lfloor c\sqrt k\rfloor$ and fixed
+$0<c<\sqrt{2/\log2}$, the same upper bound holds with an additional
+$O_c(e^{-\eta_c\sqrt k})$ term, uniformly in $x>0$.
+\end{corollary}
+\begin{proof}
+Binary summation by parts gives
+\[
+ 0\le\sum_{q\le R}\frac{c(q)}{q+1}
+ =\sum_{q\le R}\frac{s_2(q)}{(q+1)(q+2)}
+       +\frac{s_2(R)}{R+2}<C_0+1<2.
+\]
+Thus $0\le\mathcal A_D<2$. Also the predictable quadratic variation
+in~\eqref{eq:drift-martingale-bracket} is at most
+\[
+ 2\sum_{q\le R_D}p_q+C\le2\log(R_D+1)+C\le2D\log2+C,
+\]
+by convergence of the defining series for $C_2$.
+Every martingale increment $H_{q,D}c(q)(I_q-p_q)$ is at most one.
+For $0<\theta<3$ and any $u\le1$,
+\[
+ e^{\theta u}-1-\theta u
+ \le u^2(e^\theta-1-\theta)
+ \le\frac{\theta^2u^2}{2(1-\theta/3)}.
+\]
+The first inequality follows from the integral Taylor remainder, and the
+second from $j!\ge2\,3^{j-2}$ for $j\ge2$.
+Conditional expectation and the exponential supermartingale therefore give
+\[
+ \E e^{\theta\mathcal M_D}
+ \le\exp\left\{\frac{\theta^2(2D\log2+C)}{2(1-\theta/3)}\right\}.
+\]
+Markov's inequality with $\theta=x/(2D\log2+C+x/3)$ proves the tail
+bound. Transfer of this event uses the joint-record total variation bound,
+without a factor for the size of the statistic. The odd-input version
+also follows by conditioning on $V=0$, an event of probability $1/2$ in
+both joint laws.
+\end{proof}
+
+\begin{corollary}[Joint initial fluctuations of counts and drift]
+\label{cor:joint-drift-clt}
+Let $U_{k,D}$ denote the actual initial-band count. Under either the
+full-grid or uniform odd-input law, for every fixed
+$0<c<\sqrt{2/\log2}$ and $D=\lfloor c\sqrt k\rfloor$,
+\[
+ \frac1{\sqrt D}
+ \begin{pmatrix}U_{k,D}-\alpha D\\ Z_{k,D}\end{pmatrix}
+ \xrightarrow{\mathrm{law}}
+ \mathcal N\left(0,
+ \begin{pmatrix}\sigma^2&2\alpha^2\\2\alpha^2&2\alpha\end{pmatrix}\right).
+\]
+In this larger range the assertion is convergence in law; it does not
+assert convergence of second moments.
+\end{corollary}
+\begin{proof}
+Use $N(t),W(t),T_y$ and the local-increment estimates from the proof of
+Theorem~\ref{thm:band-clt}. At $y=D\log2$ and $t=\alpha D$, those estimates
+give simultaneously
+\[
+ N(T_y)-t=(N(t)-t)-\alpha(W(t)-t)+o_{\Pr}(\sqrt t),\qquad
+ N(T_y)-W(T_y)=N(t)-W(t)+o_{\Pr}(\sqrt t).
+\]
+The rounded pre-jump clock gives the same two statistics to
+$o_{\Pr}(\sqrt t)$. To check the signed statistic, first restrict to
+$V\le M$, and use the two bounding cutoffs
+$y-(M+1)\log2$ and $y$. The increments of both $N$ and $W$ between
+these cutoffs are $o_{\Pr}(\sqrt t)$ by the same local-increment
+estimates. A crossing digit causes no additional difficulty: for $h\ge1$,
+\[
+ \Pr\bigl(\exists q\le e^y:I_q=1,\ v_2(q)\ge h\bigr)
+ \le(1+y)2^{-h},
+\]
+so its valuation is $O_{\Pr}(\log(t+2))$. Finally let $M\to\infty$.
+Apply the joint digit limit~\eqref{eq:joint-digit-clt}. The covariance of
+$N-\alpha W$ and $N-W$, per unit $t$, is $2\alpha$, and the variance of
+$N-W$ is $2$. Since $t=\alpha D$, this gives the displayed matrix.
+The joint-record total variation estimate used in
+Theorem~\ref{thm:band-clt} transfers both observables together to the
+actual grid; conditioning the initial valuation to zero gives the same
+range for odd inputs.
+\end{proof}
+
+The script \path{code/clock_drift.py} computes continuous first and second
+moments by marking prefix products. Exact small cases are independently
+checked by literal continuous cylinder intervals, including
+\eqref{eq:drift-martingale-bracket}. Separate samples use integer dyadic
+trajectories; the data retain raw sums and cross moments in
+\path{data/clock_drift_sample.csv}. The continuous moment data are in
+\path{data/clock_drift_moments.csv}. These checks support the finite
+identities, not an extension from $D\asymp\sqrt k$ to $D\asymp k$.
 
 \section{The random model can be solved, but is not the rational algorithm}
 The prediction of the coefficient can be justified within the proposed model
