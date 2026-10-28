@@ -1,0 +1,9 @@
+{
+  "old_denominator": 64,
+  "new_denominator": 128,
+  "old_threshold": 3,
+  "new_threshold": 4,
+  "old_exceeding": 13,
+  "new_odd_exceeding": 14,
+  "population": 64
+}

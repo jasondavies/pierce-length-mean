@@ -58,6 +58,8 @@ build/terminal_distribution 27 > data/terminal_distribution.csv
 python3 code/valuation_drift.py --exact > data/valuation_drift_exact.csv
 python3 code/valuation_drift.py --constant > data/valuation_drift_constant.json
 python3 code/valuation_drift.py > data/valuation_drift_sample.csv
+python3 code/stopped_drift.py > data/stopped_drift_sample.csv
+python3 code/stopped_drift.py --counterexample > data/shifted_grid_counterexample.json
 python3 code/block_first_tail.py > data/block_metric_counterexample.json
 python3 code/shifted_caps.py > data/shifted_cap_certificates.json
 python3 code/odd_visit_weights.py > data/odd_visit_witnesses.json
@@ -298,6 +300,17 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   Thus every fixed modulus, and even any
   sequence of odd moduli `m_k = o(k)`, preserves the leading coefficient
   `alpha`. These are conditional residue averages, not actual visit weights.
+- **A precise stopping reduction:** stop when the odd part first falls below
+  `A`. This discards at most `floor(A/2)-1` nonterminal steps and at most
+  `floor(log2(A-1))` quotient valuations on every trajectory. Consequently
+  any cutoff `A_k = o(k)` preserves the target asymptotic. On this stopped
+  region, conditional residue baselines still have leading term `alpha k`
+  for odd moduli `m_k = o(k A_k)`; taking `A_k` near `sqrt(k)` permits
+  `m_k = o(k^(3/2))`. The discrepancy from actual trajectories remains
+  unproved. Alternatively, sublinear one-sided mean drift of
+  `sum(1-v_2(q))` before stopping would give `limsup Q_k/k <= 1`.
+  The new paired samples cover exponents 64, 256, and 1024 with cutoffs
+  from 1 to 4096; they prove neither drift nor second-moment bounds.
 - **Proved constant correction for the modulo-three baseline:** replacing
   `W_q` by the conditional average `V_q(mu 2^(-k) mod 3)` changes the full
   baseline by a quantity converging to
@@ -347,6 +360,12 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
 - The candidate inequality `H(n) <= S(n)`, where
   `H(n) = sum_{m<=n} L(m,2n)` and `S(n) = sum_{m<=n} L(m,n)`, would imply
   `Q_k <= k/2 + 2^(-k)`. It survived the finite checks above, but is **unproved**.
+- Another distributional shortcut fails: the odd-input length at denominator
+  128 is not stochastically dominated by the full-grid length at denominator
+  64 plus one. Of 64 inputs in each population, 14 new odd inputs have length
+  greater than four, but only 13 old inputs have length greater than three.
+  Literal forward trajectories independently verify the saved certificate.
+  This does not refute the mean or capped-mean doubling comparisons.
 - A stronger comparison caps every individual length at the same integer.
   It holds in exhaustive checks for every `n <= 100000` and every cap.
   **The first three caps are proved for dyadic denominators**, using the

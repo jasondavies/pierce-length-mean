@@ -164,6 +164,61 @@ sample moments. Theorem~\ref{thm:prefix-valuation-drift} below proves a
 constant drift on the controlled initial bands, but the remaining drift
 is not bounded uniformly.
 
+\begin{proposition}[Stopping above a small odd part]
+\label{prop:stopped-bulk}
+For an integer $A\ge3$, stop each trajectory when its odd part first
+becomes less than $A$. Let $T_k(A)$ be its mean number of preceding
+nonterminal steps under the full grid law, and let $\mathcal D_k(A)$ denote the
+random sum of $1-v_2(q)$ over those steps. Then
+\[
+ 0\le Q_k-1-T_k(A)\le\lfloor A/2\rfloor-1.
+\]
+On every trajectory the discarded valuation sum is at most
+$\lfloor\log_2(A-1)\rfloor$. In particular, for any $A_k=o(k)$,
+\[
+ Q_k\sim\alpha k\quad\Longleftrightarrow\quad T_k(A_k)\sim\alpha k.
+\]
+If $\limsup_k\mathbb E \mathcal D_k(A_k)/k\le0$, then
+$\limsup_k Q_k/k\le1$. The stronger condition
+$\mathbb E \mathcal D_k(A_k)^2=o(k^2)$ is sufficient for this upper bound.
+Neither drift condition is proved here.
+
+The same stopping estimates hold for the uniform odd-input law. For
+that law, writing $\mathcal D_k^{\rm odd}(A)$ for the stopped drift, the exact
+upper estimate is
+\[
+ M_k\le k+\mathbb E \mathcal D_k^{\rm odd}(A)+\lfloor A/2\rfloor-1.
+\]
+Thus sublinear one-sided odd-input drift with $A_k=o(k)$ also implies
+$\limsup Q_k/k\le1$.
+\end{proposition}
+\begin{proof}
+Odd parts strictly decrease. Once they are below $A$, at most
+$\lfloor A/2\rfloor-1$ nonterminal odd values remain. If the exit odd
+part is $\mu_*$, the remaining log budget is $\log\mu_*$; its
+nonnegative valuation contribution is at most that budget. Hence the
+remaining valuation sum is at most $\log_2\mu_*\le\log_2(A-1)$.
+This proves the stopping bounds and the equivalence.
+The stopped step count is its valuation sum plus $\mathcal D_k(A)$. Its
+valuation sum is at most $k$, giving
+$Q_k\le k+\mathbb E\mathcal D_k(A)+\lfloor A/2\rfloor$.
+Cauchy--Schwarz proves the second-moment implication. Under the odd-input
+law the stopped valuation sum is at most $k-1$, since the remaining
+reduced exponent is at least one. This gives the stated bound for $M_k$;
+the geometric odd-input decomposition of $Q_k$ proves the last assertion.
+\end{proof}
+
+The stopped statistic can be checked without any residue-average model.
+The file \path{data/stopped_drift_sample.csv}, reproduced by
+\path{code/stopped_drift.py}, retains paired integer sums and second
+moments on uniform odd inputs. For example, at $k=256$, cutoff $A=4096$,
+and 50000 samples, the stopped drift has sample mean $0.71368$ and
+estimated standard error $0.06290$. At $k=1024$, the corresponding
+20000-sample mean is $0.65455$ with estimated standard error $0.20304$.
+The data also include powers-of-two cutoffs near $\sqrt{k}$.
+These are diagnostics for an unproved drift estimate. A fixed numerical
+cutoff in this finite comparison is not an asymptotic choice of $A_k$.
+
 \begin{proposition}[Exact reverse graph]\label{prop:reverse}
 Represent a reduced dyadic state by $(K,\mu)$, with
 $1\le\mu<2^K$ odd. All nonterminal predecessor states with exponent at most
@@ -2366,6 +2421,36 @@ when $A<N$; the sum is empty otherwise. Take $A=3$ and use the
 asymptotic for $B_k$ to obtain the remaining assertions.
 \end{proof}
 
+\begin{corollary}[A bulk reduction with growing congruence moduli]
+\label{cor:bulk-moduli}
+Let $3\le A_k<2^k$ be integers with $A_k=o(k)$, and let $m_k$ be odd
+positive integers with $m_k=o(kA_k)$. Define
+\[
+ \widetilde B_k=2^{-k}\sum_{\substack{A_k\le\mu<2^k\\\mu\ \mathrm{odd}}}
+ V_{\lfloor2^k/\mu\rfloor}^{(m_k)}(\mu2^{-k}\bmod m_k).
+\]
+Then $\widetilde B_k=\alpha k+o(k)$, and the main conjecture is equivalent to
+\[
+ T_k(A_k)-\widetilde B_k=o(k).
+\]
+For example $A_k=\max(3,\lfloor\sqrt{k}\rfloor)$ permits any sequence of
+odd moduli $m_k=o(k^{3/2})$. This does not prove the displayed discrepancy
+estimate; it removes the small-odd-part boundary without assuming a
+pointwise residue limit there.
+\end{corollary}
+\begin{proof}
+The unconditioned baseline restricted to $\mu\ge A_k$ differs from
+$B_k-1$ by at most
+\[
+ C_W\sum_{\substack{3\le\mu<A_k\\\mu\ \mathrm{odd}}}\frac1\mu
+ =O(1+\log A_k).
+\]
+Lemma~\ref{lem:conditional-baseline-bound} bounds the further change by
+$C_W(m_k-1)/A_k=o(k)$. For an even cutoff, start at the next odd integer;
+this only improves that bound. The asymptotic for $B_k$ gives the first
+claim. Proposition~\ref{prop:stopped-bulk} then proves the equivalence.
+\end{proof}
+
 \begin{proposition}[The modulo-three baseline changes only the constant]
 \label{prop:mod-three-baseline-constant}
 Define the conditional baseline
@@ -2750,6 +2835,16 @@ $c_2$ entries equal to two has capped sums $n$, $2n-c_1$, and
 $3n-2c_1-c_2$ at caps one, two, and three respectively. Substitution proves
 the result, including the trivial case $k=0$.
 \end{proof}
+A different tempting shortcut also fails: the odd-input length at
+$2^{k+1}$ is not stochastically dominated by the full-grid length at
+$2^k$ plus one. At $k=6$, there are 14 odd inputs at denominator 128
+whose lengths exceed four, whereas only 13 inputs at denominator 64
+have lengths exceeding three; both populations have size 64.
+The certificate in \path{data/shifted_grid_counterexample.json} is
+recomputed by \path{code/stopped_drift.py --counterexample} and checked
+independently by literal forward trajectories. This does not refute the
+capped-mean or uncapped doubling comparisons.
+
 The next cap is not proved. In particular, there is no established induction
 from this proposition to all caps, and a fixed cap cannot bound $Q_k$ above.
 
