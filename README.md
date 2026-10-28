@@ -50,6 +50,7 @@ python3 code/clock_drift.py > data/clock_drift_moments.csv
 python3 code/clock_drift.py --sample > data/clock_drift_sample.csv
 cc -O3 -Wall -Wextra -Werror code/full_drift_square.c -o build/full_drift_square
 build/full_drift_square > data/full_drift_square.csv
+python3 code/prefix_drift_period.py > data/prefix_drift_period.json
 python3 code/band_sample.py > data/band_sample.csv
 python3 code/level_blocks.py 12 > data/level_blocks.csv
 python3 code/level_blocks.py --counterexamples > data/level_block_counterexamples.json
@@ -157,7 +158,8 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
 - A related **unproved full-trajectory criterion** is
   `E(drift^2) <= C E(nonterminal length) + C'`, with fixed constants.
   Together with the valuation budget, this would give
-  `Q_k <= k + O(sqrt(k))`. Exact enumeration verifies the stronger candidate
+  `Q_k <= k + O(sqrt(k))`. Bounding only the square of the **positive part**
+  of the drift is also sufficient. Exact enumeration verifies the stronger candidate
   with `C=2, C'=0` under both full-grid and odd-input laws for every
   `k <= 25`. This is finite evidence, not a proof for all exponents.
   The default C experiment uses about 256 MiB of memory; its raw integer
@@ -169,6 +171,17 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   to the 61 odd numerators at most 121 (squared-drift total 253 versus
   twice the nonterminal-count total 242). This does not refute the proposed
   bound on complete grids.
+- The positive-part criterion also needs care on restricted inputs. Its
+  factor-two version fails at `k=66` on the 23 odd numerators at most 45:
+  squared positive drift totals 93, versus twice the nonterminal total 90.
+  For a fixed numerator cap `M`, the remainder chains and nonterminal drift
+  are periodic in the exponent after `2^k > M`, with period dividing the
+  lcm of `ord_u(2)` over odd `u <= M`. Complete period enumeration proves
+  a sharp factor `157/53` for every odd initial segment with `M <= 45`,
+  covering **all exponents** in that fixed numerator range. The factor
+  three fails just beyond it, at `M=47, k=46938` (totals 178 versus 171).
+  A uniform positive-part bound for growing caps remains open, as does
+  the weaker complete-grid bound needed for the linear upper estimate.
 - Exact reductions: odd-numerator decomposition, arithmetic budget, reverse
   divisor graph, and the identity governing the change when a denominator doubles.
 - **Proved iterated occupation limit for the actual rational grids:** at a fixed

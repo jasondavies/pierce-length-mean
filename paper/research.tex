@@ -163,6 +163,8 @@ If there are constants $C>0$ and $C'\ge0$ such that
 \]
 then $Q_k\le k+O(\sqrt k)$. The same conclusion follows if this
 second-moment hypothesis holds under the uniform odd-input law instead.
+It is also sufficient to replace $\mathcal Z_k^2$ in the hypothesis by
+$(\mathcal Z_k)_+^2$, where $x_+=\max(x,0)$.
 The hypothesis is not proved.
 \end{proposition}
 \begin{proof}
@@ -175,6 +177,8 @@ For $t>k$, solving this quadratic inequality gives
 The case $t\le k$ is immediate. Add one for the final division.
 The identical argument on odd inputs gives $M_k\le k+O(\sqrt k)$;
 the geometric odd-input decomposition then gives the assertion for $Q_k$.
+For the positive-part version, use
+$\E\mathcal Z_k\le\E(\mathcal Z_k)_+\le\sqrt{\E(\mathcal Z_k)_+^2}$.
 \end{proof}
 
 Exact enumeration in \path{data/full_drift_square.csv} verifies the
@@ -225,6 +229,63 @@ criterion open. Modular-exponentiation checks in
 and finite instances of the construction without expanding enormous
 powers of two.
 \end{proof}
+
+The preceding unbounded construction has negative drift, so it does not
+exclude the positive-part criterion in
+Proposition~\ref{prop:full-drift-second-moment}. However, a factor of two
+also fails for that weaker criterion on odd initial segments: at $k=66$,
+the 23 odd inputs $b\le45$ have total nonterminal length 45 and total
+squared positive drift 93. Thus the failure is not solely a negative-tail
+phenomenon. This is a restricted input law, not a counterexample on the
+complete odd grid.
+
+\begin{proposition}[Periodicity for bounded starting numerators]
+\label{prop:prefix-period}
+Fix $M\ge1$, put $h=\lceil\log_2(M+1)\rceil$, and let
+\[
+ T_M=\operatorname{lcm}_{\substack{1\le u\le M\\u\ \mathrm{odd}}}
+          \operatorname{ord}_u(2),\qquad \operatorname{ord}_1(2)=1.
+\]
+For every $b\le M$, the nonterminal length and drift of the trajectory
+at denominator $2^k$ are periodic in $k$ with period $T_M$ once $k\ge h$.
+The same is true of their joint distribution under any fixed input law
+supported on $\{1,\ldots,M\}$.
+\end{proposition}
+\begin{proof}
+Write $b=2^vu$ with $u$ odd. For $k\ge h>v$,
+\[
+ 2^k\bmod b=2^v(2^{k-v}\bmod u),
+\]
+which is unchanged by replacing $k$ by $k+T_M$. Every later remainder
+is smaller than $b$ and hence at most $M$, so the entire remainder chain
+is unchanged. If $r=2^k\bmod b$ is nonzero and $q=\lfloor2^k/b\rfloor$,
+then $v_2(q)=v_2(r)-v_2(b)$ by the arithmetic budget identity.
+Thus every nonterminal valuation cost is unchanged as well. The terminal
+quotient is excluded from the drift; its valuation need not be periodic.
+\end{proof}
+
+The certificate in \path{data/prefix_drift_period.json}, reproduced by
+\path{code/prefix_drift_period.py}, covers all exponent classes for every
+odd numerator cap at most 45. Here $h=6$ and $T_{45}=27720$.
+It checks $6\le k<27726$ and the smaller exponents separately, for a total
+of 609866 admissible prefix checks. Together with
+Proposition~\ref{prop:prefix-period}, the exact computation proves
+\[
+ \E(\mathcal Z_k)_+^2\le\frac{157}{53}\E L_k<3\E L_k
+\]
+whenever the law is uniform on the odd numerators up to $3\le M\le45$ and
+$M<2^k$. For $M=1,2$, both moments vanish. The factor
+$157/53$ is attained at $k=1578$, $M=45$, with positive-square total 157
+and nonterminal total 53. Independent literal trajectories verify all
+reported maximizing witnesses; a separate complete-period check at
+$M=17$ compares the modular recursion with literal division.
+
+This finite numerator range does not provide a uniform bound for growing
+$M$. Indeed the factor three already fails at $M=47$, $k=46938$:
+the corresponding totals are 178 and 57. Whether some fixed larger
+constant works on all odd initial segments is not decided here.
+Neither these counterexamples nor the finite-period certificate settles
+the complete-grid positive-part criterion.
 
 The exact data through $H=27$ give $0\le\Delta_H\le19/16$, with the
 maximum at $H=7$. Paired samples at larger exponents also give small mean
