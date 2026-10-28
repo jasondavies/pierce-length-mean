@@ -1,6 +1,7 @@
 """Exact finite checks for the CRT amplification of odd ancestor counts.
 
-The theorem is proved in the notebook. These computations check the finite
+This is the earlier construction, now superseded in the paper by the stronger
+large-prime argument. These computations check the finite
 averaging identity and the arithmetic construction; they do not replace the
 argument that the resulting lower bound diverges.
 """

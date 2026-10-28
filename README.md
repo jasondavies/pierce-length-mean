@@ -76,6 +76,7 @@ python3 code/block_first_tail.py > data/block_metric_counterexample.json
 python3 code/shifted_caps.py > data/shifted_cap_certificates.json
 python3 code/odd_visit_weights.py > data/odd_visit_witnesses.json
 python3 code/harmonic_obstruction.py > data/harmonic_obstruction.json
+python3 code/prime_amplification.py > data/prime_amplification.json
 python3 code/visit_average.py 20 > data/visit_average.csv
 python3 code/visit_mod_three.py 18 > data/visit_mod_three.csv
 python3 code/visit_mod_three.py 18 --baseline > data/visit_mod_three_baseline.csv
@@ -338,17 +339,20 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   `h=9` and forward terminal distributions through `H=27` check the finite
   identities. The new bound also makes the preceding unbounded-ratio
   construction explicit with the fixed unit `u=1` at every power-of-two cutoff.
-- An exact finite residue function combines visits to the same odd numerator
-  over **all** denominator levels. It now proves that the harmonic bound
-  `P(visit mu) <= C/mu` is **false for every fixed constant C**. A Chinese
-  remainder construction amplifies predecessor counts; averaging its
-  parameters yields a lower bound given by the divergent product
-  `product_{odd composite a < L} (1 + 1/a)`. Thus the maximum of
-  `Omega_q(r)/q` tends to infinity. Exact finite checks verify the averaging
-  and congruence steps. An illustrative state at exponent 211 has
-  `mu * P(visit mu) = 8.8184446...`, with all 707 ancestors independently
-  checked. This rules out pointwise harmonic domination as a route to the
-  upper bound; bounds summed over complete numerator bands remain open.
+- **Proved polynomial spikes in inverse weights.** A simpler large-prime
+  construction strengthens the previous unboundedness result:
+  `max_r F_q(r;1/2) >= (1/4 + o(1)) q^2/log(q)` and
+  `max_r Omega_q(r) >= (sqrt(pi)/4 + o(1)) q^(3/2)/log(q)`.
+  Thus neither normalized weight admits a uniform bound by any fixed power
+  of `log(q)`. These residues are realized at actual nonterminal dyadic
+  states. Along an unbounded sequence of exponents,
+  `max_mu mu * P(visit mu) >> sqrt(k)/(log(k))^(3/2)`.
+  This rules out even a harmonic envelope with any fixed power of `log(k)`
+  as its coefficient. It does not bound the full mean: exceptional states
+  can have very small total source probability. The proof is in
+  `paper/prime-amplification.tex`; complete small-period checks and literal
+  inverse trees verify the exact certificates through quotient 256.
+  Bounds summed over complete numerator bands remain open.
 - **Proved asymptotic for the uniform residue average:**
   `W_q = average_r Omega_q(r) ~ 2q/(1 + log(2))`. A Mellin transform and
   the Wiener--Ikehara theorem establish the limit. Replacing each actual
