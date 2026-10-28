@@ -3,7 +3,7 @@ from math import lcm
 import unittest
 
 from odd_visit_weights import OddVisitWeights
-from residue_profile import limiting_profile, second_moment, stationary_profile
+from residue_profile import limiting_profile, profile_at_one, second_moment, stationary_profile
 from visit_mod_three import conditional_weights
 
 
@@ -23,6 +23,7 @@ class ResidueProfiles(unittest.TestCase):
             h = limiting_profile(modulus)
             self.assertEqual(sum(h), modulus)
             self.assertEqual(sum(x*x for x in h)/modulus, second_moment(modulus))
+            self.assertEqual(h[1 % modulus], profile_at_one(modulus))
             for r in range(modulus):
                 self.assertEqual(h[r], h[2*r % modulus])
 
@@ -57,6 +58,27 @@ class ResidueProfiles(unittest.TestCase):
             self.assertEqual(seven[r], Fraction(7, 6) if r in (1, 2, 4)
                              else Fraction(7, 8))
         self.assertGreater(second_moment(63), second_moment(21))
+
+    def test_exceptional_value_is_monotone_under_divisibility(self):
+        for smaller in range(1, 101, 2):
+            for factor in (3, 5, 7, 9):
+                self.assertGreaterEqual(profile_at_one(smaller*factor),
+                                        profile_at_one(smaller))
+
+    def test_terminal_diagonal_against_forward_terminal_basins(self):
+        for k in range(1, 9):
+            n = 1 << k
+            basins = [0]*(k+1)
+            for b in range(1, n+1):
+                state = b
+                while n % state:
+                    state = n % state
+                basins[state.bit_length()-1] += 1
+            engine = OddVisitWeights(n)
+            residue = pow(n, -1, engine.periods[n])
+            self.assertEqual(engine.terms(n, residue),
+                             tuple(2*b for b in basins[:-1])+(1,))
+            self.assertEqual(engine.weight(n, residue), 2*n-1)
 
 
 if __name__ == '__main__':

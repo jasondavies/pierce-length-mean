@@ -90,15 +90,32 @@ def second_moment(modulus):
     return base*sum((coefficient/order for order, coefficient in terms), Fraction())
 
 
+def profile_at_one(modulus):
+    """Exact exceptional value, using the positive divisor expansion."""
+    terms = [(1, Fraction(1))]
+    base = Fraction(1)
+    for p, a in factor_odd(modulus):
+        base *= Fraction(p, p+1)
+        local = [(1, Fraction(1))]
+        for j in range(1, a+1):
+            beta = Fraction(p-1, p) if j < a else Fraction(1)
+            local.append((order_two(p**j), beta))
+        terms = [(lcm(old_order, order), coefficient*factor)
+                 for old_order, coefficient in terms for order, factor in local]
+    return base*sum((coefficient/order for order, coefficient in terms), Fraction())
+
+
 def moment_rows():
     for bound in (3, 5, 7, 9, 11, 15, 21, 25, 27, 31, 37, 43):
         modulus = 1
         for a in range(1, bound+1, 2):
             modulus = lcm(modulus, a)
         value = second_moment(modulus)
+        at_one = profile_at_one(modulus)
         yield dict(odd_lcm_cutoff=bound, modulus=modulus,
                    exact_second_moment=str(value), second_moment=float(value),
-                   variance=float(value-1))
+                   variance=float(value-1), exact_profile_at_one=str(at_one),
+                   profile_at_one=float(at_one))
 
 
 def comparison_rows(max_k, moduli):

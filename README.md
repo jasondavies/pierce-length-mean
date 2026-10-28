@@ -67,6 +67,7 @@ python3 code/visit_mod_three.py 18 > data/visit_mod_three.csv
 python3 code/visit_mod_three.py 18 --baseline > data/visit_mod_three_baseline.csv
 python3 code/residue_profile.py > data/residue_profile.csv
 python3 code/residue_profile.py --moments > data/residue_moments.csv
+python3 code/visit_moments.py > data/visit_moments_sample.csv
 python3 code/visit_discrepancy.py 20 > data/visit_discrepancy.csv
 python3 code/mean_residuals.py > data/mean_residuals.csv
 cc -O3 -Wall -Wextra -Werror code/verify_block_first_tail.c -o build/verify_block_first_tail
@@ -320,6 +321,22 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   The new proofs are in `paper/residue-limit.tex`; independent exact checks
   cover affine transitions, ancestor counts, orbit moments, and conditional
   expectations under prime-power refinement.
+- **Proved divergence at an exceptional residue orbit:** `H_m(1)` is
+  nondecreasing when the odd modulus is enlarged by divisibility, and
+  diverges along every cofinal sequence. For the product of primes
+  `p <= X` with `p = 3 or 5 mod 8`, it is at least a positive constant
+  times `log(X)`. The same holds at every integral power of two, including
+  inverse powers. Thus the `L^2` residue limit cannot be substituted
+  pointwise at terminal dyadic states. In fact
+  `Omega_(2^k)(2^(-k)) = 2^(k+1)-1`: taking the exact dyadic limit first
+  gives 2, whereas taking fixed-modulus limits first and then refining
+  the modulus gives infinity. This uses the terminal odd part 1 and does
+  not refute the mean conjecture. At the odd lcm through 43,
+  `H_m(1) = 11.90904...` while its second moment is only `1.086013...`.
+  Separately, `visit_moments.py` samples the full weights under uniform
+  residues through quotient 8192 (about three minutes for the defaults).
+  These samples do not prove a uniform second-moment bound and are not
+  samples of actual dyadic trajectories.
 - Stochastic domination of entry block lengths by the real-input first-even
   law is also false: at initial level 28, the probability of a block longer
   than one is `93032786/134217727`, exceeding the metric value `log(2)` by
