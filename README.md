@@ -52,6 +52,9 @@ python3 code/level_blocks.py --counterexamples > data/level_block_counterexample
 python3 code/ancestor_averages.py 6 > data/ancestor_averages.csv
 python3 code/ancestor_averages.py --counterexample > data/ancestor_counterexample.json
 python3 code/entry_ratio_obstruction.py > data/entry_ratio_obstruction.json
+python3 code/terminal_mass.py 9 > data/terminal_mass.csv
+cc -O3 -Wall -Wextra -Werror code/terminal_distribution.c -o build/terminal_distribution
+build/terminal_distribution 27 > data/terminal_distribution.csv
 python3 code/block_first_tail.py > data/block_metric_counterexample.json
 python3 code/shifted_caps.py > data/shifted_cap_certificates.json
 python3 code/odd_visit_weights.py > data/odd_visit_witnesses.json
@@ -219,6 +222,17 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   refute the summed entry criterion. Complete unit-residue averages and
   direct enumeration of 40,584 ancestors in a smaller example independently
   check the construction; the unboundedness proof is analytic.
+- **Proved a bound on terminal mass across all grids:** let `p_H(h)` be the
+  probability that a uniform odd input of denominator `2^H` ends with a
+  quotient at most `2^h`. Then `G_h = 2 + sum_H p_H(h)` satisfies
+  `limsup G_h/h^2 <= log(2)/2`. This replaces the previous exponential
+  upper bound by a quadratic one, using the digit-product budget and
+  cylinder counts. Also `p_H(floor(c sqrt(H)))` decays exponentially in
+  `sqrt(H)` for every `c < sqrt(2/log(2))`. These concern terminal quotients,
+  and **do not bound the full mean linearly**. Exact inverse masses through
+  `h=9` and forward terminal distributions through `H=27` check the finite
+  identities. The new bound also makes the preceding unbounded-ratio
+  construction explicit with the fixed unit `u=1` at every power-of-two cutoff.
 - An exact finite residue function combines visits to the same odd numerator
   over **all** denominator levels. It now proves that the harmonic bound
   `P(visit mu) <= C/mu` is **false for every fixed constant C**. A Chinese

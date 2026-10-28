@@ -1446,6 +1446,103 @@ It contains an odd $\mu\equiv2^K\pmod{M_q}$, which realizes residue one
 at an actual nonterminal state of current quotient $q$.
 \end{proof}
 
+\begin{theorem}[Terminal mass across all dyadic grids]
+\label{thm:terminal-mass}
+For an odd input of denominator $2^H$, let $J_H$ be the base-two logarithm
+of its terminal quotient. Put $p_H(h)=\Pr(J_H\le h)$ under the uniform
+law on odd inputs and $G_h=g(2^h+1)$. Then
+\[
+ G_h=2+\sum_{H\ge1}p_H(h).
+\]
+For every $s>1$ and $0<\beta<1/s$,
+\begin{align*}
+ G_h&\le2+\frac1\beta\sum_{a\le2^h}\frac{\log_2a}{a+1}
+       +\frac{4e^{\zeta(s)}}{2^{1-\beta s}-1}\\
+ &\le2+\frac{\log^2(2^h+1)}{2\beta\log2}
+       +\frac{4e^{\zeta(s)}}{2^{1-\beta s}-1}.
+\end{align*}
+In particular
+\[
+ \limsup_{h\to\infty}\frac{G_h}{h^2}\le\frac{\log2}{2},
+ \qquad g(q)=O((\log q)^2).
+\]
+Also, for every fixed $0<c<\sqrt{2/\log2}$, there is $\eta_c>0$ such that
+\[
+ p_H(\lfloor c\sqrt H\rfloor)=O_c(e^{-\eta_c\sqrt H}).
+\]
+The sum defining $G_h$ ranges over all original exponents, rather than
+bounding the mean length on a single grid. Neither conclusion gives a
+linear bound for $Q_k$.
+\end{theorem}
+\begin{proof}
+The identity for $G_h$ follows from the terminal-ancestor identity just
+proved: multiplying the weight $2^{-H}$ of each odd fraction by two gives
+its probability under the uniform odd-input law at exponent $H$.
+In particular the sum is finite, since the full valuation budget forces
+$H\le2^h-1$ when every digit is at most $2^h$.
+
+Set $Q=2^h$, and record the selected digits $S\subset\{1,\ldots,Q\}$.
+For the continuous cylinder law their probabilities are
+$1/((Q+1)P(S))$, where $P(S)=\prod_{a\in S}a$. Call a set good when
+$P(S)\le2^{\beta H}$. On the odd grid of denominator $2^H$, the mass
+of each cylinder differs from this law by at most $4\cdot2^{-H}$,
+including either endpoint convention. As in the proof of
+Theorem~\ref{thm:uniform-profile}, the number of good sets is at most
+$e^{\zeta(s)}2^{\beta sH}$. Comparing their total mass and taking
+complements therefore gives
+\begin{equation}\label{eq:terminal-tail-product}
+ p_H(h)\le\Pr\bigl(\log_2P(S)>\beta H\bigr)
+          +4e^{\zeta(s)}2^{-(1-\beta s)H}.
+\end{equation}
+Indeed, if the actual terminal quotient is at most $Q$, then $S$ contains
+the entire finite expansion. Its digit product is divisible by $2^H$
+(in fact its valuation is exactly $H$), so the selected set cannot be good.
+The probability on the right is in the continuous independent-digit law;
+no independence is asserted for the grid.
+
+For any nonnegative random variable $Y$,
+$\sum_{H\ge1}\Pr(Y>\beta H)\le\E Y/\beta$. Apply this with
+$Y=\log_2P(S)$ and use
+\[
+ \E\log_2P(S)=\sum_{a\le Q}\frac{\log_2a}{a+1}.
+\]
+Summing \eqref{eq:terminal-tail-product} proves the first bound.
+Since $\log a/(a+1)\le\int_a^{a+1}\log x\,dx/x$, the second follows
+by summing these integrals. Given any $\beta<1$ we may choose
+$1<s<1/\beta$, so the constant term is independent of $h$.
+Letting $\beta\uparrow1$ after taking the upper limit in $h$
+proves the quadratic asymptotic bound. The piecewise constancy of $g(q)$
+then gives its logarithmic-square bound.
+
+For the final assertion, use the same product moment estimate as in
+Theorem~\ref{thm:uniform-profile}, now without the factor $Q$ needed to
+control an occupation count. For any fixed $\lambda>0$,
+\[
+ \Pr(\log_2P(S)>\beta H)
+ \ll_\lambda\exp\left\{-\frac{\lambda\beta H}{h}
+       +\left(\frac{e^\lambda-1}{\lambda}-1\right)h\log2\right\}.
+\]
+When $h\le c\sqrt H$, this decays exponentially in $\sqrt H$ provided
+\[
+ c^2<\frac{\lambda^2\beta}{(e^\lambda-1-\lambda)\log2}.
+\]
+The fraction tends to $2\beta/\log2$ as $\lambda\downarrow0$.
+Choose $\beta<1$ close enough to one, then small $\lambda>0$, and finally
+$1<s<1/\beta$. The error term in \eqref{eq:terminal-tail-product}
+decays exponentially in $H$, proving the claim.
+\end{proof}
+
+The exact values of $G_h$ through $h=9$ are in
+\path{data/terminal_mass.csv}. They are computed by the discounted inverse
+recursion in \path{code/terminal_mass.py}. At $h=9$, $G_h\approx15.56076$;
+these small values do not determine its asymptotic order.
+The independent forward calculation
+\path{code/terminal_distribution.c} records the full distribution of $J_H$
+through $H=27$. For cutoffs $h\le4$ this includes every possible original
+exponent, and its total terminal mass agrees exactly with the inverse
+calculation. The bound also gives
+$F_q(1;1/2)=O(q(\log q)^2)$ by the preceding residue-one identity.
+
 Even a pointwise comparison between the discounted visit and entry
 polynomials cannot use the conjectured summed bound of three.
 
@@ -1584,8 +1681,12 @@ unit $u=1$ in this construction. At $q=128$ the exact discounted ratio is
 \]
 The certificate supplies a realizing state at exponent $606$, the
 ancestor and entry polynomials, and their exact rational evaluations.
-These examples illustrate the theorem; the diverging lower bound uses
-unit averaging and does not assert that $u=1$ always attains it.
+The unit $u=1$ in fact gives an explicit family with the same divergent
+order. In this case \eqref{eq:crt-entry} and the formula for $g(q)$ give
+$A_q(1-R;1/2)=g(q)-1=O((\log q)^2)$ by
+Theorem~\ref{thm:terminal-mass}. Substituting this in
+\eqref{eq:crt-ratio} gives the lower bound $\gg q/(\log q)^3$ directly,
+without selecting a unit by averaging.
 The tests independently enumerate all actual dyadic ancestors through
 the $q=64$ example (40,584 ancestors there), without modular reductions,
 and check the unit-averaging inequality by complete enumeration for
