@@ -54,6 +54,8 @@ python3 code/shifted_caps.py > data/shifted_cap_certificates.json
 python3 code/odd_visit_weights.py > data/odd_visit_witnesses.json
 python3 code/harmonic_obstruction.py > data/harmonic_obstruction.json
 python3 code/visit_average.py 20 > data/visit_average.csv
+python3 code/visit_mod_three.py 18 > data/visit_mod_three.csv
+python3 code/visit_discrepancy.py 20 > data/visit_discrepancy.csv
 python3 code/mean_residuals.py > data/mean_residuals.csv
 cc -O3 -Wall -Wextra -Werror code/verify_block_first_tail.c -o build/verify_block_first_tail
 build/verify_block_first_tail
@@ -229,6 +231,17 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   **unproved**. This result concerns averaged residues and does not assert
   uniformity of the actual dyadic states. Computations through `q = 2^20`
   and independent exact small-case checks accompany the analytic proof.
+- **Proved persistent arithmetic bias:** conditioning the residue on zero,
+  one, or two modulo 3 gives limiting visit weights per quotient
+  `3c/4, 9c/8, 9c/8`, respectively, where `c = 2/(1+log(2))`.
+  A three-state matrix product proves these limits. Consequently the
+  residue weights do not concentrate around their unconditioned average.
+  On the **actual dyadic grids**, the absolute discrepancy `D_k` satisfies
+  `liminf D_k/log(k) >= 1/(6(1+log(2)))`. Thus a uniformly bounded absolute
+  error in the residue-average replacement is impossible. This does not
+  bound the signed discrepancy `E_k` or rule out `D_k = o(k)`; the original
+  mean conjecture and both linear bounds remain open. Complete small
+  residue enumerations independently check the conditional recursion.
 - Stochastic domination of entry block lengths by the real-input first-even
   law is also false: at initial level 28, the probability of a block longer
   than one is `93032786/134217727`, exceeding the metric value `log(2)` by

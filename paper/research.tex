@@ -1833,6 +1833,185 @@ the theorem above is analytic. The tests independently compare the product
 algorithm with exact rational products, the continuum identity with the
 occupation-profile calculation, and $E_k$ with direct forward trajectories.
 
+\begin{lemma}[Ancestor averages conditioned modulo three]
+\label{lem:mod-three-product}
+Let $X_q(w)$ be the three-component column vector whose component $r$ is
+the uniform average of $F_q(t;w/2)$ conditional on $t\equiv r\pmod3$.
+The average is over a common multiple of $3$ and the period of $F_q$.
+Put $h=(3/4,3/2,3/4)^{\mathsf T}$. Uniformly for $|w|\le2^{1/8}$,
+\[
+ X_q(w)=h C(w)q^{g(w)}+O(q^{\Re g(w)-1/8}),
+ \qquad g(w)=(2-w)^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+For each integer $a\ge1$, define the matrix
+\[
+ (T_a x)_r=\sum_{\substack{0\le t<3\\1-at\equiv r\ (3)}}x_t.
+\]
+Every column of $T_a$ sums to one. Averaging the inverse-branch recursion,
+including branches whose odd part is divisible by three, gives exactly
+\[
+ X_1(w)=\begin{pmatrix}1\\1\\1\end{pmatrix},\qquad
+ X_{a+1}(w)=(I+B_a(w))X_a(w),\qquad
+ B_a(w)=\frac{w^{v_2(a)}}a T_a.
+\]
+For clarity, if $a=2^v u$, a possible child class $t$ satisfies
+$2^vut\equiv1-r\pmod3$. Each such class contributes $1/u$ times
+its conditional child average before multiplying by $(w/2)^v$;
+there may be three such classes or none when $3\mid u$.
+This proves the recurrence in that case as well. Column sums also give
+\begin{equation}\label{eq:mod-three-sum}
+ \boldsymbol{1}^{\mathsf T}X_q(w)=3A_q(w).
+\end{equation}
+
+The average of $T_a$ over $a\bmod3$ is
+\[
+ T=\begin{pmatrix}0&1/3&1/3\\1&1/3&1/3\\0&1/3&1/3\end{pmatrix}.
+\]
+It is diagonalizable, with eigenvalues $1,0,-1/3$; the eigenvector
+for one normalized to component sum three is $h$.
+Write $G(w)=g(w)T$ and $\delta=7/8$. We first establish
+\begin{equation}\label{eq:matrix-tail}
+ Z_q(w):=\sum_{a\ge q}\left(B_a(w)-\frac{G(w)}a\right)
+       =O(q^{-\delta})
+\end{equation}
+uniformly on the stated disk. In each class $v_2(a)=v$, write
+$a=2^v u$ with $u$ odd. The matrices $T_{2^v u}-T$ have zero mean
+over three successive odd $u$ and bounded partial sums. Summation by
+parts bounds their harmonic tail from $u\ge q/2^v$ by
+$O(\min(1,2^v/q))$. Multiplying by $(w/2)^v$ and summing over $v$
+gives $O(q^{-\delta})$. The remaining scalar tail is
+$T\sum_{a\ge q}(w^{v_2(a)}-g(w))/a=O(q^{-\delta})$ by the harmonic
+sum estimate in the proof of Lemma~\ref{lem:profile-product}.
+The convergences and bounds are locally uniform in $w$, so $Z_q$ is analytic.
+
+For all sufficiently large $q$, set $Y_q=(I+Z_q)X_q$.
+Using $Z_q-Z_{q+1}=B_q-G/q$, $B_q=O(q^{-\delta})$, and
+\eqref{eq:matrix-tail}, we obtain
+\[
+ Y_{q+1}=(I+G/q+R_q)Y_q,\qquad R_q=O(q^{-2\delta})=O(q^{-7/4}).
+\]
+Use the fixed basis diagonalizing $T$. Since
+$\Re g(w)\ge1/(2+2^{1/8})>1/4$, the largest real part of an eigenvalue
+of $G$ is $\Re g(w)$. The maximum norm in this basis gives
+\[
+ \|I+G/q+R_q\|\le1+\frac{\Re g(w)}q+O(q^{-7/4}),
+ \qquad \|Y_q\|=O(q^{\Re g(w)}),
+\]
+uniformly on the disk. The projection $J$ onto the other two eigenspaces
+has unperturbed eigenvalues $0,-g(w)/3$. Products of the corresponding
+$I+G/q$ factors are uniformly bounded, since their eigenvalues have
+nonpositive real part and the quadratic errors are summable.
+Variation of constants therefore yields
+\[
+ \|JY_q\|\ll1+\sum_{a<q}a^{\Re g(w)-7/4}
+       \ll q^{\Re g(w)-1/8}.
+\]
+The last bound is uniform: $\Re g(w)>1/4$, and the logarithm at
+$\Re g(w)=3/4$ is absorbed by the indicated exponent. Returning to $X_q$
+costs $O(q^{\Re g(w)-7/8})$. Its principal projection is exactly
+$h A_q(w)$ by \eqref{eq:mod-three-sum}. Applying the scalar product
+estimate completes the proof.
+\end{proof}
+
+\begin{theorem}[Persistent residue bias and absolute discrepancy]
+\label{thm:mod-three-visits}
+Let $V_q(r)$ be the average of $\Omega_q(t)$ conditional on
+$t\equiv r\pmod3$, and put $c=2/(1+\log2)$. Then
+\[
+ \frac{V_q(0)}q\longrightarrow\frac{3c}4,\qquad
+ \frac{V_q(1)}q,\ \frac{V_q(2)}q\longrightarrow\frac{9c}8.
+\]
+In particular, writing
+$L_q=\operatorname{avg}_{t\bmod P_q}|\Omega_q(t)-W_q|$, one has
+\[
+ \liminf_{q\to\infty}\frac{L_q}q\ge\frac c6,
+ \qquad
+ \liminf_{q\to\infty}
+ \frac{\operatorname{avg}_{t\bmod P_q}(\Omega_q(t)-W_q)^2}{q^2}
+ \ge\frac{c^2}{32}.
+\]
+For the actual dyadic grids define the absolute discrepancy
+\[
+ D_k=\frac1{2^k}\sum_{\substack{3\le\mu<2^k\\\mu\ \mathrm{odd}}}
+ \left|\Omega_{\lfloor2^k/\mu\rfloor}(\mu2^{-k})
+             -W_{\lfloor2^k/\mu\rfloor}\right|.
+\]
+Then
+\[
+ \liminf_{k\to\infty}\frac{D_k}{\log k}
+       \ge\frac1{6(1+\log2)}>0.
+\]
+These are absolute-discrepancy statements; they do not imply a lower
+bound on the magnitude of the signed error $E_k$.
+\end{theorem}
+\begin{proof}
+Let $P$ act on three-component vectors by $(Px)_r=x_{2r\bmod3}$,
+and let $P_\pm=(I\pm P)/2$. Apply the Mellin unfolding used for $W_q$
+to the conditional vector $V_q$. Since $P^2=I$, its Dirichlet transform is
+\[
+ \sum_{q\ge1}\frac{V_q-V_{q-1}}{q^s}
+ =\sum_{\epsilon\in\{1,-1\}}
+ \frac{P_\epsilon}{1-\epsilon2^{-s}}
+ \sum_{q\ge1}X_q(\epsilon2^{1-s})
+                      \bigl(q^{-s}-(q+1)^{-s}\bigr).
+\]
+Here $V_0=0$, and $P_1=P_+$, $P_{-1}=P_-$. Absolute convergence
+for $\Re s>1$ follows from nonnegative coefficients and
+\eqref{eq:mod-three-sum}. The extra factor $P^v$ is essential:
+the $v$th term in $\Omega_q$ evaluates the root at $2^v r$.
+Summing $\sum_{v\ge j}(2^{-s}P)^v$ gives the displayed formula.
+
+Lemma~\ref{lem:mod-three-product} continues this transform across
+$\Re s=1$. For each sign its main term is
+\[
+ \frac{s C(w)}{1-\epsilon2^{-s}}P_\epsilon h\,
+                   \zeta(s+1-g(w)),\qquad w=\epsilon2^{1-s},
+\]
+with a holomorphic remainder locally across that line. As before,
+$s=g(w)$ on the line requires $s=1$ and $w=1$. Thus only the positive
+sign has a pole, and its residue is
+$cP_+h=c(3/4,9/8,9/8)^{\mathsf T}$. Each component of $V_q$ is
+nondecreasing, so the Wiener--Ikehara theorem applies componentwise.
+Jensen's inequality within the three residue classes, together with
+$W_q/q\to c$, gives both bounds on the unconditioned absolute and
+quadratic deviations.
+
+For the final assertion, group odd $\mu$ by $q=\lfloor2^k/\mu\rfloor$.
+For $q\le M$ with $2^k/(M+1)>3$, each residue modulo $P_q$ occurs
+$2^k/(2P_q q(q+1))+O(1)$ times in that group. Since
+$L_q\le2W_q=O(q)$, the total discrepancy between the absolute sum in
+these groups and its residue average is at most
+\[
+ O\left(2^{-k}\sum_{q\le M}P_q L_q\right)
+       =O(2^{-k}M^2P_M).
+\]
+Choose $M=\lfloor k/(4\log k)\rfloor$ and
+$d_k=\lfloor\log_2(M+1)\rfloor$. The elementary bound $P_M\le M^M$
+makes this error exponentially small in $k$. Therefore
+\[
+ D_k\ge\sum_{d=1}^{d_k}\sum_{q=2^{d-1}}^{2^d-1}
+                  \frac{L_q}{2q(q+1)}-o(1).
+\]
+The lower limit of each inner sum, as $d\to\infty$, is at least
+$c\log2/12=\alpha/6$. Finally $d_k/\log k\to1/\log2$.
+\end{proof}
+
+The conditional product calculation is reproduced in
+\path{code/visit_mod_three.py}, with data through $q=2^{18}$ in
+\path{data/visit_mod_three.csv}. Its small cases are independently checked
+by complete enumeration of residue classes. The divergence of $D_k$ rules
+out a uniformly bounded absolute error in the visit-average replacement.
+It does not rule out $D_k=o(k)$ or cancellation giving $E_k=o(k)$, and
+neither estimate is proved here. Separately,
+\path{code/visit_discrepancy.py} computes all actual odd-part visit counts
+by integer flow through the remainder tree. At $k=20$ it gives
+$D_{20}\approx2.42633$ and $E_{20}\approx-0.563373$; the residue averages
+in these differences use floating-point arithmetic. These finite values
+do not determine an asymptotic growth rate. Direct forward trajectories
+independently check the tree-flow calculation on small grids.
+
 \paragraph{An exact obstruction to small harmonic constants.}
 The constant eight does not work. At $k=211$, take
 \[
