@@ -1495,6 +1495,102 @@ ancestors of $(9,77)$. Exact certificates and examples are recorded in
 current states and takes cumulative coefficients, rather than comparing
 individual polynomials at $z=1/2$.
 
+\begin{theorem}[No uniform discounted visit-to-entry comparison]
+\label{thm:entry-ratio-unbounded}
+Along the powers $q=2^h$,
+\[
+ \max_{r\bmod M_q}\frac{F_q(r;1/2)}{A_q(r;1/2)}
+       \gg\frac{q}{(\log q)^3}.
+\]
+Every residue in this statement is realizable at a nonterminal dyadic
+state of current quotient $q$. Thus no fixed constant can bound these
+pointwise discounted ratios, even on actual dyadic states. This does not
+disprove the summed comparison in Proposition~\ref{prop:block-criterion}.
+\end{theorem}
+\begin{proof}
+Take $h\ge3$, set $q=2^h$, and put
+\[
+ M=M_{q/2},\quad
+ \mathcal P=\{p\text{ prime}:q/2<p<q\},\quad
+ B=\prod_{p\in\mathcal P}p,\quad
+ \delta=\frac{\varphi(M)}M.
+\]
+For each unit $u\bmod M$, choose $R$ such that
+$R\equiv u\pmod M$ and $R\equiv0\pmod B$, and take the root residue
+$r=1-R\pmod{M_q}$. These congruences are compatible since $(B,M)=1$.
+The only odd divisors of $R$ below $q$ are one and the primes in
+$\mathcal P$: every other odd integer below $q$ has a prime factor
+less than $q/2$, whereas $R$ is coprime to all such primes. It follows
+that the eligible even first digits are exactly $2,4,\ldots,2^{h-1}$,
+and hence
+\begin{equation}\label{eq:crt-entry}
+ A_q(1-R;1/2)=1+\sum_{v=1}^{h-1}2^{-v}
+                    F_{2^v}(2^{-v}R;1/2).
+\end{equation}
+The odd first digit one contributes one more ancestor. Each prime in
+$\mathcal P$ contributes $F_p(R/p;1/2)$ to $F_q-A_q$.
+All prefixes consisting only of powers of two are admissible at every
+residue, because their odd parts are one. For $q/2<p<q$, their combined
+discounted weight is
+\[
+ L_h=2\prod_{v=1}^{h-1}(1+2^{-v})\ge2.
+\]
+Thus every root in the construction satisfies
+\begin{equation}\label{eq:crt-ratio}
+ \frac{F_q(1-R;1/2)}{A_q(1-R;1/2)}
+ \ge1+\frac{1+|\mathcal P|L_h}{A_q(1-R;1/2)}.
+\end{equation}
+
+Now average over all units $u\bmod M$. For each $v<h$, the function
+$F_{2^v}(2^{-v}u;1/2)$ is nonnegative and has full residue average
+$2^v$ modulo $M$, by Proposition~\ref{prop:ancestor-average} and
+$M_{2^v}\mid M$. Restriction to the unit classes increases its average
+by at most $1/\delta$. Averaging \eqref{eq:crt-entry} gives
+\[
+ \operatorname{avg}_{u\in(\mathbb Z/M\mathbb Z)^\times}
+       A_q(1-R;1/2)\le1+\frac{h-1}{\delta}.
+\]
+Some unit therefore gives an entry weight at most this bound, and
+\eqref{eq:crt-ratio} proves the explicit estimate
+\[
+ \max_r\frac{F_q(r;1/2)}{A_q(r;1/2)}
+ \ge1+\frac{1+|\mathcal P|L_h}{1+(h-1)/\delta}.
+\]
+
+For completeness, $\delta^{-1}=O(\log q)$ follows from a standard short
+Euler-product bound. Put $x=q/2$ and $\sigma=1+1/\log x$. The prime
+number theorem gives $\vartheta(t)=\sum_{p\le t}\log p=O(t)$, so partial
+summation gives $\sum_{p\le x}\log p/(p-1)=O(\log x)$. Consequently
+\[
+ \log\prod_{p\le x}\frac{1-p^{-\sigma}}{1-p^{-1}}
+ \le(\sigma-1)\sum_{p\le x}\frac{\log p}{p-1}=O(1),
+\]
+by expanding the logarithms and using $1-e^{-y}\le y$.
+The product with factors $(1-p^{-\sigma})^{-1}$ is at most
+$\zeta(\sigma)\le1+1/(\sigma-1)$. This proves the required unit-density
+bound. Also the prime number theorem \cite{pnt} gives
+$|\mathcal P|\sim q/(2\log q)$. Substitution yields the claimed growth.
+
+Finally, for any fixed $q,r$ choose $K$ so large that the interval
+$(2^K/(q+1),2^K/q)$ has length greater than $2M_q$. It contains an odd
+$\mu\equiv2^K r\pmod{M_q}$. This realizes the required residue and
+current quotient at the nonterminal state $(K,\mu)$.
+\end{proof}
+
+The finite examples in \path{data/entry_ratio_obstruction.json} use the
+unit $u=1$ in this construction. At $q=128$ the exact discounted ratio is
+\[
+ \frac{22756188481781037}{151319315218432}=150.3852198\ldots.
+\]
+The certificate supplies a realizing state at exponent $606$, the
+ancestor and entry polynomials, and their exact rational evaluations.
+These examples illustrate the theorem; the diverging lower bound uses
+unit averaging and does not assert that $u=1$ always attains it.
+The tests independently enumerate all actual dyadic ancestors through
+the $q=64$ example (40,584 ancestors there), without modular reductions,
+and check the unit-averaging inequality by complete enumeration for
+$q=8,16$. No uniform bound on the full mean follows from this obstruction.
+
 \subsection{Combining all states with the same odd numerator}
 
 A pointwise bound on the probability of visiting a given odd part would

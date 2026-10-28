@@ -51,6 +51,7 @@ python3 code/level_blocks.py 12 > data/level_blocks.csv
 python3 code/level_blocks.py --counterexamples > data/level_block_counterexamples.json
 python3 code/ancestor_averages.py 6 > data/ancestor_averages.csv
 python3 code/ancestor_averages.py --counterexample > data/ancestor_counterexample.json
+python3 code/entry_ratio_obstruction.py > data/entry_ratio_obstruction.json
 python3 code/block_first_tail.py > data/block_metric_counterexample.json
 python3 code/shifted_caps.py > data/shifted_cap_certificates.json
 python3 code/odd_visit_weights.py > data/odd_visit_witnesses.json
@@ -210,9 +211,14 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   constant times this average is impossible. Pointwise visit-to-entry
   ratios approach 4 along an explicit sequence, and an exact state
   `(K, mu) = (9, 77)` already has ratio `45/11 > 4`. These results rule
-  out local substitutes for the summed entry comparison; they do not
-  refute that comparison. Residue enumeration and direct integer inverse
-  trees independently check the finite certificates.
+  out local substitutes for the summed entry comparison. A new prime-interval
+  construction now rules out **every constant** in a pointwise discounted
+  visit-to-entry comparison: along `q = 2^h` its maximum ratio is at least
+  a constant times `q/(log(q))^3`. An exact realizable state at quotient
+  128 and exponent 606 has ratio `150.3852198...`. This still does **not**
+  refute the summed entry criterion. Complete unit-residue averages and
+  direct enumeration of 40,584 ancestors in a smaller example independently
+  check the construction; the unboundedness proof is analytic.
 - An exact finite residue function combines visits to the same odd numerator
   over **all** denominator levels. It now proves that the harmonic bound
   `P(visit mu) <= C/mu` is **false for every fixed constant C**. A Chinese
