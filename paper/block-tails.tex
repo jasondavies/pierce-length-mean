@@ -1,0 +1,139 @@
+\subsection{The metric mean and two stronger tail comparisons fail}
+The continuous first-even law has a particularly simple distribution. Its
+stronger tail inequalities suggest possible proofs of the block criterion,
+but exact full-grid counts refute the comparisons below.
+
+\begin{lemma}[The continuous first-even distribution]
+Let $T$ be the position of the first even digit under the independent
+continuous digit law. Then
+\[
+ \Pr(T=1)=1-\log2,\qquad
+ \Pr(T=t)=\frac{\zeta(t)}{2^t}\quad(t\ge2).
+\]
+Consequently, for $j\ge1$,
+\[
+ \Pr(T>j)=\sum_{n\ge1}\frac{(2n)^{-j}}{2n-1},\qquad
+ \Pr(T>j+1)\le\tfrac12\Pr(T>j),\qquad
+ \E T=1+\frac{\pi^2}{8}.
+\]
+\end{lemma}
+\begin{proof}
+The indicators $I_q$ are independent with $\Pr(I_q=1)=1/(q+1)$.
+The probability that the first selected even digit is $2m$ is
+\[
+ \frac1{2m+1}\prod_{j=1}^{m-1}\frac{2j}{2j+1}.
+\]
+Independently, the number of selected odd digits before it has probability
+generating function $\prod_{j=1}^m(1+(z-1)/(2j))$. Hence, for $0\le z<2$,
+\[
+ \E z^T
+ =\frac{z\Gamma(3/2)}{2\Gamma((z+1)/2)}
+   \sum_{m\ge1}\frac{\Gamma(m+(z+1)/2)}{m\Gamma(m+3/2)}
+ =\frac z2\int_0^1\frac{t^{-z/2}-t^{1/2}}{1-t}\,dt.
+\]
+For the second equality, insert Euler's beta integral with parameters
+$m+(z+1)/2$ and $1-z/2$, sum $\sum_{m\ge1}t^m/m=-\log(1-t)$,
+and differentiate the beta integral in its second parameter.
+Expanding $t^{-z/2}$ in powers of $z$ gives
+\[
+ \E z^T=z(1-\log2)+\sum_{t\ge2}\zeta(t)(z/2)^t.
+\]
+Summing its nonnegative coefficients gives the tail formula and its
+halving inequality. A second sum gives
+$\E T=1+\sum_{n\ge1}(2n-1)^{-2}=1+\pi^2/8$.
+\end{proof}
+
+Here is a direct way to compute all the actual entry tails on a full grid.
+Fix $N=2^k$. For $m<N$, let $w(m)$ be the number of starting inputs whose
+trajectory visits $m$. In decreasing order of $m$, it satisfies
+\[
+ w(m)=1+\sum_{\substack{m<a<N\\N\bmod a=m}}w(a).
+\]
+Let $j(m)$ be the number of nonterminal visits remaining in the current
+constant-valuation block. In increasing order of $m$, with $q=\lfloor N/m\rfloor$
+and $r=N\bmod m$, it satisfies
+\[
+ j(m)=\begin{cases}
+ 0,&r=0,\\
+ 1,&r>0,\ q\text{ even},\\
+ 1+j(r),&r>0,\ q\text{ odd}.
+ \end{cases}
+\]
+For $t\ge1$ define
+\[
+ V_{k,K,t}=\sum_{\substack{m<N\\k-v_2(m)=K\\j(m)=t}}w(m).
+\]
+Every block of length at least $t$ has exactly one visit with remaining
+block length $t$. Therefore
+\begin{equation}\label{eq:block-visit-tail}
+ V_{k,K,t}=\#\{\text{inputs with level-$K$ block length at least }t\}.
+\end{equation}
+In particular $E_{k,K}=V_{k,K,1}$, $C_{k,K}=\sum_{t\ge1}V_{k,K,t}$,
+and the number of blocks of length exactly $t$ is $V_{k,K,t}-V_{k,K,t+1}$.
+This counts the actual source multiplicities, including all even inputs;
+it does not average over congruence classes or assume a new uniform input
+at entry.
+
+\begin{proposition}[Three exact obstructions to stronger block bounds]
+\label{prop:block-tail-obstructions}
+The following statements hold under the full-grid entry laws.
+\begin{enumerate}
+\item The initial mean block length need not be at most the continuous mean:
+\[
+ R_{27,27}=\frac{149956490}{67108863}
+ >\frac{1117}{500}>1+\frac{\pi^2}{8}.
+\]
+\item The tail need not halve after the first step. At $(k,K)=(23,17)$,
+\[
+ V_{23,17,3}=671579,\qquad V_{23,17,4}=337984,
+ \qquad 2V_{23,17,4}-V_{23,17,3}=4389>0.
+\]
+It fails even at an initial level:
+$V_{27,27,7}=1062613$, $V_{27,27,8}=536136$, and
+$2V_{27,27,8}-V_{27,27,7}=9659>0$.
+\item Entry block lengths need not be stochastically dominated by their
+initial-level law. At remaining level $K=27$,
+\[
+ \Pr(J\ge6\mid\text{entry},k=28)
+ =\frac{4794200}{150727695}
+ >\frac{2125610}{67108863}
+ =\Pr(J\ge6\mid\text{entry},k=27).
+\]
+\end{enumerate}
+None of these assertions refutes the uniform mean bound of three,
+full-grid mean monotonicity, or the proposed asymptotic for $Q_k$.
+\end{proposition}
+\begin{proof}
+The two graph recursions and~\eqref{eq:block-visit-tail} give the displayed
+integer counts. The full histograms are in
+\path{data/block_tail_counterexamples.json}. The computation is implemented
+in \texttt{code/block\_tail\_counts.c}; its independent \texttt{--direct}
+mode follows every starting numerator's literal remainder trajectory,
+without graph weights or memoization. It agrees in every histogram class
+for $(k,K)=(23,17),(27,27),(28,27)$.
+
+For the transcendental comparison in the first assertion, monotonicity of
+$x\mapsto(2x+1)^{-2}$ gives the rational upper bound
+\[
+ 1+\frac{\pi^2}{8}
+ \le 1+\sum_{j=0}^{31}\frac1{(2j+1)^2}
+       +\frac1{65^2}+\frac1{130}
+ <\frac{1117}{500}.
+\]
+All remaining comparisons are integer cross-multiplications. In particular,
+the increase in the last assertion is
+$89667681710/674344282270719>0$.
+\end{proof}
+
+The complete graph sweep in \path{data/block_tail_counts.csv} covers all
+435 pairs $2\le K\le k\le30$. Every mean is at most
+$149956490/67108863<3$, and each fixed-$K$ mean decreases over the available
+original exponents. Tests compare these counts with the earlier inverse
+certificates wherever their ranges overlap, and their total visit counts
+with the independent exact length sums through exponent 29.
+These checks extend the finite evidence for the mean bound; they do not
+establish either unrestricted assertion. The mean at $(28,27)$ is
+$322647752/150727695<149956490/67108863$, so the stochastic counterexample
+specifically separates a tail comparison from a comparison of means.
+Likewise, the excess over the continuous mean at exponent 27 does not
+exclude convergence of the initial block mean to that constant.

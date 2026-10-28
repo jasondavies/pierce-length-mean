@@ -1874,6 +1874,8 @@ exponent 9 to $49/53$ at exponent 10. The entry histograms are respectively
 $(34,24,2,2)$ and $(66,32,6,2)$ for block lengths one through four.
 The same certificate and independent checks include this second example.
 
+\input{block-tails.tex}
+
 \subsection{Residue averages and a pointwise obstruction}
 
 For any residue $r$ modulo $M_q$, write $A_q(r;z)$ for the recursion
@@ -3046,8 +3048,9 @@ In particular, at $K=28$,
           =\frac{13290398}{19173961}
           >\log2+10^{-6}=\Pr(T>1)+10^{-6}.
 \]
-This refutes stochastic domination by $T$, but not a comparison of means
-or the proposed uniform bound of three.
+This first-tail witness refutes stochastic domination by $T$. The separate
+mean counterexample is in Proposition~\ref{prop:block-tail-obstructions};
+the proposed uniform bound of three remains open.
 \end{proposition}
 \begin{proof}
 The entries at $k=K$ are precisely the odd states $3\le\mu<N$.

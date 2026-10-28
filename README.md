@@ -55,6 +55,10 @@ python3 code/dyadic_hankel.py > data/dyadic_hankel.json
 python3 code/band_sample.py > data/band_sample.csv
 python3 code/level_blocks.py 12 > data/level_blocks.csv
 python3 code/level_blocks.py --counterexamples > data/level_block_counterexamples.json
+cc -O3 -Wall -Wextra -Werror code/block_tail_counts.c -o build/block_tail_counts
+build/block_tail_counts --max 30 > data/block_tail_counts.csv # optional: 5 GiB memory
+python3 code/block_tail_report.py > data/block_tail_counterexamples.json
+build/block_tail_counts --direct 28 27 # independent literal trajectories; constant memory
 python3 code/ancestor_averages.py 6 > data/ancestor_averages.csv
 python3 code/ancestor_averages.py --counterexample > data/ancestor_counterexample.json
 python3 code/entry_ratio_obstruction.py > data/entry_ratio_obstruction.json
@@ -285,6 +289,19 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   from `266/193` to `347/251` between original exponents 12 and 13. Both
   forward enumeration and the ancestor calculation verify this exact
   counterexample. It leaves the full-grid comparison open.
+- **Three stronger block comparisons are false on full grids.** At initial
+  level 27 the exact mean is `149956490/67108863 = 2.23452586...`, exceeding
+  the continuous first-even mean `1 + pi^2/8 = 2.23370055...`. At remaining
+  level 27, increasing the original exponent from 27 to 28 also increases
+  the conditional probability of a block of length at least six. A proposed
+  factor-of-two decay of successive tails fails at `(k,K)=(23,17)`, and
+  even at an initial level when `k=K=27`. Independent literal trajectories
+  verify all three histogram witnesses. These examples refute neither the
+  bound of three nor full-grid **mean** monotonicity. A new graph sweep
+  verifies both mean properties for all 435 pairs `2 <= K <= k <= 30`;
+  this is finite evidence, not a uniform theorem. Full counts, proofs, and
+  rational certificates are in `data/block_tail_counts.csv`,
+  `data/block_tail_counterexamples.json`, and `paper/block-tails.tex`.
 - The discounted ancestor polynomial has exact uniform residue average
   `q`, but some realizable residues have weight at least
   `(2/3) q log_2(q) - O(q)`. Consequently a uniform pointwise bound by a
@@ -414,7 +431,8 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   more than `10^(-6)`. An exact divisor-sum identity isolates the discrepancy
   and proves convergence of this first tail at rate `O(2^(-K/2))`.
   Independent enumeration of all odd numerators verifies the counterexample.
-  The mean comparison and a uniform bound of 3 remain open.
+  The separate mean counterexample at level 27 is given above; a uniform
+  bound of 3 remains open.
 - The candidate inequality `H(n) <= S(n)`, where
   `H(n) = sum_{m<=n} L(m,2n)` and `S(n) = sum_{m<=n} L(m,n)`, would imply
   `Q_k <= k/2 + 2^(-k)`. It survived the finite checks above, but is **unproved**.
