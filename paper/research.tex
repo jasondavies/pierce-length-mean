@@ -1915,7 +1915,7 @@ $h A_q(w)$ by \eqref{eq:mod-three-sum}. Applying the scalar product
 estimate completes the proof.
 \end{proof}
 
-\begin{theorem}[Persistent residue bias and absolute discrepancy]
+\begin{theorem}[Persistent residue bias]
 \label{thm:mod-three-visits}
 Let $V_q(r)$ be the average of $\Omega_q(t)$ conditional on
 $t\equiv r\pmod3$, and put $c=2/(1+\log2)$. Then
@@ -1932,19 +1932,6 @@ $L_q=\operatorname{avg}_{t\bmod P_q}|\Omega_q(t)-W_q|$, one has
  \frac{\operatorname{avg}_{t\bmod P_q}(\Omega_q(t)-W_q)^2}{q^2}
  \ge\frac{c^2}{32}.
 \]
-For the actual dyadic grids define the absolute discrepancy
-\[
- D_k=\frac1{2^k}\sum_{\substack{3\le\mu<2^k\\\mu\ \mathrm{odd}}}
- \left|\Omega_{\lfloor2^k/\mu\rfloor}(\mu2^{-k})
-             -W_{\lfloor2^k/\mu\rfloor}\right|.
-\]
-Then
-\[
- \liminf_{k\to\infty}\frac{D_k}{\log k}
-       \ge\frac1{6(1+\log2)}>0.
-\]
-These are absolute-discrepancy statements; they do not imply a lower
-bound on the magnitude of the signed error $E_k$.
 \end{theorem}
 \begin{proof}
 Let $P$ act on three-component vectors by $(Px)_r=x_{2r\bmod3}$,
@@ -1978,24 +1965,115 @@ Jensen's inequality within the three residue classes, together with
 $W_q/q\to c$, gives both bounds on the unconditioned absolute and
 quadratic deviations.
 
-For the final assertion, group odd $\mu$ by $q=\lfloor2^k/\mu\rfloor$.
-For $q\le M$ with $2^k/(M+1)>3$, each residue modulo $P_q$ occurs
-$2^k/(2P_q q(q+1))+O(1)$ times in that group. Since
-$L_q\le2W_q=O(q)$, the total discrepancy between the absolute sum in
-these groups and its residue average is at most
+\end{proof}
+
+\begin{theorem}[Arithmetic occupation and cancellation on initial bands]
+\label{thm:marked-profile}
+Let $T^{(3)}_{k,d}$ be the mean number of visits in band $d$ whose odd
+part is divisible by three. There is a sequence $f^{(3)}_d$ such that
 \[
- O\left(2^{-k}\sum_{q\le M}P_q L_q\right)
-       =O(2^{-k}M^2P_M).
+ f^{(3)}_d=\frac\alpha4+O(\rho^d),\qquad
+ \kappa_3:=\sum_{d\ge1}(f^{(3)}_d-\alpha/4)
 \]
-Choose $M=\lfloor k/(4\log k)\rfloor$ and
-$d_k=\lfloor\log_2(M+1)\rfloor$. The elementary bound $P_M\le M^M$
-makes this error exponentially small in $k$. Therefore
+converges absolutely, for some $\rho<1$. For every fixed $0<c<c_*$,
+where $c_*$ is as in Theorem~\ref{thm:uniform-profile}, put
+$D=\lfloor c\sqrt{k}\rfloor$. Then for some $\eta_c>0$,
 \[
- D_k\ge\sum_{d=1}^{d_k}\sum_{q=2^{d-1}}^{2^d-1}
-                  \frac{L_q}{2q(q+1)}-o(1).
+ \sum_{d=1}^D|T^{(3)}_{k,d}-f^{(3)}_d|
+       =O_c(e^{-\eta_c\sqrt{k}}).
 \]
-The lower limit of each inner sum, as $d\to\infty$, is at least
-$c\log2/12=\alpha/6$. Finally $d_k/\log k\to1/\log2$.
+Let $\mathcal I_{k,D}$ be the odd integers in $[2^{k-D},2^k)$ and define
+\begin{align*}
+ E^{(3)}_{k,D}
+ &=2^{-k}\sum_{\substack{\mu\in\mathcal I_{k,D}\\3\mid\mu}}
+ \left[\Omega_{\lfloor2^k/\mu\rfloor}(\mu2^{-k})
+                  -W_{\lfloor2^k/\mu\rfloor}\right],\\
+ E^{(\neg3)}_{k,D}
+ &=2^{-k}\sum_{\substack{\mu\in\mathcal I_{k,D}\\3\nmid\mu}}
+ \left[\Omega_{\lfloor2^k/\mu\rfloor}(\mu2^{-k})
+                  -W_{\lfloor2^k/\mu\rfloor}\right].
+\end{align*}
+Then, reducing $\eta_c$ if needed,
+\begin{align*}
+ E^{(3)}_{k,D}&=-\frac\alpha{12}D+\kappa_3-\frac\kappa3
+                          +O_c(e^{-\eta_c\sqrt{k}}),\\
+ E^{(\neg3)}_{k,D}&=\frac\alpha{12}D-\kappa_3+\frac\kappa3
+                          +O_c(e^{-\eta_c\sqrt{k}}).
+\end{align*}
+In particular their sum is exponentially small, although their individual
+magnitudes grow on the square-root scale. The full absolute discrepancy
+\[
+ D_k=2^{-k}\sum_{\substack{3\le\mu<2^k\\\mu\ \mathrm{odd}}}
+ \left|\Omega_{\lfloor2^k/\mu\rfloor}(\mu2^{-k})
+             -W_{\lfloor2^k/\mu\rfloor}\right|
+\]
+satisfies
+\[
+ \liminf_{k\to\infty}\frac{D_k}{\sqrt{k}}
+       \ge\frac{\alpha c_*}{6}=0.0659513395\ldots.
+\]
+This does not control the signed discrepancy in the remaining bands.
+\end{theorem}
+\begin{proof}
+Augment the independent-digit model by an initial residue $R$ uniform
+modulo three, independently of $V$ and the selected digit set. When a
+digit $a$ is selected, update $R\leftarrow1-aR\pmod3$. The residue
+just before a selected digit records whether the corresponding state is
+divisible by three. In fact the same recursion holds exactly on the
+rational grid for the normalized remainder $m2^{-k}\bmod3$.
+Dividing $m$ by a power of two does not change its divisibility by three.
+
+Before digit $q$, the joint generating function for the accumulated
+valuation and the current residue is $X_q(z)/(3q)$: selection of $a$
+has probability $1/(a+1)$ and applies $z^{v_2(a)}T_a$, whereas omission
+has probability $a/(a+1)$. Thus, writing $[X_q(z)]_0$ for component zero,
+the marked limiting profile has generating function
+\[
+ F_3(z):=\sum_{d\ge1}f^{(3)}_d z^d
+ =\frac1{3(2-z)}\sum_{q\ge1}
+       \frac{z^{b(q)}[X_q(z)]_0}{q(q+1)}.
+\]
+Lemma~\ref{lem:mod-three-product} implies that
+$[X_q(z)]_0-(3/4)A_q(z)=O(q^{\Re g(z)-1/8})$ on a disk larger than
+the unit disk. Consequently $F_3(z)-F(z)/4$ is analytic on a disk
+$|z|<R_1$ for some $R_1>1$: choose $R_1$ sufficiently close to one that
+$\log_2R_1+g(R_1)-1<1/8$. Theorem~\ref{thm:profile} and Cauchy's
+coefficient estimate prove the stated exponential profile limit.
+
+For the grid transfer, repeat the proof of
+Theorem~\ref{thm:uniform-profile}, now recording $(V,S,R)$ with
+$R=b2^{-k}\bmod3$ initially. For fixed $v<D$, the odd reduced numerator
+$b/2^v$ lies in a cylinder interval. Specifying $R$ restricts it to one
+odd residue class modulo six. Its joint mass therefore differs from
+\[
+ \frac{2^{-v-1}}{3(Q+1)P(S)}
+\]
+by at most $2^{1-k}$, just as the unmarked count did. There are three
+choices of $R$, so the number of good cells is at most $3DM$ rather
+than $DM$. The marked occupation vector has norm at most $Q$ and vanishes
+for $V\ge D$. The good-product/bad-product comparison and the product
+moment bound are otherwise unchanged. They give the same quantitative
+bound as Theorem~\ref{thm:uniform-profile}, with a different constant,
+and hence the same range $c<c_*$.
+
+To evaluate the averaged baseline on these bands, put $N=2^k$ and
+$Q=2^D$. Each quotient $q<Q$ has
+$N/(2q(q+1))+O(1)$ odd numerators in its group, and
+$N/(6q(q+1))+O(1)$ that are also divisible by three. Since $W_q=O(q)$,
+\begin{align*}
+ N^{-1}\sum_{\mu\in\mathcal I_{k,D}}W_{\lfloor N/\mu\rfloor}
+ &=\sum_{d=1}^D f_d+O(Q^2/N),\\
+ N^{-1}\sum_{\substack{\mu\in\mathcal I_{k,D}\\3\mid\mu}}
+                  W_{\lfloor N/\mu\rfloor}
+ &=\frac13\sum_{d=1}^D f_d+O(Q^2/N).
+\end{align*}
+The exact visit identity identifies the corresponding actual sums with
+$\sum_{d\le D}T_{k,d}$ and $\sum_{d\le D}T^{(3)}_{k,d}$. Subtract
+these baselines, apply the two uniform profile estimates, and sum the
+exponentially convergent profiles. This proves both signed formulas.
+Finally, the triangle inequality separately on the two classes gives
+$D_k\ge|E^{(3)}_{k,D}|+|E^{(\neg3)}_{k,D}|\ge\alpha D/6-O_c(1)$.
+Let $c$ increase to $c_*$ after taking the lower limit in $k$.
 \end{proof}
 
 The conditional product calculation is reproduced in
@@ -2003,7 +2081,21 @@ The conditional product calculation is reproduced in
 \path{data/visit_mod_three.csv}. Its small cases are independently checked
 by complete enumeration of residue classes. The divergence of $D_k$ rules
 out a uniformly bounded absolute error in the visit-average replacement.
-It does not rule out $D_k=o(k)$ or cancellation giving $E_k=o(k)$, and
+The marked occupation profile is computed in
+\path{code/occupation_mod_three.py}; the data in
+\path{data/occupation_mod_three_limit.csv} cover distances through 18.
+The optional \texttt{--mod-three} flag in \path{code/occupation.c} counts
+the actual divisible-by-three visits, with exhaustive data through $k=27$
+in \path{data/occupation_mod_three.csv}. Literal digit-subset and residue
+enumeration checks the profile, and forward trajectories independently
+check the marked cost and the integer counts on small grids.
+The separate baseline experiment
+\path{data/visit_mod_three_baseline.csv} replaces each $W_q$ by
+$V_q(\mu2^{-k}\bmod3)$. At $k=18$ this lowers the baseline by about
+$0.06618$, leaving signed discrepancy about $-0.53493$. Thus the finite
+comparison improves after retaining the residue, but it does not settle
+the size of the remaining discrepancy.
+These results do not rule out $D_k=o(k)$ or cancellation giving $E_k=o(k)$, and
 neither estimate is proved here. Separately,
 \path{code/visit_discrepancy.py} computes all actual odd-part visit counts
 by integer flow through the remainder tree. At $k=20$ it gives

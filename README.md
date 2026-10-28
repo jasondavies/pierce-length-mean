@@ -42,6 +42,8 @@ cc -O3 -Wall -Wextra -Werror code/occupation.c -o build/occupation
 build/occupation 27 > data/occupation.csv
 python3 code/occupation_limit.py 20 > data/occupation_limit.csv
 python3 code/occupation_limit.py 5 --exact > data/occupation_limit_exact.csv
+python3 code/occupation_mod_three.py 18 > data/occupation_mod_three_limit.csv
+build/occupation 27 --mod-three > data/occupation_mod_three.csv
 python3 code/metric_clock.py --counterexample > data/metric_clock_counterexample.json
 python3 code/clock_moments.py 20 > data/clock_moments.csv
 python3 code/band_sample.py > data/band_sample.csv
@@ -55,6 +57,7 @@ python3 code/odd_visit_weights.py > data/odd_visit_witnesses.json
 python3 code/harmonic_obstruction.py > data/harmonic_obstruction.json
 python3 code/visit_average.py 20 > data/visit_average.csv
 python3 code/visit_mod_three.py 18 > data/visit_mod_three.csv
+python3 code/visit_mod_three.py 18 --baseline > data/visit_mod_three_baseline.csv
 python3 code/visit_discrepancy.py 20 > data/visit_discrepancy.csv
 python3 code/mean_residuals.py > data/mean_residuals.csv
 cc -O3 -Wall -Wextra -Werror code/verify_block_first_tail.c -o build/verify_block_first_tail
@@ -236,12 +239,20 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   `3c/4, 9c/8, 9c/8`, respectively, where `c = 2/(1+log(2))`.
   A three-state matrix product proves these limits. Consequently the
   residue weights do not concentrate around their unconditioned average.
-  On the **actual dyadic grids**, the absolute discrepancy `D_k` satisfies
-  `liminf D_k/log(k) >= 1/(6(1+log(2)))`. Thus a uniformly bounded absolute
-  error in the residue-average replacement is impossible. This does not
-  bound the signed discrepancy `E_k` or rule out `D_k = o(k)`; the original
-  mean conjecture and both linear bounds remain open. Complete small
-  residue enumerations independently check the conditional recursion.
+  On the **actual dyadic grids**, this now transfers to an arithmetic
+  occupation law through the first `D = floor(c sqrt(k))` bands for every
+  `c < c_* = 0.9665940609...`. Divisible-by-three states contribute
+  `alpha D/4 + kappa_3 + o(1)` visits there, compared with `alpha D/3`
+  to leading order in the unconditioned residue baseline. Their signed
+  discrepancy is `-alpha D/12 + O(1)`, and the complementary class has
+  the opposite discrepancy; their sum is exponentially small in `sqrt(k)`.
+  Consequently `liminf D_k/sqrt(k) >= alpha c_*/6 = 0.0659513395...`
+  for the **absolute** discrepancy. This strengthens the earlier logarithmic
+  lower bound and proves cancellation between arithmetic classes in the
+  controlled initial bands. The remaining bands, `E_k = o(k)`, and both
+  linear bounds for the full mean are still open. Exact marked counts
+  through `k=27`, literal digit-subset enumeration, and forward trajectories
+  independently check the finite calculations.
 - Stochastic domination of entry block lengths by the real-input first-even
   law is also false: at initial level 28, the probability of a block longer
   than one is `93032786/134217727`, exceeding the metric value `log(2)` by
