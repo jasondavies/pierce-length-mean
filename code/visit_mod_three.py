@@ -11,13 +11,14 @@ from pathlib import Path
 import sys
 
 
-def conditional_weights(limit):
-    if limit < 1:
-        raise ValueError('limit must be positive')
+def conditional_weights(limit, modulus=3):
+    """Conditional visit averages for any positive odd modulus."""
+    if limit < 1 or modulus < 1 or modulus % 2 == 0:
+        raise ValueError('expected a positive limit and a positive odd modulus')
     degree = limit.bit_length()-1
     # [w^j] X_q(w)/q, where X_q is the conditional ancestor product.
-    values = [[0.0]*3 for _ in range(degree+1)]
-    values[0] = [1.0]*3
+    values = [[0.0]*modulus for _ in range(degree+1)]
+    values[0] = [1.0]*modulus
     offsets = array('Q', [0])*(limit+1)
     cumulative = array('d')
     for q in range(1, limit+1):
@@ -26,21 +27,21 @@ def conditional_weights(limit):
             v = (a & -a).bit_length()-1
             for j in range(degree, -1, -1):
                 old = values[j]
-                source = values[j-v] if j >= v else (0.0, 0.0, 0.0)
-                target = [0.0]*3
-                for r in range(3):
-                    target[(1-a*r) % 3] += source[r]
-                values[j] = [(a*old[r]+target[r])/q for r in range(3)]
+                source = values[j-v] if j >= v else [0.0]*modulus
+                target = [0.0]*modulus
+                for r in range(modulus):
+                    target[(1-a*r) % modulus] += source[r]
+                values[j] = [(a*old[r]+target[r])/q for r in range(modulus)]
         offsets[q] = len(cumulative)
-        acc = [0.0]*3
+        acc = [0.0]*modulus
         for v in range((limit//q).bit_length()):
-            for r in range(3):
+            for r in range(modulus):
                 acc[r] += q*(1 << v)*values[v][r]
                 cumulative.append(acc[r])
-    result = [array('d', [0.0])*(limit+1) for _ in range(3)]
+    result = [array('d', [0.0])*(limit+1) for _ in range(modulus)]
     for q in range(1, limit+1):
-        for r in range(3):
-            result[r][q] = fsum(cumulative[offsets[q >> v]+3*v+((1 << v)*r) % 3]
+        for r in range(modulus):
+            result[r][q] = fsum(cumulative[offsets[q >> v]+modulus*v+((1 << v)*r) % modulus]
                                 for v in range(q.bit_length()))
     return result
 

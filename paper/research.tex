@@ -7,6 +7,7 @@
 \newtheorem{conjecture}{Conjecture}
 \newtheorem{lemma}{Lemma}
 \newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
 \newcommand{\E}{\mathbb E}
 \title{Pierce lengths at powers of two: research notebook}
 \author{Research with OpenAI Codex}
@@ -2412,6 +2413,8 @@ $(\log3)/2$. Removing that term gives the claimed constant.
 The baseline asymptotic and the assertion about the residual follow.
 \end{proof}
 
+\input{residue-limit.tex}
+
 \begin{theorem}[Arithmetic occupation and cancellation on initial bands]
 \label{thm:marked-profile}
 Let $T^{(3)}_{k,d}$ be the mean number of visits in band $d$ whose odd
@@ -3034,5 +3037,8 @@ Primitive prime divisors and the $n$th cyclotomic polynomial,
 \url{https://isa-afp.org/entries/Prime_Number_Theorem.html}.
 \bibitem{korevaar} J.~Korevaar, Ikehara-type theorem involving boundedness
 (2008), \url{https://arxiv.org/abs/0807.0537}.
+\bibitem{erdosromanoff} P.~Erd\H{o}s, On the sum $\sum_{d\mid2^n-1}d^{-1}$,
+\emph{Israel J. Math.} \textbf{9} (1971), 43--48,
+\url{https://www.renyi.hu/~p_erdos/1971-14.pdf}.
 \end{thebibliography}
 \end{document}

@@ -65,6 +65,8 @@ python3 code/harmonic_obstruction.py > data/harmonic_obstruction.json
 python3 code/visit_average.py 20 > data/visit_average.csv
 python3 code/visit_mod_three.py 18 > data/visit_mod_three.csv
 python3 code/visit_mod_three.py 18 --baseline > data/visit_mod_three_baseline.csv
+python3 code/residue_profile.py > data/residue_profile.csv
+python3 code/residue_profile.py --moments > data/residue_moments.csv
 python3 code/visit_discrepancy.py 20 > data/visit_discrepancy.csv
 python3 code/mean_residuals.py > data/mean_residuals.csv
 cc -O3 -Wall -Wextra -Werror code/verify_block_first_tail.c -o build/verify_block_first_tail
@@ -304,6 +306,20 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   limit. Thus the persistent modulo-three bias changes the constant term
   but does not change the coefficient `alpha`. The residual discrepancy
   after this correction is still unproved to be sublinear.
+- **Proved compatible residue profiles for all odd moduli:**
+  `V_q^(m)(r)/q -> c H_m(r)` for each fixed odd `m`, including prime
+  powers. The profile `H_m` is an explicit average over multiplication-by-two
+  orbits. These profiles form a nonconstant martingale with uniformly
+  bounded second moments and therefore have an `L^2` limit on the odd
+  profinite integers. An exact second-moment formula is bounded by the
+  convergent Romanoff sum `sum_{d odd} 1/(d ord_d(2))`.
+  Every fixed-modulus baseline consequently has a constant correction
+  `delta_m = c sum_{mu>=3 odd} (H_m(mu)-1)/mu`.
+  **Neither convergence of the full normalized visit weights to this
+  profile nor a transfer to the actual dyadic inputs is proved.**
+  The new proofs are in `paper/residue-limit.tex`; independent exact checks
+  cover affine transitions, ancestor counts, orbit moments, and conditional
+  expectations under prime-power refinement.
 - Stochastic domination of entry block lengths by the real-input first-even
   law is also false: at initial level 28, the probability of a block longer
   than one is `93032786/134217727`, exceeding the metric value `log(2)` by

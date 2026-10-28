@@ -1,0 +1,268 @@
+\subsection{All odd moduli and a square-integrable residue limit}
+
+The modulo-three bias is part of a compatible family. Prime powers matter:
+for example the limiting profile modulo 63 has a strictly larger second
+moment than the profile modulo 21. The results below describe the entire
+family, while keeping the residue-average problem separate from the
+actual dyadic mean.
+
+For an odd prime power $p^a$, define
+\[
+ h_{p^a}(r)=\frac p{p+1}\left(1+
+       \frac{p-1}{p}\sum_{j=1}^{a-1}\boldsymbol1_{r\equiv1\ (p^j)}
+                    +\boldsymbol1_{r\equiv1\ (p^a)}\right).
+\]
+For odd $m$, put
+\[
+ h_m(r)=\prod_{p^a\parallel m}h_{p^a}(r),\qquad
+ L_m=\operatorname{ord}_m(2),\qquad
+ H_m(r)=\frac1{L_m}\sum_{j=0}^{L_m-1}h_m(2^jr),
+\]
+with $h_1=H_1=1$ and $L_1=1$.
+All averages over residues in this subsection are normalized uniform averages.
+
+\begin{theorem}[Conditional asymptotics for every odd modulus]
+\label{thm:all-moduli-profile}
+For every fixed odd $m$ and every $r\bmod m$,
+\[
+ \frac{V_q^{(m)}(r)}q\longrightarrow cH_m(r),\qquad
+ c=\frac2{1+\log2}.
+\]
+In particular $H_m(2r)=H_m(r)$ and $\operatorname{avg}_{r\bmod m}H_m(r)=1$.
+The constants in the proof may depend on $m$; this is not an estimate
+uniform in growing moduli.
+\end{theorem}
+\begin{proof}
+Let $X_q^{(m)}(w)$ be the vector of averages of $F_q(t;w/2)$ conditional
+on $t\bmod m$, and define
+\[
+ (T_a x)_r=\sum_{\substack{t\bmod m\\1-at\equiv r\ (m)}}x_t,
+ \qquad T=\frac1m\sum_{a\bmod m}T_a.
+\]
+The inverse-branch argument in Lemma~\ref{lem:mod-three-product} gives
+\begin{equation}\label{eq:all-moduli-recurrence}
+ X_{a+1}^{(m)}(w)=\left(I+\frac{w^{v_2(a)}}a T_a\right)X_a^{(m)}(w),
+ \quad X_1^{(m)}(w)=\boldsymbol1,
+ \quad\boldsymbol1^{\mathsf T}X_q^{(m)}(w)=mA_q(w).
+\end{equation}
+One may average over $mM_q$ to verify this even when the odd part of
+$a$ is not coprime to $m$: each solution $t$ of $1-at\equiv r\pmod m$
+contributes $1/\operatorname{oddpart}(a)$ times the corresponding child
+average, before multiplication by $(w/2)^{v_2(a)}$.
+
+The Chinese remainder theorem makes $T$ the tensor product of the
+corresponding matrices for $p^a\parallel m$. For a prime power, a unit
+column is uniform on all residues; a column of valuation $j<a$ is
+uniform on the class $1\pmod{p^j}$, and the zero column is concentrated
+at one. In particular every nonunit column is supported on units after
+one step, and is uniform after two. It follows that $T^2$ has rank at
+most two locally. The induced matrix on unit and nonunit masses is
+\[
+ \begin{pmatrix}1-1/p&1\\1/p&0\end{pmatrix},
+\]
+with eigenvalues $1,-1/p$. The remaining eigenvalues are zero, with
+Jordan blocks of size at most two. Direct substitution gives the
+stationary vector $h_{p^a}$: its value on nonunits is $p/(p+1)$, and
+the contributions from the nonunit valuation classes give the displayed
+formula. Its component mean is one. Thus $Th_m=h_m$, the eigenvalue
+one is simple, and every other nonzero eigenvalue of $T$ is a product
+of distinct numbers $-1/p$. Its positive eigenvalues other than one
+are at most $1/15$. Zero Jordan blocks still have size at most two
+under tensor products. The principal projection is
+$x\mapsto h_m(\boldsymbol1^{\mathsf T}x)/m$.
+
+Here are details ensuring that the matrix-product estimate used for
+modulus three remains valid in the presence of these Jordan blocks.
+Put $R=2^{1/8}$ and $g(w)=(2-w)^{-1}$. On $|w|\le R$, the same
+summation by parts in each class $v_2(a)=v$ gives
+\[
+ Z_q(w)=\sum_{a\ge q}\left(\frac{w^{v_2(a)}}aT_a
+                                  -\frac{g(w)}aT\right)=O_m(q^{-7/8}).
+\]
+Indeed $T_{2^vu}-T$ has bounded partial sums along odd $u$, since $m$
+is odd. Set $Y_q=(I+Z_q)X_q^{(m)}$. Then
+\[
+ Y_{q+1}=(I+g(w)T/q+O_m(q^{-7/4}))Y_q.
+\]
+In a fixed Jordan basis, rescale the zero Jordan blocks so that their
+nilpotent parts have sufficiently small norm. Since
+$\Re g(w)\ge1/(2+R)>1/4$, this gives
+$\|Y_q\|=O_m(q^{\Re g(w)})$, by the same norm-product argument as before.
+For the projection $J$ off the principal eigenvector, the unperturbed
+products from index $a$ to $q$ are bounded by
+\[
+ C_m(q/a)^{\sigma(w)},\qquad
+ \sigma(w)=\Re g(w)/15+1/32.
+\]
+The extra $1/32$ absorbs the logarithm from a zero Jordan block.
+Variation of constants consequently gives
+\[
+ \|JY_q\|\ll_m q^{\sigma(w)}+
+   \sum_{a<q}(q/a)^{\sigma(w)}a^{\Re g(w)-7/4}
+ \ll_m q^{\Re g(w)-1/8}.
+\]
+The last estimate is uniform on the disk: both
+$\sigma(w)<\Re g(w)-1/8$ and
+$\Re g(w)-3/4<\Re g(w)-1/8$ have a uniform positive gap there.
+Returning to $X_q^{(m)}$, using the exact component sum in
+\eqref{eq:all-moduli-recurrence}, and applying the scalar product lemma gives
+\begin{equation}\label{eq:all-moduli-product}
+ X_q^{(m)}(w)=h_m C(w)q^{g(w)}
+                          +O_m(q^{\Re g(w)-1/8}).
+\end{equation}
+
+Let $P$ act by $(Px)_r=x_{2r\bmod m}$ and let $\Pi_\lambda$ be its
+spectral projections. Its eigenvalues are roots of unity. The same
+Mellin unfolding as in Theorem~\ref{thm:mod-three-visits} gives
+\[
+ \sum_{q\ge1}\frac{V_q^{(m)}-V_{q-1}^{(m)}}{q^s}
+ =\sum_\lambda\frac{\Pi_\lambda}{1-\lambda2^{-s}}
+   \sum_{q\ge1}X_q^{(m)}(\lambda2^{1-s})
+                            (q^{-s}-(q+1)^{-s}).
+\]
+Here $V_0^{(m)}=0$. Absolute convergence for $\Re s>1$ follows also
+from $0\le V_q^{(m)}(r)\le mW_q\le2mq$.
+By \eqref{eq:all-moduli-product}, the main term for each eigenvalue is
+\[
+ \frac{sC(w)}{1-\lambda2^{-s}}\Pi_\lambda h_m\,
+             \zeta(s+1-g(w)),\qquad w=\lambda2^{1-s},
+\]
+with a remainder holomorphic locally across $\Re s=1$.
+On that line $|w|=1$, and $\Re g(w)\le1$, with equality only at $w=1$.
+Thus $s=g(w)$ requires $s=1$ and $\lambda=1$. The sole pole on the
+line has residue $c\Pi_1h_m=cH_m$. Each component of $V_q^{(m)}$ is
+nondecreasing, so the Wiener--Ikehara theorem applies componentwise.
+The remaining assertions follow from orbit averaging and the mean of $h_m$.
+\end{proof}
+
+\begin{corollary}[Constant correction for every fixed odd modulus]
+For each fixed odd $m$,
+\[
+ B_k^{(m)}=\alpha k+\beta+\delta_m+o(1),\qquad
+ \delta_m=c\sum_{\substack{\mu\ge3\\\mu\ \mathrm{odd}}}
+                         \frac{H_m(\mu)-1}{\mu}.
+\]
+The series is taken in increasing order of $\mu$.
+\end{corollary}
+\begin{proof}
+For fixed $\mu$, Theorem~\ref{thm:all-moduli-profile} and
+$H_m(2r)=H_m(r)$ give the limit $c(H_m(\mu)-1)/\mu$ of the corresponding
+baseline difference. The tail estimate in
+Lemma~\ref{lem:conditional-baseline-bound} justifies passage from a finite
+sum to the full sum. The series also converges directly by periodicity
+and mean one of $H_m$ along the odd integers.
+\end{proof}
+
+\begin{theorem}[A uniformly square-integrable family of residue profiles]
+\label{thm:residue-martingale}
+Let $\mathcal Z=\prod_{p\ \mathrm{odd}}\mathbb Z_p$ carry its normalized
+Haar probability measure. There exists a nonnegative $H\in L^2(\mathcal Z)$
+with mean one such that, for every odd $m$,
+\[
+ H_m=\mathbb E(H\mid r\bmod m),\qquad H(2r)=H(r)\quad\text{almost surely}.
+\]
+Along any increasing cofinal divisibility sequence of odd moduli,
+$H_m\to H$ in $L^2$ and almost surely. Moreover
+\[
+ \frac1{32}\le\operatorname{Var}(H),\qquad
+ \mathbb E H^2\le\mathcal R:=
+       \sum_{\substack{d\ge1\\d\ \mathrm{odd}}}\frac1{d\operatorname{ord}_d(2)}
+       <\infty.
+\]
+An exact finite second-moment formula is as follows. Put
+\[
+ a_p=1-\frac1{(p+1)^2},\qquad
+ b_{p,a,j}=\begin{cases}
+ (p-1)/((p+1)p^j),&1\le j<a,\\
+ p^2/((p+1)^2p^a),&j=a,
+ \end{cases}
+\]
+and define the multiplicative function on divisors of $m$ by
+$\gamma_m(1)=1$ and
+$\gamma_m(p^j)=b_{p,a,j}/a_p$ for $p^a\parallel m$, $1\le j\le a$.
+Then
+\begin{equation}\label{eq:residue-second-moment}
+ \operatorname{avg}_{r\bmod m}H_m(r)^2
+ =\left(\prod_{p\mid m}a_p\right)
+       \sum_{d\mid m}\frac{\gamma_m(d)}{\operatorname{ord}_d(2)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $p^a\parallel m$, expansion of the local profile gives
+\begin{equation}\label{eq:local-profile-correlation}
+ \operatorname{avg}_{r\bmod p^a}h_{p^a}(r)h_{p^a}(2^tr)
+ =a_p+\sum_{j=1}^a b_{p,a,j}\boldsymbol1_{p^j\mid2^t-1}.
+\end{equation}
+To check the coefficients, write the local profile as
+$\frac p{p+1}(1+\sum_{j=1}^a\beta_j\boldsymbol1_{r\equiv1\ (p^j)})$,
+where $\beta_j=(p-1)/p$ for $j<a$ and $\beta_a=1$.
+The two congruences with indices $i,j$ are compatible precisely when
+$p^{\min(i,j)}\mid2^t-1$, and then have joint probability
+$p^{-\max(i,j)}$. Also
+$\sum_j\beta_jp^{-j}=1/p$ and
+$\sum_{i>j}\beta_ip^{-i}=p^{-j-1}$ for $j<a$.
+The constant term is therefore $a_p$, and the coefficient for each
+minimum index $j$ is exactly $b_{p,a,j}$.
+
+Multiplication by two preserves the uniform measure. Averaging the
+square of its orbit average therefore yields
+\[
+ \operatorname{avg}H_m^2
+ =\frac1{L_m}\sum_{t=0}^{L_m-1}
+       \operatorname{avg}_{r\bmod m}h_m(r)h_m(2^tr).
+\]
+The Chinese remainder theorem and \eqref{eq:local-profile-correlation}
+make the inner average a product. On expansion, a divisor $d\mid m$
+contributes the condition $d\mid2^t-1$, whose frequency over this range
+is $1/\operatorname{ord}_d(2)$. This proves
+\eqref{eq:residue-second-moment}. Directly from the coefficients,
+$0\le\gamma_m(p^j)\le p^{-j}$, so the moment is at most $\mathcal R$.
+
+For completeness, the convergence of this Romanoff sum has a short
+proof. It is the classical convergence recalled by Erd\H{o}s
+\cite[p.~44]{erdosromanoff}. For $x\ge2$, let
+$P_x=\prod_{1\le j\le\lfloor x\rfloor}(2^j-1)$. Then
+$\log P_x=O(x^2)$, and every odd $d$ with $\operatorname{ord}_d(2)\le x$
+divides $P_x$. Consequently
+\[
+ A(x):=\sum_{\operatorname{ord}_d(2)\le x}\frac1d
+ \le\sum_{d\mid P_x}\frac1d
+ \le\prod_{p\mid P_x}(1-1/p)^{-1}\ll\log x.
+\]
+For the last bound, the primes at most $x^3$ contribute $O(\log x)$
+by the short Euler-product bound proved above. There are $O(x^2)$
+prime divisors of $P_x$ in total, so those larger than $x^3$ contribute
+at most $\exp(O(1/x))$. Finally, Tonelli's theorem gives
+$\mathcal R=\int_1^\infty A(x)x^{-2}\,dx<\infty$.
+
+For odd $m\mid n$, averaging $h_n$ conditional on $r\bmod m$ gives
+$h_m$. At a new prime this follows from mean one; at a higher prime
+power the last coefficient $1$ averages to $1/p$, combining with
+$(p-1)/p$ at the previous level. Since $L_m\mid L_n$, the orbit averages
+also satisfy
+\[
+ \mathbb E(H_n\mid r\bmod m)=H_m.
+\]
+Thus they are a nonnegative martingale along a cofinal divisibility
+sequence. The uniform second-moment bound proves convergence in $L^2$
+and almost surely, with mean-one limit $H$ and the claimed conditional
+expectations. Multiplication by two is a measure-preserving bijection
+and fixes every $H_m$, so it fixes the limit. Finally the conditional
+variance at modulus three is
+$\operatorname{avg}(H_3-1)^2=1/32$, giving the variance lower bound.
+\end{proof}
+
+These theorems describe all fixed congruence projections and their
+compatible limit. They do \emph{not} prove $L^2$ or $L^1$ convergence
+of $\Omega_q/q$ to $cH$, nor any bound for the residual on the actual
+points $\mu2^{-k}$. The dyadic rationals form a Haar-null subset of
+$\mathcal Z$, so the almost-sure statement alone gives no control there.
+In particular the main mean problem and both linear bounds remain open.
+
+The exact profiles, orbit averages, and divisor formula are implemented
+in \path{code/residue_profile.py}. The files
+\path{data/residue_profile.csv} and \path{data/residue_moments.csv} contain
+finite-quotient comparisons and exact second moments, respectively.
+Independent checks enumerate affine transitions, complete ancestor
+residue classes, orbit averages, and conditional expectations, including
+prime-power refinements.
