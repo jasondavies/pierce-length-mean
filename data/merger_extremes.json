@@ -1,0 +1,112 @@
+{
+  "exact_grids": [
+    {
+      "k": 10,
+      "d": 3,
+      "odd": false,
+      "starts": 1024,
+      "early_terminations": 6,
+      "positive_states": 128,
+      "largest_count": 44,
+      "median_D_on_positive_paths": "1/4"
+    },
+    {
+      "k": 10,
+      "d": 3,
+      "odd": true,
+      "starts": 512,
+      "early_terminations": 0,
+      "positive_states": 122,
+      "largest_count": 14,
+      "median_D_on_positive_paths": "1/2"
+    },
+    {
+      "k": 14,
+      "d": 5,
+      "odd": false,
+      "starts": 16384,
+      "early_terminations": 114,
+      "positive_states": 512,
+      "largest_count": 1088,
+      "median_D_on_positive_paths": "23/128"
+    },
+    {
+      "k": 14,
+      "d": 5,
+      "odd": true,
+      "starts": 8192,
+      "early_terminations": 0,
+      "positive_states": 512,
+      "largest_count": 186,
+      "median_D_on_positive_paths": "1/4"
+    },
+    {
+      "k": 18,
+      "d": 6,
+      "odd": false,
+      "starts": 262144,
+      "early_terminations": 286,
+      "positive_states": 4096,
+      "largest_count": 6866,
+      "median_D_on_positive_paths": "195/1024"
+    },
+    {
+      "k": 18,
+      "d": 6,
+      "odd": true,
+      "starts": 131072,
+      "early_terminations": 0,
+      "positive_states": 4096,
+      "largest_count": 1574,
+      "median_D_on_positive_paths": "7/32"
+    }
+  ],
+  "independent_poisson_proxy": [
+    {
+      "s": 100,
+      "u": 1.11424264,
+      "cdf": [
+        0.6103222,
+        0.9333743,
+        0.9946582
+      ]
+    },
+    {
+      "s": 1000,
+      "u": 1.51851538,
+      "cdf": [
+        0.5646372,
+        0.8966718,
+        0.985065
+      ]
+    },
+    {
+      "s": 10000,
+      "u": 1.91724857,
+      "cdf": [
+        0.5279308,
+        0.8628488,
+        0.9730935
+      ]
+    },
+    {
+      "s": 100000,
+      "u": 2.29374218,
+      "cdf": [
+        0.4991894,
+        0.8356052,
+        0.9612952
+      ]
+    }
+  ],
+  "x": [
+    0,
+    1,
+    2
+  ],
+  "gumbel_cdf": [
+    0.3678794,
+    0.6922006,
+    0.873423
+  ]
+}

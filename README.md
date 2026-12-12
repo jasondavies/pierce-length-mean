@@ -114,6 +114,20 @@ of visits given a hit is the unresolved part. [Exact checks](code/test_grid_prof
 compare the counting identities with literal trajectories on both
 grids and with the recursive ancestor counts.
 
+The [merger theorem](paper/merger-extremes.tex) studies the positive
+remainder reached after processing digits below a fixed cutoff
+`R = 2^d`, in the same range of `d`. For a random start on either
+grid, let `p(m)` be the probability of its endpoint and write
+`j = v_2(m)`, `T = log R`. The logarithm of `2^k p(m)/(2 R 2^j)`
+has leading term `(2 log 2 - 3/2) log T` in probability and a
+Gumbel limit with the finer centering and scaling in the theorem.
+The proof uses the largest adjusted count of primes dividing
+one minus a recent normalized remainder. [Finite checks](code/test_merger_extremes.py)
+verify the endpoint and inclusion formulas. The [data](data/merger_extremes.json)
+separate exact small grids from an independent Poisson model, which
+converges very slowly even with deterministic penalties. This
+distributional statement leaves rare large multiplicities uncontrolled.
+
 The [stopped digit record](paper/stopped-record.tex) gives exponential
 accuracy for the uncapped mean through 1.31982 times the square root
 of k, and for the drift variance through 1.05760 times the square root
@@ -177,6 +191,7 @@ python3 code/all_primes.py > data/all_primes.json
 python3 code/stopped_record.py > data/stopped_record.json
 python3 code/residue_l1.py > data/residue_l1.json
 python3 code/grid_profile.py > data/grid_profile.json
+python3 code/merger_extremes.py > data/merger_extremes.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
