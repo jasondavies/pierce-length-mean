@@ -1,0 +1,245 @@
+\section{Stopping the full record at a band}
+\label{sec:stopped-record}
+
+We revisit the product cutoff, using only the digits required for the
+first $D$ bands. This gives a stronger comparison for \emph{uncapped}
+expectations in the square-root range. It also lets us identify the
+sharp transition in total variation for this stopped record. Our
+information argument follows the method of \cite{daviestransition},
+where the final digit size is deterministic. Here the cutoff depends
+on the digits through their valuations.
+
+Use $\lambda=\log 2$, $L=\lambda k$, $1\le D<k$.
+The record is the starting valuation $V$, capped at $D$, and the
+ordered word $w$ of digits which pass \eqref{eq:fr-band} at distance
+$D$. On a grid the word consists of the actual visits through band
+$D$. In the model use the independent selections as before. The two
+laws of this record will be denoted by $P$ and $Q$ respectively.
+They depend on $k,D$ and on the choice of grid. The notation $Q$
+without an argument is local to this section.
+
+Given the start $v$, scan the indicators with indices $q$ in
+increasing order until the first index which fails the test, and
+do not inspect that indicator. If the selected word is $w$, the
+first uninspected index is
+\begin{equation}\label{eq:st-cut}
+     R(v,w)=\max\{1,\ 1+\max w,\ 2^{D-v-e(w)}\},\qquad
+     e(w)=v_2(P_w),
+\end{equation}
+with $\max\varnothing=0$. Indeed the next digit must be strictly
+larger than the last, and it must be below $2^{D-v-e(w)}$ to
+contribute. For a feasible word all its digits passed when selected,
+so all tests up to the last selected digit did too. Therefore
+\begin{equation}\label{eq:st-mass}
+     Q(v,w)=\frac{\Pr(V=v)}{R(v,w)P_w},\qquad
+               |P(v,w)-Q(v,w)|\le 4 e^{-L} .
+\end{equation}
+The first equality is \eqref{eq:reverse-law} at this fixed $R$
+on the given atom. The second follows by counting odd starts of
+denominator $2^{k-v}$ on its interval and multiplying by the common
+probability of $v$. For $v=D$ both records are empty with the same
+mass. A terminal quotient in the grid cannot pass the test, since
+its tested distance is $k+1$. The endpoint convention is covered by
+the error in the interval count.
+
+\subsection{Weighting the error by the number of possible further visits}
+
+\begin{theorem}\label{thm:st-p}
+For real $p\ge1$, $z\ge p$ and $u>0$, set
+\[
+   A(u)=\frac{e^u-1}{u},\qquad \phi(z)=\frac1{2-2^{-z}},\qquad
+   F_p(z,u)=\max_{0\le x\le1}
+       \{zx+(p-z-1+\phi(z)A(u))x^2\}.
+\]
+On either grid, for each fixed $0<c<\sqrt{u/(\lambda F_p(z,u))}$
+and $D=\lfloor c\sqrt{k}\rfloor$, there exists $\epsilon>0$
+such that
+\begin{equation}\label{eq:st-p}
+ \sum_{v,w} (1+|w|)^p |P(v,w)-Q(v,w)|
+                            = O(e^{-\epsilon\sqrt k}).
+\end{equation}
+In particular the uncapped occupation comparison of
+Theorem~\ref{thm:uniform-profile} and the drift mean of
+Theorem~\ref{thm:prefix-valuation-drift} hold for $0<c\le1.31982$.
+The uncapped variance formula of Theorem~\ref{thm:drift-variance}
+holds for $0<c\le1.05760$. These numerical bounds use respectively
+$(p,z,u)=(1,3.112,1.769)$ and $(2,5.966,2.288)$.
+\end{theorem}
+\begin{proof}
+Let $B=\exp(\beta L)$ with $\beta<1$ sufficiently close to one
+and fixed. For products at most $B$ the bound \eqref{eq:st-mass}
+times $(D+1) S(B)$ costs $\exp(-(1-\beta)L+O(\sqrt L))$
+before weighting, by \eqref{eq:reverse-rankin}. Even the weight
+$(1+2^D)^p$ preserves exponential decay in $L$.
+
+For products above $B$ stop at the first digit $q$ making the
+product exceed $B$. Record this digit, $v$, and its entire
+preceding word $w_0$. The atom is an interval up to endpoints
+by the same argument, now using cutoff $q+1$. It is important
+here that membership at $q$ uses just earlier valuations.
+The absolute atom errors sum to at most
+$4e^{-L}(D+1)2^D S(B)$, so again we may multiply the errors
+by $(1+2^D)^p$.
+
+Write $e_0=e(w_0)$ and $y=D\lambda$. On this atom
+\[
+            1+|w|\le 1+e^{y-\lambda e_0},\qquad
+             q< e^{y-\lambda e_0}.
+\]
+Indeed all remaining selected digits are below the latter
+bound, and earlier ones are smaller than $q$. Hence to estimate
+the sum of both weighted tails it suffices to bound, up to a
+constant and the preceding errors, the sum over $2\le q<2^D$
+in the independent law of
+\[
+       \frac1{q+1}\E\left[
+       e^{p(y-\lambda e_0)}
+       \boldsymbol1_{\{q<e^{y-\lambda e_0},\,P_{w_0}>B/q\}}\right],
+\]
+where $w_0$ now consists of all independent selections below $q$.
+We used the independence of the selection at $q$, and removed the
+initial valuation for an upper bound.
+
+Fix $q$, put $t=\log q$ and $h=u/t$. On the indicator's support
+\[
+ e^{p(y-\lambda e_0)}\le
+       \exp(zy+(p-z)t-z\lambda e_0),\qquad
+  1\le P_{w_0}^{h}\exp(-u\beta L/t+u).
+\]
+The marked product satisfies
+\begin{align*}
+ \log \E\big[2^{-ze_0}P_{w_0}^{h}\big]
+ &\le \sum_{a<q}\frac{2^{-zv_2(a)}a^h-1}{a+1}\\
+ &= (\phi(z)A(u)-1)t+O_{u,z}(1).
+\end{align*}
+In fact $\sum_{a\le x}2^{-zv_2(a)}=\phi(z)x+O_z(1)$ by
+counting valuations with geometrically decaying weights.
+Replacing $1/(a+1)$ by $1/a$ costs $O_u(1)$ since $a^h\le e^u$.
+Partial summation against the monotone function $a^{h-1}$,
+bounded by $e^u$ here, gives the displayed formula.
+
+Thus, apart from the harmonic weights of total $O(1+y)$,
+the exponent is at most
+\begin{align*}
+       zy+(p-z-1+\phi(z)A(u))t-\frac{u\beta L}{t}+O(1)
+       &\le \frac{y^2F_p(z,u)-u\beta L}{t}+O(1)
+\end{align*}
+by taking $x=t/y$. Since $y^2/L\to\lambda c^2$,
+a fixed $\beta<1$ can be chosen with the numerator at most
+$-\epsilon_0 L$ for some $\epsilon_0>0$. Use $0<t\le y=O(\sqrt L)$
+to conclude \eqref{eq:st-p}.
+
+For the consequences, the sum of the absolute errors of the
+expected band counts is bounded by the left side for $p=1$.
+The drift and its square require at most the extra factors $D$
+and $D^2$ for $p=1,2$ respectively, which are absorbed in the
+exponential. The two constants follow by maximizing a quadratic.
+For example at the first triple the maximum is less than
+$1.465109$ and at the second less than $2.951091$.
+One may use $0.69314718<\lambda<0.69314719$ and evaluate
+exponentials at positive arguments $s\le5$ through degree $40$,
+bounding the remaining tail by $2s^{41}/41!$.
+\end{proof}
+
+\subsection{The transition for the stopped record}
+
+For comparison, the record without a weight can be controlled
+through a larger constant, where it exhibits a sharp transition.
+Theorem~\ref{thm:ap-tv} uses a coarser record and avoids this
+particular obstruction.
+
+\begin{theorem}\label{thm:st-tv}
+Put $\nu^2=1/3-\alpha+3\alpha^2$ and let $\Phi$ denote the
+standard Gaussian distribution function. On both grids as
+$D\to\infty$, uniformly in $k>D$,
+\begin{equation}\label{eq:st-tv}
+ d_{\rm TV}(P,Q)=
+   \Phi\left(\frac{(\alpha D)^2/2-L}{\nu(\alpha D)^{3/2}}\right)+o(1).
+\end{equation}
+The transition occurs at $D=c_{\rm rec}\sqrt k$ where
+$c_{\rm rec}=\sqrt{2\log2}/\alpha=2.87605362\ldots$.
+When $D=c_{\rm rec}\sqrt{k}+s k^{1/4}+o(k^{1/4})$
+the limiting distance is
+$\Phi(\alpha s/(\nu(2\log2)^{1/4}))$.
+For $D=\lfloor c\sqrt k\rfloor$ with $0<c<c_{\rm rec}$ fixed
+the distance to zero is $O_c(e^{-c'\sqrt k})$ with $c'>0$,
+and for $c>c_{\rm rec}$ fixed the same error holds for the
+distance to one.
+\end{theorem}
+
+\begin{proof}
+Let $I=-\log Q(V,w)$ on the model space. As in
+\cite{daviestransition}, for every $b>0$,
+\begin{equation}\label{eq:st-information}
+ \Pr_Q(I>L+b)-e^{-b}\le d_{\rm TV}(P,Q)
+                   \le\Pr_Q(I>L-b)+4e^{-b}.
+\end{equation}
+The grid has at most $e^L$ atoms, so it misses at least the
+mass on the left by counting small atoms. The sum of the positive
+parts of $Q-P$ on atoms of mass at least $e^{-L+b}$ is bounded by
+$4e^{-b}$ by \eqref{eq:st-mass} and their number, proving the
+upper bound. From \eqref{eq:st-cut} and \eqref{eq:st-mass} we have
+$I=\log P_w+O(1+D)$ deterministically.
+
+Set $t=\alpha D$ and
+\[
+           Y(s)=\sum_{q\le e^s} I_q\log q,\qquad
+           W(s)=\sum_{q\le e^s} I_q v_2(q)
+\]
+for the independent selections. The joint law satisfies
+\begin{equation}\label{eq:st-joint}
+ \left(\frac{Y(t)-t^2/2}{t^{3/2}},\frac{W(t)-t}{\sqrt t}\right)
+   \xrightarrow{\rm law}\mathcal N\left(0,
+      \begin{pmatrix}1/3&1/2\\1/2&3\end{pmatrix}\right).
+\end{equation}
+Indeed partial summation of \eqref{eq:marked-harmonic} with
+$(\log q)^i$ gives main term $c_j t^{i+1}/(i+1)$ and
+error $O(1+t^i)$ for $0\le i,j\le3$. Terms with squared
+selection probabilities cost $O(1)$ in these sums. The sum of
+third absolute centered moments of any fixed linear combination
+of the scaled terms is $O(t^{-1/2})$. Use the Lyapunov theorem.
+
+Write $s_D$ for the first time at which
+$s+\lambda W(s)\ge\lambda(D-V)$, using zero when $V=D$.
+As in the proof of Theorem~\ref{thm:ap-brownian},
+\[
+        s_D-t=-\alpha(W(t)-t)+o_{\Pr}(\sqrt t)
+\]
+and $|\log P_w-Y(s_D)|\le D\lambda$ by a possible boundary
+digit. On every fixed window $|s-t|\le B_1\sqrt t$ we have
+\[
+             Y(s)-Y(t)=t(s-t)+o_{\Pr}(t^{3/2})
+\]
+uniformly. For this use \eqref{eq:local-increments} for the
+count, and note that each weight differs from $t$ by
+$O_{B_1}(\sqrt t)$ on this window of $O_{\Pr}(\sqrt t)$ digits.
+Taking $B_1$ arbitrarily large gives
+\[
+ \frac{I-t^2/2}{t^{3/2}}=
+ \frac{Y(t)-t^2/2}{t^{3/2}}
+          -\alpha\frac{W(t)-t}{\sqrt t}+o_{\Pr}(1).
+\]
+The variance in \eqref{eq:st-joint} for this linear combination
+is $\nu^2$. Convergence of distribution functions to a continuous
+limit is uniform, so \eqref{eq:st-information} with $b=D$ proves
+\eqref{eq:st-tv}, including the claimed critical window by expansion.
+
+Finally, for each fixed $\delta>0$,
+$\Pr_Q(|I-t^2/2|>\delta D^2)\ll_\delta e^{-c_\delta D}$.
+In fact \eqref{eq:q-real} with its parameter a sufficiently
+small constant times $D$, and the geometric tail of $V$,
+give $|s_D-t|\le\epsilon D$ and
+$\sup_{s\le2D}|N(s)-s|\le\epsilon D$ outside such a probability
+for any small fixed $\epsilon>0$. Partial summation then gives
+$Y(s_D)=t^2/2+O(\epsilon D^2)$, as desired. Use
+\eqref{eq:st-information} again off the transition.
+\end{proof}
+
+The code in \path{code/stopped_record.py} verifies the numerical
+inequalities in Theorem~\ref{thm:st-p} by rational bounds, including
+the series for $\lambda=2\operatorname{arctanh}(1/3)$. Its tests
+compare the stopped probabilities against the full subsets up to
+$D=4$, check the atoms at first product crossing and check the
+information bounds on small grids. The examples in
+\path{data/stopped_record.json} give exact total variation distances
+for fixed $D$.

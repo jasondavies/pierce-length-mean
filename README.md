@@ -88,6 +88,17 @@ can be larger than the reciprocal of the maximum count.
 on units of odd composite moduli and compare exact [block records](data/all_primes.json)
 on small grids with the independent law.
 
+The [stopped digit record](paper/stopped-record.tex) gives exponential
+accuracy for the uncapped mean through 1.31982 times the square root
+of k, and for the drift variance through 1.05760 times the square root
+of k. The proof discounts the possible number of remaining visits by
+the valuation already gained when a product first passes its cutoff.
+For the complete list of digits passing the band test the total
+variation distance has a Gaussian transition at about 2.87605 times
+the square root of k. [Exact examples](data/stopped_record.json) and
+[rational certificates](code/stopped_record.py) check the finite
+identities and the numerical constants.
+
 The [terminal bounds](paper/terminal-window.tex) place the exponent
 of the final quotient between `w` and `k-w` on the odd grid with
 exceptional probability `O_B(k^(-B))`, where `w = b_B k/log(2+k)`.
@@ -137,6 +148,7 @@ python3 code/initial_process.py > data/initial_process.json
 python3 code/quantitative.py > data/quantitative.json
 python3 code/full_reset.py > data/full_reset.json
 python3 code/all_primes.py > data/all_primes.json
+python3 code/stopped_record.py > data/stopped_record.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
@@ -272,7 +284,7 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   zero and two. Its variance is `2 alpha D + 2 kappa_V + C_2 + o(1)`,
   with explicit convergent constants. This variance asymptotic transfers
   to actual dyadic trajectories for `D = floor(c sqrt(k))` when
-  `c < 0.8293936688...`, under either the full-grid or odd-input law.
+  `c <= 1.05760`, under either the full-grid or odd-input law.
   The joint Gaussian limit of visit count and drift holds in the larger
   range `c < sqrt(2/log(2))`; their limiting covariance per band is
   `2 alpha^2`. An exponential upper-tail bound for the continuous drift
@@ -317,7 +329,7 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   dependence between the Pierce digits and their valuations. **Exchanging these
   limits is unproved**, so this does not establish the mean asymptotic.
 - **Proved uniformity across a growing range:** for every fixed
-  `c < 0.9665940609...`, the sum of the absolute occupation errors over
+  `c <= 1.31982`, the sum of the absolute occupation errors over
   `1 <= d <= floor(c sqrt(k))` decays exponentially in `sqrt(k)`.
   The proof counts prefixes with small digit product and bounds the remaining
   probability by a product moment. Thus the actual mean number of visits in
