@@ -12,25 +12,26 @@ The first milestone is `Q_k = Theta(k)`. Numerical agreement is not a proof.
 No independence assumption on successive remainders is accepted as a theorem.
 
 **December 12, 2026.** The [research notebook](paper/research.pdf)
-gives the following lower bound for powers of two, with natural logarithms.
+now gives a lower bound beyond square-root order. For an absolute
+constant `c > 0` and all sufficiently large exponents,
 
-    Q(2^k) >= (2 - o(1)) sqrt(k log 2).
+    Q(2^k) >= c sqrt(k log k / log log k).
 
-For any fixed positive epsilon, the fraction of starts with length less
-than `(2 - epsilon) sqrt(k log 2)` tends to zero. Both conclusions hold
-also for odd starts. The [proof](paper/group-count.tex) bounds how many
-typical starting numerators reach the same remainder. Dividing out the
-accumulated power of two then allows a second interval of digits to be counted.
+The [iteration argument](paper/iteration.tex) gives this lower order
+for all but a vanishing proportion of starts. It applies to the mean
+over odd numerators as well. It controls the number of typical inputs
+that can merge at a remainder, then divides out the accumulated powers
+of two and restarts. The proof uses a growing number of stages.
+**Both linear bounds and the conjectured asymptotic remain open here.**
+These are research arguments without independent review.
 
-For comparison, an [elementary argument](paper/reverse-coding.tex) for all
-sufficiently large integer denominators gives, for an absolute `c > 0`,
+The [two-stage bound](paper/group-count.tex) first gives the explicit
+lower estimate `(2 - o(1)) sqrt(k log 2)`. A [one-step calculation](paper/weighted-reverse.tex)
+uses adjacent congruences to count competing inputs. For all sufficiently
+large integer denominators the [elementary argument](paper/reverse-coding.tex)
+gives, for an absolute `c' > 0`,
 
-    Q(N) >= sqrt(2 log N) + c sqrt(log N) / log log N.
-
-A [one-step calculation](paper/weighted-reverse.tex) explains how adjacent
-congruences give a further gain for powers of two and proves a residue
-estimate used in the group argument. Both linear bounds remain open.
-The proofs have not received independent review.
+    Q(N) >= sqrt(2 log N) + c' sqrt(log N) / log log N.
 
 The predecessor project is `../pierce-length-mean`, whose general square-root
 lower bound and arithmetic identity motivate this investigation. This repository
@@ -47,6 +48,7 @@ mkdir -p build
 python3 code/reverse_coding.py > data/reverse_coding.json
 python3 code/weighted_reverse.py > data/weighted_reverse.json
 python3 code/group_count.py > data/group_count.json
+python3 code/iteration.py > data/iteration.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv

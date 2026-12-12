@@ -1,0 +1,195 @@
+{
+  "scope": "Exact algebra and finite-stage checks. No asymptotic threshold is inferred.",
+  "pairs": [
+    {
+      "z": 3,
+      "true": [
+        5,
+        7,
+        11,
+        19,
+        23,
+        26,
+        37,
+        41
+      ],
+      "first": [
+        13,
+        17
+      ],
+      "second": [
+        43,
+        47
+      ],
+      "first_constraint": [
+        37,
+        221
+      ],
+      "second_constraint": [
+        1598,
+        2021
+      ],
+      "gcd": 1,
+      "joint": [
+        84459,
+        446641
+      ],
+      "k": 59,
+      "start": 100243636620503674,
+      "endpoints": [
+        24124949029698574,
+        1050276063859364
+      ],
+      "alternative_inputs": [
+        41843877764183142,
+        13121348284028372
+      ],
+      "intervening": {}
+    },
+    {
+      "z": 5,
+      "true": [
+        7,
+        11,
+        17,
+        23,
+        41,
+        52,
+        61,
+        67
+      ],
+      "first": [
+        31,
+        39
+      ],
+      "second": [
+        87,
+        89
+      ],
+      "first_constraint": [
+        1176,
+        1209
+      ],
+      "second_constraint": [
+        150,
+        7743
+      ],
+      "gcd": 3,
+      "joint": [
+        1471320,
+        3120429
+      ],
+      "k": 67,
+      "start": 19273401961224645105,
+      "endpoints": [
+        3531263982734543339,
+        376528418506956292
+      ],
+      "alternative_inputs": [
+        4641308074764630467,
+        1677241941923031292
+      ],
+      "intervening": {}
+    },
+    {
+      "z": 3,
+      "true": [
+        5,
+        7,
+        11,
+        19,
+        23,
+        26,
+        43,
+        47
+      ],
+      "first": [
+        13,
+        17
+      ],
+      "second": [
+        34,
+        37
+      ],
+      "first_constraint": [
+        37,
+        221
+      ],
+      "second_constraint": [
+        258,
+        629
+      ],
+      "gcd": 17,
+      "joint": [
+        258,
+        8177
+      ],
+      "k": 54,
+      "start": 3132613629547482,
+      "endpoints": [
+        753796078747182,
+        134315523370692
+      ],
+      "alternative_inputs": [
+        1307620688825606,
+        515622147746202
+      ],
+      "intervening": {
+        "17": {
+          "digit_position": 5,
+          "input_mod_prime": 1,
+          "allowed": [
+            6
+          ]
+        }
+      }
+    }
+  ],
+  "stages": [
+    {
+      "k": 10,
+      "cutoffs": [
+        1,
+        4,
+        12,
+        32
+      ],
+      "terminal_by_stage_and_survivors": [
+        2,
+        12,
+        86,
+        924
+      ],
+      "endpoint_length_exponent_classes": 2383,
+      "max_preimages_by_stage": [
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "k": 13,
+      "cutoffs": [
+        1,
+        5,
+        14,
+        30,
+        60
+      ],
+      "terminal_by_stage_and_survivors": [
+        6,
+        8,
+        100,
+        114,
+        7964
+      ],
+      "endpoint_length_exponent_classes": 25691,
+      "max_preimages_by_stage": [
+        2,
+        6,
+        6,
+        7
+      ]
+    }
+  ]
+}
