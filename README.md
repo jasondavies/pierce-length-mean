@@ -46,6 +46,17 @@ The proof also gives a Gaussian limit after logarithmic averaging
 over growing distance ranges. Even here the uncapped count needs
 a bound on odd quotients with arbitrarily small log decrease.
 
+The [quantitative estimates](paper/quantitative.tex) give an
+exceptional probability at most `exp(-c t)` for count and valuation
+deviations larger than `C sqrt(D t)`, uniformly through band `D`,
+when `t0 <= t <= min(D, L^0.22)`, `D (t + log(2+D)) <= a L`, and
+`L = k log(2)`. The constants are absolute. For each fixed `A > 1`
+the mean count capped at `D^A` is asymptotic to `alpha D` at
+`D = floor(c_A k/log k)` for sufficiently small `c_A > 0`.
+The [checks](code/quantitative.py) compute joint moments both by
+propagating masses modulo a common period and by solving the
+simultaneous congruences on the original input.
+
 The [integer-threshold data](data/initial_process.json) separate exact
 small grids from seeded samples. For example, 500 samples at `k = 4096`
 through `D = 3072` gave 0.40963 visits and 0.40869 valuation gain
@@ -85,6 +96,7 @@ python3 code/iteration.py > data/iteration.json
 python3 code/windows.py > data/windows.json
 python3 code/typical_windows.py > data/typical_windows.json
 python3 code/initial_process.py > data/initial_process.json
+python3 code/quantitative.py > data/quantitative.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv

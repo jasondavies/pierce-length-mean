@@ -1,0 +1,128 @@
+{
+  "scope": "Small exact identities with prescribed initial congruences.",
+  "classes": {
+    "lo": 5,
+    "hi": 10,
+    "z": 3,
+    "prior": [
+      2,
+      15
+    ],
+    "triples": 4913,
+    "counts": {
+      "fixed_aligned_same": 734,
+      "fixed_aligned_changed": 612,
+      "fixed_different_same": 178,
+      "fixed_different_changed": 216,
+      "free_aligned_same": 2253,
+      "free_different_same": 426,
+      "free_different_changed": 494
+    }
+  },
+  "signed": [
+    {
+      "prior": [
+        0,
+        1
+      ],
+      "stages": [
+        [
+          2,
+          3,
+          5,
+          6
+        ],
+        [
+          6,
+          7,
+          9,
+          11
+        ]
+      ],
+      "period": 315,
+      "successive_moments": [
+        "37/768",
+        "18696557647/4748017139712"
+      ],
+      "product_with_reset": "25601669/6661079040"
+    },
+    {
+      "prior": [
+        1,
+        3
+      ],
+      "stages": [
+        [
+          2,
+          3,
+          5,
+          6
+        ],
+        [
+          6,
+          7,
+          9,
+          11
+        ]
+      ],
+      "period": 315,
+      "successive_moments": [
+        "83/1536",
+        "25667984429/5935021424640"
+      ],
+      "product_with_reset": "983601709/219815608320"
+    },
+    {
+      "prior": [
+        2,
+        5
+      ],
+      "stages": [
+        [
+          2,
+          3,
+          5,
+          6
+        ],
+        [
+          6,
+          7,
+          9,
+          11
+        ]
+      ],
+      "period": 315,
+      "successive_moments": [
+        "601/11520",
+        "503135050699/118700428492800"
+      ],
+      "product_with_reset": "20413119457/4945851187200"
+    },
+    {
+      "prior": [
+        2,
+        15
+      ],
+      "stages": [
+        [
+          2,
+          3,
+          5,
+          6
+        ],
+        [
+          6,
+          7,
+          9,
+          11
+        ]
+      ],
+      "period": 315,
+      "successive_moments": [
+        "229/4608",
+        "93752599739/23740085698560"
+      ],
+      "product_with_reset": "29519652391/7913361899520"
+    }
+  ]
+}

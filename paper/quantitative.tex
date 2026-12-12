@@ -1,0 +1,1188 @@
+\section{Exponential exceptions and growing caps}
+\label{sec:quantitative}
+
+Here we bound the number of exceptional trajectories in the initial
+bands. In particular the cap in Theorem~\ref{thm:near-process} can
+grow substantially. We keep the restriction on the number of bands.
+All logarithms in parameter choices are natural.
+
+\begin{theorem}\label{thm:q-tail}
+Put $L=k\log2$. There are absolute positive constants $a,c,C$ such
+that for $t\ge t_0$ with an absolute $t_0$ and
+\begin{equation}\label{eq:q-par}
+ t\le\min(D,L^{0.22}),\qquad D(t+\log(2+D))\le aL,
+\end{equation}
+on both the full and the odd grids,
+\begin{equation}\label{eq:q-tail}
+ \Pr\left\{\max_{1\le d\le D}
+ (|U_{k,d}-\alpha d|+|Z_{k,d}|)>C\sqrt{Dt}\right\}\le e^{-ct}.
+\end{equation}
+\end{theorem}
+\begin{corollary}\label{cor:q-cap}
+For $D\to\infty$ in this range, $b>\alpha$ fixed and
+$bD\le M\le D e^{ct/2}$,
+\[
+ \E\left|\frac{\min(U_{k,D},M)}D-\alpha\right|\to0.
+\]
+For example one can take $D=\lfloor k^{4/5}\rfloor$ and a cap
+$\exp(c' k^{1/5})$ for a sufficiently small $c'>0$. For every
+fixed $A>1$ one can take $D=\lfloor c_A k/\log k\rfloor$ and cap
+$D^A$ for a sufficiently small $c_A>0$.
+\end{corollary}
+\begin{proof}[Proof of the corollary given the theorem]
+Outside the event of~\eqref{eq:q-tail} the normalized variables are
+bounded by a fixed constant since $t\le D$. For $t\le K_1$ the
+normalized cap is bounded by $e^{cK_1/2}$ as well, and for $t>K_1$
+its contribution on the exceptional event is at most $e^{-cK_1/2}$.
+Thus we have uniform integrability. Apply convergence in probability
+from Theorem~\ref{thm:near-process}, decreasing $a$ as necessary. In
+the examples take $t$ equal to a small positive constant times $k^{1/5}$
+and a sufficiently large constant times $\log(2+D)$, respectively.
+\end{proof}
+
+The exceptional probability is still too large to multiply by the
+trivial cap $2^D$ when $t=o(D)$. The main point of the proof is to
+reach high probability for the initial multiplicity bound. The argument
+uses the kernels of Sections~\ref{sec:windows}
+and~\ref{sec:typical-windows}. We give the additional estimates for
+several tests on a single path, since an estimate for one test with
+an exceptional probability tending to zero would not suffice here.
+
+\subsection{Tests after earlier congruences}
+
+Write $s=\log t$, and temporarily work in the real word law with
+an independent initial residue in the odd residue rings. We use the
+following generalization of the rough-prime estimate.
+All the words in the local calculation have logarithmic digit sizes
+in $[y,5y]$ with $t^{0.85}\le y\le t^3$.
+Use a common right cutoff $R$ and possibly different lower cutoffs.
+The subscripts $s,r$ on integers still mean the part supported on
+odd primes at most $z$ and the part supported above $z$, respectively.
+Suppose
+\begin{equation}\label{eq:q-local}
+ 1\le B\le K\le t^3,\qquad Ks=o(\log z),\qquad K\log z=o(y).
+\end{equation}
+Take a true word $u_0$ and one or two test words $u_i$ ($i\ge1$),
+all with their independent normalized word laws. Impose the following
+restrictions, allowing any further restrictions on the digits.
+\begin{itemize}
+\item On each word separately impose the no-repeat and prefix phase
+conditions above $z$ from Section~\ref{sec:windows}. The true length is
+between $1000B$ and $t^4$. The test words have total length at most
+$B$ and total $\Omega$ of their products at most $K$.
+\item Every test digit has a prime factor above $z$. After stripping
+any common suffix of the true word with a test word, if both remaining
+words are nonempty with different last digits and there is a digit
+immediately preceding the true last digit, that preceding digit has a
+prime factor above $z$. This holds, for example, if the last $B+2$
+true digits all have such factors.
+\end{itemize}
+For simplicity $B$ is taken integral. The true input may have an
+arbitrary joint distribution at small primes and at a set $\mathcal P$
+of at most $t^{20}$ primes above $z$. At the remaining primes it is
+independently uniform, also independent of the other coordinates.
+The input law is independent of the local words. These hypotheses
+are stable under conditioning on a fixed earlier word and the
+congruences from a fixed tuple of earlier tests of polynomially
+bounded total log product. Indeed those tests on the original input
+give either an impossible condition or a residue class. Outside primes
+of the earlier moduli and product, the subsequent affine map preserves
+uniform residues.
+
+Let $x$ be the true output. At fixed words put
+\[
+ J_{\rm in}=\E_{\rm in}\prod_{i\ge1}\rho_{u_i}(x),\qquad
+ J^\circ_{\rm in}=R^\circ\,\E_{\rm in}\prod_{i\ge1}\rho_{u_i,s}(x),
+\]
+where $R^\circ$ counts repetitions of identical suffix labels among
+all the words, including $u_0$, as in~\eqref{eq:typ-kernel}.
+Here the expectation only averages the input.
+\begin{lemma}\label{lem:q-cond}
+In the restricted word sum just described,
+\[
+ \E_{\rm words}|J_{\rm in}-J^\circ_{\rm in}|\le z^{-1/2}.
+\]
+The same bound applies to each term separately when a test word
+is shortened at a fixed left cutoff, provided the retained words
+satisfy the stated conditions. Digits omitted from a test keep their
+probabilities.
+\end{lemma}
+\begin{proof}
+One can first fix the small coordinates and the coordinates in
+$\mathcal P$ of the input. At a large prime $p$, let $j$ be the
+number of occurrences on all words. For $j>0$ the upper factor
+in $J_{\rm in}$ is $p^{j-1}$, except that it may be $p^j$ when $p$
+is in $\mathcal P$, occurs in a test and is absent in the true word.
+Call the latter a specified prime for this tuple. Indeed a true
+occurrence fixes the output modulo $p$, and otherwise a uniform
+input remains uniform there. A prime in two words must give the same
+output phase on them. If there are no specified primes and no prime
+with different labels the two kernels agree. Omitted digits can be
+summed out in absolute estimates.
+
+We detail the crude upper sum and how to retain one saving.
+Assign the large primes occurring on more than one side and the
+specified primes to their digit positions, as in
+Lemma~\ref{lem:typ-rough}. For $j$ assigned copies, summation with
+the digit reciprocals leaves $1/p$ after the kernel factor, or one
+for a specified prime. The latter primes have at most $t^{20}$
+possibilities per position. The number of assigned copies is
+$O(K)$. We must justify a compatible crude sum for the small primes
+because the input there can be arbitrary.
+
+Put $D_i=(P_{u_i})_s$ for the tests, and $m=[D_i:i\ge1]$.
+The small conditions are empty or one class modulo $m$, of weight
+$\prod_i D_i$. In the first $100B$ true positions there are two
+consecutive positions each having assigned large divisor
+at most $e^{y/4}$. Indeed the large assignments on the true word
+have log product at most $5By$, so at most $20B$ positions exceed
+this threshold. We can even avoid any two other designated positions.
+For such a pair, let $P$ be the true product strictly after the pair.
+The class pulls back to at most one class modulo $m/(P,m)$ just after
+the pair. For assigned divisor $d\le e^{y/4}$ the harmonic weight in
+one class modulo any divisor $m'$ of $m$ is
+\[
+ \ll (1+5y)/(dm')
+\]
+by progression counting, as $(d,m)=1$ and $\log m=o(y)$.
+Drop the order inequalities for the pair after fixing its positions.
+Applying~\eqref{eq:win-point} to these two multipliers bounds the
+small cost, in addition to the ordinary divisor weights of the two
+digits and polynomial factors in $t$, by
+\begin{equation}\label{eq:q-small}
+ 2^K\,\frac{\prod_i D_i}{m}\,(P,m).
+\end{equation}
+This uses $\tau(m)\le2^K$ and is uniform in the input to the pair.
+For a prime with maximum test exponent $h$, assign the test copies
+and $\min(h,v_p(P))$ true copies strictly after the pair.
+After their reciprocal weights~\eqref{eq:q-small} leaves $p^{-h}$
+apart from $2^K$. This also applies to primes occurring in just
+one test. All assigned divisors must divide their digits, including
+when several primes are assigned there.
+
+Thus the crude total is $\exp(O(Ks))$. In detail, all lengths,
+assignments, indices and interleavings of $O(K)$ marked positions
+cost $\exp(O(Ks))$ for fixed prime powers. Each ordinary marked
+harmonic sum costs at most $1+5y$ times the reciprocal of the
+required divisor. The residual reciprocal products sum to at most
+$\prod_{p\le R}(1-1/p)^{-1}\ll 1+5y$ by~\eqref{eq:weighted-mertens}.
+Unmarked digits retain their increasing order and their sum costs
+at most one with the original interval normalization. When roles
+are fixed, varying a digit does not change the positions or the
+order of the maps. One keeps all needed restrictions until their
+use and can then enlarge the sums.
+
+For the replacement term on the exceptional tuples, $R^\circ$ loses
+at least one factor $p>z$ compared with the crude numerator, at a
+specified prime or a prime with differing labels. This is sufficient.
+For the original term we separate the following cases.
+
+
+If a specified prime $p$ occurs, or a prime $p>z$ occurs both in
+the first $200B$ true positions and in a test, the true output is
+prescribed modulo $p$ by that test. There is no true occurrence
+of $p$ after position $200B$. Take a further consecutive pair of
+true positions between $300B$ and $500B$, each having assigned large
+divisor at most $e^{y/4}$. One of them has nonzero input modulo
+$p$ since zero maps to one. Sum over both possible choices. Once the
+other digits are fixed, including the first pair, the required output
+fixes this digit to one class modulo $p$. For clarity in combining
+this with the small calculation, fix its residue modulo $m$ first.
+If its assigned large divisor is $d$, then $p\nmid dm$, and its
+harmonic cost for this residue and the extra class is
+\[
+ \ll \frac{1+5y}{dm}\left(\frac1p+dm e^{-y}\right)
+ \ll\frac{1+5y}{dm z}.
+\]
+This estimate is uniform in the first pair. Use it first and then
+sum the first pair for the small condition. The later residue already
+determines that digit's action modulo $m$, including its contribution
+to $(P,m)$. Summing over the residues of the later digit which satisfy
+its assigned small divisibility costs at most $m$ divided by its
+assigned small divisor. This proves the extra saving $1/z$ in the
+crude sum. In the second case the input to the later digit modulo
+$p$ is fixed by the earlier occurrence even when the original
+input there was uniform.
+
+Otherwise some pair of words has different suffix labels at a
+common large prime. On removing their common suffix, apply the
+two cases of Lemma~\ref{lem:win-rough}. For precision, a prime
+shared across a last and an earlier digit contradicts the phase
+test, so there is a shared prime in the two priors. If one such prime
+$l$ is on both last prior digits it divides the nonzero difference
+of the two final digits. Otherwise take a shared prime on a last
+prior digit if possible, and vary a large prime $l$ of the opposite
+last prior digit. When no shared prime is on either last prior
+digit, use either side. The required class for $l$ modulo the
+chosen shared prime follows exactly as in that lemma. The preceding
+digit hypothesis ensures the existence of $l$ also on the true side.
+In both cases vary $l$ simultaneously in all its occurrences, even
+on a third word. The remaining reciprocal $1/l$ sums to
+$O((1+5y)/z)$ by~\eqref{eq:group-saving}.
+
+In this last calculation the first free pair for~\eqref{eq:q-small}
+can be summed before varying $l$. Indeed, if the true word is in
+the pair being compared, all shared large primes in those priors
+are after position $200B$ on the true side. The tested phase modulo
+a shared prime only involves the digits after its occurrence.
+The common suffix has at most $B$ digits. When comparing the two
+tests the phase condition is independent of the true word anyway.
+Avoid any true occurrence of $l$ when choosing the first free pair.
+Its small estimate after summation is independent of $l$ since
+$l>z$ and the assigned small factors divide the cofactors. The
+harmonic cofactor sums then work as in Lemma~\ref{lem:typ-rough}.
+This proves the asserted bound because $Ks=o(\log z)$.
+\end{proof}
+
+\begin{lemma}\label{lem:q-plus}
+For a single test in Lemma~\ref{lem:q-cond} the restricted
+expectation of its density at the true output is at most $t^{O(1)}$.
+\end{lemma}
+\begin{proof}
+After replacement, strip the common suffix in the two-word
+calculation. It has length at most $B$. The equal-image factors at
+the small primes and the large label factors combine to give
+$(P_\sigma)_o$ on that suffix. This uses only the small image
+condition of the test evaluated at the actual image, so it holds
+for the present input law. The suffix sum is bounded as in
+\eqref{eq:typ-suffix} without tilts. If the test is exhausted the
+remaining density is one. Otherwise the remaining last digits
+are distinct. Write $a$ for the true one and $b$ for the test one.
+There are at least two selections in the true prior. On any
+modulus $m\le z^K$ supported at small primes the probability
+of a class $x$ there is bounded above, with the restrictions,
+by
+\[
+ \frac{t^{O(1)}}m\sum_{d\mid m,\ d\mid x-1}1 .
+\]
+Indeed write the prior as an earlier word followed by its last
+two digits. Sum over all earlier words with the original normalization
+and use harmonic weights for the last two digits, dropping their
+order restrictions. Each residue of a multiplier has weight at
+most $(2+5y)/m$. Apply~\eqref{eq:win-point}. Summing the test prior directly now suffices.
+Write $g=(a,b)$, $u=a/g$, $v=b/g$.
+The class imposed by the test prior $\beta$ after cancelling $g$
+has modulus $v_s(P_\beta)_s/h$, $h=(u,(P_\beta)_s)$. It is at most
+$z^K$. By~\eqref{eq:win-J0} the first projection alone gives
+\eqref{eq:win-weight} up to the polynomial factor, now allowing
+either order of $a,b$. The summation leading to~\eqref{eq:win-avg}
+uses $h,d\le z^K$ and $(z^K)^2<e^y$, and gives a bound
+$t^{O(1)}g\tau(u)V(|u-v|)$. Use the last digit probabilities
+at most $1/a,1/b$. The sum of $\tau(u)V(|u-v|)/(guv)$ is polynomial
+in $t$ by the dyadic-box argument for~\eqref{eq:group-main},
+using $\sum_{n\le x}V(n)^2\le x t^{O(1)}$ from~\eqref{eq:typ-euler}
+with $\theta=1.001$. This proves the assertion.
+\end{proof}
+
+
+\subsection{Several signed tests}
+
+In this subsection set
+\begin{equation}\label{eq:q-signed-par}
+ W=t^{0.63},\quad U=t^{1.01},\quad
+ \log z=t^{1.04},\quad \log F=t^{1.69}.
+\end{equation}
+We use the notation of Proposition~\ref{prop:typ-test} with four
+intervals of widths in $[W,2W]$, at logarithmic sizes between
+$t^{1.74}/2$ and $2t^{2.2}$. Require the same allowed conditions
+on the tests with budget $w s^3$ per interval. In front of the
+four intervals take one more such interval $[H',A)$ and before it
+$[H,H')$ of width in $[U,2U]$. The true word on $[H,C)$ has
+the original independent real law. Require it to be allowed on
+$[H',C)$, with at most one digit per bin and the count bounds of
+\eqref{eq:win-basic} on $[H,H')$, and impose the two large-prime
+conditions throughout $[H,C)$. Denote this event by $\mathcal B$.
+There is no $\Omega$ or valuation restriction before $H'$. Bin sizes
+can use the right cutoff of each constituent interval of width
+in $[W,2W]$ also in $[H,H')$, which can be a union of such intervals.
+In all cases the bin sizes are between $C^{3/4}$ and $2C^{4/5}$.
+
+Use $f^+$ and $f^*$ as in Proposition~\ref{prop:typ-test} and take
+the input law at $H$ as in Lemma~\ref{lem:q-cond}. Let $x$ be the
+true output at $C$.
+\begin{lemma}\label{lem:q-signed}
+There is a nonnegative number $b_0$, independent of the input law,
+with $b_0\le e^{-c_1 W}$, such that
+\begin{equation}\label{eq:q-const}
+ \left|\E\left[\boldsymbol1_{\mathcal B}
+                    (f^+(x)-f^*(x))^2\right]-b_0\right|\le e^{-c_1U}
+\end{equation}
+for an absolute $c_1>0$. Replacing the difference by a sum gives
+an expectation at most $t^{O(1)}$, uniformly in the same laws.
+\end{lemma}
+\begin{proof}
+Expand into four pairings. Lemma~\ref{lem:q-cond} applies with
+$B=\lceil 40W\rceil$, $K=\lceil 20Ws^3\rceil$, $y=\log H$.
+Indeed $K\log z=o(\log F)$ and $\log F=o(y)$. The true count before
+$H'$ is at least $U/2$, hence larger than $1000B$ for large $t$.
+After stripping the common suffix with a test there remain at least
+two true digits in $[H',A)$, so the last prior digit at the split
+has a large prime by its $\Omega$ bound. The true word is longer
+than the tests. The test claims follow likewise from
+$z^K 2^K< H$. The replacement error is therefore $O(z^{-1/2})$.
+
+We check the step of removing the large-prime tests on the true word
+from $J^\circ_{\rm in}$. Use the recursive extension of $R^\circ$
+in Lemma~\ref{lem:typ-rough}. Its large factors involving a true
+digit are all at or above $H'$, since an earlier digit has in its
+following suffix a digit below $A$ absent from both tests.
+For the small factors one may use the crude estimate in
+\eqref{eq:q-small}, taking the two free positions in $[H,H')$.
+Only $O(K)$ factors need assignment, so the crude cost is still
+$\exp(O(Ks))$ including the choices of positions among $O(U)$
+possibilities. We claim an extra saving $1/z$ on a true-word
+failure. We include details concerning the arbitrary input law.
+
+For a repeat at a prime already used in two separate matching
+groups the assignments alone save $1/z$, as in
+Lemma~\ref{lem:typ-rough}. If it is assigned at one true position,
+require its extra occurrence, possibly at the same position,
+and use the additional factor $1/p$ from the digit sum. If it
+is assigned only on the tests, the same saving holds by just one
+true occurrence. If wholly unassigned insert two true copies and
+sum $1/p^2$ over $p>z$. The two positions in~\eqref{eq:q-small}
+can avoid these designated occurrences. This works even when the
+true word repeats other primes since assignments for different
+matching groups of the same prime are at distinct positions.
+
+For failure of the phase condition at an assigned true occurrence,
+the matching suffix on a test rules out the failure. For an
+occurrence of a prime already assigned elsewhere an extra copy
+suffices as above. Otherwise fix the position of the multiple and
+the prefix ending at or after it. The prime must divide a nonzero
+integer determined by the intervening digits, obtained by starting
+at one. There are $t^{O(1)}$ such primes given the other digits.
+Use the free pair for~\eqref{eq:q-small}
+strictly before the designated position whenever the latter is
+at or after $H'$. The smooth bound then only uses divisibility
+assignments after the pair. With the later digits fixed, require
+the extra prime at the designated position along with its
+other assigned divisors, and use the harmonic bound for multiples
+of their product. This gives the saving for any $d$. If the
+designated position is in $[H,H')$, it has $d=1$. Choose the
+free pair avoiding this position. First fix the residue of the
+digit modulo $m=[D_1,D_2]$ in the notation of~\eqref{eq:q-small}.
+For every choice of the other digits the additional harmonic
+cost is bounded by
+\[
+ \frac{t^{O(1)}}m(1/z+m/H)\le\frac{t^{O(1)}}{mz}.
+\]
+This holds even when the free pair enters the integer determining
+the primes. The fixed residue suffices for the small computation,
+so the sum over it and the free pair is handled exactly as in
+Lemma~\ref{lem:q-cond}. This completes removal of the true
+large-prime restrictions at cost $z^{-1}\exp(O(Ks))$.
+
+Now the only dependence on $[H,H')$ is through the true small input
+at $H'$ and the count and bin restrictions there. The two test
+classes pull back to an impossible condition or a single small
+class modulo $m'\le F^2$ with $\Omega(m')\le K$. The bin
+approximation and~\eqref{eq:win-mix}, using at least $U/2$ steps,
+give the estimate~\eqref{eq:typ-burn} with an absolute constant
+in the exponent. There is no $\Omega$ test to restore in this
+application. Consequently changing the input at $H$ to uniform
+costs at most $e^{-c_2 U+O(K)}$ times the kernel with a uniform
+true small input at $H'$, for an absolute $c_2>0$. Indeed the
+class probability under that input is $1/m'$, and the weighted
+divisor sum in~\eqref{eq:typ-burn} is at most $\exp(O(K))$.
+The upper sum for this reference kernel is $\exp(O(Ks))$ by the
+crude assignments of Lemma~\ref{lem:typ-rough}. Thus the change
+costs $O(e^{-c_2 U/2})$. We may take $b_0$ to be the original
+square with fully uniform input at $H$, including all restrictions.
+The preceding comparison applies also to that input. In particular
+the bound for the difference of the two expectations does not
+depend on cancellation between the four pairings.
+
+To bound the reference square we must allow cancellation in a
+test prior. An upper bound on masses of individual input classes
+alone would not suffice. We next replace the true small input at
+$H'$ by a positive combination of congruences of bounded modulus,
+with a small absolute error for each expanded term.
+
+First use the stationary product of the uniform multiplier chains
+at the small primes, times the probability of the count and bin
+conditions on $[H,H')$. This replacement in the modified kernel
+after dropping the true large-prime tests costs $O(e^{-c_2 U/2})$
+as before, since the stationary input at $H$ is unchanged by
+the ideal uniform multipliers. In detail the count and bin conditions
+depend only on the occupied bins. For any such pattern and modulus
+$m'\le F^2$, the relative error between the joint law of the
+multipliers modulo $m'$ and the uniform product there is
+$O(U C^{-1/10})$. This absorbs the error from stationarity.
+
+Here is an explicit truncation. The stationary measure on the small
+coordinates has density
+\[
+ h(x)=\prod_{2<p\le z}\frac p{p+1}
+       \left(1+(1-1/p)\sum_{j\ge1}\boldsymbol1_{p^j\mid x-1}\right)
+\]
+with respect to uniform input. Each factor integrates to one and
+is constant $p/(p+1)$ on multiples of $p$. Under this law the
+probability of valuation at least $j\ge1$ at $p$ is
+$p^{1-j}/(p+1)$. Given valuation $j$, one uniform multiplier sends
+this coordinate to a uniform lift of one modulo $p^j$. The resulting
+density is just the displayed factor, proving stationarity. Expand
+$h$ and retain the terms of divisor $d\le F$, obtaining $h_0$,
+a sum of nonnegative coefficients times
+$\boldsymbol1_{d\mid x-1}$. For $\delta=1/\log z$, the discarded
+mass on any class modulo $m'\le F^2$ with $\Omega(m')\le K$ is at most
+\begin{align*}
+ \frac{F^{-\delta}}{m'}\sum_{d=d_s} d^{\delta-1}(d,m')
+ &\le \frac{F^{-\delta}}{m'}
+    \sum_{l\mid m'} l^\delta
+          \prod_{2<p\le z}(1-p^{\delta-1})^{-1}\\
+ &\le \frac1{m'}\exp(-t^{0.65}+O(K+s)).
+\end{align*}
+Indeed each $l^\delta\le e^K$, and the log of the product is
+$O(s)$ by $p^\delta\le e$ and~\eqref{eq:weighted-mertens}.
+As before multiply this class error by the two small density
+factors and the rough factor, and use the crude bound
+$\exp(O(Ks))$ for the uniform reference kernel. The resulting
+error is $o(e^{-W})$.
+
+We may now use the short-word argument of
+Proposition~\ref{prop:typ-test} with the true word starting at $H'$
+and true input density $h_0$. The small product on $[H',C)$
+is at most $F$, so the pushed density is a positive combination
+of classes of modulus at most $F^2$. In particular when performing
+the signed substitution first, all other factors pull back to
+positive sums of classes of bounded powers of $F$ as required
+(the powers $4,10,25$ suffice here). For the true prior's own
+unsigned projection, there is at least one true selection in
+$[H',A)$ before any digit at which it becomes a singleton, by
+the lower count bound and the two test cutoffs. We may increase
+$h_0$ to $h$ for this unsigned estimate. The bin approximation
+and stationarity give the needed projection bound, since on
+a class $y\bmod m$ the mass of $h$ is at most
+\[
+ m^{-1}\sum_{\substack{d\mid m\\d\mid y-1}}1
+\]
+by~\eqref{eq:win-point} applied at stationarity.
+The two test substitutions, including the signed one
+under the half-budget condition, use~\eqref{eq:typ-tilt} with
+$T\le 2t^{2.2}$ and $s=\log t$. The loss in restoring a partial
+$\Omega$ test with half the budget left is at most
+$\exp(O(Ws)-c_3Ws^3)$ for some $c_3>0$.
+The tilted suffix estimate uses $\eta=1+1/s$ and costs $e^{O(W)}$
+because $\log\log C=O(s)$. All the sums
+\eqref{eq:typ-suffix}--\eqref{eq:typ-ext} are therefore unchanged
+with polynomial factors in $t$ in place of those in $T$.
+The tests have at least $W/2$ common digits if they agree on the
+last interval. Otherwise the singleton substitution is available
+at their separation. The last paragraph of the signed estimate
+of Proposition~\ref{prop:typ-test} gives $b_0\le e^{-c_1 W}$
+after decreasing $c_1$. The unsigned calculation gives $t^{O(1)}$.
+\end{proof}
+
+
+\subsection{Transfer and counting short groups}
+
+Set
+\begin{equation}\label{eq:q-inrange}
+ X=t^{2.2},\qquad R_*=\lceil e^X\rceil,\qquad R_{\rm m}=\lceil e^{t^{1.74}}\rceil .
+\end{equation}
+For now start with an odd numerator chosen uniformly for a power
+of two $n$ with $\log n\ge L/2$. We shall prove the following
+initial multiplicity estimate.
+\begin{proposition}\label{prop:q-in}
+With probability at least $1-e^{-c_4 t}$ the endpoint after all
+digits below $R_*$ is positive, the count and valuation removed
+are at most $20(X+1)$ each, and, on the retained set, at each physical
+endpoint and exponent $j$ the number of inputs is at most
+\[
+ R_*\,2^j \exp(C_4 t).
+\]
+Here $c_4,C_4>0$ are absolute constants.
+\end{proposition}
+
+We describe the transfer estimates that will be used throughout its
+proof. Recall $t\le L^{0.22}$, so $X^2=o(L)$. The real probability
+that either the count or the exponent exceeds $20(X+1)$ is
+$O(e^{-cX})$ by the estimates for~\eqref{eq:win-basic}.
+The finite grid has the same bound including nonpositive endpoints,
+by the interval count of Lemma~\ref{lem:typ-grid}. Call the positive
+words satisfying the two upper bounds the initial restriction.
+At every cutoff before $R_*$ we use the output $x=r/n$ in odd residue
+rings. On the initial restriction one can compare each positive
+product of tests with its real word and uniform input average, with
+total additive error $O(e^{-L/3})$ if the total number of digits
+in the test words is $O(X)$. This applies also to signed expansions
+when the absolute coefficients, including all densities, have sum
+at most $\exp(O(X^2))$. Indeed at fixed words the simultaneous
+congruences pull back to an empty condition or one odd class,
+costing $O(1/n)$ in the normalized grid comparison. There are
+$\exp(O(X^2))$ possibilities for the true word and the lists of
+test words of total length $O(X)$ even allowing $O(X)$ cutoffs
+in a list. Each density product is at most $\exp(O(X^2))$.
+One can sum over any $\exp(O(X^2))$ additional choices. If
+the integrand is nonnegative one can discard the initial restriction
+after the comparison. At intermediate cutoffs a positive reduced
+endpoint is odd and the open upper endpoint convention in
+\eqref{eq:win-grid} applies, since the reduced denominator divided
+by $R_*$ is much larger than one.
+
+We will use the following consequence of Lemma~\ref{lem:iter-sparse}.
+Outside probability $O(e^{-ct})$ on the initial restriction, every
+subset of at most $H_0=\lceil C_5 t/s\rceil$ selected digits can be
+specified individually in reverse at log cost
+\begin{equation}\label{eq:q-sparse}
+ O_{C_5}(t)+(\log2)\sum v_2(a)
+\end{equation}
+for each fixed constant $C_5$. Here the individual choices are
+interspersed among other inverse choices, with the current endpoint
+always known. In fact the proof there uses only the following bounds.
+There are at most $20(X+1)$ digit positions, $O(1+X)$ dyadic bins,
+and the product of the chosen divisors is at most $(2R_*)^{H_0}$.
+Thus the log costs for their positions, roles, bins and moment
+sums are $O(H_0s)$, and progressions on a fixed word cost at most
+twice their Haar probability even on the odd grid. The sum of the
+logarithms of the consecutive bin ratios for these digits, when
+a predecessor exists, exceeds $C_6(H_0s+t)$ with probability
+$O(e^{-t})$ by the same empty-bin count with $C_6$ sufficiently
+large. The harmonic estimate $1/d+1/A_b$ for each predecessor
+and the sum over $d\le2A_a$ in that proof bound the truncated
+divisor product on the remaining event in expectation, summed
+over the choices, by $\exp(O(H_0s+t))$. The same bound holds
+for the true digit divisor product. Markov's inequality at a
+sufficiently large exponential threshold gives~\eqref{eq:q-sparse}
+using the individual choices in~\eqref{eq:iter-divisors}. All
+constants may depend on $C_5$.
+
+We next give a counting rule for portions which can be specified
+in groups of a prescribed number of digits. This rule will handle
+both the beginning of the path and a sparse collection of exceptional
+intervals later. Use the following four ranges of parameters,
+with the first two columns giving the logarithmic size range and
+the third giving the group size exponent.
+\begin{equation}\label{eq:q-pieces}
+\begin{array}{ccc}
+ t^{0.90}&t^{1.30}&0.35\\
+ t^{1.30}&t^{1.57}&0.60\\
+ t^{1.57}&t^{1.74}&0.755\\
+ t^{1.74}&t^{2.20}&0.20
+\end{array}
+\end{equation}
+Round any logarithmic endpoint $V$ to the integer digit cutoff
+$\lceil e^V\rceil$. In each row split further into $O(s)$ ranges
+whose upper logarithmic size is at most twice the lower, by
+successive doubling, possibly shortening the final range.
+Write $\beta$ for the third column, and take
+\[
+ B=\lceil t^\beta\rceil,\qquad K=\lceil t^{\beta+0.012}\rceil,
+ \qquad \log z=t^{\beta+0.020}.
+\]
+These give~\eqref{eq:q-local}, including in the third row since
+$2(0.755)+0.032<1.57$. Allow one binary bin on either side
+of the indicated logarithmic sizes when applying the local lemmas.
+
+\begin{lemma}\label{lem:q-pieces}
+In the first three rows encode all selections. In the fourth
+row one may specify any union of $O(1+t/W)$ disjoint intervals
+of digits with at most $O(t)$ total selections, using boundaries
+in a given list of $t^{O(1)}$ cutoffs. The constants in these
+conditions are fixed. Outside probability $O(e^{-ct})$ on the
+initial restriction, the following rule works simultaneously for
+all these choices. One can specify the selected words in reverse
+on the indicated portions, including also all digits of logarithmic
+size below $t^{0.90}$, at log cost at most
+\begin{equation}\label{eq:q-cost}
+ \sum \log(R/J)+(\log2)\sum v_2(a)+O(t)
+\end{equation}
+where the first sum is over the indicated portions $[J,R)$ and
+the second over their digits. Intervening choices may be made by
+any other inverse rules of total weight at most one at each step.
+\end{lemma}
+\begin{proof}
+The number of digits before the first row is at most $C_7 t/s$
+except with probability $O(e^{-ct})$, by the independent sum
+with mean at most $1+t^{0.90}$ and the bound
+$\Pr(J\ge j)\le(e\,\E J/j)^j$ for $j>\E J$, followed by transfer.
+Pay these individually. In each of the first three rows the count
+is at most a fixed constant times the upper logarithmic size
+outside probability $O(e^{-ct})$, by the same estimate.
+Intersect the indicated portions with the ranges from doubling.
+Split each resulting word into consecutive groups of $B$ digits
+from the left, with a possible final fragment. The number of
+full groups is
+\[
+ O(t^{0.95}+t^{0.97}+t^{0.985}+t^{0.8})=o(t/s).
+\]
+The first $1000$ groups and the final fragment in each piece
+are paid individually. Together they have
+$O((1+s)t^{0.755}+(1+t/W)t^{0.20})=o(t/s)$ digits.
+For every other full group take as preceding word the previous
+$1000$ groups in the same piece. Together with the group this
+gives a consecutive segment of $1001B$ true digits. Call it
+regular here when $\Omega$ of its product is at most $K$ and
+the two large-prime tests at this row's $z$ hold.
+
+Except with probability $O(e^{-ct})$ the total number of digits
+in groups with an irregular segment is $O(t/s)$. To see this,
+one can take disjoint segments by choosing a residue class of
+the group index modulo $1001$ within each piece. For a specified
+segment, allowing every digit to range in its logarithmic
+size range, the sum of reciprocal products over failing lists is
+at most $\exp(-c_8 K)$ for large $t$. Indeed weighting by
+$\theta^{\Omega(a)}$ with $\theta=1.001$ costs $t^{O(1)}$ per
+digit by the Euler product, and $Bs=o(K)$. For a repeated large
+prime require its two copies at marked positions, at cost
+$\exp(O(Bs))/z$ after summing over the prime. For a phase failure,
+the multiple is prescribed at one position and the prime divides
+the nonzero phase obtained from one by the later digits of that
+prefix. Summing over the $t^{O(1)}$ possible primes gives the
+same bound. Summing over disjoint segments multiplies these
+bounds after specifying their positions in the whole word and
+summing out the unmarked digits with their normalization.
+The number of position and index choices for at most the displayed
+number of groups costs $\exp(o(t))$, since the true length is
+$O(X)$ and $s=\log t$. If irregular groups carry more than a
+constant times $t/s$ digits, in one row a disjoint subcollection
+has $\sum K\gg(t/s)t^{0.012}$. This proves the assertion on using
+the transfer. Pay for these groups individually as well, using
+\eqref{eq:q-sparse} once for all individual choices.
+
+For a regular group specify the dyadic bins of its first and last
+digit. Let $[J,R)$ be the interval from the beginning of the first
+bin through the end of the last. At the true output $x$ use the
+density
+\[
+ f(x)=\sum_v p_{J,R}(v)\rho_v(x),
+\]
+over the $B$-digit words passing the same two large-prime tests
+and $\Omega(P_v)\le K$. This includes the actual group.
+We claim that, except with probability $O(e^{-ct})$,
+the sum of $\log^+ f$ over all these regular groups is $O(t)$.
+For a fixed collection with disjoint preceding segments, we can
+bound the expectation of the product of the densities, including
+the regularity conditions, by $t^{O(h)}$ for $h$ selected groups,
+up to the finite transfer error and with fixed roles and bin data.
+Here and below one may take any subset of such a collection.
+
+We give details to handle the fact that the groups are indexed
+by counts. Specify the segment positions and the bins of the
+first segment digit as well. For each segment with first bin
+starting at $J_0$ and last bin ending at $R$, use the normalized
+real word law on $[J_0,R)$ for its $1001B$ digits. The true
+word also has unmarked pieces between these segments. Give each
+such piece the normalized real law from the start of the preceding
+last bin to the end of the following first bin, using the original
+outer cutoffs at the two ends of the whole word, enlarging them
+to bin boundaries if needed. Empty pieces may be included.
+These ranges cover the original range with total extra logarithmic
+width $O(h+1)$ since each interior cut overlaps by at most one bin.
+Equivalently this follows by adding the logarithmic widths and
+cancelling successive endpoints, even if several cuts use the
+same bin. Thus the real weight of a valid tuple is at most
+$\exp(O(h+1))$ times the product of these independent normalized
+weights. Drop order and other conditions between the pieces while
+applying their maps in the specified sequence, retaining the local
+conditions and the true length bound on each piece. This is an
+upper bound for positive terms, including at the two boundaries
+of a segment.
+
+For fixed earlier words and fixed earlier test terms, all earlier
+congruences pull back to one class or are incompatible. The true
+residue entering the next segment has exactly the form permitted
+in Lemma~\ref{lem:q-cond}. The number of primes affected is at most
+$t^{20}$, even allowing $O(X)$ pieces each of length $O(X)$.
+The segment and test fulfill its large-prime hypotheses since
+$K\log(2z)=o(y)$, and even the last $B+2$ true digits have large
+factors. Lemma~\ref{lem:q-plus} bounds the average of the final
+test by $t^{O(1)}$ uniformly after each such earlier specification.
+Repeat from last to first. This proves the product claim, summing
+the unmarked pieces with mass at most one. The true paths and
+the total test lengths before enlarging the sums meet the finite
+transfer bounds above. The case $h=0$ requires no comparison.
+
+Choose the subset with $f>1$ and a class modulo $1001$ giving
+at least $1/1001$ of the sum of $\log^+ f$. Applying Markov's
+inequality to the product and summing over all choices proves
+the claim, since the logarithm of the total choice count and
+$h\log t$ are both $o(t)$. This includes the possible fourth-row
+portions since their boundaries use $O((1+t/W)s)=o(t)$ in log
+count.
+
+Finally, specify each regular group by the inverse weights in
+\eqref{eq:typ-reverse}. The cost beyond its valuation and
+$\log(R/J)$ is bounded by $\log^+ f(x)$. The sum of these bin
+widths over all groups is at most the sum of the original
+portion widths plus $O(1)$ per group, by their order. The metadata,
+including counts, bin choices, piece boundaries and which groups
+use individual choices, have log count $O(t)$. One can give equal
+weights to their possible lists before the inverse moves.
+Multiplying the weights, which sum to at most one at each choice,
+gives~\eqref{eq:q-cost}.
+\end{proof}
+
+
+\subsection{The middle range}
+
+\begin{proof}[Proof of Proposition~\ref{prop:q-in}]
+Use the parameters of~\eqref{eq:q-signed-par} and partition
+$[R_{\rm m},R_*)$ into intervals of logarithmic widths in $[W,2W]$.
+Take the nearest integer to the total logarithmic width divided
+by $1.5W$ as the number of equal pieces before rounding up
+the resulting cutoffs.
+Write $M_0=O(X/W)$ for their number. Use the bin convention
+and allowed words of the signed test. At all middle cutoffs
+require the two large-prime tests on the entire true word from
+one, and at most one selection per bin in the middle range.
+The failure probabilities are $O(e^{-ct})$ by the proof of
+Lemma~\ref{lem:group-bad}, the bin count, and transfer. In
+particular $z^{-1}$ absorbs any polynomial in $t$.
+
+Call a middle interval regular when the count, valuation and
+$\Omega$ bounds of the allowed words hold there. Except with
+probability $O(e^{-ct})$, at most $O(t/W)$ intervals are irregular
+and their total count is $O(t)$. To see this work first in the
+real law. An irregular interval, including a bin failure if
+necessary, has probability $O(e^{-cW})$ by the independent
+digit estimates and~\eqref{eq:typ-tilt}. The exponential moment
+of its count $J$ at $2\delta$ is at most
+$\exp((2W+1)(e^{2\delta}-1))$. For a sufficiently small fixed
+$\delta>0$, Cauchy--Schwarz bounds the expectation of
+$\exp(\delta(J+W)\boldsymbol1_{\rm irregular})$ by
+$1+O(e^{-c'W})$. Multiply over the intervals and apply Markov's
+inequality, then transfer to the grid.
+
+Put aside the irregular intervals and the first $10^6$ intervals
+of each consecutive run of regular intervals (the entire run if
+shorter). These portions meet the last-row hypothesis of
+Lemma~\ref{lem:q-pieces}. Call the remaining runs the retained
+runs. They are preceded by at least $10^6$ consecutive regular
+intervals. At any endpoint of a piece of one, two or three
+consecutive intervals in a retained run take the unmarked density
+of the allowed words for that piece, evaluated at the true
+endpoint. We use the following simultaneous bound with an
+absolute constant $C_8$. For any subset of $h$ such pieces,
+\begin{equation}\label{eq:q-sum}
+ \sum_{\rm subset}\log^+ f\le C_8(t+hs).
+\end{equation}
+The exceptional probability is $O(e^{-ct})$.
+
+For the proof prepend $10^5$ regular intervals to each piece.
+The resulting segment has at least $50000W$ selections and its
+last $B+2$ selections have large factors with $B=\lceil 15W\rceil$,
+$K=\lceil 20Ws^3\rceil$. The test length and product restrictions
+hold by regularity of the allowed test words. For disjoint segments
+use Lemma~\ref{lem:q-plus} on each, with the real inputs conditioned
+on earlier test terms exactly as above. The product expectation
+on the local restrictions is at most $t^{O(h)}$. One may restrict
+to at most $20(X+1)$ true digits in each intervening piece before
+applying this bound. All tested words together have $O(X)$
+digits. Use finite transfer for the product before the real
+estimate. Split any selected pieces into a bounded number of
+disjoint families by their lengths and endpoint indices modulo
+$10^5+4$. In each family take the subset with $f>1$.
+There are at most $(3M_0)^h$ lists of $h$ pieces. Applying Markov's
+inequality with a sufficiently large constant in each family,
+and summing over sizes, proves~\eqref{eq:q-sum}. The restrictions
+on regularity here are just local ones. The choice of retained
+runs elsewhere on the path imposes no conditioning in this argument.
+
+We also require compatibility when appending a true interval to
+up to three allowed prior intervals in a retained run. The proof
+just before Lemma~\ref{lem:typ-grid} gives failure probability
+$O(e^{-ct})$ simultaneously for all these tests. More explicitly
+there are at most $\exp(O(W+Ws^4))$ candidates in expectation
+at each prior endpoint, by the gcd assignment there on true
+lengths at most $20(X+1)$. To use independence for the appended
+interval one keeps only the length bound on the earlier word.
+Each candidate has $O(Ws^3)$ primes to test, and the conditional
+bin calculation for the appended interval costs
+$t^{O(1)}(1/z+C^{-3/4})$, using $C$ here as its right cutoff.
+This tends to zero faster than $\exp(-c t)$ even after the
+candidate sum. Bin ties in the true interval were already
+excluded. The positive union sum transfers to the grid.
+
+Index each retained run locally from $1$ to $h_0$. Let $f_i$ be
+the density at its $i$-th endpoint for the last $\min(i,3)$
+intervals in the run and set $f_0=1$. Use $g_i$ for the last
+$\min(i,4)$ intervals. Each density is positive since its
+actual word is allowed. At $i\ge4$ say there is a failure if
+\begin{equation}\label{eq:q-gap}
+ g_i> f_i+e^{-c_9 W}.
+\end{equation}
+We claim there are at most $O(tU/W^2+U/W)$ such indices over
+all the runs, outside probability $O(e^{-ct})$. Choose
+$c_9<c_1/4$ using Lemma~\ref{lem:q-signed}. For every eligible
+four intervals, take $[H',A)$ to be the immediately preceding
+regular interval and take the smallest number of further
+preceding intervals making up logarithmic width at least $U$
+for $[H,H')$. Set aside indices too close to $R_{\rm m}$ to
+do this, $O(1+U/W)$ in total, counting them as failures.
+The count bounds on all the chosen $[H,H')$ hold except with
+probability $O(e^{-ct})$ by the ordinary exponential estimate
+at width $U$ and a union bound, independently of which intervals
+were retained. Thus $\mathcal B$ holds for eligible indices.
+
+Here is the estimate for many failures. Fix
+$r=\lceil C_{10}t/W\rceil$ eligible tests with disjoint extended
+segments $[H,C)$. The expectation of the product
+\begin{equation}\label{eq:q-many}
+ \prod_{\rm tests}\boldsymbol1_{\mathcal B}(f^+-f^*)^2
+\end{equation}
+on the initial restriction is at most
+\[
+ e^{-c_1 Wr}+r e^{-c_1 U}t^{O(r)}+O(e^{-L/3}).
+\]
+First transfer the expanded product before any other estimates.
+The total test length is $O(rW)=O(t)$, so the stated transfer
+applies. In the real average drop the total length restriction
+since the product is nonnegative, retaining the local restrictions
+and a true length cap $20(X+1)$ on each of the disjoint intervening
+pieces. For fixed earlier words and test terms in the expansion,
+the input to the final test satisfies the conditional hypotheses
+of Lemma~\ref{lem:q-signed}, as the total log product of all
+earlier true and test words is bounded by $t^{20}$ even with
+the separate caps. With a harmless margin this also bounds
+the number of prime divisors. Use~\eqref{eq:q-const} for the
+last average. The main factor $b_0$ is independent of these
+earlier terms, so the signed sum for the earlier squares is
+retained. In the error, take absolute values of the earlier
+coefficients. The resulting product of sums squared has expectation
+at most $t^{O(r)}$, by the unsigned assertion of that lemma
+applied repeatedly with the fixed earlier positive terms.
+Intervening words cost at most one. Iterating gives the bound
+for~\eqref{eq:q-many}; in this argument the $b_0$ may be different
+for different tests. Since $U/(rs)\to\infty$ the error is adequate.
+
+We have $f^*\le f_i$ and $f^+=g_i$ for the four intervals in
+question. A failure gives a squared difference exceeding
+$e^{-2c_9 W}$. There are at most $M_0^r$ choices. Applying Markov's
+inequality to~\eqref{eq:q-many} and taking a union bound gives
+$O(e^{-ct})$ probability of any such disjoint list of failures.
+Every extended segment spans $O(U/W)$ intervals. Greedy selection
+from the right then gives the claim, since otherwise there would
+be $r$ disjoint segments.
+
+For the remaining small-density issue, let $b$ count all indices
+$i\ge4$ in the retained runs with $f_i<e^{-c_9W/2}$. Outside
+probability $O(e^{-ct})$,
+\begin{equation}\label{eq:q-sm}
+ b=O(t/W+Xs/W^2).
+\end{equation}
+To see this, for each run choose an offset modulo three capturing
+at least a third of its small positions, and partition that run
+into triples ending at those offsets, with shorter boundary
+fragments. The indicated portions outside the retained runs use
+Lemma~\ref{lem:q-pieces}. On each triple or fragment use
+\eqref{eq:typ-reverse}. By~\eqref{eq:q-sum} the total positive
+logarithmic excess for these pieces is $O(t+Xs/W)$, while the
+small positions save $c_9 Wb/6$. The log count of choices of
+runs and offsets is $O((1+t/W)s)$. Thus for fixed physical
+endpoint and exponent $j$, the number of starts having at least
+$b$ small positions, under the preceding restrictions, is at most
+\[
+ R_*2^j\exp(O(t+Xs/W)-c_9 Wb/6).
+\]
+There are at most $n/(R_*2^j)$ possible endpoints and
+$O(1+X)$ values of $j$. Dividing by $n/2$ proves~\eqref{eq:q-sm}
+with a sufficiently large implicit constant.
+
+Finally mark all the small and failed positions. Their total number
+is
+\[
+ O(t/W+Xs/W^2+tU/W^2+U/W)=o(t/s)
+\]
+since $2.2-2(0.63)=0.94$ and $1+1.01-2(0.63)=0.75$.
+Specify their list in log cost $o(t)$. Within each retained run
+move back three intervals at a marked endpoint using
+\eqref{eq:typ-reverse}. Otherwise use the single-interval weight
+of~\eqref{eq:typ-one} with the compatibility condition. The excess
+factor beyond the width and power of two is at most
+\[
+ \begin{cases}
+ (1+e^{-c_9 W/2})f_i/f_{i-1}&\text{on an ordinary move},\\
+ (f_i/f_{i-3}) f_{i-3}&\text{on a three-interval move}.
+ \end{cases}
+\]
+The ordinary bound also holds for $i\le3$ since $g_i=f_i$.
+The ratios telescope. The remaining factors, one per run end
+and at most one per marked move, cost $O(t)$ in log by
+\eqref{eq:q-sum}. The other portions have cost~\eqref{eq:q-cost}
+and all widths and valuations add. Applying the same inverse
+weight count gives at most $R_*2^j\exp(O(t))$ inputs. All
+exceptional probabilities together are $O(e^{-ct})$, proving
+the proposition after adjusting the constants.
+\end{proof}
+
+
+\subsection{From multiplicity to deviations}
+
+We give the parameter checks for the comparisons after $R_*$.
+Let $A_0$ be a sufficiently large absolute constant, to be
+fixed below. For $D>X$, starting with $R_*$ and at each cutoff
+of logarithmic size $h$, take the next width $1.5w(h)$, with
+\[
+ w(h)=A_0(t+\log(2+h)),
+\]
+rounding the resulting cutoff up to an integer. Stop at the first
+logarithmic size at least $2D$. The last size is at most $3D$
+for sufficiently large $t$ since $D>X$. On each triple of consecutive
+intervals use $w=w(h)$ at its first left endpoint, so the three
+widths are in $[w,2w]$. On any three consecutive intervals
+let $T$ denote the logarithm of the right cutoff. Suppose the
+denominator at the left endpoint has logarithm at least $L/2$.
+We use the two experiments of Proposition~\ref{prop:win-reset},
+including the three pairs of counts and valuation sums, with the
+restrictions~\eqref{eq:win-basic} and discarding terminations.
+For some absolute $c_{11}>0$ the sum of absolute differences
+of their masses is at most
+\begin{equation}\label{eq:q-reset}
+ e^{-c_{11} w}.
+\end{equation}
+This holds uniformly for fixed sufficiently large $A_0$, for
+large $t$ and for $a$ in~\eqref{eq:q-par} sufficiently small in
+terms of $A_0$.
+
+Indeed $10^4 wT\le L/2$ by that choice of $a$. For $T\ge t^6$,
+use $K=\lceil w^{1.1}\rceil$, $\log z=w^{2.3}$,
+$\log F=w^{4.5}$. The three-pair refinement in
+Theorem~\ref{thm:near-process} applies word for word, since
+$w^{4.5}=O_{A_0}(t^{4.5}+\log^{4.5}(2+T))=o(T)$ and
+$\log(1+T)\le 2w/A_0\le 2\cdot10^{-6}w$ when $A_0\ge10^6$.
+For $T<t^6$ we explain a modification to accommodate the
+smaller logarithmic size. We have $w\sim A_0t$. Use
+\[
+ \log z=t^{1.04},\qquad \log F=t^{2.12},
+\]
+and the $\Omega$ budget $w' s^3$ on the product in each interval
+of width $w'$, as in~\eqref{eq:typ-budget}, in place of a
+per-digit condition. Other restrictions are those in
+Section~\ref{sec:windows}. Then $\log F=o(X)$, and
+$O(ws^3)\log z=o(\log F)$. Every admissible digit has a
+large prime and the probability of an arithmetic or bin failure
+with the count bounds is $o(e^{-w})$, by~\eqref{eq:typ-tilt}
+and Lemma~\ref{lem:win-restrict}. In the proof of
+Lemma~\ref{lem:win-rough} there are now $O(ws^3)$ assigned
+factors, so all patterns and reciprocal summations cost
+$\exp(O(ws^4))$ before the $1/z$ saving. The replacement error
+is at most $z^{-1/2}$.
+
+For the small projection at a differing digit in the final
+interval, the three pairs can be fixed since they depend only
+on bin occupancy and the powers of two. As in the signed
+projection in Proposition~\ref{prop:typ-test}, provided the
+exposed suffix in its interval uses at most half of its
+$\Omega$ budget, the difference in the two prior laws on a
+class is at most $e^{-c_{12}w}$ times the projection of
+$D_{F^j}$. This includes the differing digit in the exposed
+suffix. Indeed the middle interval supplies at least $w/2$
+common multipliers, and the error in restoring the variable
+$\Omega$ tests is bounded by
+$\exp(O(ws)-c_3ws^3)$ times this projection. The constants
+$c_{12},c_3$ are absolute. For an unsigned estimate and for
+the half-budget exception, apply the short-word calculation
+of that proposition with two sides only. After their common
+suffix, there are only distinct final digits or an empty side.
+The two projections yield~\eqref{eq:typ-distinct} with ordinary
+cost $t^{O(1)}$, or with cost $e^{O(w)}$ upon weighting the
+exposed digits by $\eta^{\Omega(a)}$, $\eta=1+1/s$.
+Here the $a$ in the tilt denotes a digit. The suffix calculation
+\eqref{eq:typ-suffix} and~\eqref{eq:typ-lcm} use only
+$\log T=O(s)$. Thus the exception costs
+$e^{O(w)}\eta^{-w s^3/2}=o(e^{-w})$.
+If the final intervals coincide, their factor is at most $e^{-w}$
+by the suffix calculation in Lemma~\ref{lem:win-energy} and
+the unsigned two-side bound. If they differ, take the signed
+substitution on the side of the larger differing digit exactly
+as in that lemma. The specified pairs must match those on the
+other side. These estimates give a squared norm exponentially
+small in $w$ with an absolute exponent. The finite transfer
+and Cauchy--Schwarz for the $O((1+w)^6)$ lists of pairs give
+\eqref{eq:q-reset} after decreasing $c_{11}$. Only the
+three pairs and the exponent and numerator are retained, so the
+two different sets of arithmetic restrictions need not agree
+on overlaps. They are removed within each local comparison.
+
+We recall one elementary exponential estimate for real words.
+For any segment with logarithmic width at most $3D$, write $N_0(h)$
+and $V_0(h)$ for the count and valuation sum along its prefixes of
+logarithmic width $h$. For any fixed $B_0>0$ there is a fixed $C_{13}$
+such that
+\begin{equation}\label{eq:q-real}
+ \Pr\left\{\sup_h(|N_0(h)-h|+|V_0(h)-h|)>
+              C_{13}\sqrt{Dt}\right\}\le e^{-B_0t}
+ \quad(1\le t\le D).
+\end{equation}
+Use~\eqref{eq:marked-harmonic} for the means, also for differences
+of cutoffs. For each of the two centered sums the log moment at
+$\pm u$, $0\le u\le(\log2)/4$, is at most $C_{14}D u^2$
+by independence and the bound
+\[
+ \sum_{\text{segment }q}
+ \frac{(1+v_2(q))^2 e^{u v_2(q)}}{q+1}
+ \ll (1+3D)\sum_{j\ge0}(1+j)^2 e^{uj}2^{-j}\ll D.
+\]
+For the first inequality sum over multiples of $2^j$.
+Apply the exponential maximal inequality to each centered
+sum and each sign (equivalently use the first crossing and
+independence of subsequent increments). Taking $u$ equal to
+$(\log2)\sqrt{t/D}/4$ and increasing $C_{13}$ gives
+\eqref{eq:q-real}. Both one-sided limits at jumps are allowed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:q-tail}]
+Initially allow an arbitrary starting valuation $v\le t$ with
+odd numerator at the resulting denominator $n=2^{k-v}$.
+The omitted full-grid probability is at most $2^{-\lfloor t\rfloor}$.
+The bound at a fixed $v$ below is uniform, so this covers also
+the odd-input case. On the initial restriction, until logarithmic
+size $\min(\log R_*,2D)$, both the count and valuation sum differ
+from elapsed log size by at most $C_{13}\sqrt{Dt}$ outside
+probability $O(e^{-ct})$ by~\eqref{eq:q-real} and the full-word
+transfer. If $D\le X$ and $2D>\log R_*$ one can instead use the
+same transfer up to $\lceil e^{2D}\rceil$, since $(2D)^2=o(L)$
+and the same length argument applies with $2X+1$ in place of $X$.
+Thus when $D\le X$ no later comparison is needed.
+
+When $D>X$, use Proposition~\ref{prop:q-in}. For each fixed initial
+exponent removed $j\le20(X+1)$, the retained subprobability at
+the reduced grid at $R_*$ is bounded by $\exp(C_{15}t)$ times
+the uniform probability there, by multiplying the multiplicity
+bound by $2/n$ and the cardinality of the grid. Here $C_{15}$
+is fixed independently of $A_0$. To estimate the later deviations
+it suffices to use a uniform grid with error exponentially small
+with any prescribed fixed coefficient in $t$, then sum over $j$.
+Choose $B_0>C_{15}+10$ and then choose $A_0$ so large that both
+$c_{11}A_0$ and $A_0/20$ exceed $2B_0+10$.
+Through the later intervals the accumulated valuation on paths
+satisfying~\eqref{eq:win-basic} is $O(D)$, so all the denominators
+still have logarithm at least $L/2$ by~\eqref{eq:q-par}.
+
+The overlapping comparisons of Theorem~\ref{thm:near-process}
+with~\eqref{eq:q-reset} now show that the sum of absolute errors
+in the joint list of pairs, including discarded probability, is
+$O(e^{-B_0t})$. Indeed the error at each comparison or restriction
+is $O(e^{-c_{11}w}+e^{-w/20})$ including the final replacement by
+two real words. The logarithmic sizes $h$ are separated by at
+least one, so the sum is bounded by
+$O(e^{-B_0 t}\sum_{j\ge0}(2+j)^{-2})$. The comparison carries all earlier pairs by
+conditioning, and uses contraction of the sum of absolute errors
+at the subsequent actual transitions. Apply~\eqref{eq:q-real}
+to the real words after $R_*$. This proves the desired deviation
+bound at the interval boundaries on the uniform reduced grid with
+exception $O(e^{-B_0t})$. Within one interval the count and
+valuation can change by at most $O(t+\log(2+D))=O(\sqrt{Dt})$ on the
+retained paths. Multiply by the initial domination factor and
+sum over $j$, an additional factor $O(1+X)$. Combining with the
+initial comparison, except with probability $O(e^{-ct})$ both
+actual sums are within $O(\sqrt{Dt})$ of elapsed log size
+uniformly up to $2D$. The path has not terminated in the observed
+digit range.
+
+Lastly write $\lambda=\log2$. For a selected digit $q$ its
+pre-jump band distance equals
+\[
+  \lfloor\log_2 q\rfloor+1+v+
+      \sum_{\text{earlier digits }a}v_2(a)
+  = \frac{1+\lambda}{\lambda}\log q+O(\sqrt{Dt})
+\]
+on this event, since $v\le t\le\sqrt{Dt}$. No digit beyond the
+observed range can contribute to the stated distances. Bound the
+two sums for each $d$ between their values at log sizes
+$\alpha d\pm C_{16}\sqrt{Dt}$, clipping to $[0,2D]$ and taking
+the empty prefix as the lower endpoint when needed. This gives
+$U_{k,d}=\alpha d+O(\sqrt{Dt})$ and $G_{k,d}=\alpha d+O(\sqrt{Dt})$
+uniformly in $d$. Subtract for $Z_{k,d}$ and absorb constant
+factors in the exceptional probability by decreasing $c$.
+\end{proof}
+
+
+\subsection{Moment consequences}
+
+For a fixed $p\ge1$ put $\|Y\|_p=(\E |Y|^p)^{1/p}$ under either
+grid law. For a cap $M>0$ write
+$U^M_{k,d}=\min(U_{k,d},M)$ and $Z^M_{k,d}=U^M_{k,d}-G_{k,d}$.
+\begin{corollary}\label{cor:q-moment}
+For each fixed real $p\ge1$ there are constants $a_p,c_p>0$
+such that whenever
+\[
+ D\log(2+D)\le a_p L,\qquad
+ T_0=\min(D,L^{0.22},aL/(2D)),\qquad D\le M\le D e^{c_p T_0},
+\]
+we have
+\begin{equation}\label{eq:q-moment}
+ \left\|\max_{1\le d\le D}
+ (|U^M_{k,d}-\alpha d|+|G_{k,d}-\alpha d|+|Z^M_{k,d}|)\right\|_p
+ \ll_p\sqrt D .
+\end{equation}
+In particular the gain needs no cap. If $D\log(2+D)=o(k)$ the
+bound holds for every fixed $p$ and caps $D^A$ for every fixed
+$A\ge1$ as $D\to\infty$.
+\end{corollary}
+\begin{proof}
+Choose $a_p\le a/2$ sufficiently small that $cT_0\ge 2p\log(2+D)$
+for sufficiently large $D$ in the stated range. The minimum terms
+$D$ and $L^{0.22}$ allow this since they grow faster than $\log(2+D)$.
+Take $c_p=c/(4p)$. For $d\le D$ capping cannot increase the
+absolute deviation of the count from $\alpha d$, and
+$G_{k,d}=U_{k,d}-Z_{k,d}$. Thus for $t_0\le t\le T_0$ the probability
+that the maximum exceeds $4C\sqrt{Dt}$ is at most $e^{-ct}$.
+Integrating these tail estimates up to $4C\sqrt{DT_0}$ bounds
+the $p$-th moment of the maximum truncated there by $O_p(D^{p/2})$,
+since $\int_1^\infty v^{p-1}e^{-cv^2}dv<\infty$.
+Beyond that threshold use $G_{k,d}\le2D$ and the cap, giving
+$O_p(D^p e^{-3cT_0/4})$. Bounded $D$ can be included by changing
+the implicit constant. In the final assertion $T_0/\log(2+D)\to\infty$.
+\end{proof}
+
+As an application, the logarithmic empirical Gaussian law in
+\eqref{eq:near-empirical} extends to all fixed polynomial tests
+in probability, for $d_+\log(2+d_+)=o(k)$. For the variables
+with cap $M_d=d^A$ at distance $d$ for fixed $A\ge1$, the convergence
+of those averages holds in $L^1$ too. For a polynomial in the
+centered and scaled valuation gain alone this last assertion is
+uncapped. Indeed apply~\eqref{eq:q-moment} separately at each
+distance with an exponent greater than the degree. On the
+bounded region of the variables, a Lipschitz truncation gives
+the claimed convergence by~\eqref{eq:near-empirical}. To see
+that the cap does not affect the limit in probability, cover
+$[d_-,d_+]$ by dyadic ranges $[J,2J]$ and use
+\eqref{eq:q-tail} at $D=2J$, $t= (3/c)\log(2+2J)$.
+On the good event no count in this range exceeds its distance
+when $J$ is large, since $\alpha<1$ and
+$\sqrt{J\log(2+J)}=o(J)$. The sum of failure probabilities
+is $o(1)$ as $d_-\to\infty$. For the capped variables,
+the moment bound gives uniform integrability of the polynomial
+values and hence of their weighted averages, or one may bound
+their truncation errors term by term. This proves the assertions.
+
+For example, for the actual uncapped gain we obtain
+\[
+ \frac{\displaystyle\sum_{d=d_-}^{d_+} d^{-1}
+            (G_{k,d}-\alpha d)^2/d}
+      {\displaystyle\sum_{d=d_-}^{d_+} d^{-1}}
+ \xrightarrow{L^1}\sigma^2+2\alpha-4\alpha^2 .
+\]
+The constant is the variance of the first coordinate minus the
+second in~\eqref{eq:near-empirical}. This does not determine the
+variance at one prescribed growing distance.
+
+\subsection{Exact finite checks}
+
+The script \texttt{code/quantitative.py} compares the conditional
+kernel and its replacement on $4913$ triples of words in $[5,10)$
+passing the two large-prime conditions for $z=3$, with input
+$2\bmod15$. They agree on all $2253$ triples having neither a
+specified prime nor a difference of labels. In $612$ cases with
+matching labels the specified prime still changes the kernel.
+These are identities at small moduli, outside the size hypotheses
+of Lemma~\ref{lem:q-cond}.
+
+A second check takes two successive signed squares. For cutoffs
+$(H,A,B,C)$ use an unrestricted true word on $[H,C)$ and subtract
+the density shortened at $B$ from the full one on $[A,C)$. Use
+$(2,3,5,6)$ and $(6,7,9,11)$, with a common period $315$.
+Forward propagation of weighted masses and backward expansion
+of the squares into simultaneous input congruences give exactly
+the same rational answer at each of the four starting laws in
+\texttt{data/quantitative.json}. For instance at $2\bmod15$,
+the joint moment and the product with an independent restart
+at the second stage are respectively
+\[
+  \frac{93752599739}{23740085698560}
+  \quad\text{and}\quad \frac{29519652391}{7913361899520}.
+\]
+The calculation checks the rule for earlier congruences and
+illustrates why a quantitative error estimate is needed.
