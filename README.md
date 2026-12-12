@@ -88,6 +88,17 @@ can be larger than the reciprocal of the maximum count.
 on units of odd composite moduli and compare exact [block records](data/all_primes.json)
 on small grids with the independent law.
 
+The [full residue weights](paper/residue-l1.tex) satisfy
+`Omega_q / q -> 2 H / (1+log 2)` in `L^(1+eta)` for some fixed
+`eta > 0` on the space of uniform odd-prime residues. The error
+is bounded by a negative power of `log q`. The proof cuts off
+paths with too many prime divisors of an intermediate residue
+minus one, and uses the spread of the valuations to control the
+remaining second moment. The original second moments diverge.
+The [finite checks](code/test_residue_l1.py) compare shifted
+kernels and complete periods. The dyadic mean samples special
+residues and needs an additional estimate.
+
 The [stopped digit record](paper/stopped-record.tex) gives exponential
 accuracy for the uncapped mean through 1.31982 times the square root
 of k, and for the drift variance through 1.05760 times the square root
@@ -149,6 +160,7 @@ python3 code/quantitative.py > data/quantitative.json
 python3 code/full_reset.py > data/full_reset.json
 python3 code/all_primes.py > data/all_primes.json
 python3 code/stopped_record.py > data/stopped_record.json
+python3 code/residue_l1.py > data/residue_l1.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
@@ -589,8 +601,9 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   convergent Romanoff sum `sum_{d odd} 1/(d ord_d(2))`.
   Every fixed-modulus baseline consequently has a constant correction
   `delta_m = c sum_{mu>=3 odd} (H_m(mu)-1)/mu`.
-  **Full `L^2` convergence is false, as proved below. `L^1` convergence
-  and a transfer to the actual dyadic inputs remain unproved.**
+  **The full weights converge in `L^(1+eta)` for some `eta > 0`
+  and have unbounded second moments. Transfer to the actual
+  dyadic inputs remains unproved.**
   The new proofs are in `paper/residue-limit.tex`; independent exact checks
   cover affine transitions, ancestor counts, orbit moments, and conditional
   expectations under prime-power refinement.
@@ -623,8 +636,14 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   with exact visit counts, and spectral cross terms with literal character
   sums. `data/visit_spectral.csv` contains finite reference-energy
   diagnostics, not actual second moments or evidence of an asymptotic rate.
-  This theorem rules out a bounded-second-moment proof strategy; it does
-  not settle `L^1` convergence or either linear bound for the dyadic mean.
+  The [convergence proof](paper/residue-l1.tex) constructs smaller
+  weights with convergent second moments and controls the mass lost
+  in the cut. The bound for the untrimmed weights in `L^(1+eta)` uses
+  a separate estimate that groups the words by count, divisor product
+  and number of selections in exceptional bins. The [examples](data/residue_l1.json)
+  include exact complete-period means through quotient 11. Their
+  finite error uses the orbit profile at that period scaled to match
+  the exact mean. Neither linear bound for the dyadic mean follows.
 - Stochastic domination of entry block lengths by the real-input first-even
   law is also false: at initial level 28, the probability of a block longer
   than one is `93032786/134217727`, exceeding the metric value `log(2)` by

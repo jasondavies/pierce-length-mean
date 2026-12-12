@@ -187,15 +187,15 @@ $t_v=q^{1/(1+\log2)+o(1)}\ge q^{1/2}$ uniformly on this window.
 \label{lem:visit-fourier-correlation}
 Let $c_d(n)=\sum_{(a,d)=1}e(an/d)$ be the Ramanujan sum. Then
 \[
- A(D):=\sum_{\substack{d\le D\\d\ {m odd}}}\varphi(d)\alpha_d^2
+ A(D):=\sum_{\substack{d\le D\\d\ \mathrm{odd}}}\varphi(d)\alpha_d^2
        =\kappa\log D+O(1),\qquad
- \kappa=\frac12\prod_{p\ {m odd}}
+ \kappa=\frac12\prod_{p\ \mathrm{odd}}
         \left(1-\frac{3p+1}{p(p+1)^2}\right)>0.
 \]
 For every positive integer $n$ the series below converges absolutely and
 \[
- C_\infty(n):=\sum_{d\ {m odd}}\alpha_d^2c_d(n)
- =\prod_{p\ {m odd}}
+ C_\infty(n):=\sum_{d\ \mathrm{odd}}\alpha_d^2c_d(n)
+ =\prod_{p\ \mathrm{odd}}
    \left(1+\frac{p}{(p+1)^2}
                 -\frac{p^{-v_p(n)}}{p+1}\right)>0.
 \]
@@ -207,9 +207,9 @@ Write $\varphi(d)\alpha_d^2=g(d)/d$, where
 $g(p^a)=p(p-1)/(p+1)^2$ for $a\ge1$.
 The divisor expansion $g=1*h$ has squarefree support and
 $h(p)=-(3p+1)/(p+1)^2$.
-Both $\sum_{l\ {m odd}}|h(l)|/l$ and its logarithmically weighted
+Both $\sum_{l\ \mathrm{odd}}|h(l)|/l$ and its logarithmically weighted
 version converge. Insert this expansion into $A(D)$ and use
-$\sum_{r\le x,\ r\ {m odd}}1/r=\tfrac12\log x+O(1)$.
+$\sum_{r\le x,\ r\ \mathrm{odd}}1/r=\tfrac12\log x+O(1)$.
 The logarithmically weighted convergence controls the truncation errors
 and yields the stated $\kappa$. Its factors are positive and their
 defects are summable.
@@ -269,7 +269,5 @@ Lemma~\ref{lem:visit-window}. This proves the theorem.
 
 Thus even on the uniform residue space, convergence of all fixed
 congruence projections to the $L^2$ function $cH$ coexists with unbounded
-second moments of the full weights. The theorem does not exclude $L^1$
-convergence, convergence in probability, or a useful truncated-moment bound.
-None of these alternatives has yet been established here, and transfer to
-the actual dyadic inputs is a further requirement.
+second moments of the full weights. The next subsection establishes
+convergence for some exponents strictly between one and two.

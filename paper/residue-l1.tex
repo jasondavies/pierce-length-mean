@@ -1,0 +1,751 @@
+\subsection{Convergence in mean of the full residue weights}
+\label{sec:residue-l1}
+
+\begin{theorem}\label{thm:residue-l1}
+For the full weights of Proposition~\ref{prop:odd-visit} on the space
+$\mathcal Z$ of uniform odd-prime residues, there are absolute
+$\epsilon,\eta>0$ such that
+\[
+       \left\|\frac{\Omega_q}{q}-cH\right\|_{1+\eta}
+              \ll(\log q)^{-\epsilon},\qquad c=\frac{2}{1+\log 2},
+\]
+where $H$ is as in Theorem~\ref{thm:residue-martingale}.
+In fact there are functions $0\le Y_q\le\Omega_q/q$ such that
+\[
+   \|\Omega_q/q-Y_q\|_1+\|Y_q-cH\|_2\ll(\log q)^{-\epsilon}.
+\]
+\end{theorem}
+
+The cutoff in this result depends on how a residue was reached.
+Two features of the problem are important. At equal valuation
+indices we remove paths with an atypically large number of primes
+dividing the current residue minus one, checking this after
+\emph{every} recent digit. We obtain a squared norm with exponent
+$2\log2-1+o(1)$ up to an arbitrarily small fixed loss. The strict
+inequality $2\log2-1<1/2$ lets the spread of the valuation indices
+absorb this cost. At different valuation indices $u,v$, a shared
+large prime in the final digits has to divide $2^{|u-v|}-1$.
+This allows a sharp bound for the remaining correlations.
+
+\subsubsection{Recent words}
+
+Put $T=\log q$, $s=\log T$, and use
+\[
+       W=s^3,\qquad K=\lceil s^6\rceil,\qquad
+       z=\exp((s-2)^{100}),\qquad F=\exp(s^{120}).
+\]
+It is enough to take sufficiently large $T$. The subscripts
+$s,r,o$ on a positive integer mean its part at odd primes up
+to $z$, its part at primes above $z$, and its odd part.
+We will use integer cutoffs $R$ with
+$T/2\le\log R\le T$. Set $A=\lceil R e^{-W}\rceil$.
+For independent selections in $[A,R)$ with independent uniform
+input in $\mathcal Z$, write $f_R$ for the endpoint density.
+A restriction on words or intermediate residues gives a
+subdensity, using the original probabilities throughout.
+
+Here are the restrictions on a recent word.
+\begin{enumerate}
+\item Require $W/2\le J\le 2W$ digits and exponent gain at most
+$20W$, at most one selection per bin of relative width between
+$e^{-s^3}$ and $3e^{-s^3}$, and $\Omega(b)\le K$ for each digit.
+At $p>z$ impose the no-repeat and prefix phase tests of
+Section~\ref{sec:windows}.
+\item After every digit, with output residue $x$, require
+\begin{equation}\label{eq:l1-trim}
+    Y(x):=\#\{p:z<p\le e^T,\ p\mid 1-x\}
+           \le (2+\delta)\log T
+\end{equation}
+for a fixed $\delta>0$ small enough that
+$\theta_0=(2+\delta)\log 2-1<1/2$.
+\end{enumerate}
+Call the resulting density $g_R$. The small part of the odd
+product of any word satisfying the first conditions is at most $F$.
+All constants below are uniform in the cutoffs, and the same
+$T,z$ are used for all of them.
+
+\begin{lemma}\label{lem:l1-loss}
+For some fixed $\epsilon>0$,
+\[
+                         \|f_R-g_R\|_1\ll T^{-\epsilon}.
+\]
+\end{lemma}
+\begin{proof}
+The first conditions lose $O_B(T^{-B})$ for every fixed $B$.
+This follows as in Lemma~\ref{lem:win-restrict}, or by the
+exponential estimates for the count and gain, the sum of the
+squared bin means, and the harmonic sum of $(5/4)^{\Omega(b)}$
+up to $e^T$. The two large-prime failures also follow directly
+by fixing positions in a word with $J\le2W$. For a repeat use
+$\sum_{p>z}p^{-2}\ll1/z$. For a phase failure use the fact
+that $p$ must divide the nonzero integer obtained by starting
+at one immediately after its occurrence and applying the
+subsequent digits of the offending prefix. For fixed subsequent
+digits this gives $O(WT)$ possible primes. The reciprocal
+weight of multiples of a given $p$ is at most $(1+T)/p$,
+and all unrestricted sums ignoring order cost at most
+$(1+T)^{2W}$. The factor $1/z$ absorbs these losses.
+
+At a selected digit $b$, if $y$ is the input then $1-x=b y$.
+We may also exclude the event that any $p>z$ from an earlier
+digit divides $y$ by the same prefix phase bound. At all
+remaining primes which do not occur earlier, $y$ has independent
+uniform coordinates conditional on the word, since the earlier
+multipliers are units there. Thus $Y(x)$ is bounded by
+$\omega(b)$ plus a variable dominated by a sum of independent
+Bernoulli variables with means $1/p$ for $z<p\le e^T$.
+Here $\omega$ counts distinct prime factors.
+The latter sum has mean at most $\log T+O(1)$, so the probability
+of exceeding $(1+\delta/2)\log T$ is $O(T^{-\epsilon_1})$
+for some $\epsilon_1>0$ by an exponential moment. There are
+at most $2W$ positions.
+For the factors of $b$, for any fixed $\rho>1$,
+\[
+ \sum_{A\le b<R}\frac{\rho^{\omega(b)}}b
+ \le (1+W)\prod_{p\le R}\left(1+\frac{\rho-1}p\right)
+                  \ll_\rho (1+W)T^{\rho-1},
+\]
+by expanding over squarefree divisors and summing multiples.
+Choose $\rho$ just above one so that
+$\rho-1<(1+\delta/2)\log\rho$. Summing the selection
+probabilities of offending digits gives the remaining saving.
+\end{proof}
+
+\begin{lemma}\label{lem:l1-diag}
+The trimmed density satisfies
+\[
+                       \|g_R\|_2^2\le T^{\theta_0+o(1)} .
+\]
+\end{lemma}
+\begin{proof}
+Expand the square in pairs and remove the common suffix
+$\sigma$. Its multiplier on the inner product is $(P_\sigma)_o$
+by change of variables. Ignore the restrictions on residues
+along this suffix, keeping them on the preceding words. Identical
+words in the pair cost at most $A/R$ by the common suffix sum
+of Section~\ref{sec:windows}. If just one preceding word is empty,
+the inner product after removing the suffix is at most one,
+and these terms cost $O(1)$ by the same sums. For the others
+let $a>b$ be the last two different digits, one on each side.
+
+Pairs having any shared prime $p>z$ outside $a,b$ cost
+$O(z^{-1/2})$ in total. For this upper bound ignore all
+residue restrictions. This is exactly the exceptional-pair
+estimate for the original kernel in Lemma~\ref{lem:win-rough}.
+With the present parameters the crude counting cost is
+$\exp(O(WK\log T))=z^{o(1)}$, and all digits have a prime
+above $z$ since $z^K<A$. The estimate is unaffected by
+the prior common suffix sum.
+
+For all other pairs write $g=(a,b)$. The untrimmed kernel
+equals $g_r$ times its small-prime kernel. Let
+$\mathcal P$ consist of primes $z<p\le e^T$ and let
+$\mathcal P_0$ be those in $\mathcal P$ absent from the two
+remaining words. At the shared endpoint just after $a,b$,
+the residue is one modulo every prime of $(ab)_r$. Its
+coordinates at $\mathcal P_0$ are independent uniform residues
+under the product of the two class densities after normalization.
+This follows from their explicit indicators. The trim at this
+endpoint therefore allows the extra factor
+\begin{align*}
+ 2^{(2+\delta)\log T}\,2^{-\omega((ab)_r)}
+          \prod_{p\in\mathcal P_0}(1-1/(2p))
+          &\le T^{(2+\delta)\log2-1/2+o(1)}
+                    2^{-\omega((ab)_r)}.
+\end{align*}
+Indeed at most $4WK$ primes have been omitted from $\mathcal P$,
+and $\sum_{p\in\mathcal P}1/p=\log T-O(\log s)$ by
+\eqref{eq:weighted-mertens}. The factor is an upper bound
+because the indicator of \eqref{eq:l1-trim} is at most
+$2^{(2+\delta)\log T-Y(x)}$.
+
+We give the small-prime estimate with its dependence on $z$.
+For fixed $a>b$ average over both preceding words using
+$p_{A,a}$ and $p_{A,b}$. Their restrictions may be retained
+for upper bounds. The small kernel times $g_r$ has average at most
+\begin{equation}\label{eq:l1-small}
+                 T^{o(1)}g\,\tau(u_s) V_s(u-v),
+ \qquad u=a/g,\quad v=b/g,\quad
+ V_s(n)=\sum_{\substack{d\mid n\\d=d_s}}\tau(d).
+\end{equation}
+To see this, in \eqref{eq:win-J0} put $D'=(P_\beta)_s$,
+$E=C_\beta$, $h=(u,D')$, $m=v_sD'/h$.
+The input to $a$ is bounded in probability at every class
+$y\bmod m$ by $2m^{-1}\sum_{d\mid m,\,d\mid y-1}1$, using
+\eqref{eq:win-bin} and \eqref{eq:win-point} on whole earlier
+occupied bins. For these bins the relative error for uniform
+residues modulo $m\le F$ is $O(e^{-s^3}+F e^{s^3}/A)$, which
+still gives a combined factor at most two. The bin of $a$ has no earlier selection.
+Thus the bound is
+\[
+          2g_o h\sum_{\substack{d\mid m\\hd\mid u-vE}}1
+\]
+when $h\mid E$, and zero otherwise. If $\beta$ is empty
+only $h=d=1$ is needed. Otherwise write $\beta=\gamma t$.
+As in \eqref{eq:win-avg}, $v t C_\gamma\equiv v-u\bmod hd$
+has at most $(d,u-v)$ solutions. Indeed the gcd of its
+coefficient with $hd$ must divide $u-v$ and is coprime
+to $h$. On $X\le t<2X$ with $X\ge A$ the reciprocal sum
+costs $O((d,u-v)/(hd))$, since $hd\le F^2<A$.
+The sum over $\gamma$ costs $O(X/A)$, and summing in
+$X=2^i A<b$ with normalization $A/b$ costs $O(1)$.
+Enlarge $h$ to all divisors of $u_s$ and $d$ to all
+$z$-smooth odd integers. Then
+\[
+       \sum_{d=d_s}\frac{(d,n)}d
+          \le \tau(n_s)\prod_{2<p\le z}(1-1/p)^{-1}
+          \ll \tau(n_s)\log z .
+\]
+This proves \eqref{eq:l1-small}, even with $\tau(n_s)$ in
+place of $V_s(n)$. Here $\log z=T^{o(1)}$.
+
+It remains to bound the weighted last-digit sum. Set
+$F_0(l)=2^{-\omega(l_r)}$. Since $(u,v)=1$ we have
+\[
+    2^{-\omega((ab)_r)}=F_0(g)F_0(u)F_0(v)
+\]
+when the individual words satisfy the no-repeat condition.
+Indeed no prime above $z$ divides $g$ twice on either side.
+As in Section~\ref{sec:windows} the weights on $a,b$ after
+summing common suffixes are bounded by $1/(Ra)$. We claim that
+\begin{equation}\label{eq:l1-rows}
+ \frac1R\sum_{\substack{1\le b<a<R\\(u,v)=1}}
+       \frac{g}{a}\, F_0(g)F_0(u)F_0(v)\tau(u_s)V_s(u-v)
+                                  \le T^{-1/2+o(1)}.
+\end{equation}
+Here $g,u,v$ still denote the uniquely determined parts of $a,b$.
+First,
+\begin{equation}\label{eq:l1-f}
+                 \sum_{l\le X} F_0(l)
+            \le T^{o(1)}X(1+\log X)^{-1/2}
+                   \qquad (1\le X\le e^T).
+\end{equation}
+For $\sum_{l\le X}F_0(l)\log l$ expand
+$\log l=\sum_{p^j\mid l}\log p$ and use
+$F_0(p^jm)\le F_0(m)$. The bound
+$\sum_{p^j\le x}\log p=O(x)$ gives at most
+$O(X\sum_{m\le X}F_0(m)/m)$, and the Euler product is at
+most $T^{o(1)}(1+\log X)^{1/2}$ by
+\eqref{eq:weighted-mertens}. Separate $l\le\sqrt X$ to
+obtain \eqref{eq:l1-f}.
+All fixed positive integer moments of $\tau(l_s)$ and $V_s(l)$
+summed over $l\le X$ cost at most $XT^{o(1)}$. For example
+$V_s(l)\le\tau(l_s)^2$, and expanding tuples of divisors
+costs at most $X\sum_{d=d_s}\tau(d)^j/d$ for the $j$-th
+moment of $\tau(l_s)$, bounded by an Euler product at $z$.
+Consequently for a fixed $0<\epsilon'<1/4$ we have
+\[
+  \sum_{v<u} F_0(v)V_s(u-v)\le
+            T^{o(1)}u(1+\log u)^{-1/2+\epsilon'},
+ \quad
+  \sum_{u\le X}F_0(u)\tau(u_s)\le
+            T^{o(1)}X(1+\log X)^{-1/2+\epsilon'}.
+\]
+Use H\"older's inequality with a sufficiently large fixed
+exponent on the divisor factor and $0<F_0\le1$ on the other.
+Sum $g\le R/u$ using \eqref{eq:l1-f} and then use these two
+bounds in the ranges $e^j\le u<e^{j+1}$. Dropping coprimality,
+the sum on the left of \eqref{eq:l1-rows} is at most
+\[
+  T^{o(1)}\sum_{0\le j\le\log R}
+       (1+j)^{-1+2\epsilon'}(1+\log R-j)^{-1/2}
+       \ll_{\epsilon'} T^{-1/2+2\epsilon'+o(1)}.
+\]
+Let $\epsilon'$ be arbitrarily small to prove the claim.
+Multiplying by the trimming factor and allowing both orders
+of the final digits proves the lemma.
+\end{proof}
+
+\subsubsection{Correlations at different valuations}
+
+Let $h_s$ denote the product density at odd primes up to $z$
+with the stationary factors of \eqref{eq:sp-stationary},
+extended constantly in the other coordinates.
+Write $H_s$ for its orthogonal projection onto functions
+invariant under multiplication by two on $\mathcal Z$.
+
+\begin{lemma}\label{lem:l1-cross}
+For two recent cutoffs $R,S$ in the specified range and an
+integer $1\le j\le 2T$, uniformly for each fixed $B>0$,
+\[
+ \int g_R(x)g_S(2^jx)\,dx
+        \le \int h_s(x)h_s(2^jx)\,dx + O_B(T^{-B}).
+\]
+\end{lemma}
+
+\begin{proof}
+Drop the restrictions on intermediate residues, increasing
+the left side. For two remaining words $u,v$ the kernel now
+vanishes unless $2^j C_u\equiv C_v$ modulo the odd part of
+$(P_u,P_v)$, in which case it equals that odd part. We first
+show that the total contribution with any shared prime above
+$z$ is $O(z^{-1/2})$.
+
+The crude estimate for pairs is $\exp(O(WK\log T))$ by
+assigning the prime powers of the gcd to digits on each word,
+as in Lemma~\ref{lem:win-rough}. Each power in the numerator
+has a matching required divisor on both sides. The resulting
+reciprocal gcd sum is at most $1+T$, apart from the factors
+in the crude estimate. For any given shared $p>z$ with
+$p\mid2^j-1$, the reciprocal sum saves $1/p$, and there
+are only $O(T)$ such primes. Discard these cases.
+
+Now choose a shared $p>z$ on one of the two last digits if
+possible, otherwise any shared $p>z$. It cannot occur on
+both last digits since then $p\mid 2^j-1$. If it occurs on
+one, the phase on that side is one modulo $p$. Vary a prime
+$l>z$ of the opposite last digit, in all its occurrences,
+with everything else fixed. That digit is not divisible by
+$p$, and $l$ occurs just once on its side. Its phase is
+$1-l c$ with $c$ fixed modulo $p$. Thus the displayed
+congruence forces one residue class for $l$ modulo $p$,
+or is impossible since $2^j\ne1\bmod p$.
+
+If no shared prime is on either last digit, take for $l$
+a prime above $z$ on either last digit. It is unshared, and
+the very same congruence forces one class for $l\bmod p$.
+Indeed the coefficient of $l$ is nonzero modulo $p$ since
+the earlier phase on that side is a unit modulo $p$ by
+the prefix test. In the previous case a shared $l$ can
+occur earlier on the other side without affecting the
+phase one modulo $p$ there. Finally if $l$ occurs $i=1,2$
+times, set it aside in the assignment, leaving
+$l^{i-1}/l^i=1/l$. Its reciprocal sum in one class modulo
+$p$ for $z<l\le e^T$ is $O((1+T)/z)$. The other factors
+give the crude bound as before. All these savings are
+sufficient since $WK\log T=o(\log z)$.
+
+For the remaining pairs there is no shared prime above $z$.
+Their kernel equals its small-prime part. Use nonnegativity
+to enlarge to all pairs with just the count restriction and
+single occupancy, taking only this small-prime kernel.
+We verify that the resulting marginal densities in the small
+coordinates differ from $h_s$ by $O_B(T^{-B})$ in $L^2$.
+Condition on the occupied bins, with at least $W/2$ digits.
+In every bin the multiplier has masses at most $O(e^{s^3}/A)$.
+Apply the proof of Proposition~\ref{prop:sp-prefix} with
+$T'=\log R$ (or $\log S$), $s'=\log T'$. We detail why it
+applies here with a shorter word. All primes considered are
+within its range since $(s-2)^{100}\le (s')^{100}$, and
+our single-digit probabilities are at most
+$\exp(-T'+(s')^{400})$. We start at the uniform density,
+of norm one, and all conductors are at most $R^{2W}$,
+within $D_{\max}$ there. On conductors below $e^{T'/10}$
+the total absolute error per step in multiplier probabilities
+modulo each conductor is at most $e^{-4T'/5}$ by counting
+a progression against decreasing weights. The low projection
+after $i$ steps thus differs from that of the stationary vector
+in norm by
+\[
+          (1+s)^{O(1)}(5/6)^{i-2}+O(e^{-T'/2})\quad (i\ge2)
+\]
+as in that proposition. The first two low norms are polynomial
+in $s$ too, since the ideal first image of the uniform density
+has coordinates of modulus $1/d$. At each step from the second
+onward, Lemma~\ref{lem:sp-high} bounds the high projection
+by $\exp(-T'/(s')^{102})$ times the whole norm two steps
+earlier. The norm at step one is at most $\exp((T')^{4/5})$
+by the same lemma. The high tail of the stationary vector is
+smaller than any fixed power of $1/T$ by the Rankin estimate
+in Proposition~\ref{prop:sp-prefix}. Since $i\ge s^3/2$ at the end,
+these bounds give the asserted $L^2$ approximation. The
+omitted bin and count mass is also smaller than every fixed
+power of $1/T$. Using $\|h_s\|_2^2\ll\log z$ and
+Cauchy--Schwarz proves the lemma.
+\end{proof}
+
+\subsubsection{Removing old digits and handling the valuation weights}
+
+Use $t_v=\lfloor q/2^v\rfloor$, $w_{q,v}$, $\pi_{t,j}$
+and $f_{t,j}$ as in the preceding subsection. Set
+\[
+       \tau_0=T/(1+\log 2),\qquad
+       \mathcal I=\{v: |v-\tau_0|\le\sqrt T\log T\}.
+\]
+For large $q$ these indices are between zero and $\lfloor\log_2 q\rfloor$,
+and $T/2\le\log t_v\le T$ there. We need two elementary facts
+about $\pi$.
+
+\begin{lemma}\label{lem:l1-weights}
+For every fixed $B>0$ the weights satisfy
+\[
+ \max_{v\in\mathcal I} w_{q,v}\ll T^{-1/2},\quad
+  \sum_{v\notin\mathcal I} w_{q,v}\ll_B T^{-B},\quad
+  \sum_{v\in\mathcal I}w_{q,v}=c+O(T^{-1/2}(1+s)^5).
+\]
+For indices $v$ in this window the weights can be replaced by
+\[
+ \gamma_v=\frac{2}{\sqrt{6\pi\tau_0}}\,
+        \exp\left(-\frac{(1+\log2)^2(v-\tau_0)^2}{6\tau_0}\right)
+\]
+with sum of absolute errors $O(T^{-1/2}(1+s)^5)$.
+\end{lemma}
+\begin{proof}
+For independent selections below $t$, writing $l=\log t$
+and $l\asymp T$, we have uniformly for integers $j$,
+\begin{equation}\label{eq:l1-ll}
+   \pi_{t,j}=\frac1{\sqrt{6\pi l}}
+                   \exp\left(-\frac{(j-l)^2}{6l}\right)+O(1/T).
+\end{equation}
+Here and below negative indices have probability zero.
+To see this, the selection variables with valuation one alone
+give a bound $\exp(-c_1 T x^2)$ for the absolute characteristic
+function at $-\pi\le x\le\pi$, by the harmonic sum on the
+class $2\bmod4$ and the formula for the squared modulus of
+a Bernoulli characteristic function. For $|x|\le s/\sqrt T$,
+the logarithm is
+\[
+           ilx-3lx^2/2+O(|x|+T|x|^3)
+\]
+by \eqref{eq:marked-harmonic}. For instance expand the factors
+$1+p_b(e^{ixv_2(b)}-1)$ and their logarithms with
+$p_b=1/(b+1)$. The deviations from one are $O(|x|)$ uniformly,
+and the Taylor remainders sum to $O(T|x|^3)$ by the third
+marked sum. Integrating the error against the Gaussian gives
+$O(1/T)$. Fourier inversion and the Gaussian tail give
+\eqref{eq:l1-ll}. We also have the direct bound
+\begin{equation}\label{eq:l1-grad}
+         |\pi_{t,j-h}-\pi_{t,j}|\ll |h|/T
+\end{equation}
+for integral $h$, by inserting $|1-e^{ihx}|\le |hx|$
+in the same inversion.
+
+By \eqref{eq:l1-grad},
+\[
+          w_{q,v}=\frac{2^v t_v}{q}
+                     \sum_{h\ge0}2^{-h}\pi_{t_v,v-h}
+                 =2\pi_{t_v,v}+O(1/T)
+                         \quad(v\in\mathcal I).
+\]
+Here $2^vt_v/q=1+O(e^{-T/2})$.
+Use $\log t_v=T-v\log2+O(e^{-T/2})$ in
+\eqref{eq:l1-ll}, replacing the variance parameter by $\tau_0$
+at a cost $O((1+s)^3/T)$ per index, to obtain the claimed
+approximation. The integral of the Gaussian on the line is $c$,
+the tails beyond the window contribute $O(e^{-c_2s^2})$ for a
+$c_2>0$, and the discretization error is at most twice the
+maximum. For the tail of $w_{q,v}$ use the proof of
+Lemma~\ref{lem:visit-window} with $A=(\log T)/2$. At the two
+endpoints of the inner window replace Chebyshev's inequality
+by \eqref{eq:q-real} at $D=\lceil T\rceil$ and $t=c_3s^2$
+for a sufficiently small fixed $c_3>0$. This gives
+$O(e^{-c_4s^2})$ for the mass outside the window for some
+$c_4>0$.
+\end{proof}
+
+We record explicitly why it suffices to treat recent words.
+The outputs in this comparison are on Haar residue space.
+\begin{lemma}\label{lem:l1-recent}
+Uniformly for $T/2\le\log R\le T$ and any fixed $B>0$,
+with $A$ as above,
+\[
+ \sum_{j\ge0}\left\| f_{R,j}
+     -\sum_{i=0}^j\pi_{A,j-i} f^{\rm rec}_{R,i}\right\|_1
+                                 =O_B(T^{-B}).
+\]
+Here $f^{\rm rec}_{R,i}$ is the subdensity in $f_R$ with
+gain $i$ in $[A,R)$.
+\end{lemma}
+\begin{proof}
+In the notation of \eqref{eq:reverse-law}, $f_{R,j}$ is the
+sum of $\rho_w$ with probabilities $p_{1,R}(w)$ over the
+words with $e(w)=j$. Indeed the contribution of each compatible
+word to this density is $2^{-j}/R$. Take the only mark to be
+the gain, using shifts on $\ell^2(\mathbb Z)$.
+Let $C$ be the largest power of two at most $R$ and $B_1$ the
+first power of two at least $C^{0.95}$. First replace the
+residue at $B_1$ by a uniform residue, keeping the gain, and
+compare at $C$ by Lemma~\ref{lem:ap-start}. The restriction to
+at most $50\log C$ digits gives $O(T^2)$ possible gains. Thus
+the marked $L^2$ estimate gives the required sum of $L^1$
+errors by Cauchy--Schwarz, even after restoring the exponentially
+small discarded probability. Appending $[C,R)$ cannot increase
+this error.
+
+It remains to move the replacement from $B_1$ to $A$.
+Apply \eqref{eq:ap-signed} on $[B_1,A)$ and $[A,R)$
+with parameter $\log R$. Its bins can respect $A$ and $R$
+since no binary boundaries are needed here. Restrict the
+counts to $j_0\le10T$ and $W/2\le j\le2W$ respectively,
+and use the bin and digit deletions there. Their total failure
+cost is $O_{B}(T^{-B})$ for each fixed $B$, by the estimates
+of Section~\ref{sec:all-primes} and the independent count bound.
+The error in \eqref{eq:ap-signed} is $T^{O(1)}(0.95)^{W/2}$
+before summing over counts and converting to $L^1$.
+Again the number of indices is polynomial in $T$.
+Sum with the earlier gain probabilities, which have total one.
+The resulting experiment keeps the true gain law below $A$
+and a fresh independent residue at $A$, giving the formula.
+\end{proof}
+
+We deduce
+\begin{equation}\label{eq:l1-main}
+  \left\|\frac{\Omega_q}q-
+              \sum_{v\in\mathcal I} w_{q,v}g_{t_v}(2^v\,\cdot)
+       \right\|_1\ll T^{-\epsilon}
+\end{equation}
+for some $\epsilon>0$. Indeed the $v$ summand in $\Omega_q/q$ has the form
+$(2^vt_v/q)\sum_{h\ge0}2^{-h} f_{t_v,v-h}(2^v\,\cdot)$
+and integral $w_{q,v}$. Drop the tails by
+Lemma~\ref{lem:l1-weights}. Use Lemma~\ref{lem:l1-recent}
+at $R=t_v$. In its convolution, replacing
+$\pi_{A,v-h-i}$ by $\pi_{R,v-h}$ costs $O((1+W)/T)$
+per $v$ after summation with $2^{-h}$ and integration.
+In fact \eqref{eq:l1-grad} at $A$ applies to both laws by
+averaging over a second independent recent gain, of mean
+$O(1+W)$ by \eqref{eq:marked-harmonic}. This replacement makes
+the recent density unmarked. Sum over the window of
+$O(\sqrt T\log T)$ indices, and apply Lemma~\ref{lem:l1-loss}
+with total weight at most two.
+
+\subsubsection{Averaging by powers of two}
+
+\begin{lemma}\label{lem:l1-shift}
+With the above notation,
+\[
+        B_q=\sum_{v\in\mathcal I}w_{q,v}h_s(2^v\,\cdot)
+          \quad\text{satisfies}\quad
+           \|B_q-cH\|_2\ll T^{-1/4+o(1)}.
+\]
+\end{lemma}
+\begin{proof}
+The invariant projection $H_s$ is the conditional expectation of
+$H$ given all the coordinates at the primes up to $z$. In fact
+at any finite modulus supported there, $h_s$ projects to $h_m$
+by compatibility. Reduction to this modulus commutes with
+multiplication by two, so the projection of $H_s$ is $H_m$.
+This identifies $H_s$ by Theorem~\ref{thm:residue-martingale},
+and gives $H_s\to H$ in $L^2$. Quantitatively, comparing
+\eqref{eq:residue-second-moment} for a modulus supported on
+these primes and after adjoining further prime powers at new
+primes, the prefactor can only decrease. Pass to the limit to get
+\[
+ \|H-H_s\|_2^2=\|H\|_2^2-\|H_s\|_2^2
+ \le\sum_{d\ {\rm odd},\ d_r>1}\frac1{d\,\operatorname{ord}_d(2)}
+       \ll z^{-1/4}\log z .
+\]
+Indeed the terms with order greater than $X=z^{1/4}$ cost
+$O((\log X)/X)$ by partial summation of the bound for $A(x)$
+in that proof. Among divisors of $P_X$ the reciprocal sum
+with at least one prime above $z$ costs $O(X^2\log X/z)$
+by summing over that prime.
+
+Let $M_s=\int H_s^2$ and $C_s(j)=\int h_s(x)h_s(2^jx)\,dx$.
+For $j\ge1$ the local formula \eqref{eq:local-profile-correlation}
+gives
+\[
+ C_s(j)=a_s\sum_{\substack{d=d_s\\L_d\mid j}} \gamma_s(d),
+ \qquad
+ M_s=a_s\sum_{d=d_s}\frac{\gamma_s(d)}{L_d},
+ \qquad 0\le\gamma_s(d)\le 1/d,\quad 0<a_s\le1 ,
+\]
+where $L_d=\operatorname{ord}_d(2)$ and $L_1=1$.
+These identities follow by taking prime-power exponents to
+infinity at the finitely many indicated primes, by domination
+by $\sum_{d=d_s}1/d<\infty$. They hold also at $j=0$.
+For any integer $n\ge1$, summing the first formula for
+$1\le j\le n$ differs from $nM_s$ by at most
+$\sum_{d=d_s}1/d\ll\log z$, by rounding $n/L_d$.
+
+We can replace $w_{q,v}$ with $\gamma_v$ on the window by
+Lemma~\ref{lem:l1-weights}, since $\|h_s\|_2\ll\sqrt{\log z}$.
+Extend $\gamma_v$ by zero outside the window. Its sum is
+bounded, its maximum is $O(T^{-1/2})$, and the sum of its
+absolute successive differences is $O(T^{-1/2})$ by unimodality.
+The same maximum and variation bounds hold for
+$u_j=\sum_v\gamma_v\gamma_{v+j}$. By partial summation
+\[
+   \left\|\sum_{v\in\mathcal I}\gamma_v
+             (h_s(2^v\,\cdot)-H_s)\right\|_2^2
+     =\sum_{j\in\mathbb Z}u_j(C_s(|j|)-M_s)
+     \ll T^{-1/2}\log z=o(1).
+\]
+Here $j=0$ uses $\|h_s\|_2^2\ll\log z$. The sum of the weights
+is $c+O(T^{-1/2}(1+s)^5)$ by Lemma~\ref{lem:l1-weights},
+proving the lemma.
+\end{proof}
+
+\subsubsection{Higher integrability before trimming}
+
+We use a coarse bound that applies even to arbitrarily long words.
+Write $D_R$ for the unmarked density obtained by running all
+independent selections in $[1,R)$ from a uniform input. In
+particular $D_R=\sum_j f_{R,j}$.
+
+\begin{lemma}\label{lem:l1-untrimmed}
+For some fixed $p_0\in(1,2)$ and every integer $R\ge2$,
+\[
+                      \|D_R\|_{p_0}\ll(1+\log R)^{O(1)} .
+\]
+\end{lemma}
+\begin{proof}
+Set $U=\log R$, which we may take sufficiently large. We give
+probability and squared norm bounds for several pieces of the
+density. All cuts are on the words themselves, and all pieces
+are positive with their original weights. For any $R_0\le R$,
+the subdensity of $[1,R_0)$ restricted to exactly $j$ digits
+and $\sum_{b\in w}\log\tau(b)\le h$ satisfies
+\begin{equation}\label{eq:l1-early}
+                 \|\text{subdensity}\|_2^2
+           \le e^h R_0(C(1+\log R_0))^{3j}.
+\end{equation}
+This is the fixed-count calculation in the proof of
+Lemma~\ref{lem:ap-early}. The size conditions on $R_0,j$
+in that lemma are only used to estimate the deletions and
+sum the norms. In the same notation the expectation of
+$\prod_{b\in w}\tau(b)$ is at most $\exp((1+\log R_0)^2)$.
+
+First take words with $j>U^2$ selections in $[1,R)$, grouping
+them by $j$ and $h=\lceil\sum_{b\in w}\log\tau(b)\rceil$.
+Each piece has mass
+\[
+  \le \min\left\{(e(1+U)/j)^j,\ \exp((1+U)^2+1-h)\right\}
+       \le \exp(-c_5(j\log U+h))
+\]
+for some $c_5>0$, by taking the geometric mean for the
+second bound. Its norm in $L^2$ is at most
+$\exp(C_5(j\log U+h))$ by \eqref{eq:l1-early}.
+For $0<\lambda<1$ and $1/p=1-\lambda/2$ we have
+\[
+               \|f\|_p\le\|f\|_1^{1-\lambda}\|f\|_2^\lambda .
+\]
+Thus for all sufficiently small fixed $\lambda>0$ these
+pieces have total $L^p$ norm $O(e^{-c_6 U^2})$, by summing
+over nonnegative integral $h$ and $j>U^2$.
+
+For the remaining words take the partition into ranges and
+bins from the proof of Lemma~\ref{lem:ap-start} at $T=U$,
+including the final range of logarithmic width $0.05U+O(1)$.
+Here $R$ need not be a power of two. That argument applies
+unchanged with the last range starting at
+$\lceil R^{0.95}\rceil$ and all ranges rounded to integers,
+since there are no marks requiring binary boundaries. Use
+the same restrictions as in the proof of that lemma, including
+the explicit two cuts from Lemma~\ref{lem:ap-early} at the
+early cutoff $R_0$ with $\log R_0\asymp U^{1/10}$.
+All words satisfying them give a density with $L^2$ norm
+$U^{O(1)}$. Indeed the error of replacement is exponentially
+small, and the replaced density has polynomial norm by
+Proposition~\ref{prop:ap-run} for conductor one, summed over
+the allowed final counts. The restrictions imply at most
+$50U$ digits. The excluded event has probability $O(e^{-c_7 U})$.
+
+It remains to bound the part of this excluded event with at most
+$U^2$ digits. For a word write $j_0$ for its count below $R_0$
+and $h$ for the rounded sum of $\log\tau$ below $R_0$ as before.
+Put
+\[
+          B=\left\lceil\sum_{I\ {\rm exceptional}}
+                                     s(I)J_I\right\rceil
+\]
+with exceptional bins as in \eqref{eq:ap-exc}, now also
+including the last range. Group by the three integers
+$j_0,h,B$. For some $c_8>0$ each such piece has mass
+\begin{equation}\label{eq:l1-stratum}
+             O(\exp(-c_8(U+h+j_0\log U+B))).
+\end{equation}
+To see this, use the minimum of the excluded probability
+bound, $\exp(O(U^{1/5})-h)$ by the divisor product,
+$\exp(O(U^{1/2})-j_0(\log U)/4)$ by the count moment
+$\E U^{j_0/4}\le\exp(O(U^{1/10}U^{1/4}))$, and
+$O(e^{-c_9 B})$ by the proof of \eqref{eq:ap-exc}.
+Take the geometric mean.
+
+For the same piece the $L^2$ norm is at most
+\begin{equation}\label{eq:l1-stratum-two}
+                \exp(C_8(U+h+j_0\log U+B)).
+\end{equation}
+Indeed drop the exclusion requirement for this positive upper
+bound, keeping the three parameters and the cut on total
+count. Use \eqref{eq:l1-early} below $R_0$. Specify all
+exceptional bins and their exact selections and use
+$\exp(B/2)$ for the cost of their operators apart from
+their probabilities. On the intervening runs of whole bins
+use \eqref{eq:ap-rough-start} at their scales $s$, keeping
+a fixed count in each run before summing. All these
+$s\ge U^{1/10}$, so $U^2\le s^{20}$, and the product of
+all earlier digits is at most $\exp(U^3)$, within the input
+support bound of Proposition~\ref{prop:ap-run}.
+The sum of $s$ over runs is $O(U+B)$, since each additional run
+at a scale corresponds to an exceptional bin there. The norm
+cost of a run, including the number of count choices, is at
+most $(1+U^2)\exp(10^{-6}s)=\exp(O(s))$. For this summation
+we bound each admissible list individually before bounding
+their number. As in Lemma~\ref{lem:ap-start}, the sum of
+products of the specified exceptional probabilities is bounded
+by $\prod_I(1+\Pr(I\ {\rm exceptional}))=O(1)$.
+This proves \eqref{eq:l1-stratum-two}.
+Interpolate with \eqref{eq:l1-stratum} at a sufficiently
+small fixed $\lambda>0$ and sum the resulting geometric
+series. These pieces cost $O(e^{-c_{10}U})$ in $L^p$.
+Together with the polynomial bound on the retained words
+and the tail for long words, this proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:residue-l1}]
+Denote the sum in \eqref{eq:l1-main} by $G_q$.
+The diagonal terms in $\|G_q\|_2^2$ are at most
+\[
+ T^{\theta_0+o(1)}\sum_{v\in\mathcal I} w_{q,v}^2
+                   \ll T^{\theta_0-1/2+o(1)}
+\]
+by Lemmas~\ref{lem:l1-diag} and~\ref{lem:l1-weights}.
+For all other terms apply Lemma~\ref{lem:l1-cross},
+then include the diagonal terms for $h_s$ by positivity.
+It follows that
+\[
+               \|G_q\|_2^2\le \|B_q\|_2^2+O(T^{-\epsilon})
+\]
+for some $\epsilon>0$. We may decrease $\epsilon$ from
+line to line below.
+
+Write $P_s$ for conditional expectation on the coordinates at
+odd primes up to $z$. The small-prime estimate in the last
+paragraph of the proof of Lemma~\ref{lem:l1-cross} gives
+\[
+             \|P_sG_q-B_q\|_1\ll T^{-\epsilon},\qquad
+             \|P_sG_q\|_2\le (1+s)^{O(1)}.
+\]
+Indeed before the further deletions in $g_R$ the count and
+single-occupancy restrictions alone give $h_s$ up to an
+error smaller than any fixed power of $1/T$ in $L^2$ on
+these coordinates. Further cuts can only decrease a density,
+and their total mass is bounded by Lemma~\ref{lem:l1-loss}.
+Projection commutes with the shifts by two.
+We also have $\|B_q\|_4\ll\|h_s\|_4\le(1+s)^{O(1)}$.
+For the last inequality the local fourth moment is at most
+$1+O(1/p)$, since on $v_p(x-1)=j$ the factor is at most
+$1+j$. Multiply and use \eqref{eq:weighted-mertens}.
+Thus by interpolation between $L^1$ and $L^2$,
+\[
+   |\langle G_q-B_q,B_q\rangle|
+       \le\|P_sG_q-B_q\|_{4/3}\|B_q\|_4\ll T^{-\epsilon}.
+\]
+Expanding the squared norm gives
+$\|G_q-B_q\|_2\ll T^{-\epsilon}$. Lemma~\ref{lem:l1-shift}
+and \eqref{eq:l1-main} now give
+$\|\Omega_q/q-cH\|_1\ll T^{-\epsilon}$.
+
+Take $Y_q=\min(\Omega_q/q,G_q)$. Then
+$\|\Omega_q/q-Y_q\|_1+\|G_q-Y_q\|_1\ll T^{-\epsilon}$.
+The part of $G_q-Y_q$ above $B_q$ has excess bounded by
+$|G_q-B_q|$, and the minimum of $G_q-Y_q$ with $B_q$ is
+bounded in $L^4$ by $(1+s)^{O(1)}$. Interpolate the latter
+with its $L^1$ bound to obtain
+$\|G_q-Y_q\|_2\ll T^{-\epsilon}$. This proves the assertion
+about $Y_q$.
+
+Finally $\|\Omega_q/q\|_{p_0}\le T^{O(1)}$ for $p_0$ from
+Lemma~\ref{lem:l1-untrimmed}, since each of the $O(T)$
+terms indexed by $v$ is bounded by $D_{t_v}(2^v\,\cdot)$
+with $D_1=1$. Also $H\in L^2$. Interpolating the $L^1$
+error with this polynomial bound gives the claimed rate
+in $L^{1+\eta}$ for some fixed $\eta>0$.
+\end{proof}
+
+This uniform integrability concerns Haar measure on $\mathcal Z$.
+Actual visits evaluate these weights at $r=\mu/2^k$ with
+$q=\lfloor2^k/\mu\rfloor$. When $q$ is large these points
+need not approximate Haar measure on the periods used in the
+proof. Transferring the result to the full dyadic mean remains
+a separate problem.
