@@ -25,6 +25,14 @@ errors. The [finite checks](code/windows.py) compare the signed difference
 against literal trajectories and check the corresponding second moment
 by summing complete periods.
 
+The [extension to almost all starts](paper/typical-windows.tex) gives
+`length >= c k / log k` outside a vanishing fraction of numerators. It
+controls the loss in the initial part of the path by counting two short
+histories at the endpoint of a longer one. Small densities are handled
+by taking whole intervals in the reverse count. The
+[exact checks](code/typical_windows.py) include the signed square at a
+long endpoint and the normalization of these reverse choices.
+
 The [iteration argument](paper/iteration.tex) gives a lower bound of order
 `sqrt(k log k / log log k)` for all but a vanishing proportion of starts.
 It controls the number of typical inputs that can merge at a remainder,
@@ -57,6 +65,7 @@ python3 code/weighted_reverse.py > data/weighted_reverse.json
 python3 code/group_count.py > data/group_count.json
 python3 code/iteration.py > data/iteration.json
 python3 code/windows.py > data/windows.json
+python3 code/typical_windows.py > data/typical_windows.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
