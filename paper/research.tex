@@ -9,12 +9,18 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
 \newcommand{\E}{\mathbb E}
-\title{Pierce lengths at powers of two: research notebook}
+\title{Pierce lengths at powers of two and general denominators}
 \author{Research with OpenAI Codex}
 \date{December 12, 2026}
 \begin{document}
 \maketitle
-\paragraph{Status.} The main problem remains unsolved.
+\paragraph{Status.}
+For every sufficiently large $N$, Theorem~\ref{thm:universal}
+gives $Q(N)\gg \log N/\log\log N$, with the same order of
+lower bound outside a vanishing fraction of numerators.
+Theorem~\ref{thm:un-tv} compares the joint early count and gcd
+law to the independent digit model. These arguments are research
+drafts. Optimality and the full dyadic asymptotic remain open.
 For $N=2^k$, Theorem~\ref{thm:windows} gives $Q_k\gg k/\log k$.
 Theorem~\ref{thm:typical-windows} extends the same order to individual
 lengths outside a fraction $o(1)$ of the numerators.
@@ -70,7 +76,7 @@ Set $\ell_n(0)=0$ and
 \[
  S(n)=\sum_{b=1}^n\ell_n(b),\quad Q(n)=S(n)/n,\quad Q_k=Q(2^k).
 \]
-The primary target is the following prediction of the arithmetic random model
+The dyadic target is the following prediction of the arithmetic random model
 in the predecessor project \texttt{pierce-length-mean}.
 \begin{conjecture}\label{conj:main}
 As $k\to\infty$,
@@ -1653,6 +1659,7 @@ identities, not an extension from $D\asymp\sqrt k$ to $D\asymp k$.
 \input{full-reset.tex}
 \input{all-primes.tex}
 \input{exponential-law.tex}
+\input{universal.tex}
 \input{stopped-record.tex}
 
 \section{The random model can be solved, but is not the rational algorithm}

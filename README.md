@@ -1,6 +1,34 @@
-# Pierce lengths at powers of two
+# Pierce lengths for general denominators and powers of two
 
-Research started October 27, 2026. The main problem is **unsolved in this repository**.
+## Universal lower bound
+
+For a fixed positive integer `N`, start from uniform `1 <= m <= N`
+and count divisions in `m <- N mod m` through the division producing
+zero. Write `Q(N)` for the mean. The [research notebook](paper/research.pdf)
+now gives the following bound for every sufficiently large integer `N`
+with an absolute constant `c > 0`.
+
+    Q(N) >= c log(N) / log log(N).
+
+The [proof for arbitrary denominators](paper/universal.tex) gives this
+order of lower bound outside a vanishing fraction of numerators.
+For a digit cutoff `X` with `log X` a sufficiently small fixed multiple
+of `log N / log log N`, the joint law of the count of digits below `X`
+and the gcd of their product with `N` is close in total variation to
+the independent selection model. The argument uses the estimates on
+[Fourier coefficients](paper/all-primes.tex), allowing the denominator
+to change at every step. It sums over a whole shared ending of a pair
+of words before charging for the different possible gcd values.
+
+[Exact checks](code/test_universal.py) and [data](data/universal.json)
+cover the gcd updates, histories that merge, and the transfer from
+residues to finite grids. These results have not received independent
+review. A matching upper bound on a sequence of highly divisible
+denominators and the logarithmic order for primes are still open here.
+
+## Powers of two
+
+Research started October 27, 2026. The full dyadic asymptotic is **unsolved**.
 
 For `N = 2^k`, iterate `m <- N mod m` from a uniformly chosen integer
 `1 <= b <= N`, counting the final division. Write `Q_k` for the mean length.
@@ -192,6 +220,7 @@ python3 code/stopped_record.py > data/stopped_record.json
 python3 code/residue_l1.py > data/residue_l1.json
 python3 code/grid_profile.py > data/grid_profile.json
 python3 code/merger_extremes.py > data/merger_extremes.json
+python3 code/universal.py > data/universal.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
