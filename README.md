@@ -99,6 +99,21 @@ The [finite checks](code/test_residue_l1.py) compare shifted
 kernels and complete periods. The dyadic mean samples special
 residues and needs an additional estimate.
 
+The [individual visit theorem](paper/grid-profile.tex) reaches the
+actual dyadic grids in a band at growing distance `d <= a k/log k`.
+For a uniformly chosen odd numerator `mu` in the band, the product
+of `mu` and its visit probability converges in distribution to
+`2 H / (1+log 2)`. With `h` a small multiple of `min(d,k/d)`,
+keeping only the last `h` visits gives a summable absolute error
+against the explicit orbit profile, bounded by a negative power of
+`d`. The full band mean equals `alpha` plus the expected occupation
+of an explicit exceptional set, up to the same error. At most an
+`exp(-c h log h)` fraction of odd states belong to the set, and a
+trajectory hits it with probability at most `exp(-c h)`. The number
+of visits given a hit is the unresolved part. [Exact checks](code/test_grid_profile.py)
+compare the counting identities with literal trajectories on both
+grids and with the recursive ancestor counts.
+
 The [stopped digit record](paper/stopped-record.tex) gives exponential
 accuracy for the uncapped mean through 1.31982 times the square root
 of k, and for the drift variance through 1.05760 times the square root
@@ -161,6 +176,7 @@ python3 code/full_reset.py > data/full_reset.json
 python3 code/all_primes.py > data/all_primes.json
 python3 code/stopped_record.py > data/stopped_record.json
 python3 code/residue_l1.py > data/residue_l1.json
+python3 code/grid_profile.py > data/grid_profile.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
@@ -602,8 +618,8 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   Every fixed-modulus baseline consequently has a constant correction
   `delta_m = c sum_{mu>=3 odd} (H_m(mu)-1)/mu`.
   **The full weights converge in `L^(1+eta)` for some `eta > 0`
-  and have unbounded second moments. Transfer to the actual
-  dyadic inputs remains unproved.**
+  and have unbounded second moments. On actual dyadic grids
+  the distributional result covers only the growing initial bands.**
   The new proofs are in `paper/residue-limit.tex`; independent exact checks
   cover affine transitions, ancestor counts, orbit moments, and conditional
   expectations under prime-power refinement.

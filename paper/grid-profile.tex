@@ -1,0 +1,608 @@
+\subsection{Individual visit probabilities on the actual grids}
+\label{sec:grid-profile}
+
+The previous argument also gives a spatial limit on the original
+dyadic grids in a range of growing bands. Here the error is
+summable over the states in one band, except for an explicit set.
+We bound its cardinality and the probability of ever entering it.
+The missing estimate is for its total occupation.
+
+Fix $1<d<k$ and write
+\[
+ N=2^k,\quad M=2^{k-d},\quad L=\log N,\quad
+ \mathcal B=\{\mu:M<\mu<2M,\ \mu\ {\rm odd}\},\quad
+ H_*=\min(d,L/d).
+\]
+We consider either the full grid or the odd grid of original
+starts. Write $P_k(\mu)$ for the probability of visiting odd part
+$\mu$, and $B_{k,d}=U_{k,d}-U_{k,d-1}$ for the number of visits in
+this band. For an integer $h\ge1$, let $P_k^{[h]}(\mu)$ be the
+probability of visiting this odd part among the last $h$ visits
+in the band, keeping them all if there are fewer. In particular
+\[
+   \sum_{\mu\in\mathcal B}P_k^{[h]}(\mu)=\E\min(B_{k,d},h).
+\]
+
+For $0\le v<d$ start at physical remainder $2^v\mu$ and follow
+the algorithm forward. Put $\mu$ in $\mathcal E_{k,d,h}$ if for
+at least one $v$ there are $h$ further visits to the band after
+this one. This set is defined without counting ancestors.
+All visits in the band on any one trajectory have the same
+valuation. Indeed an even digit at a visit at least halves the
+odd part, and the odd parts decrease strictly. Valuations at
+visits are less than $d$ by $2^v\mu\le N$.
+Consequently
+\[
+    P_k(\mu)=P_k^{[h]}(\mu)\qquad(\mu\notin\mathcal E_{k,d,h}).
+\]
+
+\begin{theorem}\label{thm:grid-profile}
+There are positive absolute $a,b,\epsilon,c_1$ such that, for
+$d\to\infty$ and $d\log(2+d)\le aL$, the following hold on
+both grids. Set
+\[
+     h=\lfloor bH_*\rfloor,\quad
+     m=m(d)=\operatorname{lcm}\{l\le d^{1/2}:l\ {\rm odd}\},
+     \qquad c=\frac{2}{1+\log2}.
+\]
+With $H_m$ the orbit profile of Theorem~\ref{thm:all-moduli-profile},
+\begin{equation}\label{eq:grid-profile}
+ \sum_{\mu\in\mathcal B}
+       \left|P_k^{[h]}(\mu)-\frac{cH_m(\mu)}{\mu}\right|
+                       \ll d^{-\epsilon}.
+\end{equation}
+Moreover
+\begin{align}
+ \frac{|\mathcal E_{k,d,h}|}{|\mathcal B|}
+       &\ll \exp(-c_1H_*\log H_*),\label{eq:grid-sparse}\\
+ \Pr(\text{some visit to }\mathcal E_{k,d,h})
+       &\ll \exp(-c_1H_*).\label{eq:grid-hit}
+\end{align}
+In particular the same approximation as \eqref{eq:grid-profile}
+holds for $P_k$ summed off $\mathcal E_{k,d,h}$, and
+\begin{equation}\label{eq:grid-excess}
+ \E B_{k,d}=\alpha+
+       \sum_{\mu\in\mathcal E_{k,d,h}} P_k(\mu)+O(d^{-\epsilon}).
+\end{equation}
+\end{theorem}
+
+On the full grid, $P_k(\mu)=\Omega_{\lfloor N/\mu\rfloor}(\mu/N)/N$
+by Proposition~\ref{prop:odd-visit}. The comparison uses the
+\emph{integer} $\mu$ in the profile because multiplication by
+$N$ preserves $H_m$. This is a statement about the full weights
+even if no bound for the occupation of the exceptional set is
+assumed. For example, if $\mu$ is uniform on $\mathcal B$ then
+$\mu P_k(\mu)$ converges in distribution to $cH$ on $\mathcal Z$.
+We prove this and a stronger formulation below.
+
+\subsubsection{Short runs and the entrance to a digit interval}
+
+Use
+\[
+ T=(d-1)\log2,\quad s=\log T,\quad
+ A_v=2^{d-1-v},\quad n_v=N/2^v.
+\]
+A visit in the band at valuation $v$ has digit in $[A_v,2A_v)$.
+Earlier digits in this interval may have had smaller valuations.
+For any such visit the exact digit is
+\[
+ R_v(\mu)=\left\lfloor n_v/\mu\right\rfloor
+    =\left\lfloor q(\mu)/2^v\right\rfloor,\qquad
+ q(\mu)=\lfloor N/\mu\rfloor .
+\]
+We use the basic parameters
+\[
+             b=10^{-4},\qquad
+             \tau_0=T/(1+\log 2),\quad
+             \mathcal I=\{v:|v-\tau_0|\le\sqrt T\log T\}.
+\]
+Decrease $a$ in the theorem whenever a larger fixed lower
+bound on $H_*/\log T$ is needed.
+
+\begin{lemma}\label{lem:grid-sparse}
+The bounds \eqref{eq:grid-sparse} and \eqref{eq:grid-hit}
+hold. The probability of a visit at a valuation outside
+$\mathcal I$ is $O(T^{-10})$, and the exponent 10 can be
+replaced by any prescribed fixed exponent by reducing $a$.
+\end{lemma}
+\begin{proof}
+For fixed $v$, take a uniform odd $\mu$ in $(M,2M)$, with
+denominator $n_v$. If there are $h$ further visits then the
+first $h$ digits belong to $[A_v,2A_v)$. On the larger
+uniform odd grid below $n_v/A_v=2M$ count the starts for
+each possible prefix of $h$ digits. The mass on the smaller
+interval is bounded by twice the larger-grid mass. For the
+real law below $1/A_v$ the probability of at least $h$ digits
+in this interval is at most $(C/h)^h$ by the independent
+selections. Each prefix is an interval with an absolute
+probability error $O(1/M)$, and there are at most $2^{dh}$
+prefixes. The resulting bound after summing over $v$ is
+\[
+      O\left(d(C/h)^h + d\,2^{dh}/M\right).
+\]
+Here $dh\le bL$, $d=o(L)$ and $H_*\log H_*=o(L)$, since
+$H_*\le\sqrt L$. This proves \eqref{eq:grid-sparse}.
+
+For the probability bound, first consider visits at a specified
+$v$ and count only $\mu$ in the exceptional set. We will
+compare the distribution on entry into $[A_v,2A_v)$ with an
+experiment using a short final interval on a fresh grid. For
+this bound we may restrict to $v$ with $\log A_v\ge T/2$.
+In fact a visit demands that the exponent including the initial
+valuation and all gains below $A_v$ be at most $v$ and that
+the same exponent including gains below $2A_v$ be at least
+$v$. These two exponents follow from the starting valuation
+and the nonterminal gains before the two cutoffs.
+The comparison of Theorem~\ref{thm:ap-tv} applies to these
+two gains, cutting the list at the two binary boundaries.
+To be explicit, its proof permits any two extra boundaries
+in the list, since they increase the number of bins in
+\eqref{eq:ap-marks} by at most two and preserve the isometry
+of the updates. Thus the probability of a visit for any $v$
+with $\log A_v<T/2$ is $O(e^{-c_2 H_*})$ after summing
+over $v$. Indeed then $v-\log(2A_v)\gg T$, so the upper
+deviation for the gain or the initial valuation costs
+$O(e^{-c_3T})$ by \eqref{eq:q-real} and the geometric tail.
+The same argument on both sides of $\mathcal I$ gives the
+last assertion of the lemma by taking $t=c_4s^2$ in
+\eqref{eq:q-real} for a sufficiently small fixed $c_4>0$.
+
+We specify the entrance comparison and finish the hit estimate
+after proving it.
+\end{proof}
+
+For $v$ with $\log A_v\ge T/2$ let $w$ be a parameter satisfying
+\[
+            C_0\log T\le w\le 10^{-7}H_*
+\]
+with $C_0$ a sufficiently large absolute constant. Use an
+integer $r$ nearest to $(\log A_v)/w$ and set
+\[
+ W_v=(\log A_v)/r,\qquad
+      A_{v,i}=2^{\lfloor i\log_2(A_v)/r\rfloor}\quad (0\le i\le r),
+ \qquad J_v=A_{v,r-2}.
+\]
+Thus $0.99w\le W_v\le1.01w$ and $r>40$. Write
+$\sigma_J(j)$ for the law of the starting valuation plus
+the gain from independent selections in $[1,J)$, with either
+starting convention. Use the geometric starting valuation on
+the full grid model. For $A_v\le R\le2A_v$ define
+\begin{equation}\label{eq:grid-short}
+   f_{v,R,i}(x)=
+   \sum_{\substack{u\subset[J_v,R),\ e(u)=i\\|u|\le6W_v}}
+                         p_{J_v,R}(u)\rho_u(x),\qquad
+   f_{v,R}=\sum_{i\ge0}f_{v,R,i}.
+\end{equation}
+No digit or bin tests other than this count cap are imposed.
+Let $P_{k,v}^{[h]}$ count the event in $P_k^{[h]}$ restricted
+to valuation $v$.
+
+\begin{lemma}\label{lem:grid-entrance}
+There is an absolute $c_5>0$ such that
+\begin{align}
+  \sum_{\mu\in\mathcal B}
+  \left|P_{k,v}^{[h]}(\mu)-
+    \frac{2R_v(\mu)}{n_v}
+    \sum_{i=0}^v\sigma_{J_v}(v-i)
+       f_{v,R_v(\mu),i}(\mu/n_v)\right|
+                   &\ll e^{-c_5 w}.\label{eq:grid-entrance}
+\end{align}
+For this estimate we require $H_*/\log T$ sufficiently large,
+uniformly in $w$. The probability of more than $h$ visits
+in the band at the specified valuation is also $O(e^{-c_5w})$.
+In the approximation with this same order of absolute error one may
+further require all digits of $u$ to pass \eqref{eq:ap-good}
+and be alone in their bins, using bins on $[J_v,2A_v)$ at
+scale $\log(2A_v)$.
+\end{lemma}
+\begin{proof}
+Compare the joint law of valuation and odd part at cutoff $A_v$
+with a restarted law. Choose $j$ by $\sigma_{J_v}$ and
+start with the uniform odd grid below $n_j/J_v$ with denominator
+$n_j=N/2^j$. Run the actual algorithm through $[J_v,A_v)$.
+Here and in this proof a terminated path is sent to a cemetery
+state. If $j>v$, it can be sent there immediately, since it
+gives no visits of the required kind. At the final cutoff keep
+only valuations at most $v$ in both laws.
+
+The sum of absolute errors in this comparison is $O(e^{-c_6 w})$
+for some $c_6>0$. We detail the choices in the proof of
+Theorem~\ref{thm:ap-tv} to justify the assertion with the
+endpoint retained. Use the intervals between $A_{v,i}$.
+Their widths are $W_v+O(1)$, so the initial comparison of
+Lemma~\ref{lem:ap-start} at $A_{v,40}$ can restart at
+$A_{v,38}$, taking the ratio of the two logarithms as its
+parameter. Only the cumulative valuation and the counts and
+gains on each of the last two intervals are needed for the
+initial restrictions. Impose the same count and valuation
+bounds on the real and actual paths as in that proof and
+discard initial valuations greater than $40W_v$. The initial
+tail costs $O(e^{-c_7 w})$, with the true and model probabilities
+below the cut agreeing. On each subsequent triple use
+\eqref{eq:ap-local}, with a polynomial number of marks,
+at right cutoff $R$. Indeed $\log R\ge40W_v-O(1)$,
+$\log R\le T$ and $W_v\log R\le 2\cdot10^{-7}L$.
+All denominators on the restrictions have logarithm at
+least $L/2$, since the total gain is $O(d)$. The grid
+comparison in that proof therefore applies, using product
+bounds $\exp(50(\log A_{v,40})^2)$ initially and
+$\exp((6W_v+O(1))\log R)$ on the triples. The initial
+squared logarithm is at most $(41w)^2\ll10^{-10} L$ by
+$H_*\le\sqrt L$. These bounds leave the discrepancy errors
+exponentially small in $L$.
+
+Advance the pair of actual intervals as in that proof and
+\emph{stop before} its last replacement of the two intervals
+by their real words. Removing the restrictions in the model
+costs $O((1+T)e^{-c_8 w})$ by the independent selections and
+the grid count on the two actual intervals. This also controls
+the missing probability on the true grid by the comparison
+of surviving masses before projection to valuations at most
+$v$. All the polynomial factors are absorbed on taking $C_0$
+large. This proves the claimed entrance estimate.
+
+Append the actual interval $[A_v,2A_v)$.
+The list of last $h$ visits at this valuation has size at most
+$h$, so using the comparison for its mean counting measure
+costs at most $O(h e^{-c_6 w})$. Indeed the list is determined
+by the state at $A_v$, and $h\le d$. On the fresh grid starting
+at $J_v$ the probability of more than $6W_v$ selections through
+$2A_v$ is exponentially small in $w$. The same holds for a
+failure of the extra digit tests in the lemma. To check this
+without a count on any very long word, take the complementary
+set with count at most $6W_v$, gain at most $60W_v$ and all
+digits allowed, with positive final remainder. Its independent
+probability is $1-O(e^{-c_9w})$ by \eqref{eq:ap-good}, the
+bin estimates and the exponential bounds on count and gain.
+The grid mass differs by $O(e^{-L/4})$ by \eqref{eq:win-grid},
+since $j\le v<d$. As $h>6W_v$ this proves the estimate
+for more than $h$ visits as well.
+
+On this complementary set every visit at valuation $v$ in the
+band is counted by its prefix
+from $J_v$ up to but excluding $R=R_v(\mu)$, with $|u|\le6W_v$.
+Conversely any such prefix reaching $(v,\mu)$ gives a visit.
+Indeed $0<\mu<n_v/R$ and the next digit is $R$, so
+\eqref{eq:win-grid} applies at this cutoff. Each compatible
+prefix gives exactly one input of probability $2J_v/n_j$.
+For $i=v-j$ the identity
+\[
+       (2R/n_v)p_{J_v,R}(u)(P_u)_o=2J_v/n_j
+\]
+proves the formula. In applying the formula we may count
+prefixes of at most $6W_v$ selections irrespective of any
+later failures. On each exceptional trajectory this counts
+at most $1+6W_v$ visits since their prefix lengths are
+distinct. Thus restoring them or keeping the extra digit
+tests on the prefixes costs only an exponentially small
+error after decreasing the exponent. This proves
+\eqref{eq:grid-entrance}.
+\end{proof}
+
+\begin{proof}[Completion of Lemma~\ref{lem:grid-sparse}]
+Use $w=10^{-7}H_*$ for the remaining $v$ and keep the extra
+tests of Lemma~\ref{lem:grid-entrance}. In a fixed system of
+bins for the whole interval, let $\widetilde f_{v,R}$ have
+those tests as well as the count bound in \eqref{eq:grid-short}.
+Since $R\widetilde f_{v,R}$ is pointwise nondecreasing in $R$,
+the comparison mass at $\mu$ is at most
+\[
+                    \frac{2}{M}\widetilde f_{v,2A_v}(\mu/n_v).
+\]
+By Proposition~\ref{prop:ap-run} for conductor one summed
+over the allowed counts, this density has squared norm at
+most $T^{O(1)}$. The same bound holds for its mean square
+on the band by the pair discrepancy argument in the preceding
+proof, since each word product is at most
+$\exp(6W_v(T+\log2))$. By Cauchy--Schwarz and
+\eqref{eq:grid-sparse}, its contribution from
+$\mathcal E_{k,d,h}$ is at most
+$T^{O(1)}\exp(-c_{10}H_*\log H_*)$ for some $c_{10}>0$.
+Except when there are more than $h$ visits, a hit is counted
+at least once by the capped measure. Summing over $v$ and
+using $H_*/\log T$ sufficiently large proves \eqref{eq:grid-hit}.
+\end{proof}
+
+\subsubsection{An approximation on a short subinterval of the band}
+
+We now take $w=C_0\log T$ with $C_0$ fixed and sufficiently large,
+then decrease $a$ accordingly. Partition $(M,2M)$ into
+$\lceil T^3\rceil$ consecutive intervals of equal length, putting
+each interior endpoint in just one interval. In one such interval
+$I$ write $\mathbb E_I$ for uniform averaging on its odd integers.
+Set $x=\mu/N$ in the odd residue rings, and write $\|\cdot\|_{p,I}$
+for the corresponding norm on this finite space.
+
+We will frequently transfer an elementary average from $\mathcal Z$
+to $I$. For an odd-modulus class in $x$, the absolute error is
+$O(T^3/M)$ since the odd integers are in a progression with
+invertible common difference modulo that modulus. The same applies
+to intersections of classes. In particular a product of one or
+two word densities, possibly at different shifts $2^v x$, can
+be averaged with error
+\begin{equation}\label{eq:grid-class}
+     O\left((T^3/M)\exp(13w(T+\log2))\right).
+\end{equation}
+Here and below we consider words of at most $6W_v$ digits up to
+$2A_v$ for $v\in\mathcal I$. The coefficient in such a product
+is bounded by the product of the two word products. With further
+congruences on intermediate residues the same bound holds.
+Indeed, on the class of an endpoint of a word, the preimage
+through a suffix is defined exactly by the affine inverse. A
+condition on that preimage modulo an odd prime $p$ is a class
+on the endpoint modulo $p$ times the odd product of the suffix.
+
+We allow linear combinations of at most $\exp(2000s(T+\log2))$
+such class tests for each fixed word or pair, with coefficients
+of absolute value at most one. We can also test against a function
+of $x\bmod m$ of maximum at most $m^2$, by expanding into $m$
+classes. Since $\log m=O(\sqrt d\log d)$, all these errors together
+are $O(e^{-L/2})$ on decreasing $a$. When averaging in the words
+the bound is multiplied by at most the sum of absolute probability
+coefficients, which is at most one for either a probability mixture
+or a product of two independent mixtures.
+
+\begin{lemma}\label{lem:grid-window}
+For each $v\in\mathcal I$ choose any integer
+$A_v\le R_v\le2A_v$. With
+\[
+ \gamma_v=\frac{2}{\sqrt{6\pi\tau_0}}\,
+    \exp\left(-\frac{(1+\log2)^2(v-\tau_0)^2}{6\tau_0}\right),
+\]
+uniformly in these choices and in $I$,
+\[
+       \left\|\sum_{v\in\mathcal I}\gamma_v
+                      f_{v,R_v}(2^vx)-cH_m(\mu)\right\|_{1,I}
+                                \ll T^{-\epsilon}
+\]
+for some absolute $\epsilon>0$.
+\end{lemma}
+\begin{proof}
+Use the restrictions of Section~\ref{sec:residue-l1} on the
+recent interval $[J_v,R_v)$, with the following parameters.
+Its actual width $W'=\log(R_v/J_v)$ equals $2w+O(1)$.
+Use $W'$ for the count and gain cuts. Keep
+$K=\lceil s^6\rceil$, $z=\exp((s-2)^{100})$, $F=\exp(s^{120})$
+and bin widths relative to their left endpoints between
+$e^{-s^3}$ and $3e^{-s^3}$. Use the same $\delta$ throughout,
+and take the prime range in \eqref{eq:l1-trim} up to $e^{T+\log2}$.
+Denote the trimmed densities by $g_v$, dropping the subscript
+$R_v$ for this proof. For large $T$ the cuts include the count
+cap in \eqref{eq:grid-short} in the sense $g_v\le f_{v,R_v}$.
+
+The proofs of Lemmas~\ref{lem:l1-loss}, \ref{lem:l1-diag}
+and~\ref{lem:l1-cross} apply on $\mathcal Z$ with these
+parameters, taking the error power $B=10$ in the last lemma.
+Here are the details of the changes. The count and gain errors
+are $O(T^{-20})$ on taking $C_0$ large, the bin error in
+single occupancy is $O(W'e^{-s^3})$, and the costs involving
+$W'K$ are still absorbed by the same $z,F$. All logarithms
+of digits are in $[T/2,T+\log2]$ for large $T$ on
+$\mathcal I$. The reciprocal prime sum in the trim is unchanged
+up to $O(1)$. For the small-prime projection in the proof of
+Lemma~\ref{lem:l1-cross}, the low error has a factor
+$(5/6)^{W'/2-2}$, enough for $O(T^{-20})$ including the
+polynomial losses in $s$ by increasing $C_0$. The high
+projection estimates there are unchanged. In particular
+the density with just the count and single-occupancy cuts,
+projected on $p\le z$, is within $O(T^{-15})$ of $h_s$
+in $L^2$.
+
+We next verify the needed estimates on $I$. Word cuts alone
+and the off-diagonal upper bound transfer directly by
+\eqref{eq:grid-class}, since the proof of the off-diagonal
+bound dropped the residue cuts. Two applications of the trim
+need care.
+
+First we show
+\begin{equation}\label{eq:grid-trim-loss}
+  \mathbb E_I[(f_{v,R_v}-g_v)(2^v x)]\ll T^{-\epsilon}.
+\end{equation}
+The only part of Lemma~\ref{lem:l1-loss} still to check is
+the upper tail of the number $Z$ of primes dividing the input
+at a specified digit among primes absent from the earlier
+prefix. Under the normalized class density the input is
+uniform at these primes on $\mathcal Z$. Indeed the earlier
+digits are units there, and the later word including the
+specified digit is inverted before testing. Put
+$t=\lceil(1+\delta/2)s\rceil$. For a fixed $\rho>1$,
+\[
+  \boldsymbol1_{Z\ge t}\le
+       \rho^{-t}\sum_{i=0}^t(\rho-1)^i\binom Zi .
+\]
+This follows by monotonicity and equality at $Z=t$.
+Choose $\rho<2$ close enough to one to have
+$\rho-1<(1+\delta/2)\log\rho$. Each binomial coefficient
+expands into tests on at most $t$ primes. Thus the upper
+bound averaged with the word density differs from its Haar
+average by $O(e^{-L/2})$ by \eqref{eq:grid-class}. That Haar
+average is at most $\rho^{-t}\exp((\rho-1)(s+O(1)))$.
+Sum over the $O(w)$ positions, using the digit prime-count
+bound in Lemma~\ref{lem:l1-loss} for the other part of the
+trim. This proves \eqref{eq:grid-trim-loss}.
+
+Second, we have the upper bound
+\begin{equation}\label{eq:grid-trim-energy}
+               \mathbb E_I[g_v(2^vx)^2]\le T^{\theta_0+o(1)}.
+\end{equation}
+For each pair with last different digits $a'>b'$ after
+stripping their common suffix, use the trim at that very
+point as in Lemma~\ref{lem:l1-diag}. Under the product of
+the two untrimmed class densities, normalized if nonzero,
+the residue there is forced to be one at all primes dividing
+$(a'b')_r$. At primes absent from both words it is uniform
+and independent on $\mathcal Z$. Let $Z_0$ count the latter
+primes in the testing range at which this residue is one.
+The upper factor used before averaging is
+\[
+          2^{(2+\delta)s-\omega((a'b')_r)} 2^{-Z_0}.
+\]
+For $n=2\lceil100s\rceil$ replace $2^{-Z_0}$ by the upper
+bound
+\[
+                      \sum_{i=0}^n(-1/2)^i\binom{Z_0}i .
+\]
+This is the even Taylor bound at $1/2$ for $(1-t)^{Z_0}$.
+Its Haar expectation exceeds the exact conditional product
+by at most
+\[
+       \frac{((s+O(1))/2)^{n+1}}{(n+1)!}\ll T^{-100}
+\]
+by the next odd Taylor bound and the independent coordinates.
+In particular that expectation is still $T^{-1/2+o(1)}$.
+The finite expansion transfers by \eqref{eq:grid-class},
+since the factor outside the sum is at most $T^{(2+\delta)\log2}$
+and the number of prime tuples is at most
+$\exp(300s(T+\log2))$. In the cases of identical words,
+an empty side or exceptional pairs in Lemma~\ref{lem:l1-diag},
+use the untrimmed upper bounds directly. Thus the very same
+sum over $a',b'$ proves \eqref{eq:grid-trim-energy}.
+
+Set $G=\sum_{v\in\mathcal I}\gamma_v g_v(2^vx)$.
+The diagonal terms now give a power saving since
+$\max\gamma_v\ll T^{-1/2}$ and $\theta_0<1/2$.
+For the other terms apply the transferred off-diagonal estimate.
+Including the nonnegative diagonal terms of the stationary
+comparison and using the Gaussian calculation in
+Lemma~\ref{lem:l1-shift} gives
+\[
+               \mathbb E_I G^2
+           \le \left\|\sum_v\gamma_v h_s(2^v\,\cdot)\right\|_2^2
+                     +O(T^{-\epsilon})
+           \le c^2\|H\|_2^2+O(T^{-\epsilon}).
+\]
+
+We record the finite modulus approximation
+\begin{equation}\label{eq:grid-H-tail}
+       \|H-H_m\|_2^2\ll d^{-1/8}\log d .
+\end{equation}
+Indeed when adjoining new primes or increasing exponents
+in \eqref{eq:residue-second-moment}, the prefactor and all
+coefficients on previously present divisors can only decrease,
+by the two formulas for $b_{p,a,j}$. The difference of
+the second moments is at most the Romanoff sum on odd
+divisors $l$ with some prime power exceeding $X=\sqrt d$.
+Split at order $X^{1/4}$ as in Lemma~\ref{lem:l1-shift}.
+For small orders, the product there has $O(X^{1/2})$
+prime divisors. At each such prime the reciprocal sum
+of powers beyond $X$ is $O(1/X)$. This proves
+\eqref{eq:grid-H-tail}. Also
+$\|H_m\|_4\le\|h_m\|_4\le(1+s)^{O(1)}$ by the local estimate
+in the proof of Theorem~\ref{thm:residue-l1}.
+
+For the mixed term with $H_m$, first use the density with just
+the count and single-occupancy cuts. Its Haar projection on
+$x\bmod m$ differs in $L^2$ from $h_m$ by $O(T^{-15})$,
+since the primes of $m$ are at most $z$.
+The corresponding mixed average transfers to $I$ by
+\eqref{eq:grid-class}, even with $H_m^2$ as test, since
+$0\le H_m\le m$. The reduction to the trimmed density loses
+$O(T^{-\epsilon})$ in the mixed average with $H_m$, by
+Cauchy--Schwarz applied with the positive removed mass,
+\eqref{eq:grid-trim-loss} and the polynomial bound in $s$
+on $\|h_m\|_2\|H_m\|_4^2$. Since $H_m$ is invariant under
+all powers of two and $\int h_m H_m=\|H_m\|_2^2$,
+\[
+        \mathbb E_I[G H_m(\mu)]=c\|H_m\|_2^2+O(T^{-\epsilon}),
+           \qquad
+        \mathbb E_I H_m(\mu)^2=\|H_m\|_2^2+O(e^{-L/2}).
+\]
+Combining the estimates and reducing $\epsilon$ gives
+$\|G-cH_m(\mu)\|_{2,I}\ll T^{-\epsilon}$.
+Equation~\eqref{eq:grid-trim-loss} proves the lemma.
+\end{proof}
+
+\subsubsection{Putting the band together}
+
+\begin{proof}[Proof of Theorem~\ref{thm:grid-profile}]
+Take $w=C_0\log T$ as above, with $C_0$ sufficiently large
+that the error in \eqref{eq:grid-entrance} is $O(T^{-10})$.
+By Lemma~\ref{lem:grid-sparse} the total mass of $P_k^{[h]}$
+from $v\notin\mathcal I$ is $O(hT^{-10})$. On $\mathcal I$
+we can replace $\sigma_{J_v}(v-i)$ in \eqref{eq:grid-entrance}
+by $\gamma_v/2$ at a total cost $O(T^{-1/2}(1+s)^6)$.
+In detail, \eqref{eq:l1-ll} and \eqref{eq:l1-grad} give
+\[
+            |\sigma_{J_v}(v-i)-\gamma_v/2|
+                \ll ((1+s)^3+w+i)/T,
+                \qquad i\ge0.
+\]
+We take $\sigma$ to vanish at negative arguments. The starting
+valuation has bounded expectation, and changing the digit
+cutoff from $A_v$ to $J_v$ removes an independent gain of
+mean $O(1+w)$, so both changes follow from the gradient
+estimate. At $A_v$, $\log A_v=T-v\log2$, giving exactly the
+Gaussian approximation of Lemma~\ref{lem:l1-weights}.
+For the integral of the resulting bound in the recent gain,
+use the pointwise monotonicity of $R f_{v,R,i}$ to replace
+$R_v(\mu)$ by $2A_v$ for an upper bound. By
+\eqref{eq:grid-class}, the resulting density has mass at
+most $1+O(e^{-L/2})$ summed over $i$, and integral with
+weight $i$ at most $O(1+w)$, by the independent law.
+Here $i=O(wT)$ suffices on every word by the count cap.
+These bounds hold on each $I$. Multiplying by $2(2A_v)/n_v=2/M$
+and summing over the $O(\sqrt T\log T)$ values of $v$ proves
+the replacement, including extension of the sum to all $i$.
+
+Consequently, with error $O(T^{-\epsilon})$ summed in absolute
+value over the band, the capped probability at $\mu$ is
+\[
+          \sum_{v\in\mathcal I}\gamma_v
+             \frac{R_v(\mu)}{n_v} f_{v,R_v(\mu)}(2^vx).
+\]
+On an interval $I$ replace the varying $R_v(\mu)$ by its
+minimum $R_v^-$ or its maximum $R_v^+$ there. This gives
+pointwise lower and upper bounds, again by monotonicity.
+Both $R_v^\pm/n_v$ equal $(1+O(T^{-3}))/\mu$, uniformly,
+because $A_v\ge e^{T/2}$ and $|I|\le MT^{-3}$.
+Apply Lemma~\ref{lem:grid-window} to both choices. The
+average of $H_m$ on $I$ is $1+O(e^{-L/2})$, so the absolute
+errors summed over $I$ are $O(T^{-\epsilon}|I|/M)$.
+Summing over $I$ proves \eqref{eq:grid-profile}.
+
+By Cauchy--Schwarz and \eqref{eq:grid-sparse}, the sum of
+$cH_m(\mu)/\mu$ on the exceptional set is $O(T^{-10})$.
+Its sum on the whole band is
+$c(\log2)/2+O(T^{-3})=\alpha+O(T^{-3})$, by averaging on
+each $I$ and the harmonic sum over the odd integers.
+This proves \eqref{eq:grid-excess}. Both probability and
+cardinality bounds were proved in Lemma~\ref{lem:grid-sparse}.
+\end{proof}
+
+\begin{corollary}\label{cor:grid-law}
+On either grid, for uniform $\mu\in\mathcal B$ and any real
+test function $\psi$ bounded in absolute value by one with
+Lipschitz constant at most one, we have
+\[
+    \left|\mathbb E_{\mathcal B}\psi(\mu P_k(\mu))
+                  -\int_{\mathcal Z}\psi(cH(x))\,dx\right|
+                         \ll d^{-\epsilon}
+\]
+in the range of Theorem~\ref{thm:grid-profile}. The same
+estimate holds for $P_k^{[h]}$, even for unbounded tests with
+Lipschitz constant at most one. In particular on the full grid
+\[
+        \frac{\Omega_{q(\mu)}(\mu/N)}{q(\mu)}
+                       \ \Longrightarrow\ cH
+\]
+with the same sampling of $\mu$.
+\end{corollary}
+\begin{proof}
+For the capped probabilities, the $L^1$ error of
+$\mu P_k^{[h]}(\mu)$ from $cH_m(\mu)$ is at most four times
+the left side of \eqref{eq:grid-profile}. Testing $cH_m$
+on the band agrees with uniform residues modulo $m$ up to
+$O(m^2/M)$, after subtracting the test value at zero.
+Use \eqref{eq:grid-H-tail} to finish. For the uncapped
+probabilities, bounded tests change by at most twice the
+exceptional proportion. Finally $q(\mu)\mu/N=1+O(2^{-d})$,
+and the distribution of $\mu P_k(\mu)$ is tight by the
+first assertion. Use Proposition~\ref{prop:odd-visit}.
+\end{proof}
+
+The distinction between sampling a state and sampling a
+visit is essential to \eqref{eq:grid-excess}. Every trajectory
+hitting $\mathcal E_{k,d,h}$ might still contribute many
+visits there. For example, multiplying \eqref{eq:grid-hit}
+by the elementary bound $2^d$ for the number of digits
+through the band need not give any saving.
