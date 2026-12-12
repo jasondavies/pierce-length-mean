@@ -29,6 +29,9 @@ Theorem~\ref{thm:fr-tv} gives a comparison in total variation at
 any fixed number of prescribed distances in this range.
 Corollary~\ref{cor:fr-clt} gives a joint Gaussian law and the
 constant term in the mean valuation gain.
+Theorem~\ref{thm:terminal-window} locates the terminal exponent away
+from both ends with high probability, and bounds the total mass
+of terminal exponents at most $h$ across all odd grids by $O(h\log h)$.
 Theorem~\ref{thm:iterate} gives a lower bound of order
 $\sqrt{k\log k/\log\log k}$ for the mean and a corresponding lower tail bound.
 Theorem~\ref{thm:reverse-lower} gives a growing additive improvement over
@@ -2111,6 +2114,8 @@ through $H=27$. For cutoffs $h\le4$ this includes every possible original
 exponent, and its total terminal mass agrees exactly with the inverse
 calculation. The bound also gives
 $F_q(1;1/2)=O(q(\log q)^2)$ by the preceding residue-one identity.
+
+\input{terminal-window.tex}
 
 Even a pointwise comparison between the discounted visit and entry
 polynomials cannot use the conjectured summed bound of three.

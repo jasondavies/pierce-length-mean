@@ -46,6 +46,26 @@ class TerminalMass(unittest.TestCase):
                                   1 << (k-1)) for k in range(1, cutoff+1)), Fraction())
             self.assertEqual(value, 2+total)
 
+    def test_terminal_exponent_from_both_sides_of_the_stopping_time(self):
+        # Count gains directly from the digits. Test every distance,
+        # including trajectories starting below the cutoff.
+        for h in range(2, 14):
+            n = 1 << h
+            for b in range(1, n, 2):
+                m = b
+                stages = []
+                while m:
+                    q, r = divmod(n, m)
+                    if r:
+                        mu = m // (m & -m)
+                        stages.append((mu, (q & -q).bit_length()-1))
+                    else:
+                        last = q.bit_length()-1
+                    m = r
+                for d in range(1, h):
+                    gain = sum(v for mu, v in stages if mu >= 1 << (h-d))
+                    self.assertLessEqual(d-gain, last)
+                    self.assertLessEqual(last, h-gain)
 
 if __name__ == '__main__':
     unittest.main()

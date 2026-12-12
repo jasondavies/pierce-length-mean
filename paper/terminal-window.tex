@@ -1,0 +1,73 @@
+\subsection{Both ends of the terminal exponent range}
+\label{sec:terminal-window}
+
+The earlier result about the total terminal mass admits an improvement
+using the valuation gain alone. In this subsection $G_h$ always denotes
+the terminal mass of Theorem~\ref{thm:terminal-mass}, and $G_{H,D}$ with
+two indices denotes the random valuation gain.
+
+\begin{theorem}\label{thm:terminal-window}
+For every $B>0$ there is $b_B>0$ such that on the odd grid at
+exponent $H$, with $w_H=b_B H/\log(2+H)$,
+\[
+             \Pr\{ J_H<w_H\ \text{or}\ J_H>H-w_H\}
+                       \ll_B H^{-B}.
+\]
+For some absolute $c_1,c_2>0$, uniformly for all sufficiently large $h$,
+\[
+ h+c_1\frac{h}{\log h}\le G_h\le c_2 h\log h.
+\]
+In particular $g(q)\ll(\log q)\log\log q$ for $q\ge3$, and as
+$q\to\infty$,
+\[
+ \frac23 q\log_2 q+c_3 q\frac{\log q}{\log\log q}
+          \le F_q(1;1/2)\ll q(\log q)\log\log q
+\]
+with an absolute $c_3>0$.
+\end{theorem}
+
+\begin{proof}
+For $1\le D<H$ let $m_*$ be the first positive remainder with odd
+part below $2^{H-D}$. Such a remainder exists since the terminal
+odd part is one. On the odd grid $v_2(m_*)=G_{H,D}$. The quotient
+at $m_*$ is at least $2^{D-G_{H,D}}$ when the exponent is nonnegative,
+and the terminal quotient is at least as large. On the other hand
+the terminal valuation is at least $v_2(m_*)$. Thus
+\begin{equation}\label{eq:terminal-squeeze}
+          D-G_{H,D}\le J_H\le H-G_{H,D}.
+\end{equation}
+This also holds if the starting remainder is already below the
+threshold or $m_*$ itself is terminal.
+
+Fix $B>0$. In Theorem~\ref{thm:q-tail} take
+$t=C_B\log(2+H)$ with $cC_B>B$ and
+$D=\lfloor b H/\log(2+H)\rfloor$ with $b$ sufficiently small
+depending on $C_B$. Then \eqref{eq:q-par} holds for large $H$.
+Since $G_{H,D}=U_{H,D}-Z_{H,D}$, outside a probability
+$O_B(H^{-B})$ its distance from $\alpha D$ is at most $C\sqrt{Dt}=o(D)$.
+Taking $b_B=b\min(\alpha,1-\alpha)/4$ in \eqref{eq:terminal-squeeze}
+gives the first claim.
+
+Use $B=3$. For $H\ge C' h\log h$ we have $w_H>h$ on taking $C'$
+large, since $H/\log(2+H)$ is increasing. The contribution of these
+exponents to $\sum_H p_H(h)$ is $O((h\log h)^{-2})$. For $H\le h$
+the contribution is exactly $h$. For
+$h<H\le h+b_3 h/(2\log h)$ we have $H-w_H\le h$ for large $h$,
+so each such exponent contributes $1-O(h^{-3})$.
+The identity of Theorem~\ref{thm:terminal-mass} gives both estimates.
+Use the constancy of $g$ on the intervals $(2^h,2^{h+1}]$ and the
+formula $F_q(1;1/2)=1+\sum_{a<q}2^{-v_2(a)}g(a)$. For the lower
+bound, partial summation of the leading term $\log_2 a$ gives
+$\frac23 q\log_2q+O(q)$ as before. The extra term just on
+$q/2\le a<q$ contributes $\gg q(\log q)/\log\log q$, which absorbs
+the error.
+\end{proof}
+
+There is a corresponding statement on a single grid without any
+exceptional-set factor in the mean. For $H\to\infty$,
+\[
+ \min(\E J_H,\,H-\E J_H)\gg H/\log H.
+\]
+The squeeze and Corollary~\ref{cor:fr-clt} prove this directly.
+Neither estimate determines the leading constant for $\E J_H$.
+In particular, summing the two available budgets only returns $H$.

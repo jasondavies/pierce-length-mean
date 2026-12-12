@@ -70,6 +70,13 @@ and bounds how well the final state can reveal an earlier large
 prime. [Exact finite examples](data/full_reset.json) include joint
 comparisons against complete grids and conditional second moments.
 
+The [terminal bounds](paper/terminal-window.tex) place the exponent
+of the final quotient between `w` and `k-w` on the odd grid with
+exceptional probability `O_B(k^(-B))`, where `w = b_B k/log(2+k)`.
+Summed over all original exponents, the probabilities of finishing
+at a quotient at most `2^h` total between `h + c h/log h` and
+`C h log h` for large `h`. The previous upper bound was quadratic.
+
 The [integer-threshold data](data/initial_process.json) separate exact
 small grids from seeded samples. For example, 500 samples at `k = 4096`
 through `D = 3072` gave 0.40963 visits and 0.40869 valuation gain
