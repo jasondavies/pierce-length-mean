@@ -70,6 +70,24 @@ and bounds how well the final state can reveal an earlier large
 prime. [Exact finite examples](data/full_reset.json) include joint
 comparisons against complete grids and conditional second moments.
 
+The [estimate at all odd primes](paper/all-primes.tex) and
+[transfer to the grid](paper/exponential-law.tex) give an error
+`O(exp(-c H))` with `H = min(D, L/D)` and `D log(2+D) <= a L`.
+The comparison also keeps a list of counts and valuation gains in
+successive blocks of fixed binary width. In a coupling with the
+independent model the maximum difference of the paths through
+distance `D` is `O(log(2+D))` with high probability. The centered
+count and drift paths, scaled by `sqrt(D)` and interpolated at
+times `d/D`, converge jointly to Brownian motion with the covariance
+in the notebook. For `D <= M <= D exp(c' H)` the mean count capped at
+`M` is `alpha D + kappa_V + O(exp(-c'' H))` for small positive
+constants. The valuation gain needs no cap. The gap to the full
+mean remains, even within this initial range, because the error
+can be larger than the reciprocal of the maximum count.
+[Finite checks](code/test_all_primes.py) test the Fourier identities
+on units of odd composite moduli and compare exact [block records](data/all_primes.json)
+on small grids with the independent law.
+
 The [terminal bounds](paper/terminal-window.tex) place the exponent
 of the final quotient between `w` and `k-w` on the odd grid with
 exceptional probability `O_B(k^(-B))`, where `w = b_B k/log(2+k)`.
@@ -118,6 +136,7 @@ python3 code/typical_windows.py > data/typical_windows.json
 python3 code/initial_process.py > data/initial_process.json
 python3 code/quantitative.py > data/quantitative.json
 python3 code/full_reset.py > data/full_reset.json
+python3 code/all_primes.py > data/all_primes.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
