@@ -4,14 +4,16 @@
 
 For a fixed positive integer `N`, start from uniform `1 <= m <= N`
 and count divisions in `m <- N mod m` through the division producing
-zero. Write `Q(N)` for the mean. The [research notebook](paper/research.pdf)
-now gives the following bound for every sufficiently large integer `N`
+zero. Write `Q(N)` for the mean. The [standalone paper](paper/mean-lower-bound.pdf)
+([LaTeX](paper/mean-lower-bound.tex)) gives the following bound for every sufficiently large integer `N`
 with an absolute constant `c > 0`.
 
     Q(N) >= c log(N) / log log(N).
 
-The [proof for arbitrary denominators](paper/universal.tex) gives this
-order of lower bound outside a vanishing fraction of numerators.
+For each fixed B > 0 the exceptional fraction is O(log(N)^(-B)) with
+a lower-bound constant depending on B. This also gives the mean bound
+over coprime numerators. Section 15 of the [notebook](paper/research.pdf)
+contains the [proof for arbitrary denominators](paper/universal.tex).
 For a digit cutoff `X` with `log X` a sufficiently small fixed multiple
 of `log N / log log N`, the joint law of the count of digits below `X`
 and the gcd of their product with `N` is close in total variation to
@@ -330,7 +332,14 @@ for level in range(2, 12):
 PY_CHECK
 ```
 
-The research notebook is `paper/research.tex` and `paper/research.pdf`:
+Rebuild the standalone paper with three passes in the `paper` directory.
+
+```sh
+(cd paper && export SOURCE_DATE_EPOCH=1797033600 FORCE_SOURCE_DATE=1 &&
+  for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error mean-lower-bound.tex || exit 1; done)
+```
+
+The research notebook is `paper/research.tex` and `paper/research.pdf`.
 
 ```sh
 cd paper

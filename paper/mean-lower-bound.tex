@@ -1,0 +1,1404 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{A lower bound of order $\log N/\log\log N$ for\\ the mean length of finite Pierce expansions}
+\author{Research draft}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every sufficiently large integer $N$, the mean length of the
+Pierce expansion of $m/N$, $1\le m\le N$, is at least a positive
+constant times $\log N/\log\log N$. The same lower bound holds for
+individual lengths outside a set of relative size $O(1/\log^2 N)$.
+We compare the joint distribution of the count of digits below
+$X$ and the gcd of their product with $N$ to the distribution for a
+uniform real input. The comparison reaches $\log X=c\log N/\log\log N$.
+Its proof uses Fourier estimates for ordered products of affine maps
+and a way of summing the contributions of words with a common
+ending when the denominators change along the two words.
+\end{abstract}
+
+\section{The main results}
+
+For $1\le m\le N$, put $m_0=m$ and, until reaching zero, set
+\[
+                 a_i=\lfloor N/m_{i-1}\rfloor,\qquad
+                 m_i=N-a_i m_{i-1}.
+\]
+Write $\ell_N(m)$ for the number of divisions, including the last.
+This is the length of the finite Pierce expansion
+\[
+              \frac mN=\sum_{i=1}^{\ell_N(m)}
+                           \frac{(-1)^{i-1}}{a_1\cdots a_i}.
+\]
+The digits $a_i$ are strictly increasing, since a positive
+remainder after digit $a$ is strictly less than $N/(a+1)$.
+Write $L=\log N$, $S=\log L$, with natural logarithms, and
+\[
+                    Q(N)=\frac1N\sum_{m=1}^N\ell_N(m).
+\]
+Erd\H{o}s and Shallit \cite{es} proved $Q(N)\gg\log\log N$
+and suggested a lower bound of order $\log N$.
+Ahn \cite{ahn} gave the uniform estimate
+$Q(N)\ge\sqrt{2\log N}-3(\log N)^{1/4}-11$ and an exponential
+lower-tail bound at the square-root scale.
+
+\begin{theorem}\label{thm:universal}
+For each fixed $B>0$ there is $c_B>0$ such that for all sufficiently
+large $N$,
+\[
+     \#\{1\le m\le N:\ \ell_N(m)<c_B L/S\}\ll_B N L^{-B}.
+\]
+In particular $Q(N)\gg L/S$. The same lower bound holds for the
+mean restricted to $(m,N)=1$.
+\end{theorem}
+
+For an integer $X\ge2$, let $u$ consist of all digits below
+$X$. Use $P_u$ for their product, with $P_\varnothing=1$,
+and put
+\[
+                       J=|u|,\qquad G=(N,P_u).
+\]
+Here $(a,b)$ denotes greatest common divisor and $[a,b]$ least
+common multiple. Use $\PP_N$ for uniform $1\le m\le N$ and
+$\PP_*$ for the law selecting each $1\le a<X$ independently
+with probability $1/(a+1)$. Under both laws a word is written
+in increasing order.
+
+\begin{theorem}\label{thm:un-tv}
+For every fixed $B>0$ there exists $b_B>0$ such that, uniformly
+for $2S^{60}\le\log X\le b_B L/S$,
+\[
+ \sum_{j,r}\left|\PP_N(J=j,G=r)-\PP_*(J=j,G=r)\right|
+                                      \ll_B L^{-B}.
+\]
+The probability under $\PP_N$ of termination at a digit less
+than $X$ is also $O_B(L^{-B})$.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:universal}]
+Choose $X=\lfloor\exp(b_B L/S)\rfloor$.
+The count in the independent law has mean $\log X+O(1)$.
+For a sum of independent indicators with mean $\mu$, the exponential
+moment at $v$ is at most $\exp((e^v-1)\mu)$. Thus
+$\PP_*(J< b_B L/(2S))\ll\exp(-c b_B L/S)$ for an absolute
+$c>0$. Theorem~\ref{thm:un-tv} and $\ell_N(m)\ge J$ give the
+individual bound. Taking $B=2$ gives the assertions for both
+means, since $N/\varphi(N)\ll S$ by \eqref{eq:weighted-mertens}
+below and the bound $\#\{p:p\mid N\}\le L/\log2$ on the primes
+above $L^2$.
+\end{proof}
+
+The order of the best uniform lower bound remains open.
+The comparison is for a pair of statistics. A comparison of all
+digits jointly would be impossible on this scale. Indeed a
+typical real word has negative log probability of order
+$(\log X)^2$, whereas there are only $N$ starting grid points.
+For example, with probability tending to one there are at least
+$(\log X)/5$ selections in $[\sqrt X,X)$, each contributing
+at least $(\log X)/2$ to the negative log probability by
+\eqref{eq:reverse-law} below.
+
+\subsection{Outline of the proof}
+
+We partition the digit range into intervals of logarithmic width
+about $K\log\log N$ and compare two experiments on a pair of
+adjacent intervals. One runs the grid algorithm throughout. The
+other takes an independent word on the first interval and restarts
+on a fresh grid before processing the second. The restart keeps
+the count so far and divides the denominator by the factor removed
+so far. Our estimate at the far end compares the whole distribution
+of the numerator as well as the two counts and total removed factor.
+This allows the two-interval comparison to be moved forward one
+interval at a time. The errors add.
+
+For one comparison, each word contributes a residue class of
+possible final numerators. Products of two such class indicators
+can be averaged accurately on the grid, since the intervals are
+short. The resulting problem is to show decay of a signed density
+in a space of uniform residues. At small Fourier conductors,
+averaging a digit is close to an explicit operator on divisors.
+At large conductors we distinguish two possibilities. If the gcd
+of a digit and the output conductor is small compared with the
+digit, multiplicative characters and the additive phase of the
+preceding digit give cancellation. For large gcds we bound the
+inner products for distinct final digits by projecting the
+preceding step onto a prescribed additive phase on a set of lifts.
+
+Identical final digits require a different argument. An individual
+digit can greatly increase the squared norm. The real word weights
+and digit ordering compensate for this increase. To keep this
+saving while recording the gcd with $N$, we take the norm over
+residues separately at each removed factor and sum these norms.
+The key is to iterate the equal-digit contribution \emph{before}
+summing over the factors. An exact formula involving a least common
+multiple expresses this contribution as a positive average of
+squares even for inputs at distinct denominators.
+
+\section{Words and residue classes}
+
+For integers $A<C$ let a word on $[A,C)$ be an increasing list
+of digits in that range. For a real start uniform on $(0,1/A)$,
+apply $x\mapsto 1-a x$ with $a=\lfloor1/x\rfloor$ while
+$a<C$. The probability of a specified word $u$ is
+\begin{equation}\label{eq:reverse-law}
+                   p_{A,C}(u)=\frac{A}{C P_u}.
+\end{equation}
+In fact the inverse maps $y\mapsto(1-y)/a$ applied in reverse
+order to $(0,1/C)$ give precisely its interval of inputs, up to
+endpoints. Multiplying the independent probabilities in $\PP_*$
+restricted to this range gives the same formula. For the metric
+theory of these digits see Shallit \cite{shallit}.
+Write $C_u$ for the result of starting at zero and updating
+$C\mapsto 1-a C$ in word order. The affine map of the word is
+$x\mapsto C_u+(-1)^{|u|}P_u x$.
+
+By uniform residues we mean the joint uniform law on any collection
+of prime power rings of sufficient precision for the computations.
+We can use a common multiple of the finitely many moduli involved,
+or equivalently the product of uniform measures on the $p$-adic
+integers. A density will be a finite linear combination of indicators
+of residue classes. All expectations and Fourier expansions at
+finite cutoffs can therefore be taken on finite sets. Write
+$e(t)=\exp(2\pi i t)$, $U_d=(\mathbb Z/d\mathbb Z)^\times$ with a
+single element for $d=1$. Our Fourier coordinates are
+\[
+          f_d(x)=\E_y f(y)e(-xy/d),\qquad x\in U_d ,
+\]
+where $d$ is the conductor of the character. Parseval identifies
+the $L^2$ norm with the ordinary sum of squares norm on these
+coordinates. For an integer $a\ge1$, the pushforward $T_a$ of a
+density by $y\mapsto1-a y$ satisfies
+\begin{equation}\label{eq:ap-b}
+       (T_a f)_d(x)=e(-x/d) f_{d/g}(-(a/g)x),\qquad g=(a,d).
+\end{equation}
+Indeed this is substitution in the character. The density after
+the push is $a\boldsymbol1_{a\mid1-y} f((1-y)/a)$, giving
+$\|T_a f\|_2^2=a\|f\|_2^2$. At a fixed output conductor, the
+lift from $U_{d/g}$ to $U_d$ has norm
+$\sqrt{\varphi(d)/\varphi(d/g)}\le\sqrt g$ since reduction
+is onto with equal fibers.
+
+\subsection{Removing factors of the denominator}
+
+At a digit $a$ of a path with current denominator $n$ and numerator
+$m$, put
+\begin{equation}\label{eq:un-step}
+ h=(n,a),\qquad n'=n/h,\qquad b=a/h,\qquad m'=n'-bm .
+\end{equation}
+This preserves the ratio obtained by the original iteration, hence
+all future digits. We make no coprimality requirement on the starting
+numerator. In particular we can restart on the whole integer grid.
+Over a word $u$, write $H=(n,P_u)$ for the product of the successive
+$h$'s, $n_u=n/H$ and $B_u=P_u/H$ for the product of the $b$'s.
+These identities follow prime by prime, since each prime exponent decreases by the minimum of
+its current value and its exponent in the digit. We have $(n_u,B_u)=1$
+and the final numerator is
+\[
+              n_u C_u+(-1)^{|u|}B_u m.
+\]
+Thus in an auxiliary calculation with uniform input on all residue
+classes, the normalized output has density
+\begin{equation}\label{eq:un-density}
+              \rho_u(x)=B_u\boldsymbol1_{x\equiv C_u\bmod B_u}.
+\end{equation}
+Here the residue $x$ is the final numerator divided by $n_u$ at
+primes not dividing $n_u$. At the other primes use independent
+uniform coordinates. Equivalently we work exclusively with
+congruences of modulus coprime to $n_u$. The inputs and the tests
+are on finite products of prime power rings, with sufficient
+precision for every calculation.
+
+On a prime power coordinate the update has a simple description.
+As long as a prime $p$ divides the new denominator, the multiplier
+$b$ is a unit there, so the new numerator stays uniform. On the
+step where $p$ disappears from the denominator the normalized
+output is distributed as $1-bX$ with $X$ uniform at that prime.
+Indeed the old numerator is uniform and $n'$ is invertible there.
+Once $p$ has disappeared the normalized coordinate follows
+$x\mapsto1-a x$. These statements hold for each fixed word.
+Consequently for an interval evaluated alone, with its own current
+denominator, the density at a prime is uniform if no exponent
+beyond that of the denominator has occurred.
+
+In the common residue space the overlap for two words is
+\begin{equation}\label{eq:un-inner}
+            (B_u,B_v)\boldsymbol1_{(B_u,B_v)\mid C_u-C_v}.
+\end{equation}
+If $u,v$ end in the same suffix $\xi$, let their products of
+removed factors on the suffix be $t_1,t_2$, respectively.
+Before the suffix let their densities be given by
+\eqref{eq:un-density}, with periods $B_1,B_2$ and phases $C_1,C_2$.
+Their overlap after the suffix is exactly
+\begin{equation}\label{eq:un-suffix}
+       \frac{P_\xi}{[t_1,t_2]}\,
+       (B_1,B_2)\boldsymbol1_{(B_1,B_2)\mid C_1-C_2},
+\end{equation}
+where brackets denote least common multiple. Indeed the periods
+become $B_iP_\xi/t_i$ and the phase difference becomes
+$\pm P_\xi(C_1-C_2)$. A prime dividing $t_i$ cannot divide $B_i$.
+If one of the $t_i$ has strictly greater exponent at a prime, the
+smaller final period exponent comes from that side and imposes no
+test. At equal exponents the formula follows directly. These
+identities also hold when an initial part has been resampled,
+using the period and phase of the part after the resampling.
+
+For any $n\mid N$, call a density admissible at $n$ if it only
+depends on primes not dividing $n$. We include signed and complex
+densities here. In Fourier coordinates this requires vanishing
+unless $(d,n)=1$. Use $T_{a,n}$ for the update just described on
+such densities, from $n$ to $n/h$. It is the push by $x\mapsto1-a x$
+where $p\nmid n$, the push of the uniform coordinate by
+$x\mapsto1-bx$ where $p\mid n$, with the latter understood to
+leave the coordinate uniform if $p\mid n'$. For a word $\xi$ use
+$T_{\xi,n}$ for its composition. For arbitrary admissible $f_i$ at
+$n_i$, $i=1,2$, we have
+\begin{equation}\label{eq:un-isometry}
+ \langle T_{\xi,n_1} f_1,T_{\xi,n_2} f_2\rangle
+       = \frac{P_\xi}{[t_1,t_2]}\langle f_1,f_2\rangle ,
+                    \qquad t_i=(n_i,P_\xi).
+\end{equation}
+Indeed the same proof as \eqref{eq:un-suffix} works for arbitrary
+input residue classes with respective moduli coprime to $n_i$.
+Their phases after the word are $C_\xi$ plus the previous phases
+times $(-1)^{|\xi|}P_\xi$. Use linearity in one argument and
+conjugate linearity in the other. We will only use finite sums
+of residue classes. The factor $1/[t_1,t_2]$ is also
+$\Pr(t_1\mid Z,\ t_2\mid Z)$ on a uniform residue $Z$.
+
+On the block from conductor $m$ to $d$, use the formula
+\eqref{eq:ap-b} for the \emph{original} digit $a$ provided that
+\begin{equation}\label{eq:un-block}
+ g=(a,d)=(b,d),\qquad m=d/g,\qquad (m,n)=(d,n')=1 .
+\end{equation}
+The other blocks are zero. In fact at a newly released prime the
+output conductor must locally divide $b$ since the input coordinate
+was uniform. At an already free prime the multiplier is $a$.
+These facts give exactly the stated tests and the argument
+$-(a/g)x\bmod m$ of the input coefficient, with the common phase
+$e(-x/d)$. All tests depend on the conductors and digit, independently
+of which units index the coefficients.
+
+
+\subsection{Elementary estimates}
+
+We record
+\begin{equation}\label{eq:weighted-mertens}
+       \sum_{p\le x}\frac{\log p}{p}\ll1+\log x,\qquad
+       \sum_{p\le x}\frac1p=\log\log x+O(1)\quad(x\ge3).
+\end{equation}
+For the first inequality use
+$\sum_{p\le x}\lfloor x/p\rfloor\log p\le\log(\lfloor x\rfloor!)$
+and $\lfloor x/p\rfloor\ge x/(2p)$. For the upper bound in the
+second estimate replace $1/p$ by $p^{-1-1/\log x}$, at cost $O(1)$
+by the first estimate. The sum is now at most $\log\zeta(1+1/\log x)$,
+which is at most $\log(1+\log x)$ by integral comparison. For the
+lower bound take logarithms of the Euler product over $p\le x$
+at 1, which contains all the reciprocals up to $x$.
+In particular, writing $\tau(d)$ for the divisor count,
+\begin{equation}\label{eq:ap-tau}
+                \sum_{d\le e^{10T}}\frac{\tau(d)^b}d
+                    \le T^{O_b(1)}\qquad (b\ge1\text{ fixed}),
+\end{equation}
+since the local factor at each prime is $1+O_b(1/p)$.
+
+\section{Bounds for an average over a short interval of digits}
+\label{sec:all-primes}
+
+We first estimate scalar operators using \eqref{eq:ap-b}, allowing
+arbitrary deletion of terms by digit and by conductor block.
+This will allow us to fix the factors removed at one or two
+consecutive steps in \eqref{eq:un-block}. Later we will use
+longer words in which those factors are allowed to vary.
+
+Take $T$ sufficiently large. All digits are in
+$[e^{0.9T},e^T]$ and all conductors in our computations are at
+most $\exp(T^{50})$. We insert the orthogonal projection onto
+these conductors in operator bounds. For estimates involving
+inputs followed by many steps the input support will be contained
+in $d\le\exp(T^{50}/2)$, leaving room for $T^{20}$ steps.
+Fix constants
+\[
+ \xi=10^{-14},\qquad \gamma=10^{-19},\qquad
+ \eta=10^{-4},\qquad \lambda=10^{-7}.
+\]
+A digit is retained if
+\begin{equation}\label{eq:ap-good}
+   \Omega_{>T^{1/10}}(b)\le \xi T/\log T,\qquad
+   b/\operatorname{rad}(b)\le e^{0.001T}.
+\end{equation}
+Here the first function counts prime factors in the indicated
+range, with multiplicity, and $\operatorname{rad}$ is the product
+of distinct prime factors. The two restrictions pass to divisors.
+Call the divisors satisfying the first restriction eligible.
+For every $d\le\exp(T^{50})$ the number of eligible divisors of
+$d$ is at most
+\begin{equation}\label{eq:ap-row}
+                            E=\exp(10^{-12}T).
+\end{equation}
+Indeed the prime powers at $p\le T^{1/10}$ cost
+$(1+2T^{50})^{T^{1/10}}$, and a list of the other prime copies
+has at most $(1+2T^{50})^{1+\xi T/\log T}$ possibilities. We
+also use $\tau(b)=\exp(o(T))$ uniformly for $b\le e^{10T}$,
+by counting small prime powers in the same way and allowing
+$2^{100T/\log T}$ choices at the other primes.
+
+A bin is an interval of integers with left endpoint $Y$ and
+length between $Y e^{-T^{1/5}}/4$ and $4Y e^{-T^{1/5}}$. Use
+weights
+\[
+          p_b=(1/b)\bigg/\sum_{c\ {\rm in\ bin}}1/c
+\]
+in a bin, with zero weight on discarded digits and no
+renormalization. Thus $p_b\le e^{2\gamma T}/Y$. The lost mass
+per bin is $O(e^{-c_0 T})$ with $c_0>10^{-17}$. To verify this,
+weight the first count in \eqref{eq:ap-good} by
+$T^{1/20}$ per prime copy. The logarithm of the harmonic sum
+with this weight up to $e^T$ is $O(T^{1/20}\log T)=o(T)$
+by the Euler product and \eqref{eq:weighted-mertens}, since
+$T^{1/20}/p\le T^{-1/20}$ at the weighted primes. For the second test, failure gives
+a divisor $l^2$ with $l>e^{0.0005T}$ by taking half the exponents
+rounded down. Its harmonic cost, summed over $l$, is
+$O((1+T)e^{-0.0005T})$. Dividing by the bin normalization proves
+the assertion. The same reasoning bounds the total unnormalized
+harmonic cost of failures on the whole range by $O(e^{-c_0T})$.
+
+Write $K=\sum_b p_b T_b$ for a bin operator. Its block
+$(d/g,d)$ uses just $(b,d)=g$. Subsets of the terms are allowed,
+even depending on the block. We take the same subset at all units
+of any given block. Split the blocks into two parts
+according as
+\begin{equation}\label{eq:ap-near}
+                             g\ge Ye^{-\eta T}
+\end{equation}
+or $g<Ye^{-\eta T}$. We use $K^+$ and $K^-$ respectively.
+Write $P_{\rm lo}$ for the low conductors
+$d\le e^{0.05T}$ and $P_{\rm hi}$ for the rest.
+
+Here are two frequently used norm bounds. For any of these
+operators or any subcollection of terms,
+\begin{align}
+ \|K\|_{2\to2} &\le E^2, \label{eq:ap-basic}\\
+ \sum_{d,g}\|K_{d,g} f_{d/g}\|^2
+      &\le e^{2\gamma T+o(T)} O(1)\|f\|^2 ,
+                    \label{eq:ap-squares}
+\end{align}
+where $K_{d,g}$ denotes the block just described. Indeed
+$\sum_{b:\,g\mid b}p_b\le
+2 e^{2\gamma T}/g$ by counting multiples of $g$ in $[1,2Y]$.
+Using Cauchy--Schwarz on its digits and the bound $\sqrt g$
+on the lift, the squared block norm applied to $f_{d/g}$ is at
+most $2e^{2\gamma T}\sum_{b:(b,d)=g}p_b\|f_{d/g}\|^2$.
+At fixed $m=d/g,b$ there are at most $\tau(b)$ choices of $g$.
+This proves \eqref{eq:ap-squares}, and \eqref{eq:ap-row} gives
+\eqref{eq:ap-basic}. In this argument all implicit factors
+$e^{o(T)}$ are uniform. On $d\le e^{10T}$ the same reasoning
+with $p_b\ll 1/Y$ gives norm $\exp(o(T))$ since now $\tau(d)$
+is subexponential.
+
+
+\subsection{Two applications with a small final gcd}
+
+\begin{lemma}\label{lem:ap-minus}
+For two bin operators as above,
+\[
+       \|K_2^- P_{\rm hi} K_1\|_{2\to2}\le \exp(-10^{-8}T).
+\]
+Here $K_1$ may be restricted to either part of \eqref{eq:ap-near}.
+\end{lemma}
+\begin{proof}
+Fix blocks with successive conductors $l,m,d$, and put
+$g_1=m/l$, $g_2=d/m$. In particular $m>e^{0.05T}$.
+A block is a multiplicative convolution on units at the input
+conductor followed by a lift and the additive phase on the output.
+Factor out $1/\sqrt{g_i}$ by using the isometric normalization
+of the lift and multiplying the convolution weights by $g_i$.
+The additional scalar is at most one.
+
+For a bin with left end $Y$, gcd $g$ and input conductor $m'$, the
+rescaled convolution has eigenvalues, up to conjugation and unit
+factors,
+\[
+ S(\chi)=\sum_{v\le X,\ (v,m')=1}c_v\chi(v),
+ \qquad X=2Y/g,\qquad |c_v|\le e^{3\gamma T}/X.
+\]
+Its norm is at most $2e^{2\gamma T}$. When $X\ge e^{\eta T}$ we
+claim the following. For any $n\mid m'$ with $n\ge e^{0.001T}$,
+in each coset of the characters pulled back from $U_n$ there
+are at most $n^{0.18}$ characters with $|S(\chi)|>e^{-\lambda T}$.
+
+Indeed, put $r=\lceil0.85\log n/\log X\rceil$, so
+$rT\le 10^4\log n$ and $\log r\le 51\log T$ for sufficiently
+large $T$. By multiplicative orthogonality on $U_n$, the sum
+of $|S|^{2r}$ in the coset is bounded by
+\[
+ n e^{6r\gamma T}X^{-2r}X^r (1+X^r/n)
+           \max_{w}\tau_r(w).
+\]
+Here $\tau_r(w)$ counts ordered factorizations of $w$ into
+$r$ positive factors, and $w$ ranges only over products of $r$
+allowed factors $v$. Indeed, for each of at most $X^r$ first
+tuples the product of the other tuple is specified modulo $n$,
+giving at most $1+X^r/n$ possible integers.
+The fixed character multiplying the coset does not change the
+absolute bound. Prime powers at $p\le T^{1/10}$ contribute at most
+$(1+2rT)^{rT^{1/10}}=\exp(o(rT))$ to $\tau_r$. For larger primes
+there are at most $r\xi T/\log T$ copies by
+\eqref{eq:ap-good}, each assignable in at most $r$ ways. Thus the
+remaining factor is at most $\exp(51\xi rT)$. Since
+$X^r\ge n^{0.85}$, multiplying the moment bound by
+$e^{2r\lambda T}$ proves the claim.
+
+For the numerical exponents in this step, the moment bound
+after dividing by the threshold is at most
+$(1+n^{0.15})\exp((6\gamma+51\xi+2\lambda+o(1))rT)$,
+which is less than $n^{0.18}$.
+
+Call the indicated characters exceptional. For the second bin
+$X\ge e^{\eta T}$. Its nonexceptional part gives a bound
+$2\exp(-\lambda T+2\gamma T)$ on the rescaled product. Suppose
+first that $g_1<e^{0.001T}$. Then $l>e^{0.049T}$ and the claim
+applies to the first bin as well. The two exceptional sets have
+cardinalities at most $l^{0.18}$ and $m^{0.18}$. Between them
+the isometric lift just pulls back normalized characters. The
+phase at $m$ has matrix entries of size at most
+$\sqrt m/\varphi(m)$ by additive Parseval. Indeed the entry is the
+normalized sum over $U_m$ of a multiplicative character times
+$e(-x/m)$. Replacing this additive frequency by any other
+unit frequency leaves the absolute value unchanged. Parseval
+after extension by zero gives sum of squared absolute values
+of the unnormalized sums over all frequencies equal to
+$m\varphi(m)$. The sum of squared entries therefore gives
+a bound $m^{-0.32+o(1)}$ on the norm between the exceptional
+sets. We used $m/\varphi(m)=\exp(o(\log m))$, which also follows
+from \eqref{eq:weighted-mertens}.
+
+For $g_1\ge e^{0.001T}$ we need a different argument because the
+first convolution may involve very few units. Write $g=g_1$.
+Let $P$ project onto the lifts from $U_l$ to $U_m$, let $D$ multiply
+by $e(-x/m)$ and let $A$ project onto the exceptional characters
+for the second bin. We bound $A D P D^* A$. The projection $P$
+averages over $t$ in the kernel of $U_m\to U_l$. Its cardinality
+is $\varphi(m)/\varphi(l)\ge\varphi(g)$. In the character basis,
+each term of the average between $\chi,\chi'$ has modulus
+\[
+ \frac{1}{\varphi(m)}
+ \left|\sum_{x\in U_m} e((t-1)x/m)
+                  \chi(x)\overline{\chi'(x)}\right|.
+\]
+For $t=1+ul$ this additive character has conductor $h=g/(g,u)$.
+The sum vanishes unless the quotient character factors modulo $h$,
+by averaging over the kernel of reduction to $U_h$. Otherwise it
+is bounded after normalization by $\sqrt h/\varphi(h)$, including
+$h=1$. At most $\varphi(h)$ choices of $u\bmod g$ have this
+conductor. Hence entries vanish between distinct cosets for $U_g$,
+and within each coset are bounded by
+$\tau(g)\sqrt g/\varphi(g)=g^{-1/2+o(1)}$. There are at most
+$g^{0.18}$ exceptional characters in each coset, by the claim with
+$n=g$. Thus $\|A D P\|\le g^{-0.16+o(1)}$, by taking the square
+root of the bound for the product with its adjoint.
+
+In either case, including the convolution norms gives a bound
+$\exp(-\lambda T/2)/\sqrt{g_1g_2}$ on the block product.
+The nonnegative matrix of entries $1/\sqrt g$ between $d/g$
+and $d$, over eligible $g\le e^T$, has norm at most
+$\sqrt{E(1+T)}$ by Cauchy--Schwarz on each row and the harmonic
+sum on each column of squared entries. Applying this twice proves
+the lemma.
+\end{proof}
+
+
+\subsection{Projections on a prescribed phase}
+
+For squarefree $D\mid m$ and $r\bmod D$, define $\Pi_{m,D}(r)$
+as the orthogonal projection at conductor $m$ onto functions of
+the form
+\[
+                   e(-r x/m) F(x\bmod m/D),\quad x\in U_m.
+\]
+Any integer representative of $r$ gives the same subspace.
+For a rational $r$ with denominator coprime to $D$ use its residue.
+The case $D=1$ gives the identity. The fibers of reduction
+$U_m\to U_{m/D}$ have size
+$h=\varphi(m)/\varphi(m/D)\ge\varphi(D)$. On each fiber the
+characters with $r\bmod D$ are restrictions of the $D$ additive
+characters on all lifts. Thus Parseval on the latter, with zero
+extension outside units, gives
+\begin{equation}\label{eq:ap-frame}
+        \sum_{r\bmod D}\|\Pi_{m,D}(r)F\|^2
+                  = (D/h)\|F\|^2.
+\end{equation}
+
+\begin{lemma}\label{lem:ap-proj}
+Take $\beta=0.02$ or $0.70$. For a fixed rational $r$, sum over
+eligible squarefree $D\mid m$ with $e^{\beta T}\le D\le e^T$
+for which $r$ is defined modulo $D$ and $r-1$ is a unit. Then
+\begin{equation}\label{eq:ap-proj}
+  \sum_m\sum_D\|\Pi_{m,D}(r)(K f)_m\|^2
+                  \le e^{-\beta T/3}\|f\|^2 .
+\end{equation}
+This also holds with $K$ restricted to either part, or with
+any other deletion of terms by digit and conductor.
+\end{lemma}
+\begin{proof}
+For a single digit $b$ put $g=(b,m)$, $l=m/g$,
+$D_1=(D,g)$, $D_2=D/D_1$. On the fibers used in the projection
+the lift of the previous vector is constant in the coordinates
+at primes of $D_1$. The phase remaining there after multiplication
+by $e(rx/m)$ is nontrivial at each such prime, since $r-1$ is a
+unit. When $p\mid D_1$ and $p^2\mid m$, averaging over the $p$
+lifts gives zero. For $p\parallel m$ averaging over the $p-1$
+unit lifts has modulus $1/(p-1)$. In the coordinates for $D_2$,
+$b$ is invertible and the earlier projection has parameter
+$s=(1-r)/b\bmod D_2$. In fact shifting $x$ by $m/p$ shifts the
+argument $-(b/g)x$ in \eqref{eq:ap-b} by $-b l/p$, and the phase
+before projection changes by $e(-1/p)$. The factors combine to
+give $e((-1+bs)/p)=e(-r/p)$. The Chinese remainder theorem
+separates these lift calculations, since $D$ is squarefree.
+Consequently
+\[
+ \|\Pi_{m,D}(r)(T_b f)_m\|^2
+           \le\frac{g}{\varphi(D_1)^2}
+                    \|\Pi_{l,D_2}(s)f_l\|^2 .
+\]
+The argument permits deletions by digit and by block since they
+are constant on all the lifts.
+
+Apply \eqref{eq:ap-row} and the block Cauchy--Schwarz calculation
+for \eqref{eq:ap-squares}. The resulting bound for the left
+side of \eqref{eq:ap-proj} is
+\[
+ 2E e^{2\gamma T}
+  \sum_{l,b}p_b\sum_{g\mid b}\sum_{D_1\mid g,\ D_2\mid l}
+          \frac{\|\Pi_{l,D_2}((1-r)/b)f_l\|^2}{\varphi(D_1)^2},
+\]
+retaining the restrictions including $(b,D_2)=1$.
+There are $e^{o(T)}$ choices of $g,D_1$ for fixed $b$,
+and at most $E$ choices of $D_2$ for fixed $l$. When
+$D_1\ge e^{\beta T/2}$ use
+$\varphi(D_1)^{-2}\le e^{-\beta T+o(T)}$ and projection norm one.
+Otherwise $D_2\ge e^{\beta T/2}$. At fixed $l,D_2$, prescribing
+$s$ costs at most
+\[
+               e^{2\gamma T}(1/D_2+1/Y),
+\]
+since $s$ must be a unit and determines $b\bmod D_2$.
+Now \eqref{eq:ap-frame} sums the squared projections with
+cost at most $D_2/\varphi(D_2)=e^{o(T)}$. This proves the estimate.
+\end{proof}
+
+
+\subsection{The contribution of different last digits}
+
+We now take account of ordering. Let $[A,R)$ consist of whole
+consecutive bins in the digit range above, and write $Y_b$ for the
+left endpoint of the bin containing $b$. Use the following
+operator on families $f=(f_Y)$, where $Y$ ranges over bin
+boundaries.
+\[
+ (\mathcal K f)_R=\frac1R
+       \sum_{A\le b<R}^{\rm retained}\frac{Y_b}{b}T_b f_{Y_b}.
+\]
+Write $\mathcal K^\pm$ for its parts as in \eqref{eq:ap-near}.
+For fixed $R$ it is a sum of bin operations with weights
+$Y\sum_{b\ {\rm in\ bin}}(1/b)/R$ of total at most one.
+Consequently \eqref{eq:ap-basic} and Lemmas~\ref{lem:ap-minus}
+and~\ref{lem:ap-proj} hold for the corresponding one or two
+operations on families, with the maximum of the input norms
+on the right. Indeed, expand over one or two bins and use the
+triangle inequality, also in the direct sum of projection spaces.
+The family norm will be denoted by $\|f\|_{\max}$.
+
+\begin{lemma}\label{lem:ap-diag}
+If $h=\mathcal K^+ f$, then
+\begin{equation}\label{eq:ap-diag}
+ \|(\mathcal K^+ h)_R\|^2\le
+      \frac{1}{R^2}\sum_{A\le b<R} b\,\|h_{Y_b}\|^2+
+                            e^{-0.001T}\|f\|_{\max}^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $M=\|f\|_{\max}$. At conductor $d$ write $w_{b,d}$ for the
+summand in the output corresponding to $b$, including its scalar
+weight, restricted to its $+$ blocks. In the sum of squares the
+terms with the same $b$ are at most the first term of
+\eqref{eq:ap-diag}, by $\sum_d\|(T_b H)_d\|^2=b\|H\|^2$.
+We must sum the other inner products.
+
+At each $d$ there are at most $2Ee^{\eta T}$ possible last
+digits. Indeed $g=(b,d)$ has at most $E$ choices, and $b/g$
+is at most $2e^{\eta T}$. We have
+\begin{equation}\label{eq:ap-w}
+          \sum_{d,b}\|w_{b,d}\|^2\le E^4 M^2 .
+\end{equation}
+When splitting each $w_{b,d}$ by the previous gcd
+$k'\mid d/g$ in $h_{Y_b}$, the sum of squares over the resulting
+pieces is also at most $E^4 M^2$. To see this, for fixed $b$
+use \eqref{eq:ap-squares} on $h_{Y_b}$ and the triangle inequality
+over bins before applying $T_b$. The square norm of the lift on
+all conductors is at most $b$ and $\sum b/R^2\le 1/2$.
+
+Here is the corresponding estimate for a projected factor.
+After removing the common phase $e(-x/d)$ in \eqref{eq:ap-b},
+$w_{b,d}$ uses the vector $(h_{Y_b})_{m}$, $m=d/g$.
+Replace this vector with its projection $\Pi_{m,D}(r)$, writing
+$w_{b,d}[D,r]$ for the resulting summand. For any finite set
+$\mathcal R$ of rationals, with the restrictions on $D$ in
+Lemma~\ref{lem:ap-proj},
+\begin{equation}\label{eq:ap-wproj}
+ \sum_{b,d}\sum_{r\in\mathcal R}\sum_D
+              \|w_{b,d}[D,r]\|^2\le
+           |\mathcal R| e^{-\beta T/3} M^2.
+\end{equation}
+For fixed $b$ this again uses $\|T_b\|^2\le b$, applied
+separately for each $D,r$ to the vector of all projections
+over $m$, with zero at ineligible $m$.
+
+Consider distinct last digits $a,b$ at $d$. Put
+\[
+ g_a=(a,d),\quad g_b=(b,d),\quad j=(g_a,g_b),\quad
+ G=g_a/j,\quad H=g_b/j,\quad m_a=d/g_a,\quad m_b=d/g_b .
+\]
+First suppose $G\ge e^{0.025T}$. Its radical $D$ is at least
+$e^{0.024T}$ by \eqref{eq:ap-good}. After removal of the common
+phase the $a$ vector is a lift from $m_a$. Both vectors are lifts from
+$n=d/j$. In the inner product on $U_n$ we can therefore project
+the $b$ vector onto lifts from $n/D$. This is precisely the
+replacement $w_{b,d}[D,0]$, since $D\mid m_b$, $(D,H)=1$ and
+$b/g_b$ is invertible modulo $m_b$. The uniform reduction fibers
+from $U_n$ to $U_{n/D}$ map onto the corresponding uniform
+fibers from $U_{m_b}$ to $U_{m_b/D}$.
+If $H\ge e^{0.025T}$
+we can likewise project the $a$ vector.
+
+In the remaining case put $u=a/j$, $v=b/j$. Then $u\ne v$,
+and both are at most $e^{0.026T}$. Split just the $a$ vector
+by the previous gcd $k'$. Its piece, after removal of the
+common phase, is of the form
+\[
+                         e(a x/d)\,F(x\bmod m_a/k').
+\]
+This follows by using \eqref{eq:ap-b} at the preceding step.
+Also $k'\ge e^{(0.9-\eta)T}$ and its radical is at least
+$k'e^{-0.001T}$. From the radical remove primes dividing
+$uv(u-v)$ and call the result $D$. Then $D\ge e^{0.70T}$,
+$D\mid m_a$, and $D\mid m_b$ since it is coprime to $GH$.
+It is an eligible squarefree divisor. We may replace the
+$b$ vector by $w_{b,d}[D,u/v]$.
+
+For clarity, the last assertion can be checked after reducing from
+$d$ to $d/j$. Both vectors with common phase removed are lifts
+from this modulus $n=d/j$. At the $a$ piece the phase is
+$e(ux/n)$ times a lift from $n/D$. The argument on the $b$
+side is $y=-(b/g_b)x\bmod m_b$, with $m_b=n/H$.
+For $p\mid D$, changing $x$ by $n/p$ changes $y$ by
+$-v m_b/p$. This permutes the lift parameters locally since
+$(v,D)=1$ and $(H,D)=1$. A phase $e(-r y/m_b)$ has the required
+multiplier $e(u/p)$ precisely for $r=u/v\bmod p$. Averaging
+on the unit lifts with this phase gives the asserted projection.
+This argument also proves the zero-phase assertion of the
+previous case, using $n=d/j$ there as well.
+
+Finally use Cauchy--Schwarz on all ordered pairs and pieces in
+each case. In the zero-phase cases use \eqref{eq:ap-wproj} with
+$\beta=0.02$, $\mathcal R=\{0\}$. In the other case take
+$\beta=0.70$, $|\mathcal R|\le e^{0.052T}$. Either sum is at
+most
+\[
+       (2Ee^{\eta T})^2 E^2\cdot E^2 M^2
+                       |\mathcal R|^{1/2}e^{-\beta T/6}.
+\]
+Indeed the first factors overcount the number of possible partners
+and pieces at a fixed conductor, by \eqref{eq:ap-row}, and the
+two sums of squares are bounded by \eqref{eq:ap-w} and
+\eqref{eq:ap-wproj}. Including both orders and the cases
+gives the error in \eqref{eq:ap-diag}. The bound just
+proved on unequal-digit terms also holds in bilinear form
+for two different families, with possibly different block
+deletions, using the product of the two maximum norms
+in place of $M^2$. Normalize the two families separately
+and take one sum of squares from each side at Cauchy--Schwarz.
+\end{proof}
+
+
+\section{An ordered estimate with variable denominators}
+
+We now keep the removed factor in the estimates.
+Each use starts at a fixed $n\mid N$. A family $f=(f_r)_{r\mid n}$ has a density admissible at
+$n/r$ in position $r$. Use the norms
+\[
+ \|f\|_*=\sum_{r\mid n}\|f_r\|_2,\qquad
+ M(F)=\sum_{r\mid n}\sup_R\|F_{r,R}\|_2
+\]
+for a single family and for a family varying with the right cutoff.
+The supremum inside the sum will ensure that estimates can be applied
+at varying earlier cutoffs. The sums are over actual divisors, possibly
+very numerous. We will avoid charging their cardinality.
+
+Take $T\ge S^{20}$ and use the range $[e^{0.9T},e^T]$, the conductor
+bounds, $\xi,\gamma,\eta,\lambda$, digit tests \eqref{eq:ap-good},
+low threshold and split \eqref{eq:ap-near} of
+Section~\ref{sec:all-primes}. The split uses $g=(a,d)$.
+Require the additional digit test
+\begin{equation}\label{eq:un-cut}
+                  h=(a,n/r)\le H=\exp(T^{1/3})
+\end{equation}
+at state $r$. As usual we do not renormalize after any deletion.
+For any integer $n_0\mid N$, put
+\[
+                 u_h(n_0)=\frac1h\frac{\varphi(n_0/h)}{n_0/h}
+                   \quad(h\mid n_0).
+\]
+These weights sum to one by counting gcds of uniform residues
+modulo $n_0$.
+
+On a range $[A,R)$ of whole bins the operator $\mathcal K$ is now
+\begin{equation}\label{eq:un-K}
+ (\mathcal K F)_{r',R}=\frac1R
+ \sum_{\substack{A\le a<R,\ r\mid n\\r h=r'}}^{\rm retained}
+       \frac{Y_a}{a} T_{a,n/r}F_{r,Y_a},\qquad h=(a,n/r)
+\end{equation}
+with $Y_a$ the bin left endpoint. Use the same superscripts
+$+,-$ as in Section~\ref{sec:all-primes} for the two parts.
+For $f$ at a single cutoff set $F_{0,r,R}=(A/R)f_r$ and
+$F_j=\mathcal K F_{j-1}$. This gives the real average over
+$j$-digit words with at most one digit per bin, subject to the
+digit tests, including the update of $r$. We use inputs supported
+at conductors $d\le \exp(T^{50}/2)$, so the conductor projections
+in the operator estimates do not change the results.
+
+\begin{proposition}\label{prop:un-run}
+For $0\le j\le T^{20}$, write $s_1=1$ for general input,
+$s_1=0.95$ if every input mass vanishes. Then
+\begin{equation}\label{eq:un-run}
+                 M(F_j)\le e^{10^{-6}T}s_1^j\|f\|_* .
+\end{equation}
+For input at conductor one the factor $e^{10^{-6}T}$ can be
+replaced by $T^{O(1)}$. If the input is the output for a fixed
+count $j_0$ on an immediately preceding interval of whole bins in
+the same range, from uniform residues with $r=1$, minus its vector
+of masses times the uniform density, then
+\begin{equation}\label{eq:un-run-signed}
+                 M(F_j)\le T^{O(1)}(0.95)^j
+                         \qquad(j_0+j\le T^{20}).
+\end{equation}
+\end{proposition}
+
+The proof occupies the next three subsections.
+
+\subsection{The low conductors}
+
+A bin operator uses the weights $p_a=(1/a)/\sum_{b\ {\rm in\ bin}}(1/b)$.
+First work at fixed incoming denominator $n_0=n/r$ and fixed
+$h\mid n_0$, $h\le H$, before the tests \eqref{eq:ap-good}.
+For every $d\le e^{0.05T}$ coprime to $n_0/h$ and every $v\bmod d$
+we have
+\begin{equation}\label{eq:un-sieve}
+ \sum_{\substack{a\ {\rm in\ bin},\ (a,n_0)=h\\ a/h\equiv v\bmod d}}p_a
+       =\frac{u_h(n_0)}d(1+O(e^{-T^{4/5}})).
+\end{equation}
+Indeed impose coprimality of $a/h$ to $n_0/h$ by inclusion and
+exclusion to consecutive orders $\lceil T^{5/6}\rceil$ and
+$\lceil T^{5/6}\rceil+1$. The number of terms is at most
+$\exp(O(T^{5/6}(1+S)))=\exp(o(T))$, since the number of prime
+divisors of $N$ is at most $L/\log2$. For any squarefree product
+$k$ in this calculation we have one progression modulo $hdk$.
+Its mass differs from $1/(hdk)$ by $O(e^{2T^{1/5}}/Y)$ by summation
+by parts. In the main term the truncation error at order $i$ is
+bounded by $(1/(hd))(\sum_{p\mid N}1/p)^i/i!$ using the adjacent
+orders. Here $\sum_{p\mid N}1/p=O(1+\log S)$ by splitting at $L^2$
+and using \eqref{eq:weighted-mertens}. This also gives
+$n_0/\varphi(n_0)\le (1+S)^{O(1)}$. Together the bounds prove
+\eqref{eq:un-sieve}.
+
+For an operator between low conductors define the ideal step at $h$
+to be $u_h(n_0)$ times
+\begin{equation}\label{eq:un-ideal}
+      (P_{n_0/h}f)_d(x)=
+      \boldsymbol1_{(d,n_0/h)=1}
+      \frac{e(-x/d)}{d}
+           \sum_{m\mid d}\sum_{y\in U_m} f_m(y).
+\end{equation}
+Indeed for a fixed permissible $m\mid d$, $g=d/m$, the residues
+$a/h\bmod d$ must have gcd $g$ with $d$. Since $(m,n_0)=1$,
+multiplication by $h$ permutes $U_m$, so the input argument
+runs through its units exactly once. This uses \eqref{eq:un-block}
+also when a prime disappears in this step.
+
+Here are operator bounds justifying the approximation. On conductors
+$d\le e^{4T}$, a matrix of blocks from $d/g$ to $d$ of norms at most
+$B/\sqrt g$ has norm at most $B\exp(T^{2/3})$. To prove this let
+$w(g)=\prod_{p^i\parallel g}T^{-1/2}p^{-(i-1)/2}$.
+The row sum of $w(g)$ is $\exp(O(\sqrt T))$, and the column sum
+of $1/(gw(g))$ is $\exp(O(\sqrt T\log T))$ by the Euler product.
+In fact each distinct prime of $d$ costs a factor $1+O(T^{-1/2})$
+in the row, and each prime up to $e^{4T}$ a factor
+$1+O(\sqrt T/p)$ in the column. Apply Cauchy--Schwarz in each row
+with weights $w(g)$, and sum the other factors over columns.
+The positive matrix obtained by omitting the phase in
+\eqref{eq:un-ideal} has block bounds $1/\sqrt g$. Thus the
+relative error in \eqref{eq:un-sieve} costs
+$O(u_h(n_0)\exp(-T^{4/5}+T^{2/3}))$ in norm.
+Deleting failures of \eqref{eq:ap-good} costs $O(e^{-cT})$
+in norm for each $h$, by \eqref{eq:ap-squares} on low conductors
+with $\tau(d)=\exp(o(T))$ in the row bound and an exponentially
+small bin mass of deleted digits. This calculation of the
+square sum does not need eligibility of the deleted digits.
+Since $u_h(n_0)\ge e^{-T^{1/3}}(1+S)^{-O(1)}$, the total norm
+error for the low step at each $h$ is at most
+\begin{equation}\label{eq:un-error}
+                     u_h(n_0)e^{-T^{3/4}}.
+\end{equation}
+
+A product of $i$ ideal steps without their scalar weights has
+norm at most $O(\exp(T^{2/3}))s_0^i$, where $s_0=1$ for general
+input, $s_0=3/4$ for zero mass. After one step the coordinates
+are $e(-x/d)z_d$ with $|z_d|\le d^{-1/2}\|f\|_2$. The next
+step uses $d^{-1}\sum_{m\mid d}\mu(m) z_m$ with a possible
+zeroing of output conductors. Here $\mu$ is the M\"obius function
+and $\sum_{y\in U_m} e(-y/m)=\mu(m)$ by inclusion and exclusion. Thus after two steps
+$|z_d|\le \tau(d)\|f\|_2/d$, and for $d>1$
+\[
+          \sum_{m\mid d}|\mu(m)|\frac{\tau(m)^2}m
+            =\prod_{p\mid d}(1+4/p)\le (3/4)\tau(d)^2 .
+\]
+This choice of weight includes $p=2$. The mass is unchanged.
+For $i\ge2$ we obtain the coordinate bound
+\begin{equation}\label{eq:un-envelope}
+                |z_d|\le 2s_0^i\frac{\tau(d)^2}{d}\|f\|_2 .
+\end{equation}
+The polynomial norm bound now follows from \eqref{eq:ap-tau}.
+For $i=1$ use the preceding weighted operator bound. For uniform
+input the coordinate bound holds also at $i=0,1$ with $s_0=1$.
+
+For each prescribed list of occupied bins and removed factors
+divide out the scalar weights $u_h(n_0)$ at the consecutive
+steps. The error between actual and ideal products at low
+conductors has norm at most $e^{-T^{7/10}}s_0^i$ for
+$i\le T^{20}$. Indeed expand according to the locations of
+\eqref{eq:un-error}, using at most $j+1$ ideal strings for $j$
+errors. Both operators preserve the zero-mass subspace, and
+the binomial sum for $j\ge1$ is bounded by
+\[
+   \sum_{j\ge1}\binom{i}{j}
+       e^{-jT^{3/4}+O((j+1)T^{2/3})}s_0^{i-j}
+       \le e^{-T^{7/10}}s_0^i .
+\]
+Conductors cannot decrease, so there is no return from the
+high range.
+
+To sum the bounds over lists, start the nonnegative weights
+$v_r$ at $\|f_r\|_2$ and update $r\mapsto rh$ with weights
+$u_h(n/r)$, $h\le H$. Their total is at most $\|f\|_*$.
+Importantly these weights are independent of the bin and $R$.
+For any given $R$ the masses for the choices of occupied bins
+at count $i$ sum to at most one before the digit tests.
+Consequently for $i\ge2$ the low part of $F_i$ has the
+bound \eqref{eq:un-envelope} with $\|f\|_2$ replaced by $v_r$
+in component $r$, plus an error of $M$-norm at most
+$e^{-T^{7/10}}s_0^i\|f\|_*$.
+
+One or two further applications of either part of $\mathcal K$
+to this low family give $M$-norm at most
+\begin{equation}\label{eq:un-low-end}
+                         T^{O(1)}s_0^i\|f\|_* .
+\end{equation}
+To see this, each digit has weight at most $1/R$ in
+\eqref{eq:un-K}. At a specified $h$ and block $g$, it must be
+a multiple of $hg$ by \eqref{eq:un-block}. Hence its total
+weight with these specifications is at most $1/(hg)$.
+This increases the power of $\tau(d)$ in the envelope by at
+most one and sends $v_r$ to position $rh$ with factor $1/h$,
+at total cost at most $1+\log H$ per step. Use \eqref{eq:ap-tau}
+again. For the error we may first fix the last bin or two bins.
+A bin on conductors up to $e^{4T}$ has blocks bounded at each $h$
+by $2e^{2T^{1/5}}/\sqrt g$ by counting multiples. The weighted
+operator bound and summing over $h\le H$ cost at most
+$e^{2T^{2/3}}$ per step. The bin weights
+$Y\sum_{a\ {\rm in\ bin}}(1/a)/R$ sum to at most one.
+These estimates are uniform in $R$ for each route from $r$
+through the last one or two $h$'s, so apply to $M$. This proves
+\eqref{eq:un-low-end}.
+
+\subsection{Unequal final digits with gcd information}
+
+Fix a route over one, two or three steps by specifying the incoming
+$r$ and each successive $h\le H$. The permitted digits of a bin on
+that route are a subset of \eqref{eq:ap-good}, with the block tests
+\eqref{eq:un-block}. For a fixed bin and fixed input and output
+conductor all extra exclusions are by digit. The block is still
+a multiplicative convolution followed by the lift and the same
+phase. Thus \eqref{eq:ap-basic}, \eqref{eq:ap-squares},
+Lemma~\ref{lem:ap-minus} and Lemma~\ref{lem:ap-proj} apply on
+that route. Here are the relevant uniformities. In the moment
+bound for exceptional characters the coefficients can be
+arbitrarily decreased within each block. The additive Parseval
+bounds use all units and apply also when the modulus is even.
+The argument on lifts of a squarefree divisor uses the factors
+$1/(p-1)$ for $p$ of exponent one, which include the value 1
+at 2. The bound on the product uses only the totient estimate.
+In particular no exclusion of 2 is needed. For the projection
+estimate the deletions are constant on the lifts, as required.
+The estimates for one and two steps apply to the ordered families
+by averaging over bins, as for \eqref{eq:ap-diag}.
+For these operator bounds one can sum over the at most $H^i$
+outgoing routes of length $i\le3$ from each $r$, at cost
+$\exp(o(T))$. The sum over incoming $r$ is already present in $M$.
+
+For complex scalars $c(r)$ and $w_a(R)=Y_a/(aR)$ define
+the seminorm below. The inner sum uses only permitted digits
+on each route.
+\[
+ D_R(U;c)^2=
+ \sum_{A\le a<R} w_a(R)^2
+  \left\|\sum_{r}^{\rm retained}
+                c(rh) T_{a,n/r} U_{r,Y_a}\right\|_2^2 .
+\]
+For fixed $a,r$ the factor $h$ is determined. By
+\eqref{eq:un-isometry},
+\begin{equation}\label{eq:un-D}
+ D_R(U;c)^2=
+ \sum_{A\le a<R} w_a(R)^2 a\,
+  \E_Z\left\|\sum_{r}^{\rm retained}
+          c(rh)\boldsymbol1_{h\mid Z} U_{r,Y_a}\right\|_2^2 .
+\end{equation}
+Another bound, useful for errors, is
+\begin{equation}\label{eq:un-D-err}
+ D_R(U;c)\le\sum_{r,h}^{*}
+      |c(rh)|\frac1h\sup_Y\|U_{r,Y}\|_2 ,
+\end{equation}
+where the star means $r\mid n$ is unrestricted in size and
+$h\le H$ divides $n/r$. Indeed use the triangle inequality
+over $r,h$, then
+$\sum_{a<R,\,h\mid a}w_a(R)^2a/h\le1/h^2$, since $w_a(R)\le1/R$.
+
+We claim that for any family $V$
+\begin{align}
+ \left\|\sum_{r'}c(r')(\mathcal K^+\mathcal K^+V)_{r',R}\right\|_2
+ &\le D_R(\mathcal K^+V;c)
+    + e^{-0.0004T}\!
+       \sum_{r,h_1,h_2}^{*}|c(rh_1h_2)|\sup_Y\|V_{r,Y}\|_2 .
+ \label{eq:un-plus}
+\end{align}
+Again $h_1,h_2\le H$ with $rh_1h_2\mid n$.
+In the squared norm the equal last digits contribute at most
+$D_R(\mathcal K^+V;c)^2$. In fact at a fixed digit $a$ the
+$+$ restriction in the last step is the \emph{same} orthogonal
+projection on output conductors for the sum over all routes,
+since $g=(a,d)$ and $Y_a$ are independent of $r$.
+
+For unequal last digits fix the two routes separately. The
+sum of their inner products in absolute value is at most
+\[
+     e^{-0.001T}\sup_Y\|V_{r_1,Y}\|_2\sup_Y\|V_{r_2,Y}\|_2
+\]
+before including $c$, by the unequal-digit calculation in
+Lemma~\ref{lem:ap-diag}. More explicitly, normalize each input
+family separately to have maximum norm one. The sums of squares
+in \eqref{eq:ap-w} and \eqref{eq:ap-wproj} hold for each of the
+two families with its own route, by the estimates above and
+$\|T_{a,n/r}\|^2\le a$. In the case of a large ratio $G$ or $H$
+of the two gcds there, use the zero-phase projection on the
+other route. In the small-ratio case each preceding $+$ block
+on one route still has the phase $e(a x/d)$ after removing
+the common last phase. Its earlier gcd $k'$ is eligible with
+the same lower bound, so the projection with parameter $u/v$
+is valid on the other route. No relation between the two
+incoming densities or denominators is used. Cauchy--Schwarz
+with one sum of squares from each route gives precisely the
+same two numerical bounds as there. Sum the resulting products
+over the two routes, with their scalars in absolute value, and
+take the square root to prove \eqref{eq:un-plus}.
+
+Put $M_j=M(F_j)$. For $j\ge4$ there are nonnegative numbers
+$v_{j,r}$, independent of $R$ and $c$, such that
+\begin{align}
+ \left\|\sum_r c(r)F_{j,r,R}\right\|_2
+  &\le D_R(F_{j-1};c)+\sum_r |c(r)|v_{j,r},\label{eq:un-recurse}\\
+ \sum_r v_{j,r}
+  &\le e^{-10^{-9}T}(M_{j-2}+M_{j-3})
+            +T^{O(1)}s_0^{j-3}\|f\|_* .\label{eq:un-v}
+\end{align}
+To see this first bound $\mathcal K^-F_{i-1}$ for $i=j,j-1$.
+For the high input to the last step, Lemma~\ref{lem:ap-minus}
+applied to $\mathcal K^- P_{\rm hi}\mathcal K F_{i-2}$ gives
+$H^2 e^{-10^{-8}T}M_{i-2}$ in $M$. For low input use
+\eqref{eq:un-low-end}. For $\mathcal K^+\mathcal K^-F_{j-2}$
+apply the same argument with the extra step, using
+$HE^2$ on the high-input error and the two-step version
+of \eqref{eq:un-low-end} on the low part. Take the componentwise
+suprema of these bounds on the omitted parts of $F_j$ in
+\eqref{eq:un-plus} with $V=F_{j-2}$. Inside $D_R$ replace
+$\mathcal K^+ V$ by $F_{j-1}$, paying for $\mathcal K^-V$
+by \eqref{eq:un-D-err}. This multiplies the sum of its bounds
+by at most $1+\log H$. Add the last error in \eqref{eq:un-plus}
+at its indicated output indices. All the exponential bounds
+fit in \eqref{eq:un-v}, proving the assertion.
+
+\subsection{Summing whole common endings}
+
+Taking the sum over output factors immediately in
+\eqref{eq:un-recurse} would incur a loss on every step.
+Instead use \eqref{eq:un-D} repeatedly, allowing the coefficients
+$c$ to depend on the later digits and independent uniform residues.
+We will show
+\begin{equation}\label{eq:un-sum}
+ M_j\le T^{O(1)}\sum_{i=3}^j 2^{-(j-i)/2}
+                     \sum_r v_{i,r}\quad(j\ge4),\qquad
+ v_{3,r}=\sup_R\|F_{3,r,R}\|_2 .
+\end{equation}
+
+Start with $c(r)=\boldsymbol1_{r=G}$ for a given output $G$.
+Iterate \eqref{eq:un-recurse} down to count three, taking
+the triangle inequality in the successive direct sums of the
+digit and residue spaces. At every application of
+\eqref{eq:un-D} pass the current coefficient back as
+$c'(r)=c(rh)\boldsymbol1_{h\mid Z}$, zero for excluded digits.
+A suffix $\xi$ of $k=j-i$ digits, with starting position $r$,
+then has final position $rt$, $t=(n/r,P_\xi)$, and one event
+$h\mid Z$ at each of the $k$ steps, with independent $Z$'s.
+Their joint probability is $1/t$. The weight from the outer
+sums is
+\[
+   B_R(\xi)=\prod_{\ell=1}^k w_{a_\ell}(R_\ell)^2 a_\ell,\qquad
+   R_k=R,\quad R_\ell=Y_{a_{\ell+1}}\quad(\ell<k)
+\]
+for $a_1<\cdots<a_k$ in distinct bins. For every $R$,
+$\sum_\xi B_R(\xi)\le 2^{-k}$ by
+$\sum_{a<R} a/R^2<1/2$, with empty suffix weight one.
+The term at level $i$ in the resulting norm is therefore at most
+\[
+        \sum_r v_{i,r}
+       \left(\sum_{\xi:\,rt=G} B_R(\xi)/t\right)^{1/2}.
+\]
+Here we have used a further triangle inequality over $r$ at
+that level, dropping digit exclusions if desired.
+
+For a fixed $r$, summing over $G$ amounts to summing over
+$t\le e^{kT}$. Even with the supremum over $R$ inside that
+sum the cost before $v_{i,r}$ is at most
+\[
+             (1+kT)^{1/2}\big(O(1+T)2^{-k}\big)^{1/2}.
+\]
+Indeed apply Cauchy--Schwarz with $\sum_t1/t$. The sum over $t$
+of the suprema of $\sum_{\xi:\,(n/r,P_\xi)=t}B_R(\xi)$ is
+at most $O(1+T)2^{-k}$ by grouping $R$ in dyadic ranges.
+In one range enlarge $R$ to the largest boundary in that
+range, losing at most four in $B_R$ and retaining every earlier
+suffix. This proves \eqref{eq:un-sum}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:un-run}]
+By \eqref{eq:ap-basic}, $M_i\le (H E^2)^i\|f\|_*$ for
+$i\le3$. Combine \eqref{eq:un-v} and \eqref{eq:un-sum},
+dividing by $s_1^j$. The sum of the geometric weights is
+bounded because $2^{-1/2}/s_1<1$, and $s_0\le s_1$.
+Thus the maximum of $M_i/s_1^i$ for $i\le j$ is at most
+\[
+ T^{O(1)}(\max_{i\le3} M_i+\|f\|_*)+
+                  o(1)\max_{i\le j} M_i/s_1^i
+\]
+for $j\ge4$. Absorb the last term. This proves
+\eqref{eq:un-run}. For input at conductor one the first
+four norms are polynomial by the envelope argument with the
+weights $1/(hg)$ over up to three steps, using
+\eqref{eq:ap-tau} up to $e^{3T}$. For the centered input of
+\eqref{eq:un-run-signed} the norm is polynomial by the result
+for uniform residues on the preceding interval. For its first
+three steps the positive part before centering is pointwise
+bounded at each $r,R$ by the positive output over the joined
+range at count $j_0+i$, by dropping the count split. The
+subtracted family starts at conductor one with total norm
+at most one. These give polynomial bounds on $M_i$ for
+$i\le3$. Apply the estimate for the maximum once more with
+zero masses to obtain \eqref{eq:un-run-signed}.
+\end{proof}
+
+\section{Restriction costs and transfer to the grid}
+\subsection{The cost of removing factors}
+
+For an integer $a$ put $a_N=\prod_{p\mid N}p^{v_p(a)}$.
+There is an absolute $C_0$ such that for $\theta=1/(4S)$,
+\begin{equation}\label{eq:un-budget}
+        \sum_{a<X}\frac{a_N^\theta}{a}\le C_0(1+\log X).
+\end{equation}
+Indeed expand $a_N^\theta$ as a divisor sum with nonnegative
+multiplicative coefficients $c(p^i)=p^{i\theta}-p^{(i-1)\theta}$
+for $p\mid N$, $i\ge1$, and zero at other prime powers.
+The factor multiplying the harmonic sum is at most
+\[
+        \sum_{d\ge1}\frac{c(d)}d
+        =\prod_{p\mid N}\left(1+\frac{p^\theta-1}
+                                    {p(1-p^{\theta-1})}\right).
+\]
+Up to $L^2$ use $p^\theta-1\ll\theta\log p$ and
+$\sum_{p\le x}\log p/p\ll1+\log x$ as in
+\eqref{eq:weighted-mertens}. Above $L^2$ there are at most
+$L/\log2$ terms each contributing $O(L^{-2+2\theta})$ to
+the logarithm of the product.
+
+Two consequences will suffice. First, the real cost of any
+failure of \eqref{eq:un-cut} in a segment at scale $T\ge S^{20}$
+is at most $C_0(1+T)\exp(-T^{1/3}/(4S))$. This is
+$O(\exp(-T^{1/5}))$ uniformly in the starting denominator.
+Together with the tests \eqref{eq:ap-good} and the cost
+$O(T e^{-T^{1/5}})$ of a repeated bin, the temporary
+restrictions cost $O(\exp(-T^{1/5}/2))$ in the real law.
+Second, for the removed factor $G=(N,P_u)$ of a real word on
+$[1,X)$, independence gives
+\[
+       \E G^\theta\le
+       \prod_{a<X}\left(1+\frac{a_N^\theta-1}{a+1}\right)
+                         \le e^{C_0(1+\log X)} .
+\]
+Consequently if $\log X\le bL/S$ with $b>0$ sufficiently
+small, then
+\begin{equation}\label{eq:un-budget-tail}
+                    \Pr(G>e^{L/3})\le e^{-L/(20S)}.
+\end{equation}
+
+\subsection{Starting from the original grid}
+
+We turn to the proof of Theorem~\ref{thm:un-tv}.
+First we give a residue comparison near the beginning. Set
+\[
+    T_0=S^{60},\qquad R_0=\lceil e^{0.95 T_0}\rceil,\qquad
+    R_1=\lceil e^{T_0}\rceil,\qquad t=\log R_1 .
+\]
+In $[1,R_0)$ allow counts at most $40t$ and on $[R_0,R_1)$
+allow counts between half and twice the logarithmic width.
+Temporarily impose digit and bin restrictions as follows.
+Below $R_0$ divide into consecutive ranges working downwards.
+For upper logarithmic cutoff $s\ge S^{20}$ take lower endpoint
+$\lceil e^{0.92s}\rceil$ and use the restrictions of
+Proposition~\ref{prop:un-run} at scale $s$. Stop at the first
+upper logarithmic cutoff below $S^{20}$. In the remaining
+bottom range require only count at most $5S^{20}$.
+The final interval $[R_0,R_1)$ uses the restrictions at scale
+$t$. All temporary exclusions together cost $O(e^{-S^2})$
+in the real word law by \eqref{eq:un-budget} and the count
+tails. In detail, for a range of width $u$ the count has
+mean $u+O(1)$, and its exponential moment at any fixed $v$ is
+at most $\exp((e^v-1)(u+O(1)))$ by independence. Thus the
+failure cost for the displayed count bounds is exponentially
+small in their scale.
+
+Bins of the required lengths exist in each of these ranges.
+One may round the lengths $Y e^{-s^{1/5}}$ and absorb the last
+fragment into the preceding bin. We allow at most one selection
+per bin, so the real weights there contribute
+$p_a$ for the selected digit conditional on the occupied bins
+before any arithmetic exclusions.
+
+Let the input residues at 1 be uniform. At $R_0$ the sum of
+the norms $\|\cdot\|_*$ over counts is at most $e^{10^{-4}t}$.
+On the bottom range this costs at most $\exp(5S^{40})$
+by the triangle inequality on individual words and
+$\|\rho_u\|_2=\sqrt{B_u}\le\sqrt{P_u}$. For each subsequent
+range below $R_0$ apply \eqref{eq:un-run} for general input,
+summing over counts up to $40t$. The sum of their scales $s$
+is at most $15t$ for large $N$, and the number of ranges is
+$O(\log t)$. Thus the count choices cost $\exp(o(t))$,
+and all conductor and count hypotheses hold since products
+are at most $\exp(50t^2)$ and $s\ge S^{20}$. This proves the
+claimed norm bound.
+
+At $R_0$ replace the residues by fresh uniform residues,
+keeping count and removed factor. The difference has zero
+mass in every component, and norm summed over counts at
+most $2e^{10^{-4}t}$. Applying \eqref{eq:un-run} on the
+final interval with $j\ge0.02t$ and summing over allowed
+counts gives a difference at $R_1$, in $\|\cdot\|_*$
+summed over both counts, at most
+\begin{equation}\label{eq:un-start}
+      O(t)\exp((10^{-4}+10^{-6})t)(0.95)^{0.02t}
+                              \le e^{-0.0005t}.
+\end{equation}
+
+Subsequently partition $[R_1,X)$ into whole intervals with
+integer endpoints $R_1,\ldots,R_q=X$ of logarithmic widths
+between $W$ and $2W$, where $W=K_B S$ and $K_B$ is a sufficiently
+large absolute constant depending on $B$. This is possible by
+taking nearly equal logarithmic widths and rounding. In each
+such interval allow counts between half and twice its width.
+For a pair $[R_{i-1},R_i),[R_i,R_{i+1})$, $1\le i<q$, use bins
+at scale $T=\log R_{i+1}$ respecting the interval boundary.
+Both intervals are in $[e^{0.9T},e^T]$, including the pair
+with the longer first interval when $i=1$. Start uniformly
+in residues with any denominator $n\mid N$. Impose the
+temporary tests at scale $T$ on both intervals. By
+\eqref{eq:un-run-signed}, the cost at $R_{i+1}$ of resampling
+uniform residues at $R_i$, keeping the removed factor and the
+two counts, in the same summed norm is
+\begin{equation}\label{eq:un-pair}
+                T^{O(1)}(0.95)^{W/2}=O_B(L^{-B-4}).
+\end{equation}
+We used $T\le L$, choosing $K_B$ sufficiently large. The
+power of $T$ includes the sum over counts. The temporary
+tests can change from one comparison to the next, as we
+remove them within each comparison.
+
+\subsection{From residues to numerator counts}
+
+We justify both replacements on the grid. Write $A,C$ for
+the ends of the entire segment being compared, $D$ for
+the resampling point, and $n$ for the starting denominator
+with $\log n\ge 2L/3$. Start uniformly on the integers
+$0<m<n/A$. In the first experiment run the grid through to $C$.
+In the second take a real word up to $D$, remove its factor
+$r=(n,P_u)$, and run the grid from uniform integers
+$0<m<(n/r)/D$. In both experiments impose the specified
+count restrictions and keep both counts, the total removed
+factor $G$ in the segment and the final numerator. Use
+strictly positive numerators strictly below the denominator
+divided by the cutoff at $D,C$ in the grid steps, discarding
+boundary cases and terminations. For example an input whose
+next digit is $C$ and whose ratio is exactly $1/C$ is excluded
+even though the digit $C$ is outside the interval.
+
+The maximum word product in the starting comparison is at
+most $\exp(50t^2)$ and in a subsequent pair with $i\ge2$
+at most $\exp(8W\log X)$. The pair with $i=1$ has product
+at most $\exp(50t^2)$ for large $N$. The word counts
+are bounded by the same estimates with 50 and 8 replaced
+by 60 and 10 respectively, by summing powers of the upper
+cutoff. Take $b_B$ sufficiently small after fixing $K_B$.
+Then each maximum product and number of words is at most
+$e^{L/100}$, as are the cutoffs. This also holds for each
+individual interval.
+
+For an actual part from $J_0$ to $C$ with denominator $n_0$
+and word $v$, put $n'=n_0/(n_0,P_v)$. Apart from the possible
+boundary at $D$ the possible final numerators are exactly
+\begin{equation}\label{eq:un-grid}
+       0<m'<n'/C,\qquad m'\equiv n'C_v\bmod B_v,
+                    \qquad B_v=P_v/(n_0,P_v).
+\end{equation}
+Each has exactly one preimage. This follows by the real inverse
+maps of \eqref{eq:reverse-law} and the integrality condition
+from \eqref{eq:un-step}. A boundary at $D$ removes at most
+one such point for the word. The word probability therefore
+differs from $p_{J_0,C}(v)$ by $O(J_0/n_0)$, including the
+initial normalization. Summing these errors costs $O(e^{-L/3})$
+in either experiment, averaging over the earlier real word in
+the second. Thus the temporary tests can be imposed at their
+real cost plus this error. This estimate applies also to
+omitted boundaries when using the full progression for the
+comparison. Replace each starting grid atom by $J_0/n_0$
+at a further cost $O(e^{-L/3})$.
+
+At fixed counts and $G$ write $F$ for the signed residue
+density in \eqref{eq:un-start} or \eqref{eq:un-pair}.
+Now $n'=n/G$ in both experiments. At a final grid point
+the signed difference is exactly
+\begin{equation}\label{eq:un-grid-mass}
+                      (C/n')F(m'/n')
+\end{equation}
+since $(C/n')p_{J_0,C}(v)B_v=J_0/n_0$. The argument $m'/n'$
+is used only at primes coprime to $n'$. For each such $F$,
+\[
+  (C/n')\sum_{0<m'<n'/C}|F(m'/n')|^2
+                   \le \|F\|_2^2+O(e^{-L/2}).
+\]
+Indeed on expanding the square the total absolute coefficients
+of the products of word densities are at most four. Each
+product is at most $e^{2L/100}$ times the indicator of one
+class or is zero, and the discrepancy per class is at most
+$C/n'$. By Cauchy--Schwarz the absolute mass difference on
+the grid for this component is at most $\|F\|_2+O(e^{-L/4})$.
+There are at most $e^{L/100}$ components, by counting words.
+The norm terms sum directly by our choice of $\|\cdot\|_*$.
+Remove the temporary tests using the same word probability
+bounds. Thus in both comparisons the sum of absolute errors
+on the grid is $O_B(L^{-B-4})$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:un-tv}]
+Start on $0<m<N$, a change of at most $2/N$ in the sum
+of absolute differences. Discard at each cutoff any trajectory
+failing its count bounds, its strict grid condition, or
+the bound $G\le e^{L/3}$ on the cumulative removed factor.
+The last bound can be imposed at the end of each comparison,
+since the factors increase by divisibility. All denominators
+at the start of comparisons are consequently in the required
+range.
+
+Use the comparison ending at $R_1$. This gives a real word
+up to $R_0$ followed by one actual interval from a fresh grid.
+Inductively append the next actual interval. Conditional on
+the earlier real word use the pair comparison to advance
+the start of the single actual interval by one. Keep total
+count, cumulative removed factor and numerator throughout.
+The earlier real word in this description is generated with
+the independent law before the stated deletions. Its
+denominator at the start of the pair is determined. Every
+subsequent transition with possible deletions is a contraction
+for the sum of absolute differences. At the very end compare
+the single remaining grid interval to its real law by
+\eqref{eq:un-grid} and the word probability bound alone.
+There are at most $L$ comparisons.
+
+The real process loses $O_B(L^{-B-2})$ in total by the count
+tails and \eqref{eq:un-budget-tail}, decreasing $b_B$ and
+increasing $K_B$ if necessary. Hence the grid mass lost is
+at most this plus the accumulated errors. Restoring all
+omissions gives the claimed bounds, including that for the
+probability of termination.
+\end{proof}
+
+\section{Further consequences and limitations}
+
+For example Theorem~\ref{thm:un-tv} implies that on its range
+\[
+           \frac{J-\log X}{\sqrt{\log X}}
+                    \ \Longrightarrow\ \mathcal N(0,1).
+\]
+Indeed under $\PP_*$ the variance is $\log X+O(1)$, so the
+bounded independent summands satisfy the Lindeberg condition.
+Since $0\le\log G\le L$, the $j$th moments of $\log G$
+in the two laws differ by $O_{B,j}(L^{j-B})$. For the count
+$J$ we only use this argument with a cap.
+For any fixed $A>1$, choosing $B>A+1$ gives
+$\E_N \min(J,L^A)=\log X+O(1)$, since the truncation under
+$\PP_*$ is negligible by the exponential moment bound.
+
+The comparison stops where the logarithmic width needed for
+decay times the logarithm of the largest digit becomes a small
+multiple of $L$. Even for prime $N$, where $G=1$ up to that
+cutoff, the proof requires this restriction to average pairs
+of residue classes over the grid. For highly divisible $N$ the
+estimate on $\log G$ must also leave space in the denominator
+for the comparison. We do not deduce an upper bound on the
+full length from the comparison.
+
+\paragraph{Verification at small cutoffs.}
+The accompanying files \path{code/universal.py} and
+\path{code/test_universal.py} include direct finite checks.
+For example take $N=5500$ and cutoffs $1,4,8$. With the reference
+grid weights the sum of the signed squares, summed over both counts
+and the removed factor, is $17/1375$ on the grid and $13/1050$ in
+the residue calculation. The residue result is evaluated both by
+pairs of words and by full periods. The identity
+\eqref{eq:un-isometry} is checked on $9664$ pairs of input classes
+and words, including $3776$ cases of distinct denominators with a
+common final denominator. The checks address the finite identities
+in the argument.
+
+\begin{thebibliography}{9}
+\bibitem{ahn} M.~W.~Ahn, Uniform lower bounds for the average length
+of finite Pierce expansions (2026), \url{https://arxiv.org/abs/2610.26594}.
+\bibitem{es} P.~Erd\H{o}s and J.~O.~Shallit, New bounds on the length
+of finite Pierce and Engel series, \emph{S\'eminaire de th\'eorie des nombres de Bordeaux}, s\'erie 2,
+\textbf{3} (1991), 43--53, \url{https://doi.org/10.5802/jtnb.41}.
+\bibitem{shallit} J.~O.~Shallit, Metric theory of Pierce expansions,
+\emph{Fibonacci Quart.} \textbf{24} (1986), 22--40,
+\url{https://www.mathstat.dal.ca/FQ/Scanned/24-1/shallit.pdf}.
+\end{thebibliography}
+\end{document}
