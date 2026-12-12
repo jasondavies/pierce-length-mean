@@ -11,6 +11,19 @@ The target is to prove or refute
 The first milestone is `Q_k = Theta(k)`. Numerical agreement is not a proof.
 No independence assumption on successive remainders is accepted as a theorem.
 
+**December 12, 2026.** The [research notebook](paper/research.pdf) now
+gives a proof of the following lower bound for every sufficiently large
+integer denominator, with an absolute `c > 0` and natural logarithms.
+
+    Q(N) >= sqrt(2 log N) + c sqrt(log N) / log log N.
+
+For powers of two the gain is at least a constant times `sqrt(k)/log k`,
+including on the odd starting numerators. The [proof](paper/reverse-coding.tex)
+controls the number of typical initial paths that merge at a remainder.
+It then counts the remainders with very short continuations.
+This improves the square-root lower bound additively. It leaves both
+linear bounds open and has not received independent review.
+
 The predecessor project is `../pierce-length-mean`, whose general square-root
 lower bound and arithmetic identity motivate this investigation. This repository
 studies the full dyadic trajectories rather than only their short prefixes.
@@ -23,6 +36,7 @@ The optional sparse short-length counter additionally uses SymPy.
 
 ```sh
 mkdir -p build
+python3 code/reverse_coding.py > data/reverse_coding.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
@@ -544,8 +558,7 @@ pdflatex -interaction=nonstopmode -halt-on-error research.tex
   correction from a sufficiently slow unbounded one. Samples do not settle
   the asymptotic, either drift limit, or the doubling inequality.
 
-Neither bound needed for `Q_k = Theta(k)` has been proved here beyond the
-previously known general results. The next tasks are to prove a uniform
+The strengthened lower bound remains sublinear. The next tasks are to prove a uniform
 entrance-block bound, control the signed doubling correction, or extend the
 occupation estimate from square-root distance to the central bands at
 distances proportional to `k`; see the notebook.

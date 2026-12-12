@@ -11,11 +11,13 @@
 \newcommand{\E}{\mathbb E}
 \title{Pierce lengths at powers of two: research notebook}
 \author{Research with OpenAI Codex}
-\date{October 27, 2026}
+\date{December 12, 2026}
 \begin{document}
 \maketitle
-\paragraph{Status.} The main problem remains unsolved. The results below include
-exact reductions, a proved iterated occupation limit with the predicted
+\paragraph{Status.} The main problem remains unsolved.
+Theorem~\ref{thm:reverse-lower} gives a growing additive improvement over
+$\sqrt{2\log N}$ for the mean at every sufficiently large denominator $N$.
+Other results include exact reductions, an iterated occupation limit with the predicted
 constant, uniform occupation estimates through square-root distance, and
 a Gaussian limit law for counts in an initial square-root collection of bands.
 The uniformity needed for the full mean asymptotic remains unproved.
@@ -40,7 +42,10 @@ As $k\to\infty$,
 \end{conjecture}
 The first milestone is $Q_k\asymp k$. The general lower bound
 $Q(n)\ge\sqrt{2\log n}-3(\log n)^{1/4}-11$ follows from Ahn
-\cite{ahn}; it does not establish this milestone.
+\cite{ahn}. Section~\ref{sec:reverse-coding} strengthens this bound.
+Both linear bounds in $k$ remain open here.
+
+\input{reverse-coding.tex}
 
 \section{Exact reductions}
 \begin{proposition}[Reduction to odd numerators]
