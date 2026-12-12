@@ -57,6 +57,19 @@ The [checks](code/quantitative.py) compute joint moments both by
 propagating masses modulo a common period and by solving the
 simultaneous congruences on the original input.
 
+The [joint distribution result](paper/full-reset.tex) compares the
+actual count and valuation gain at any fixed number of prescribed
+distances with the independent digit model, in total variation.
+For each fixed power of saving the largest distance can be a
+sufficiently small constant times `k/log k`. In particular the
+Gaussian limit now holds at one prescribed growing distance.
+The uncapped gain has mean `alpha D + kappa_V - C_0 + O(D^(-2))`
+and variance `(sigma^2 + 2 alpha - 4 alpha^2) D + o(D)`.
+The proof uses [Fourier averaging at small primes](paper/spectral.tex)
+and bounds how well the final state can reveal an earlier large
+prime. [Exact finite examples](data/full_reset.json) include joint
+comparisons against complete grids and conditional second moments.
+
 The [integer-threshold data](data/initial_process.json) separate exact
 small grids from seeded samples. For example, 500 samples at `k = 4096`
 through `D = 3072` gave 0.40963 visits and 0.40869 valuation gain
@@ -97,6 +110,7 @@ python3 code/windows.py > data/windows.json
 python3 code/typical_windows.py > data/typical_windows.json
 python3 code/initial_process.py > data/initial_process.json
 python3 code/quantitative.py > data/quantitative.json
+python3 code/full_reset.py > data/full_reset.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
