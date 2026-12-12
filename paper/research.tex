@@ -15,7 +15,8 @@
 \begin{document}
 \maketitle
 \paragraph{Status.} The main problem remains unsolved.
-For $N=2^k$, Theorem~\ref{thm:iterate} gives a lower bound of order
+For $N=2^k$, Theorem~\ref{thm:windows} gives $Q_k\gg k/\log k$.
+Theorem~\ref{thm:iterate} gives a lower bound of order
 $\sqrt{k\log k/\log\log k}$ for the mean and a corresponding lower tail bound.
 Theorem~\ref{thm:reverse-lower} gives a growing additive improvement over
 $\sqrt{2\log N}$ at every sufficiently large denominator $N$.
@@ -51,6 +52,7 @@ Both linear bounds in $k$ remain open here.
 \input{weighted-reverse.tex}
 \input{group-count.tex}
 \input{iteration.tex}
+\input{windows.tex}
 
 \section{Exact reductions}
 \begin{proposition}[Reduction to odd numerators]

@@ -12,16 +12,23 @@ The first milestone is `Q_k = Theta(k)`. Numerical agreement is not a proof.
 No independence assumption on successive remainders is accepted as a theorem.
 
 **December 12, 2026.** The [research notebook](paper/research.pdf)
-now gives a lower bound beyond square-root order. For an absolute
-constant `c > 0` and all sufficiently large exponents,
+now gives, for an absolute constant `c > 0` and every sufficiently large `k`,
 
-    Q(2^k) >= c sqrt(k log k / log log k).
+    Q(2^k) >= c k / log k.
 
-The [iteration argument](paper/iteration.tex) gives this lower order
-for all but a vanishing proportion of starts. It applies to the mean
-over odd numerators as well. It controls the number of typical inputs
-that can merge at a remainder, then divides out the accumulated powers
-of two and restarts. The proof uses a growing number of stages.
+The [overlapping intervals argument](paper/windows.tex) gives this order
+on a fixed positive fraction of the odd starts. It compares the actual
+distribution of the reduced numerator and accumulated exponent with
+the distribution after resampling the numerator two intervals earlier.
+The comparisons use exact arithmetic on residue classes and have summable
+errors. The [finite checks](code/windows.py) compare the signed difference
+against literal trajectories and check the corresponding second moment
+by summing complete periods.
+
+The [iteration argument](paper/iteration.tex) gives a lower bound of order
+`sqrt(k log k / log log k)` for all but a vanishing proportion of starts.
+It controls the number of typical inputs that can merge at a remainder,
+then divides out the accumulated powers of two and restarts.
 **Both linear bounds and the conjectured asymptotic remain open here.**
 These are research arguments without independent review.
 
@@ -49,6 +56,7 @@ python3 code/reverse_coding.py > data/reverse_coding.json
 python3 code/weighted_reverse.py > data/weighted_reverse.json
 python3 code/group_count.py > data/group_count.json
 python3 code/iteration.py > data/iteration.json
+python3 code/windows.py > data/windows.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv

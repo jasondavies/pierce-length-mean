@@ -1,0 +1,103 @@
+{
+  "scope": "Exact small identities, with grid masses 2H/n' and qualitative word restrictions.",
+  "unrestricted": {
+    "cutoffs": [
+      3,
+      5,
+      10
+    ],
+    "marks": {
+      "0": {
+        "period": 945,
+        "energy": "11/525"
+      },
+      "1": {
+        "period": 2835,
+        "energy": "2/945"
+      },
+      "2": {
+        "period": 945,
+        "energy": "13/8400"
+      },
+      "3": {
+        "period": 2835,
+        "energy": "139/302400"
+      },
+      "4": {
+        "period": 2835,
+        "energy": "1/30240"
+      },
+      "5": {
+        "period": 945,
+        "energy": "13/537600"
+      },
+      "6": {
+        "period": 2835,
+        "energy": "1/483840"
+      }
+    },
+    "total": "24323/967680"
+  },
+  "guarded": {
+    "cutoffs": [
+      3,
+      5,
+      10
+    ],
+    "marks": {
+      "0": {
+        "period": 945,
+        "energy": "331/15750"
+      },
+      "1": {
+        "period": 567,
+        "energy": "2/945"
+      },
+      "2": {
+        "period": 945,
+        "energy": "97/63000"
+      },
+      "3": {
+        "period": 2835,
+        "energy": "29/60480"
+      },
+      "4": {
+        "period": 81,
+        "energy": "1/34560"
+      },
+      "5": {
+        "period": 135,
+        "energy": "1/46080"
+      },
+      "6": {
+        "period": 81,
+        "energy": "1/552960"
+      }
+    },
+    "total": "812977/32256000"
+  },
+  "grid": {
+    "k": 14,
+    "cutoffs": [
+      3,
+      5,
+      10
+    ],
+    "cells": 1626,
+    "nonzero": 1249,
+    "l1": "1767/8192",
+    "finite_energy": "132101/5242880"
+  },
+  "guarded_grid": {
+    "k": 14,
+    "cutoffs": [
+      3,
+      5,
+      10
+    ],
+    "cells": 1626,
+    "nonzero": 1258,
+    "l1": "111/512",
+    "finite_energy": "131993/5242880"
+  }
+}

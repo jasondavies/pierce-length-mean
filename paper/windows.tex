@@ -1,0 +1,642 @@
+\section{Forgetting an earlier interval of digits}
+\label{sec:windows}
+
+We turn from counting the number of inputs per endpoint to comparing
+whole endpoint distributions. The initial distribution in the comparison
+will be specified explicitly. There is no assumption on the residues
+along a random chain.
+
+\begin{theorem}\label{thm:windows}
+There are absolute constants $c,\delta>0$ such that for all sufficiently
+large $k$, at least $\delta 2^k$ odd numerators $b$ between $1$ and $2^k$
+satisfy
+\[
+ \ell_{2^k}(b)\ge c\,k/\log k.
+\]
+In particular $Q_k\gg k/\log k$, also for the mean restricted to odd starts.
+\end{theorem}
+
+We use three consecutive intervals. In the first experiment we follow
+the actual chain through all three. In the second we keep the exponent of
+two from the first interval but resample the numerator uniformly at its end.
+The last two intervals make the distributions at the end of the experiments
+close. The proof compares second moments on odd residue classes. If the
+two words have the same final interval, the second moment calculation
+gives a small factor. If they differ there, most of the comparison reduces
+to small moduli, where a long string of random digits permits cancellation.
+The restriction to a short string relative to the remaining denominator
+will be used only in passing from residue classes to the grid.
+
+\subsection{Parameters, words and restrictions}
+
+Let $A<B<D<C$ be positive integer cutoffs. Throughout the local argument set
+\[
+ T=\log C,\qquad s=\log T,\qquad W=10^6 s,\qquad
+ K=\lceil s^3\rceil,\qquad z=\exp(s^{10}),\qquad F=\exp(s^{16}).
+\]
+Assume $T$ sufficiently large. Each of $[A,B),[B,D),[D,C)$ has logarithmic
+width $w$ between $W$ and $2W$ (for $[H,R)$ the width is $\log(R/H)$).
+In particular $A\ge C^{0.95}$, and $F^j=C^{o(1)}$ for each fixed $j$.
+Use subscripts $o,s,r$ for the odd part, the part supported on odd
+primes at most $z$, and the part supported on primes exceeding $z$,
+respectively. Thus $d_o=d_s d_r$ in this section. We use the real
+probability on words in any $[H,R)$, namely
+\[
+ p_{H,R}(w')=\frac{H}{R P_{w'}},
+\]
+with independent digits as in~\eqref{eq:reverse-law}. For word $w'$ write
+$e(w')=v_2(P_{w'})$. We retain the phase and product conventions of
+\eqref{eq:reverse-affine}.
+
+In each interval of width $w$ require
+\begin{equation}\label{eq:win-basic}
+ w/2\le |w'|\le 2w,\qquad e(w')\le20w .
+\end{equation}
+Subdivide each interval into consecutive bins of integer sizes between
+$C^{4/5}$ and $2C^{4/5}$ (possible for large $T$). Call the whole word
+\emph{admissible} when~\eqref{eq:win-basic} holds on all three intervals,
+there is at most one selected digit per bin, and the following hold.
+\begin{enumerate}
+\item $\Omega(a)\le K$ for each selected digit $a$.
+\item Each prime $p>z$ occurs at most once, counting multiplicities, in
+the product of all digits.
+\item For every prefix $u$ of the word and prime $p>z$ dividing $P_u$,
+we have $p\nmid C_u$.
+\end{enumerate}
+Call the last three tests the arithmetic restrictions. They pass to
+contiguous subwords. Indeed once a digit divisible by $p$ occurs, the phase
+is one modulo $p$ independently of all prior digits. Each selected digit
+passing the first test has a prime factor exceeding $z$, since $z^K<A$.
+A word of at most $12W$ digits passing this test has
+$(P_{w'})_s\le z^{12WK}\le F$.
+
+Here and below a fixed set of occupied bins, with just one digit in each,
+gives independent digits inside them under the real law. In each such bin
+$I$ the probabilities are proportional to $1/a$ for $a\in I$. This holds
+also upon specifying later digits outside those bins. For any modulus
+$M\le F^3$ each residue in one bin has probability
+\begin{equation}\label{eq:win-bin}
+ (1+O(C^{-1/10}))/M.
+\end{equation}
+Indeed the count differs from $|I|/M$ by at most one and the relative
+variation of the weights is $O(C^{4/5}/A)$. With the residue specified,
+a further condition modulo $d$ coprime to $M$ selecting just one class
+has probability $O(1/d+M/C^{4/5})$ by the same count.
+
+\begin{lemma}\label{lem:win-restrict}
+Fix at most $12W$ occupied bins and a final segment of their digits.
+Assume the fixed digits pass the arithmetic restrictions among themselves.
+In the remaining bins condition independently on residues $r_i$ modulo
+an odd integer $m\le F$ with primes at most $z$. For $\theta=5/4$,
+the conditional probability of failing the arithmetic restrictions
+is at most
+\[
+ \exp(-c_1 K)\left(1+\sum_i\theta^{\Omega((r_i,m))}\right)
+\]
+for some absolute $c_1>0$. Without conditioning, the real probability of
+an inadmissible word on the three intervals is $O(T^{-100})$.
+\end{lemma}
+\begin{proof}
+For the second arithmetic test, the prime squares in one variable digit
+cost $O(1/z+C^{1/2}m/C^{4/5})$ by summing over $z<p\le C^{1/2}$.
+For repeated primes in different digits, fix one and vary the other.
+There are at most $O(T)$ primes to test. For the third test, fix a digit
+position and a prefix ending there or later. If the digit at that position
+is a multiple of $p$, its output phase is $1\bmod p$. Apply the remaining
+digits of the prefix to the integer $1$ by $x\mapsto1-ax$. The resulting
+integer is nonzero, since all digits are at least two and a nonzero integer
+stays nonzero. Its logarithmic absolute size is $O(1+WT)$. With all other
+digits fixed it thus has $O(1+WT)$ prime factors to test. If the designated
+position is in the fixed segment this test has already been made. The two
+tests together cost at most
+\[
+ O\big((1+WT)^4(1/z+C^{-3/10}m)\big).
+\]
+
+For the first test put $g=(r_i,m)$, so $a/g$ is restricted to one
+invertible class modulo $m/g$. If $\Omega(g)\ge K/2$ the asserted bound
+for this bin follows trivially with $c_1$ small. Otherwise $\Omega(a)>K$
+implies $\Omega(a/g)>K/2$. Taking the smallest $\lfloor K/8\rfloor$
+prime factors with multiplicity supplies a divisor $d\le C^{1/4}$ of
+$a/g$ with $\Omega(d)=\lfloor K/8\rfloor$. It is coprime to $m/g$.
+Its divisibility condition costs $O(1/d+m/C^{4/5})=O(1/d)$ on that
+progression. This uses the progression for the \emph{quotient}, so the
+primes of $g$ need not be excluded from $d$. Summing gives at most
+\[
+ O\left(\theta^{-\lfloor K/8\rfloor}
+       \prod_{p\le C}(1-\theta/p)^{-1}\right)
+ \ll \exp(-c_2 K)
+\]
+for a constant $c_2>0$, by~\eqref{eq:weighted-mertens}. This proves the
+conditional assertion.
+
+For the unconditional statement, the probability of two or more
+selections in any one bin, summed over all bins, is
+$O((1+W)C^{4/5}/A)$ by independence. The count in an interval has
+mean $w+O(1/A)$, and its exponential moments are bounded by those
+of a Poisson random variable of the same mean, for both signs of the
+parameter. The two count failures cost $O(\exp(-w/20))$. For the
+valuation, the log moment at $t=\log(4/3)$ is bounded by
+\[
+ \sum_{j\ge1} (e^{tj}-e^{t(j-1)})
+        \sum_{\substack{H\le a<R\\2^j\mid a}}\frac1a
+ \le(1+w)\frac{e^t-1}{2-e^t}.
+\]
+Markov's inequality at $20w$ is sufficient. Now condition on the occupied
+bins with no ties, take $m=1$ and an empty fixed segment in the first
+assertion, and sum the error bounds.
+\end{proof}
+
+\subsection{Point probabilities at the small moduli}
+
+For an odd modulus $m$ define
+\[
+ H_m(y)=\sum_{\substack{d\mid m\\d\mid y-1}}\tau(d)\theta^{\Omega(d)},
+ \qquad \theta=5/4,
+\]
+where $\tau$ counts positive divisors. Let a chain of residues use maps
+$x\mapsto1-a x$ with independent uniform multipliers modulo $m$. With
+arbitrary input, after two multipliers the probability of reaching $y$
+is at most
+\begin{equation}\label{eq:win-point}
+ \frac1m\sum_{\substack{d\mid m\\d\mid y-1}}1 .
+\end{equation}
+Indeed after the first map the probability of divisibility by $d\mid m$
+is at most $1/d$ (it requires a unit input modulo $d$). If the gcd of the
+result with $m$ is $d$, the next output has mass $d/m$ on each lift of one
+modulo $d$ and vanishes elsewhere. The bound holds also after just one
+map if the input is uniform, and trivially at uniform input itself.
+
+Two arbitrary input laws followed by $j\ge3$ uniform multipliers give
+probabilities at $y$ differing by at most
+\begin{equation}\label{eq:win-mix}
+ O(3^{3-j}(1+\log m))\,H_m(y)/m.
+\end{equation}
+Indeed the coordinate coupling in Lemma~\ref{lem:weighted-mix} works
+unchanged at all prime powers. Couple for $j-2$ steps. The probability of
+any discrepancy is at most $\sum_{p\mid m}p^{3-j}$. On discrepancy use
+\eqref{eq:win-point} for the last two steps. On agreement the outputs can
+be made identical.
+
+We will need the same upper bound as~\eqref{eq:win-point}, up to a
+harmless weight, when a single specified multiplier $a_i$ carries the
+factor $\theta^{\Omega((a_i,m))}$. The weighted probability after at least
+two steps, or after at least one from uniform input, is at most
+\begin{equation}\label{eq:win-tilt}
+ O(T^2)\,H_m(y)/m\qquad(m\le F).
+\end{equation}
+The mean of the factor for a uniform multiplier is at most
+$\prod_{p\mid m}(1+(\theta-1)/(p-\theta))\ll T^2$ by
+\eqref{eq:weighted-mertens}, since $m<C$. This treats any multiplier
+before the last two. For the penultimate one, divisibility of its output by
+$d\mid m$ forces a unit multiplier at primes dividing $d$ and costs at
+most $1/d$. At the other primes the mean bound still applies. For the
+last multiplier, $(a_i,m)\mid y-1$ is necessary. With $g=(m,y-1)$ use
+$\tau(g)\theta^{\Omega(g)}\le H_m(y)$ in~\eqref{eq:win-point}.
+The mean bound also covers a tilted digit drawn and then ignored by
+the chain.
+
+Here is the cancellation statement used below. Fix $a\in[D,C)$ and
+fix the selected digits from $a$ onward, with $a$ selected. On digits
+below $a$ use their original real law on $[A,a)$. For a fixed word
+there, take the output residue just before $a$ in either of two ways,
+both with a uniform starting residue modulo $m$ independent of the word.
+In the full version use all digits below $a$, and in the shortened version
+use only those from $B$ onward. Retain the entire word for testing
+admissibility and the total valuation in both versions.
+\begin{lemma}\label{lem:win-mix}
+For $m\le F$ supported on odd primes at most $z$, the difference of the
+two probabilities of reaching $y$ just before $a$, restricted in both
+cases to admissibility and any one specified total valuation, has
+absolute value at most
+\[
+ T^{-100}\,H_m(y)/m.
+\]
+\end{lemma}
+\begin{proof}
+If the fixed digits fail their own arithmetic tests the difference is zero.
+Restrict first to single occupancy and the count constraints. In the bin
+of $a$ require no earlier selections. All remaining earlier bins are
+complete. Fix their occupancy with at most one selection per bin, and
+with all count constraints met. In particular there are at least $W/2$
+selected digits in $[B,D)$.
+
+In a first comparison omit the three arithmetic restrictions. The
+valuation conditions can be tested on residues modulo $2^{\lceil 200W\rceil}$
+since their permitted totals in each interval are at most $40W$.
+By~\eqref{eq:win-bin} and independence, replacing the digits by uniform
+residues modulo $2^{\lceil 200W\rceil}m$ changes the mass of each joint
+residue pattern by relative $O(W C^{-1/10})$. In this uniform model
+the valuation test is independent of the odd residues. Apply
+\eqref{eq:win-mix} following the first interval, using at least $W/2$
+common transitions. By~\eqref{eq:win-point}, the replacements cost
+$O(W C^{-1/10})H_m(y)/m$ in absolute error.
+
+To put back the arithmetic tests, drop all valuation conditions in the
+error term. Conditional on the digits modulo $m$ the output probabilities
+only depend on those residues. Thus Lemma~\ref{lem:win-restrict} bounds the
+error by a sum of nonnegative terms, each with at most one tilted digit.
+Use~\eqref{eq:win-bin} with modulus $m$, then~\eqref{eq:win-tilt}. The
+error is $O((1+W)T^2\exp(-c_1 K))H_m(y)/m$. All estimates are uniform in
+the occupancy pattern, which is summed with its original probability.
+Since $\log m\le s^{16}$, the asserted bound follows.
+\end{proof}
+
+For later use we also have an unsigned estimate. On any interval
+$[H,a)$ within the three intervals with $H$ a bin boundary, use the
+original real law with uniform input modulo $m$. Retain only words having
+at most one digit per bin, at most $12W$ digits and no digit in the bin
+of $a$. With any additional restrictions the probability of reaching
+$y$ is at most $2H_m(y)/m$. Fix the bin occupation, discard additional
+restrictions for the upper bound and apply~\eqref{eq:win-bin} and
+\eqref{eq:win-point}, including the cases of zero or one multiplier.
+
+\subsection{The kernel for two words}
+
+For a word $u$, use the residue density
+\[
+ \rho_u(x)=(P_u)_o\,\boldsymbol1_{x\equiv C_u\pmod{(P_u)_o}}.
+\]
+It is the density relative to uniform residues of the output of $u$
+starting at a uniform residue. All inner products can be taken on one
+odd modulus divisible by every $(P_u)_o$ under consideration, for instance
+the odd part of the product of the integers in $[A,C)$. By the Chinese
+remainder theorem
+\begin{equation}\label{eq:win-kernel}
+ \langle\rho_u,\rho_v\rangle
+ =G\boldsymbol1_{G\mid C_u-C_v},\qquad G=((P_u)_o,(P_v)_o).
+\end{equation}
+Denote this kernel by $J(u,v)$. Removing a common suffix $\sigma$ divides
+the kernel by $(P_\sigma)_o$, directly from the formula.
+
+Consider unequal final digits $a>b$ of $u=\alpha a$, $v=\beta b$.
+Define the simplified kernel
+\[
+ J_0(u,v)=(a,b)_r\,G_s\,\boldsymbol1_{G_s\mid aC_\alpha-bC_\beta}.
+\]
+If the smaller word is empty, use $J_0=J=1$. The definition keeps
+common large primes in the two final digits. Their congruence is
+automatic. All other shared large primes have small total effect as
+follows.
+\begin{lemma}\label{lem:win-rough}
+Over pairs with $a>b$ in $[A,C)$ passing the arithmetic restrictions
+on each side and with at most $12W$ digits per side,
+\[
+ \sum_{u,v}\frac{|J(u,v)-J_0(u,v)|}{P_uP_v}
+ \le \exp(-s^{10}/2).
+\]
+\end{lemma}
+\begin{proof}
+The two kernels agree unless a prime exceeding $z$ occurs on both sides
+outside the pairing of $a$ with $b$. We give details of the bound for the
+two positive terms on this exceptional set.
+
+For $J_0$, put $G_0=(a,b)_r G_s$. If $p$ is such an extra prime, it is
+coprime to $G_0$ by the no-repeat test. Specify both lengths, the two
+positions of $p$, and assign each prime factor with multiplicity of $G_0$
+to one position on each side as in the proof of~\eqref{eq:group-saving}.
+There are at most $\exp(O(WK\log(2WK)))$ patterns since
+$\Omega(G_0)\le12WK$. The assigned product at each position must divide
+its digit, and one can additionally require $p$ at its two positions.
+Ignore the phase test. Summing reciprocals independently for all digits
+costs at most $(1+T)^{24W}/(G_0^2p^2)$. The factor $G_0$ from the kernel
+leaves a sum bounded using
+\[
+ \sum_{G_0}\frac1{G_0}\le\prod_{q\le C,\ q\ {\rm prime}}(1-1/q)^{-1}
+ \ll 1+T,\qquad \sum_{p>z}p^{-2}\ll1/z .
+\]
+
+For $J$ use the phase test. No large prime can divide $a$ and $P_\beta$,
+since then it would divide neither $b$ nor $C_\beta$, contradicting the
+phase congruence. The other cross pairing is excluded in the same way.
+Thus some $p>z$ is shared by $\alpha,\beta$. If one such $p$ divides both
+of their last digits, it divides $a-b$. Set aside $l=p$ at its two
+occurrences. Otherwise choose a shared $p$ on a last digit of
+$\alpha$ or $\beta$ if possible, and take as varying side the opposite
+side, whose last preceding digit $t$ is not divisible by $p$. If there
+is no such $p$ on a last digit, choose any shared $p$ and either side.
+Take a prime $l>z$ of $t$ and set it aside in all its occurrences.
+It is distinct from $p$, divides neither $a$ nor $b$, and occurs only
+once on the varying side. The phase on that side has the form
+$1-l(t/l)C_0$ before the final digit, where $p\nmid C_0$ by the prefix
+test. On the other side the corresponding phase is one modulo $p$ if
+$p$ is on its last preceding digit. Otherwise $l$ is unshared and that
+phase is fixed independently of $l$. Thus, with positions fixed and
+cofactors fixed, $aC_\alpha\equiv bC_\beta\pmod p$ imposes a single
+class for $l$ modulo $p$.
+
+If $l$ occurs $j=1$ or 2 times in all, write $G=G_0 l^{j-1}$.
+Assign the factors of $G_0$ as above, also specifying the distinguished
+positions and the factor $p$ of $G_0$ in the varying-side case.
+The same pattern bound applies. At the $j$ positions of $l$, sum over
+cofactors that are multiples of the assigned parts. The remaining
+weight in $l$ is $1/l$. Its sum is $O((1+T)/z)$ by
+\eqref{eq:group-saving}, in the first case from $l\mid a-b\ne0$, in the
+second from the single progression. One may do this inner sum first for
+every fixed ordered list of the remaining digits and cofactors, keeping
+all order restrictions until after the sum. The other reciprocal sums
+cost at most $(1+T)^{24W}/G_0^2$. For both kernels the result is bounded
+by
+\[
+ z^{-1}\exp\big(O(WK\log(2WK)+(1+W)\log(1+T))\big).
+\]
+This is sufficient by the parameter choices.
+\end{proof}
+
+\subsection{Summing the smaller moduli}
+
+Write $g=(a,b)$, $u_1=a/g$, $v_1=b/g$, $D'=(P_\beta)_s$,
+$E=C_\beta$, $h=(u_1,D')$ and $m=(v_1)_s D'/h$. Thus $m\le F$
+for a word $\beta b$ of at most $12W$ digits passing the arithmetic
+restrictions. For a uniform residue input to the larger side let $x$
+be its output just before $a$. The kernel $J_0$ for a fixed pair of words
+has the representation
+\begin{equation}\label{eq:win-J0}
+ J_0(\alpha a,\beta b)
+ =g_o h m\,\Pr\{u_1 x\equiv v_1 E\pmod{(v_1)_sD'}\}.
+\end{equation}
+Indeed the small part of the kernel is the probability that
+$1-a x\equiv1-bE\bmod (bP_\beta)_s$, multiplied by $(bP_\beta)_s$,
+using the uniform preimage on the first side. Cancel $g$ in the
+congruence, and multiply by $g_r$ for the large part. If $h\nmid E$
+this vanishes. Otherwise the condition picks a single class $y\bmod m$.
+For $d\mid m$, $d\mid y-1$ is equivalent to $hd\mid u_1-v_1 E$.
+In particular such $d$ are coprime to $v_1$.
+
+By Lemma~\ref{lem:win-mix}, for $a\in[D,C)$, fixed subsequent digits
+and fixed smaller side, the signed full-minus-shortened expectation of
+$J_0$ on the larger side below $a$, restricted as in that lemma, is in
+absolute value at most $T^{-100}$ times
+\begin{equation}\label{eq:win-weight}
+ g_o h
+ \sum_{\substack{d\mid m\\hd\mid u_1-v_1E}}
+ \tau(d)\theta^{\Omega(d)} .
+\end{equation}
+When $h\nmid E$ use zero. By the unsigned estimate the same expression
+times two bounds an unsigned average for any $a$ with the stated
+bin restrictions. For the empty smaller side the signed difference is
+zero and the unsigned bound is one.
+
+We give the summation details, since exponential losses in the width of
+an interval would be too costly here. For fixed $a>b$, average
+\eqref{eq:win-weight} in the law $p_{H,b}(\beta)$ for $H\le b$, keeping
+the restrictions on $\beta b$ from the kernel estimate. If $\beta$ is
+empty only $h=d=1$ occurs. Otherwise write $\beta=\gamma t$. For an
+upper bound sum over all $h\mid u_1$ with $h\le F$, and $d\le F$
+coprime to $v_1$. For fixed $\gamma,h,d$ the congruence
+\[
+ v_1 t C_\gamma\equiv v_1-u_1\pmod{hd}
+\]
+has at most $(d,u_1-v_1)$ solutions modulo $hd$. If solvable the
+number is $(v_1 C_\gamma,hd)$, which divides $u_1-v_1$ and is coprime
+to $h$. In a range $X\le t<2X$, $X\ge H\ge A$, the reciprocal sum over
+these solutions is $O((d,u_1-v_1)/(hd))$ since $F^2<A$. Summing
+$1/P_\gamma$ over all subsets of $[H,2X)$ costs $O(X/H)$. The word
+law contributes $H/b$ in front of these sums. Taking $X=2^iH<b$
+gives $\sum X/b\le2$. In particular the averaging cancels $h$ without
+any factor exponential in the width.
+
+Put $f(d)=\tau(d)\theta^{\Omega(d)}$ and $V(n)=\sum_{l\mid n} f(l)$
+for $n>0$. We have
+\[
+ \sum_{d\le F}\frac{f(d)(d,n)}d
+ \le V(n)\sum_{d\le F}\frac{f(d)}d\ll V(n)(1+T)^3,
+ \qquad \sum_{n\le X}V(n)\ll X(1+T)^3\quad(1\le X\le C).
+\]
+Indeed $f(lj)\le f(l)f(j)$, $(d,n)\le\sum_{l\mid(d,n)}l$, and
+$\sum_{j\le C}f(j)/j\le\prod_{p\le C}(1-\theta/p)^{-2}
+\ll(1+T)^{2\theta}$ by~\eqref{eq:weighted-mertens}. The average
+of~\eqref{eq:win-weight} is consequently bounded by
+\begin{equation}\label{eq:win-avg}
+ O\big((1+T)^3 g\,\tau(u_1)V(u_1-v_1)\big).
+\end{equation}
+
+For clarity, two independent words with the same upper cutoff $R$
+may have different lower cutoffs $H_1,H_2$. Suppose we compare at their
+largest differing digit $a\ge\max(H_1,H_2)$, with $a$ on the first
+side. Above $a$ the sum of probabilities of equal suffixes $\sigma$
+weighted by $(P_\sigma)_o$ is at most
+\[
+ \sum_\sigma p_{a+1,R}(\sigma)^2(P_\sigma)_o\le(a+1)/R.
+\]
+The probability of selecting $a$ in the first word but omitting it
+in the second is at most $1/(a+1)$. The earlier digits retain the
+respective independent laws. The last digit $b<a$ on the second side
+has probability $1/a$ for each $H_2\le b<a$, with earlier law
+$p_{H_2,b}$, or is absent with probability $H_2/a$. These assertions
+follow by telescoping the no-selection probabilities. We may therefore
+sum~\eqref{eq:win-avg} using
+\begin{align*}
+ \frac1R\sum_{1\le b<a<R}\frac{(a,b)}a \tau(u_1)V(u_1-v_1)
+ &\le \sum_{2\le u_1\le R}\frac{\tau(u_1)}{u_1^2}
+                  \sum_{1\le v_1<u_1}V(u_1-v_1)\\
+ &\ll(1+T)^5.
+\end{align*}
+Here $g$ has at most $R/u_1$ choices and
+$\sum_{j\le R}\tau(j)/j\ll(1+T)^2$. Including the factor from
+\eqref{eq:win-avg}, these estimates cost at most $O((1+T)^8)$.
+
+In these sums replacing $J$ by $J_0$ after stripping $\sigma$ costs
+$O(\exp(-s^{10}/2))$ altogether. In fact, the original weights for the
+two words, multiplied by $(P_\sigma)_o$, are at most
+\[
+ \frac{H_1 H_2}{R^2}\frac{1}{P_\sigma P_{\alpha a}P_{\beta b}}.
+\]
+At fixed $\alpha a,\beta b$ the suffix sum costs at most $R/(a+1)$.
+The total prefactor is at most one. Apply Lemma~\ref{lem:win-rough}.
+All these estimates allow further restrictions for positive terms.
+For the signed estimate the retained restrictions on the larger side
+are exactly those used in Lemma~\ref{lem:win-mix}.
+
+One consequence we shall use is the following bound for a single
+interval $[H,R)$ with endpoints at bin boundaries within $[A,C)$.
+Let $\mathcal U$ consist of the words with at most $12W$ digits,
+at most one per bin, satisfying the arithmetic restrictions. Then
+\begin{equation}\label{eq:win-energy}
+ \left\|\sum_{u\in\mathcal U}p_{H,R}(u)\rho_u\right\|_2^2
+ \ll (1+T)^8.
+\end{equation}
+The identical-word contribution is at most $H/R$. For the remainder
+take both orders of the largest differing digit, use the replacement,
+and apply the unsigned estimate and the sums above. The bin of $a$
+cannot have an earlier digit on its side. A missing smaller word
+after stripping the suffix contributes at most one in either order.
+
+\subsection{Cancellation and transfer to actual numerators}
+
+Write $\pi(w)=p_{A,C}(w)$, and let $w^*$ be $w$ restricted to $[B,C)$.
+For integers $j\ge0$ define
+\[
+ F_j(x)=\sum_{\substack{w\ \mathrm{admissible}\\e(w)=j}}
+             \pi(w)(\rho_w(x)-\rho_{w^*}(x)).
+\]
+The valuation mark concerns $w$ even for the second term.
+\begin{lemma}\label{lem:win-energy}
+For all sufficiently large $T$,
+$\sum_j\|F_j\|_2^2\le T^{-80}$.
+\end{lemma}
+\begin{proof}
+Expand the square using~\eqref{eq:win-kernel}, summing over pairs
+having equal total valuation. First consider identical words on $[D,C)$.
+These digits form a common suffix in all four pairings. Discard the sign
+and the equality of valuations. The suffix factor sums to at most
+$D/C$. On the two prefixes the restrictions imply membership in
+$\mathcal U$ for $[A,D)$ or $[B,D)$, respectively. Digits omitted from a
+shortened prefix sum to probability one after dropping other restrictions.
+Since the kernels are nonnegative, Cauchy--Schwarz and~\eqref{eq:win-energy}
+bound this part by $O((D/C)(1+T)^8)$.
+
+In all other pairs the largest differing digit $a$ belongs to $[D,C)$.
+Fix its side, say the first, and strip the common suffix above $a$.
+Replace the four kernels after stripping by $J_0$. In bounding the
+absolute replacement errors we may sum over any omitted initial digits
+with their original independent probabilities, after discarding the
+valuation equality and all restrictions except those on the two retained
+words. The arithmetic restrictions pass to these subwords. Thus the
+replacement error estimates apply for $H_1,H_2$ equal to $A$ or $B$.
+
+For each choice of version on the smaller side fix its entire original
+word, and fix the common suffix and $a$. The total valuation required
+on the larger side is now specified. Take the signed difference of the
+two versions on that side \emph{before} discarding any restrictions on
+its earlier digits. If the retained smaller prefix is empty this cancels
+identically. Otherwise Lemma~\ref{lem:win-mix} and~\eqref{eq:win-J0}
+give the factor $T^{-100}$ times~\eqref{eq:win-weight}, independently
+of the specified total valuation. With signs now removed we may sum out
+omitted digits of the smaller side. The calculation through
+\eqref{eq:win-avg} and the subsequent sums apply, including the
+common-suffix weight, with $R=C$. Both orders and both choices for
+the smaller side together cost $O(T^{-100}(1+T)^8)$ plus the replacement
+errors. This proves the lemma.
+\end{proof}
+
+Let $\mathcal I(n,H)$ denote the uniform law on positive odd integers
+less than $n/H$, for $n$ a power of two. We will only use nonempty grids.
+Starting at an odd numerator with denominator $n$, run the actual digits
+in $[H,R)$ and, at the end, divide numerator and denominator by
+$2^{e(w)}$, where $w$ is the word used. We keep the exponent as part
+of the output. Discard a path if it terminates, or if it violates
+\eqref{eq:win-basic} in a specified interval. The reduced positive
+numerator is odd by the affine formula when $2^{e(w)}<n$.
+For a nonterminal step the valuation of its digit is strictly less than
+the exponent of the current reduced denominator, since the numerator is
+odd and exceeds one. Thus reductions can equivalently be made after
+each step. At an integer cutoff a positive odd reduced numerator can
+equal the reduced denominator divided by the cutoff only when it is one.
+We will be in ranges with that quotient much greater than one.
+
+\begin{proposition}\label{prop:win-reset}
+Suppose $n$ is a power of two with $\log n\ge 10^4 WT$.
+Compare the following two subprobability distributions of the pair
+$(j,t)$ of total exponent removed and final reduced numerator.
+\begin{enumerate}
+\item Start with $\mathcal I(n,A)$ and use the actual digits through $[A,C)$.
+\item Choose the first interval word from its real law $p_{A,B}$,
+retaining its exponent $e_0$. Start afresh with
+$\mathcal I(n/2^{e_0},B)$ and run the remaining two intervals on the grid.
+Include $e_0$ in $j$.
+\end{enumerate}
+Impose~\eqref{eq:win-basic} in each interval and discard terminations in
+both experiments. The sum of absolute differences of the output masses
+is at most $T^{-20}$.
+\end{proposition}
+\begin{proof}
+First impose all the admissibility conditions. On an interval $[H,R)$
+with denominator $n'$ (either $n$ or $n/2^{e_0}$), fix a word $v$
+of exponent $e'$ meeting the count and valuation bounds.
+The possible final reduced numerators are exactly the odd
+\begin{equation}\label{eq:win-grid}
+ 0<t<n'/(2^{e'} R),\qquad
+ t\equiv (n'/2^{e'}) C_v\pmod{(P_v)_o}.
+\end{equation}
+Each has one input. Indeed the inverse real maps from this open interval
+give precisely the required digits. The affine formula yields an integral
+input if and only if the congruence holds, and that input is odd because
+$n'/2^{e'}$ is even. The strict upper endpoint is valid by the preceding
+observation. Counting this progression, the mass for each word differs
+from $p_{H,R}(v)$ by $O(H/n')$, including the input normalization error.
+There are at most $(12W+1)C^{12W}$ such words. Consequently for either
+experiment the total absolute error in these word masses is
+$O(n^{-1/2})$. For the second experiment average over the first word
+with its real probability. These estimates also apply if only the count
+and valuation bounds are imposed. Thus imposing all of admissibility
+costs $O(T^{-100}+n^{-1/2})$ by Lemma~\ref{lem:win-restrict}.
+
+Replace each discrete initial mass by $2H/n'$ at a further total cost
+$O(n^{-1/2})$. For $n_j=n/2^j$ the signed difference at $(j,t)$ now
+equals
+\begin{equation}\label{eq:win-finite}
+ \frac{2C}{n_j}F_j(t/n_j),\qquad 0<t<n_j/C,\quad t\ {\rm odd}.
+\end{equation}
+Division here is in odd residue rings. For the full word,
+$(2C/n_j)\pi(w)(P_w)_o=2A/n$. For the shortened one the same expression
+with $(P_{w^*})_o$ equals $p_{A,B}(w\setminus w^*)\,2B/(n/2^{e_0})$,
+as required. The formulas use the same final denominator.
+
+In the square of $F_j$, a particular product of densities is a constant
+of size at most $C^{24W}$ times the indicator of a single class modulo
+an odd integer, or is identically zero. On the odd grid in
+\eqref{eq:win-finite} the discrepancy for such an indicator from its
+uniform residue average, using weight $2C/n_j$, is at most $2C/n_j$.
+The coefficients $\pi(w)\pi(u)$ for each of the four types sum to at most
+one even after summing over $j$. Thus
+\[
+ \sum_j \frac{2C}{n_j}
+ \sum_{\substack{0<t<n_j/C\\t\ {\rm odd}}} |F_j(t/n_j)|^2
+ \le T^{-80}+O(n^{-1/2})
+\]
+by Lemma~\ref{lem:win-energy}, since $j\le120W$. In particular we
+do not require uniformity modulo one common period for all pairs.
+Cauchy--Schwarz with total grid weight $O(1+W)$ gives the stated
+bound, including the errors for normalization and admissibility.
+\end{proof}
+
+\subsection{Overlapping comparisons}
+
+\begin{proof}[Proof of Theorem~\ref{thm:windows}]
+Put $L=\log N=k\log 2$ and $T_*=10^{-12}L/\log L$. Start with a
+sufficiently large \emph{fixed} integer $R_0$ and define
+\[
+ T_i=\log R_i,\qquad
+ R_{i+1}=\left\lceil R_i\exp\big((3/2)10^6\log T_i\big)\right\rceil .
+\]
+Take the largest $q$ with $T_q\le T_*$. As $k\to\infty$, $q\to\infty$
+and $T_q\sim T_*$. Each three consecutive intervals satisfy the
+parameters at their right endpoint, since $T_{i+3}=T_i+O(\log T_i)$.
+For the paths retained through any of them, $j\le20(T_q-T_0)$ by
+\eqref{eq:win-basic}. Hence every denominator used has logarithm at
+least $L/2$ and satisfies the condition of Proposition~\ref{prop:win-reset}.
+
+Use initial law $\mathcal I(N,R_0)$ and discard failures of
+\eqref{eq:win-basic} and terminations as the intervals are traversed.
+We compare the remaining mass at $R_i$, $2\le i\le q$, with a model
+that uses independent real words up to $R_{i-2}$ to determine the
+accumulated exponent $j_0$, then starts uniformly on
+$\mathcal I(N/2^{j_0},R_{i-2})$ and runs the last two intervals on the
+grid. The same restrictions apply throughout. Compare only the joint
+law of total exponent and reduced numerator. At $i=2$ the two laws
+are identical. Applying an actual interval transition with discard
+does not increase the sum of absolute differences. The model at $R_i$
+advanced by this transition uses three actual intervals. Conditional
+on its earlier real words, Proposition~\ref{prop:win-reset} compares it
+with the model at $R_{i+1}$ at cost at most $T_{i+1}^{-20}$. The
+accumulated cost is at most $\sum_{i\ge3} T_i^{-20}$.
+
+The last model has mass at least
+$1-O(\sum_{i\ge0}T_i^{-20})-o(1)$ by the count and valuation estimates
+in Lemma~\ref{lem:win-restrict} and the two-interval grid count in the
+proof of Proposition~\ref{prop:win-reset}. As $T_{i+1}-T_i\ge1$, we can
+fix $R_0$ so large that the actual surviving mass exceeds $1/2$ for
+all sufficiently large $k$. Discarding failures as they occur is useful
+here. We pay each distributional comparison error once even though
+the number of later intervals is unbounded.
+
+Every survivor has at least $(T_q-T_0)/2$ digits. The initial odd grid
+has cardinality $N/(2R_0)+O(1)$, a fixed positive fraction of all starts.
+This proves the theorem.
+\end{proof}
+
+This argument does not supply a comparable bound for every set of
+numerators of positive density. Its length scale comes from the product
+of the logarithmic digit size and the number of digits needed to compare
+overlapping intervals on a finite grid.
