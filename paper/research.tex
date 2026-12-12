@@ -17,6 +17,8 @@
 \paragraph{Status.} The main problem remains unsolved.
 Theorem~\ref{thm:reverse-lower} gives a growing additive improvement over
 $\sqrt{2\log N}$ for the mean at every sufficiently large denominator $N$.
+For $N=2^k$, Theorem~\ref{thm:weighted-reverse} improves the additive
+term to $c\sqrt{k/\log k}$ using the factors of adjacent remainders.
 Other results include exact reductions, an iterated occupation limit with the predicted
 constant, uniform occupation estimates through square-root distance, and
 a Gaussian limit law for counts in an initial square-root collection of bands.
@@ -46,6 +48,7 @@ $Q(n)\ge\sqrt{2\log n}-3(\log n)^{1/4}-11$ follows from Ahn
 Both linear bounds in $k$ remain open here.
 
 \input{reverse-coding.tex}
+\input{weighted-reverse.tex}
 
 \section{Exact reductions}
 \begin{proposition}[Reduction to odd numerators]

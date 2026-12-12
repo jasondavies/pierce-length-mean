@@ -1,0 +1,146 @@
+{
+  "scope": "Exact finite checks with small test parameters only.",
+  "grids": [
+    {
+      "k": 8,
+      "bound": 8,
+      "z": 7,
+      "cap": 1,
+      "largest_sum": "35/512",
+      "fallback": 0,
+      "group_sizes": {
+        "1": 219,
+        "2": 2
+      },
+      "largest_tie": {
+        "endpoint": 11,
+        "digit": 5,
+        "count": 2,
+        "other_weight": 1
+      }
+    },
+    {
+      "k": 12,
+      "bound": 45,
+      "z": 13,
+      "cap": 1,
+      "largest_sum": "71/1024",
+      "fallback": 43,
+      "group_sizes": {
+        "1": 3910,
+        "2": 46
+      },
+      "largest_tie": {
+        "endpoint": 1,
+        "digit": 5,
+        "count": 2,
+        "other_weight": 1
+      }
+    },
+    {
+      "k": 15,
+      "bound": 80,
+      "z": 17,
+      "cap": 2,
+      "largest_sum": "12121/73728",
+      "fallback": 0,
+      "group_sizes": {
+        "1": 31888,
+        "2": 458,
+        "3": 6
+      },
+      "largest_tie": {
+        "endpoint": 428,
+        "digit": 33,
+        "count": 3,
+        "other_weight": 3
+      }
+    },
+    {
+      "k": 17,
+      "bound": 128,
+      "z": 23,
+      "cap": 3,
+      "largest_sum": "52637/589824",
+      "fallback": 0,
+      "group_sizes": {
+        "1": 127965,
+        "2": 2010,
+        "3": 66
+      },
+      "largest_tie": {
+        "endpoint": 32,
+        "digit": 65,
+        "count": 3,
+        "other_weight": 2
+      }
+    }
+  ],
+  "prime_cases": [
+    {
+      "p": 3,
+      "u": 7,
+      "v": 13,
+      "event": "1",
+      "moment": "7/6",
+      "upper": "4/3",
+      "restricted_joint": {
+        "00": "1/6",
+        "01": "1/3",
+        "10": "1/3",
+        "11": "1/6"
+      }
+    },
+    {
+      "p": 5,
+      "u": 7,
+      "v": 13,
+      "event": "1",
+      "moment": "59/60",
+      "upper": "1",
+      "restricted_joint": {
+        "00": "8/15",
+        "01": "2/15",
+        "10": "3/10",
+        "11": "1/30"
+      }
+    },
+    {
+      "p": 7,
+      "u": 7,
+      "v": 13,
+      "event": "1/7",
+      "moment": "1/2",
+      "upper": "1/2",
+      "restricted_joint": {
+        "10": "1/7"
+      }
+    },
+    {
+      "p": 11,
+      "u": 7,
+      "v": 13,
+      "event": "1",
+      "moment": "263/264",
+      "upper": "1",
+      "restricted_joint": {
+        "00": "25/33",
+        "01": "5/66",
+        "10": "7/44",
+        "11": "1/132"
+      }
+    },
+    {
+      "p": 13,
+      "u": 7,
+      "v": 13,
+      "event": "1/14",
+      "moment": "7/13",
+      "upper": "7/13",
+      "restricted_joint": {
+        "10": "6/91",
+        "11": "1/182"
+      }
+    }
+  ]
+}

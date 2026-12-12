@@ -17,12 +17,16 @@ integer denominator, with an absolute `c > 0` and natural logarithms.
 
     Q(N) >= sqrt(2 log N) + c sqrt(log N) / log log N.
 
-For powers of two the gain is at least a constant times `sqrt(k)/log k`,
-including on the odd starting numerators. The [proof](paper/reverse-coding.tex)
-controls the number of typical initial paths that merge at a remainder.
-It then counts the remainders with very short continuations.
-This improves the square-root lower bound additively. It leaves both
-linear bounds open and has not received independent review.
+A [second argument](paper/weighted-reverse.tex) gives a larger gain for
+powers of two, also on the odd starting numerators.
+
+    Q(2^k) >= sqrt(2 k log 2) + c' sqrt(k / log k).
+
+The [first argument](paper/reverse-coding.tex) controls how many typical
+initial paths merge at a remainder and counts the remainders with very
+short continuations. The second uses prime factors of consecutive states
+to distinguish competing paths. These are additive improvements. Both
+linear bounds remain open. The proofs have not received independent review.
 
 The predecessor project is `../pierce-length-mean`, whose general square-root
 lower bound and arithmetic identity motivate this investigation. This repository
@@ -37,6 +41,7 @@ The optional sparse short-length counter additionally uses SymPy.
 ```sh
 mkdir -p build
 python3 code/reverse_coding.py > data/reverse_coding.json
+python3 code/weighted_reverse.py > data/weighted_reverse.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
