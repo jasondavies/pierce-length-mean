@@ -28,6 +28,29 @@ residues to finite grids. These results have not received independent
 review. A matching upper bound on a sequence of highly divisible
 denominators and the logarithmic order for primes are still open here.
 
+## Highly divisible denominators
+
+For `n_y` having exponent `round(y/(p-1))` at each prime `p <= y`,
+the [comparison with blocks chosen by count](paper/tuned.tex) gives
+
+    Q(n_y) >= (1 - o(1)) y,   log(n_y) ~ y log y.
+
+The comparison holds up to `log X = y (1 - K_B / log log log(n_y))`.
+The [factorization formula](paper/factorization.tex) estimates the
+expected log gcd through that cutoff by a sum of truncated Poisson
+means. The independent arithmetic model from the predecessor project
+has expected stopping time `y - (1 - C_* + o(1)) y / log y`, where
+`0.765541 < C_* < 0.765611` by [integer bounds](code/tuned.py).
+This expansion for the model does not give the missing upper bound
+for grid trajectories.
+
+[Direct samples](data/tuned_samples.json) use fresh starts and include
+`y = 2000` and `y = 4000`. The corresponding normalized sample means
+`mean * log log(n_y) / log(n_y)` are 1.2852 and 1.2777. The table in
+the paper gives sample sizes and standard errors. All trajectories
+use integer division. The optional `--fast` switch on
+[the sampler](code/tuned_samples.py) uses python-flint.
+
 ## Powers of two
 
 Research started October 27, 2026. The full dyadic asymptotic is **unsolved**.
@@ -223,6 +246,8 @@ python3 code/residue_l1.py > data/residue_l1.json
 python3 code/grid_profile.py > data/grid_profile.json
 python3 code/merger_extremes.py > data/merger_extremes.json
 python3 code/universal.py > data/universal.json
+python3 code/tuned.py > data/tuned.json
+python3 code/tuned_samples.py > data/tuned_samples.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv

@@ -1,0 +1,72 @@
+[
+  {
+    "before": 371727,
+    "cutoff_bits": 108,
+    "log_n": 408.78899049,
+    "mean": 89.2506,
+    "mean_normalized": 1.3128573,
+    "mean_over_y": 0.892506,
+    "samples": 5000,
+    "scaled_deficit": 0.4950282,
+    "seed": 20261312,
+    "sum_length": 446253,
+    "sum_squares": 40030199,
+    "y": 100
+  },
+  {
+    "before": 672116,
+    "cutoff_bits": 324,
+    "log_n": 1561.65503158,
+    "mean": 277.6816667,
+    "mean_normalized": 1.3075439,
+    "mean_over_y": 0.9256056,
+    "samples": 3000,
+    "scaled_deficit": 0.4243297,
+    "seed": 20261512,
+    "sum_length": 833045,
+    "sum_squares": 231687353,
+    "y": 300
+  },
+  {
+    "before": 748764,
+    "cutoff_bits": 1082,
+    "log_n": 6331.68086064,
+    "mean": 937.262,
+    "mean_normalized": 1.295731,
+    "mean_over_y": 0.937262,
+    "samples": 1000,
+    "scaled_deficit": 0.4333788,
+    "seed": 20262212,
+    "sum_length": 937262,
+    "sum_squares": 878865020,
+    "y": 1000
+  },
+  {
+    "before": 600482,
+    "cutoff_bits": 2164,
+    "log_n": 14029.03763475,
+    "mean": 1888.2075,
+    "mean_normalized": 1.2852111,
+    "mean_over_y": 0.9441038,
+    "samples": 400,
+    "scaled_deficit": 0.4248619,
+    "seed": 20263212,
+    "sum_length": 755283,
+    "sum_squares": 1426459081,
+    "y": 2000
+  },
+  {
+    "before": 360658,
+    "cutoff_bits": 4328,
+    "log_n": 30785.45342705,
+    "mean": 3805.9583333,
+    "mean_normalized": 1.2776752,
+    "mean_over_y": 0.9514896,
+    "samples": 120,
+    "scaled_deficit": 0.4023478,
+    "seed": 20265212,
+    "sum_length": 456715,
+    "sum_squares": 1738407311,
+    "y": 4000
+  }
+]

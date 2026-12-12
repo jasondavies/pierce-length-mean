@@ -19,8 +19,12 @@ For every sufficiently large $N$, Theorem~\ref{thm:universal}
 gives $Q(N)\gg \log N/\log\log N$, with the same order of
 lower bound outside a vanishing fraction of numerators.
 Theorem~\ref{thm:un-tv} compares the joint early count and gcd
-law to the independent digit model. These arguments are research
-drafts. Optimality and the full dyadic asymptotic remain open.
+law to the independent digit model. On the highly divisible
+family $n_y$ of \cite{meanproject}, Theorem~\ref{thm:tuned}
+gives $Q(n_y)\ge (1-o(1))y$. Proposition~\ref{prop:factor}
+estimates the mean log gcd in the comparison range, and
+Theorem~\ref{thm:factor-model} gives a second term for the
+independent model. These arguments are research drafts. Optimality and the full dyadic asymptotic remain open.
 For $N=2^k$, Theorem~\ref{thm:windows} gives $Q_k\gg k/\log k$.
 Theorem~\ref{thm:typical-windows} extends the same order to individual
 lengths outside a fraction $o(1)$ of the numerators.
@@ -1660,6 +1664,8 @@ identities, not an extension from $D\asymp\sqrt k$ to $D\asymp k$.
 \input{all-primes.tex}
 \input{exponential-law.tex}
 \input{universal.tex}
+\input{tuned.tex}
+\input{factorization.tex}
 \input{stopped-record.tex}
 
 \section{The random model can be solved, but is not the rational algorithm}
@@ -3447,5 +3453,11 @@ Primitive prime divisors and the $n$th cyclotomic polynomial,
 \bibitem{erdosromanoff} P.~Erd\H{o}s, On the sum $\sum_{d\mid2^n-1}d^{-1}$,
 \emph{Israel J. Math.} \textbf{9} (1971), 43--48,
 \url{https://www.renyi.hu/~p_erdos/1971-14.pdf}.
+\bibitem{meanproject} J.~Davies, A uniform lower bound for the
+mean length of finite Pierce expansions, research draft,
+October 22, 2026, \path{pierce-length-mean/paper/pierce-length-mean.tex}.
+\bibitem{robbins} H.~Robbins, A remark on Stirling's formula,
+\emph{Amer. Math. Monthly} \textbf{62} (1955), 26--29,
+\url{https://doi.org/10.2307/2308012}.
 \end{thebibliography}
 \end{document}
