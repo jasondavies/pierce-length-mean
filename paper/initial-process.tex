@@ -1,0 +1,421 @@
+\subsection{The predicted rate in a nearly linear range of distances}
+\label{sec:initial-process}
+
+The preceding comparisons can carry counts as well as valuations.
+This gives a way to observe the predicted rate on the grid through
+many more bands than are available for the complete digit record.
+It is important to distinguish probability, capped means and
+uncapped means.
+
+\begin{theorem}\label{thm:near-process}
+There is an absolute $c_{\rm band}>0$ such that the following hold under the
+full or odd grid law. Here use $D_*=\lfloor c_{\rm band} k/\log k\rfloor$,
+and the count $U_{k,d}$ and drift $Z_{k,d}$ of the preceding subsection.
+For every $D=D(k)\to\infty$ with $D\le D_*$,
+\begin{equation}\label{eq:near-rate}
+ \max_{1\le d\le D}\bigl(|U_{k,d}-\alpha d|+|Z_{k,d}|\bigr)
+ =O_{\Pr}(\sqrt D).
+\end{equation}
+In particular the stopped count divided by $D$ tends in probability to
+$\alpha$, and for each constant $b>\alpha$,
+\[
+ \frac{\E\min(U_{k,D},bD)}D\longrightarrow\alpha,\qquad
+ \liminf_{k\to\infty}\frac{\E U_{k,D}}D\ge\alpha .
+\]
+For the sum of digit valuations $G_{k,D}=U_{k,D}-Z_{k,D}$ on those
+visits we have the uncapped limit $G_{k,D}/D\to\alpha$ in $L^1$.
+
+There is also a Gaussian limit after logarithmic averaging over distances.
+Let $d_-(k)\to\infty$, $d_-(k)\le d_+(k)\le D_*$ and
+$d_+(k)/d_-(k)\to\infty$. For each bounded Lipschitz function
+$\varphi$ on $\mathbb R^2$,
+\begin{equation}\label{eq:near-empirical}
+ \frac{\sum_{d=d_-}^{d_+}
+      d^{-1}\varphi((U_{k,d}-\alpha d,Z_{k,d})/\sqrt d)}
+      {\sum_{d=d_-}^{d_+}d^{-1}}
+ \ \xrightarrow{\Pr}\ \int\varphi\,d\mathcal N(0,\Sigma),
+ \qquad
+ \Sigma=\begin{pmatrix}
+ \sigma^2 & 2\alpha^2\\2\alpha^2 & 2\alpha
+ \end{pmatrix}.
+\end{equation}
+\end{theorem}
+
+The limit in~\eqref{eq:near-empirical}
+holds for the indicated empirical average along a single random
+trajectory. It does not give the law at one specified large $d$.
+One may take $d_-$ much larger than $\sqrt k$, for instance
+$\lceil k^{3/4}\rceil$, and $d_+=D_*$.
+
+\begin{proof}
+We give the details of a restricted coupling. All probabilities on the
+grid below concern the actual iteration. Set $L_0=k\log2$ and
+$T_*=10^{-13}L_0/\log L_0$. We can take $c_{\rm band}=10^{-14}$, so that
+$D_*\log2<T_*/2$ for large $k$.
+Given $\varepsilon>0$, we construct a joint subprobability of an actual
+trajectory and an independent-digit record with these properties for
+all sufficiently large $k$.
+\begin{enumerate}
+\item The first marginal is dominated by the actual probability and its
+mass is at least $1-\varepsilon$.
+\item The second marginal is bounded by $M_\varepsilon$ times the
+independent model probability, for a finite constant $M_\varepsilon$.
+\item On the joint subprobability, simultaneously for $1\le d\le D_*$,
+\begin{equation}\label{eq:near-coupling}
+ |U_{k,d}-X_d|+|Z_{k,d}-Z_d|\le C_\varepsilon(1+d^{1/5}),
+\end{equation}
+with $X_d,Z_d$ calculated from the model record.
+\end{enumerate}
+The record always includes the initial valuation. The subprobability on
+model records need not itself give independent digits.
+
+First take odd starts. We use~\eqref{eq:typ-total} with the initial
+parameter $X$ chosen large but \emph{fixed} as $k\to\infty$.
+Here and in the rest of this proof $X$ without a subscript is a scale,
+not the model count. The proof through~\eqref{eq:typ-total} only needs
+$X\to\infty$ and $X^2=o(L_0)$ for its errors to vanish. In particular
+the exceptional fraction has limsup in $k$ tending to zero as $X$
+increases, by the same explicit union bounds. Choose $X$ so this loss
+is below $\varepsilon/4$. The starting cutoff $R_*$ satisfies
+$X\le\log R_*\le2X+1$. The number of preceding selections and the
+valuation removed are both $O(X)$ on the retained paths. For each
+fixed preceding exponent $j=O(X)$ the distribution on the reduced
+grid at $R_*$ is bounded by
+\begin{equation}\label{eq:near-in}
+ \exp(O(X^{1/10}(\log X)^3))
+\end{equation}
+times the uniform probability on that grid. This follows by multiplying
+the bound on multiplicity by the uniform original atom $2/2^k$ and the
+number of reduced grid points. Keep these distributions as subprobabilities,
+without dividing by the probability of $j$.
+
+Starting at logarithmic size $t=\log R_*$ take successive widths
+$1.5 w(t)$, rounding the next cutoff up to an integer, with
+\[
+ w(t)=\min(t^{1/5},10^6\log L_0).
+\]
+Stop at the last cutoff of logarithmic size at most $T_*$. This exceeds
+$T_*/2$ in logarithmic size for large $k$. On any three consecutive
+intervals take $w=w(t)$ at the first left endpoint. All widths are
+in $[w,2w]$. Record on each interval the pair consisting of the count
+and the sum of the valuations. We claim the following local refinement
+of Proposition~\ref{prop:win-reset}. Its two experiments, with
+\eqref{eq:win-basic} on each interval, differ in sum of absolute masses
+by at most $e^{-c w}$ for some absolute $c>10^{-5}$, \emph{including
+the three recorded pairs}.
+
+To check it, use the proof of Section~\ref{sec:windows} with $W=w$,
+$K=\lceil w^{11/10}\rceil$, $\log z=w^{23/10}$,
+$\log F=w^{9/2}$. Allow $X$ to be sufficiently large. At the right
+endpoint of logarithmic size $T$ we have
+\[
+ \log(1+T)\le 2\cdot10^{-6}w,\qquad w^{9/2}=o(t),
+\]
+where the second estimate follows uniformly from $w\le t^{1/5}$.
+The first uses $\log(1+T)=O(\log t)$ in the uncapped case and
+$T\le L_0$ otherwise. In particular the parameter checks after
+\eqref{eq:typ-total} apply here too. In Lemma~\ref{lem:win-mix}
+one can require any three specified pairs in place of one total
+valuation. The counts are fixed by bin occupancy, and the valuations
+only use the independent powers of two. The pointwise bound there
+is at most $e^{-w/10}H_m(y)/m$ for large $w$ by its proof:
+the mixing factor is $O(3^{3-w/2}(1+\log m))$, and
+$T^{O(1)}e^{-c' K}$ is smaller than $e^{-w}$ for every fixed $c'>0$
+and large enough $w$. The kernel calculation for
+Lemma~\ref{lem:win-energy} is unchanged upon requiring equality of
+all three pairs. At the signed substitution these are just the fixed
+values on the other word. Its squared bound is
+\[
+ O\big((1+T)^8(e^{-w/10}+e^{-w})+\exp(-w^{23/10}/2)\big).
+\]
+The number of mark lists in the finite transfer is $O((1+w)^6)$,
+and the normalization only needs the sum of the valuation marks.
+The count and valuation failures are $O(e^{-w/20})$ by the explicit
+estimates of Lemma~\ref{lem:win-restrict}. The other restrictions cost
+$o(e^{-w})$. The grid condition holds since
+$10^4 w T_*\le L_0/2$ and the remaining denominator has logarithm
+at least $L_0/2$. Cauchy--Schwarz as in the proposition therefore
+gives the claim, for instance with $c=10^{-3}$.
+
+Start with a uniform reduced odd grid at $R_*$ for a fixed $j$.
+Carry along all past pairs when comparing overlapping intervals.
+The paired distributions can be compared at the same configurations
+of past marks, and the sum of absolute differences contracts under
+the subsequent actual transitions with discard. At the end the last
+two intervals can also be replaced by their real pairs, by summing
+the word counts of~\eqref{eq:win-grid}. This gives, on retaining just
+the pair list, a bound for the discrepancies from the product real
+law and the discarded probability of
+\begin{equation}\label{eq:near-total}
+ O\left(e^{-c' X^{1/5}}+L_0^{-20}\right).
+\end{equation}
+Indeed consecutive $t$'s are at least one apart, and the sum of
+$e^{-c t^{1/5}}$ from $X$ onward has the stated bound for some
+$c'>0$. The capped terms are at most $L_0^{-1000}$ each. The
+model's own discarded probability obeys the same bound by the count
+and valuation estimates.
+
+Match the common mass at each pair list, retaining the conditional
+laws within it. This gives a joint subprobability of the successful
+uniform grid paths and real model words. Weight it by the actual
+initial mass relative to uniform for this $j$ on the grid coordinate,
+and include the actual earlier path conditional on that grid point
+and mark. Sum over $j$. The loss from these matchings is at most
+\eqref{eq:near-total} times~\eqref{eq:near-in} times $O(X)$. By
+increasing $X$ first and then $k$, this costs less than $\varepsilon/4$.
+The model marginal is bounded by a constant depending on $X$ times
+its own law. Independently fill in its digits before $R_*$ and
+beyond the last interval. The model count and valuation below $R_*$
+can be bounded by a constant depending on $X$, even by allowing all
+digits there. For full-grid starts first omit initial valuations above
+a fixed bound with probability less than $\varepsilon/4$, use the odd
+construction at each remaining exponent with the same cutoffs, and
+couple the initial valuations identically. The model probabilities
+$2^{-v-1}$ are exact on these classes. This gives the first two
+properties.
+
+For the third property, the band distance of a selected digit is its
+binary length plus the initial valuation and the gains from earlier
+digits, in each process. These distances are nondecreasing. The
+actual path is positive through all recorded intervals. Hence the
+nonterminal visits up to distance $d$ are determined within the
+cutoffs, since later digits have binary length greater than $D_*$.
+At the left boundary $J$ of an interval consider the continuous
+quantity
+\[
+ \log_2 J+\text{initial valuation}+\text{total earlier gains}.
+\]
+At corresponding boundaries it differs in the two processes by at
+most a constant depending on $X$, since all recorded interval gains
+match. At consecutive boundaries it increases by at least the
+logarithmic width divided by $\log2$. The distances of selections
+inside the interval are between the values at its two boundaries,
+up to an error of one for rounding. Thus for any $d$ the two counts
+and gains agree on fully included recorded intervals, and all
+ambiguous intervals have a boundary range meeting a fixed-length
+neighborhood of $d$ on the model clock. There are $O_X(1)$ of them
+by monotonicity and the lower spacing bound. Each begins at logarithmic
+size $O_X(1+d)$ and so contributes $O_X(1+d^{1/5})$ digits and gains
+by~\eqref{eq:win-basic}. Including the earlier portion proves
+\eqref{eq:near-coupling}.
+
+We finish by checking the probability statements for the model.
+Write $\lambda=\log 2$, and use $N(t),W(t)$ for the model count
+and valuation below $e^t$ as in the proof of Theorem~\ref{thm:band-clt}.
+Kolmogorov's maximal inequality and~\eqref{eq:marked-harmonic} give
+\[
+ \sup_{0\le t\le \lambda D+1}
+    (|N(t)-t|+|W(t)-t|)=O_{\Pr}(\sqrt D).
+\]
+One may use the values immediately before jumps as well.
+For every $d\le D$ the pre-jump test for $X_d$ at $q$ differs from
+$\lambda^{-1}(1+\lambda)\log q\le d$ by an additive
+$O_{\Pr}(\sqrt D)$ in its left side, uniformly in $q\le 2^D$.
+Here the initial valuation is $O_{\Pr}(1)$. Thus the count and
+the total gains each equal $\alpha d+O_{\Pr}(\sqrt D)$ uniformly,
+by bounding them between $N(t)$ or $W(t)$ at the corresponding
+shifted times, with the initial boundary clipped to zero (allowing
+one digit there). This proves the model version of~\eqref{eq:near-rate}.
+For fixed $\varepsilon$, probabilities of model events on the joint
+subprobability are bounded by $M_\varepsilon$ times their ordinary
+probabilities. Use~\eqref{eq:near-coupling} and then let
+$\varepsilon\downarrow0$ to obtain~\eqref{eq:near-rate}. Convergence
+of the capped means follows by boundedness after division by $D$.
+The accumulated gain before the last included digit is at most $D$
+by the band test, and that digit adds at most $D$ by its binary
+length. Thus $0\le G_{k,D}\le2D$ deterministically, which proves
+the uncapped assertion.
+
+For the logarithmic average, set
+\[
+ V_d=\frac{1}{\sqrt d}
+ \begin{pmatrix}1&-\alpha\\1&-1\end{pmatrix}
+ \begin{pmatrix} N(\alpha d)-\alpha d\\ W(\alpha d)-\alpha d\end{pmatrix}.
+\]
+By the model calculation of Corollary~\ref{cor:joint-drift-clt},
+$V_d$ converges in law to $\mathcal N(0,\Sigma)$ and differs from
+$(X_d-\alpha d,Z_d)/\sqrt d$ by $o_{\Pr}(1)$. Thus the expectations
+of the bounded Lipschitz tests converge to the desired integral,
+and the expected absolute error in replacing one test by the other
+tends to zero. For $d\le h$, removing the centered contribution
+of digits up to $e^{\alpha d}$ from $V_h$ gives a vector independent
+of $V_d$. By~\eqref{eq:marked-harmonic} the removed vector has expected
+norm $O(\sqrt{d/h})$. Hence
+\[
+ |\operatorname{Cov}(\varphi(V_d),\varphi(V_h))|
+       \ll_\varphi\sqrt{d/h}.
+\]
+As
+$\sum_{d\le h} d^{-1}\sqrt{d/h}\ll1$, the variance of the weighted
+average is $O_\varphi(1/\sum_{d=d_-}^{d_+}d^{-1})=o(1)$.
+This proves the empirical limit in the model. The coupling changes
+the average by at most $O_{\varepsilon,\varphi}(d_-^{-3/10})$
+on its retained mass. Transfer the vanishing exceptional probability
+as before to obtain~\eqref{eq:near-empirical}.
+\end{proof}
+
+\subsection{Uncapped counts away from zero progress}
+\label{sec:initial-progress}
+
+At a nonterminal visit define
+\[
+ S_i=\log(m_i/m_{i+1}),\qquad V_i=v_2(q_i),\qquad
+ P_i=S_i+\lambda V_i=\log(\mu_i/\mu_{i+1}),\qquad \lambda=\log2 .
+\]
+Here $q_i$ denotes the digit at $m_i$, and $P_i$ in this subsection
+is the progress in log odd part. Write $i\in\mathcal I_D$ for the
+visits to bands of distance at most $D$, and $\mathcal I_D^-$ for
+this list with its last visit removed, leaving the empty list empty.
+For nonnegative integer $v$ and $s\ge0$ let
+\[
+ A_{k,D}(v,s)=\#\{i\in\mathcal I_D: V_i=v,\ S_i\ge s\}.
+\]
+\begin{theorem}\label{thm:near-progress}
+In the range and under either grid law of Theorem~\ref{thm:near-process},
+for fixed $v,s$,
+\begin{equation}\label{eq:near-A}
+ \frac{A_{k,D}(v,s)}D\xrightarrow{\Pr}
+        \alpha 2^{-v-1}e^{-s}.
+\end{equation}
+If $v>0$ or $s>0$ the convergence is also in $L^1$. In particular,
+for every fixed $a>0$,
+\begin{equation}\label{eq:near-positive}
+ \frac1D\#\{i\in\mathcal I_D:P_i\ge a\}
+  \xrightarrow{L^1}
+  \alpha\sum_{v\ge0}2^{-v-1}\exp(-(a-\lambda v)_+).
+\end{equation}
+For every bounded continuous function $\varphi$ on
+$[0,\infty)\times\{0,1,\ldots\}$ we have
+\begin{equation}\label{eq:near-weight}
+ \frac1D\sum_{i\in\mathcal I_D^-}P_i\,\varphi(S_i,V_i)
+ \xrightarrow{L^1}
+ \alpha\sum_{v\ge0}2^{-v-1}
+     \int_0^\infty (x+\lambda v)\varphi(x,v)e^{-x}\,dx .
+\end{equation}
+The law on the right of~\eqref{eq:near-weight} has total mass $\log2$.
+\end{theorem}
+
+\begin{proof}
+We first show that the coupling in the preceding proof can retain
+one additional integer mark per interval. Fix a valuation $v$ and
+a threshold $h\ge0$. In each interval take its bins as in the local
+comparison. Choose the left endpoint of each bin as its representative.
+The mark counts the selected digits with valuation $v$ whose next
+selection is in the same interval and for which the log ratio of the
+next bin representative to their own is at least $h$. Omitting the
+last selection of each interval is part of the definition. In the
+comparison experiments assign arbitrary marks on ties, which are
+discarded when imposing admissibility.
+
+For this extension use the same fixed bins whenever an interval occurs
+in several overlapping comparisons. The sizes may be defined by the
+interval's own right endpoint raised to $4/5$, within a factor two.
+On any three intervals the sizes then lie between $C^{3/4}$ and
+$2C^{4/5}$ for $C$ the final cutoff. The bin estimates hold with
+$C^{3/4}$ in the denominator of the second progression error, still
+giving $C^{-1/4}$ in the square-prime bound before including the
+$C^{o(1)}$ modulus. The mark is determined by bin occupancy and
+the individual valuations. Thus under the bin approximation it
+is independent of the uniform odd multipliers, with $v$ fixed
+and the powers of two in that approximation sufficient to detect
+$v$. It contributes only $O(1+w)$ choices per interval.
+The signed projection, the finite transfer and the matching of common
+mass therefore apply verbatim with these marks, with the same
+exponential error after enlarging the lower cutoff. Any fixed finite
+list of these marks is possible.
+
+For an increasing pair of consecutive digits $q,q'$ the error in
+replacing $S_i$ by $\log(q'/q)$ is at most $2/q$. This follows from
+$N/(q+1)<m_i\le N/q$ and the same inequalities for $m_{i+1}$
+with $q'$ (including equality for a terminal successor).
+The bin-representative log ratio adds an error tending to zero uniformly
+as the initial cutoff increases. Given a fixed $\delta>0$, take that
+cutoff large enough for the sum of the errors on each pair in one
+interval to be at most $\delta$. Hence on the coupled part we can
+sandwich $A_{k,D}(v,s)$ by the corresponding model counts with
+$\log(q'/q)$ thresholds $s+2\delta$ and $(s-2\delta)_+$,
+using the marks with thresholds $s+\delta$ and $(s-\delta)_+$.
+The lower comparison drops the pairs that cross an interval boundary,
+and the upper comparison adds those possible pairs back. In both bounds
+the error is $o(D)$ for fixed coupling parameters. Indeed the number
+of intervals up to logarithmic size $D\log2$ is $o(D)$ because
+$w(t)=\min(t^{1/5},10^6\log L_0)$ grows for $t,k\to\infty$.
+The finitely many ambiguous intervals at the distance boundary cost
+$O_\varepsilon(1+D^{1/5})$ by the preceding proof, with constants
+also permitted to depend on $v,s,\delta$. For $s=0$ one can simply
+count all valuation-$v$ selections.
+
+Here are the model estimates for the sandwich. Consider selected
+digits $q\le e^t$, of valuation $v$, with no selection in
+$q<j<q e^h$. The probability of this event is
+\[
+ \frac1{q+1}\prod_{q<j<q e^h}\frac{j}{j+1}
+ =\frac{e^{-h}}q+O_h(q^{-2}).
+\]
+For $h=0$ the empty product has the same estimate. Two such events
+with different $q$ are either incompatible or independent. Their count
+therefore has variance at most its mean, which by harmonic summation is
+$2^{-v-1}e^{-h}t+O_h(1)$. There is almost surely a next selection.
+Changing to the distance cutoff in this count and taking $t=\alpha D$
+changes it by $O_{\Pr}(\sqrt D)$ by the uniform clock estimate in the
+preceding proof, bounding the difference by the total number of selections
+in the intervening range. This gives the desired convergence in the model.
+Transfer each vanishing exceptional probability with the fixed domination
+constant, then take the loss $\varepsilon$ and the sandwich width $\delta$
+arbitrarily small. This proves~\eqref{eq:near-A}.
+
+On the actual path the odd numerator decreases strictly. The included
+visits form an initial segment and their odd parts are at least $N/2^D$.
+Consequently
+\begin{equation}\label{eq:near-budget}
+ \sum_{i\in\mathcal I_D^-}P_i\le D\log2.
+\end{equation}
+For $v>0$ or $s>0$ there are at most $1+D\log2/(s+\lambda v)$
+visits counted by $A_{k,D}(v,s)$. This proves the $L^1$ conclusion.
+In~\eqref{eq:near-positive} sum the limits with
+$s=(a-\lambda v)_+$, truncating the $v$ sum at $M$. All visits with
+$V_i>M$ together cost at most $1+D/(M+1)$ in count, by the same
+deterministic bound. This proves the assertion by sending $M$ to infinity.
+
+For~\eqref{eq:near-weight} first restrict to finitely many $v$ and
+a bounded interval of $S_i$ bounded away from zero. Convergence follows
+by step-function approximation using differences of~\eqref{eq:near-A}.
+The last visit has negligible contribution on such a compact set.
+The right-hand mass for $\varphi=1$ tends on expanding the sets to
+$\alpha(1+\lambda)=\lambda$. Hence~\eqref{eq:near-budget} shows that
+the omitted nonnegative mass has arbitrarily small limiting upper
+expectation. This proves the general bounded test by truncation.
+\end{proof}
+
+Thus for these distances even the uncapped expected count of visits
+with $V_i\ge1$ is asymptotic to $\alpha D/2$. The same holds for the
+total physical log decrease over $\mathcal I_D^-$ with coefficient
+$\alpha$ instead of $\alpha/2$, by taking the bounded ratio
+$x/(x+\lambda v)$ in~\eqref{eq:near-weight}, given value one at
+$(0,0)$. For $0<a<\log2$ the missing term in the mean count is exactly
+the expected number of odd-quotient visits with $S_i<a$. In particular
+the following is an equivalence on any sequence of distances in this
+range:
+\[
+ \frac{\E U_{k,D}}D\longrightarrow\alpha
+ \quad\Longleftrightarrow\quad
+ \lim_{a\downarrow0}\limsup_{k\to\infty}
+ \frac1D\E\#\{i\in\mathcal I_D: V_i=0,\ S_i<a\}=0 .
+\]
+This follows by subtracting~\eqref{eq:near-positive} from the mean and
+using the convergence of its coefficient to $\alpha$ as $a\downarrow0$.
+The uniform estimate on arbitrarily slow visits remains open here.
+The range $D_*=o(k)$ is a separate limitation for the full conjecture.
+
+\paragraph{Finite checks.}
+The script \path{code/initial_process.py} records actual visits by
+quotient valuation and by rational thresholds on $m_i/m_{i+1}$,
+using integer comparisons. The data in \path{data/initial_process.json}
+give complete counts at $k=10,13,16$ and separate seeded samples.
+For example, at $k=4096$, $D=3072$ the $500$ sampled starts give
+$0.40963$ visits per band, $0.40869$ valuation gain per band, and
+$0.003160$ odd-quotient visits per band with $m_i/m_{i+1}<65/64$.
+These ratios are rounded. The sampled distances are exploratory and
+exceed the range of the theorems. The tests compare marked finite
+contrasts with literal trajectories and verify the progress and counting
+identities on small grids.

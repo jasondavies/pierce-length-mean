@@ -18,6 +18,10 @@
 For $N=2^k$, Theorem~\ref{thm:windows} gives $Q_k\gg k/\log k$.
 Theorem~\ref{thm:typical-windows} extends the same order to individual
 lengths outside a fraction $o(1)$ of the numerators.
+Theorems~\ref{thm:near-process} and~\ref{thm:near-progress} give the
+predicted rate in probability through a small constant times $k/\log k$
+initial bands, with convergence in mean for the valuation gain and
+for counts restricted to progress bounded away from zero.
 Theorem~\ref{thm:iterate} gives a lower bound of order
 $\sqrt{k\log k/\log\log k}$ for the mean and a corresponding lower tail bound.
 Theorem~\ref{thm:reverse-lower} gives a growing additive improvement over
@@ -1612,6 +1616,8 @@ trajectories; the data retain raw sums and cross moments in
 \path{data/clock_drift_sample.csv}. The continuous moment data are in
 \path{data/clock_drift_moments.csv}. These checks support the finite
 identities, not an extension from $D\asymp\sqrt k$ to $D\asymp k$.
+
+\input{initial-process.tex}
 
 \section{The random model can be solved, but is not the rational algorithm}
 The prediction of the coefficient can be justified within the proposed model

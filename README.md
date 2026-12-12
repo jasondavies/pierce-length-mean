@@ -33,6 +33,24 @@ by taking whole intervals in the reverse count. The
 [exact checks](code/typical_windows.py) include the signed square at a
 long endpoint and the normalization of these reverse choices.
 
+In the [initial bands](paper/initial-process.tex) there is also a rate
+theorem. Stop when the odd part of the numerator first falls below
+`2^(k-D)`. For every growing `D <= c' k / log k` with a sufficiently
+small absolute `c'`, the count divided by `D` tends in probability
+to `alpha = log(2)/(1+log(2))`, on both the full and odd grids.
+The sum of quotient valuations divided by `D` has this limit in
+mean absolute error. The same type of mean convergence holds for
+the count per band with fixed quotient valuation `v` and log decrease
+at least `s >= 0`, with limit `alpha 2^(-v-1) exp(-s)`, if `v+s > 0`.
+The proof also gives a Gaussian limit after logarithmic averaging
+over growing distance ranges. Even here the uncapped count needs
+a bound on odd quotients with arbitrarily small log decrease.
+
+The [integer-threshold data](data/initial_process.json) separate exact
+small grids from seeded samples. For example, 500 samples at `k = 4096`
+through `D = 3072` gave 0.40963 visits and 0.40869 valuation gain
+per band. This distance is far outside the proved range.
+
 The [iteration argument](paper/iteration.tex) gives a lower bound of order
 `sqrt(k log k / log log k)` for all but a vanishing proportion of starts.
 It controls the number of typical inputs that can merge at a remainder,
@@ -66,6 +84,7 @@ python3 code/group_count.py > data/group_count.json
 python3 code/iteration.py > data/iteration.json
 python3 code/windows.py > data/windows.json
 python3 code/typical_windows.py > data/typical_windows.json
+python3 code/initial_process.py > data/initial_process.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
