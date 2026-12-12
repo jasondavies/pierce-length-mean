@@ -15,10 +15,10 @@
 \begin{document}
 \maketitle
 \paragraph{Status.} The main problem remains unsolved.
+For $N=2^k$, Theorem~\ref{thm:group-count} gives a lower bound
+$(2-o(1))\sqrt{\log N}$ for the mean and a corresponding lower tail bound.
 Theorem~\ref{thm:reverse-lower} gives a growing additive improvement over
-$\sqrt{2\log N}$ for the mean at every sufficiently large denominator $N$.
-For $N=2^k$, Theorem~\ref{thm:weighted-reverse} improves the additive
-term to $c\sqrt{k/\log k}$ using the factors of adjacent remainders.
+$\sqrt{2\log N}$ at every sufficiently large denominator $N$.
 Other results include exact reductions, an iterated occupation limit with the predicted
 constant, uniform occupation estimates through square-root distance, and
 a Gaussian limit law for counts in an initial square-root collection of bands.
@@ -49,6 +49,7 @@ Both linear bounds in $k$ remain open here.
 
 \input{reverse-coding.tex}
 \input{weighted-reverse.tex}
+\input{group-count.tex}
 
 \section{Exact reductions}
 \begin{proposition}[Reduction to odd numerators]

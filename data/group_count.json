@@ -1,0 +1,184 @@
+{
+  "scope": "Qualitative guard and congruence checks with small finite cutoffs.",
+  "grid_checks": [
+    {
+      "k": 12,
+      "lo": 5,
+      "hi": 28,
+      "restart_cutoff": 100,
+      "z": 3,
+      "checked_restarts": 3984,
+      "largest_e": 7,
+      "max_word_count": 7,
+      "ordered_collisions": 380,
+      "max_weight": "5/24"
+    },
+    {
+      "k": 16,
+      "lo": 5,
+      "hi": 40,
+      "restart_cutoff": 1024,
+      "z": 3,
+      "checked_restarts": 65254,
+      "largest_e": 10,
+      "max_word_count": 15,
+      "ordered_collisions": 8790,
+      "max_weight": "5/36"
+    }
+  ],
+  "compatible_pairs": [
+    {
+      "lo": 5,
+      "hi": 22,
+      "z": 3,
+      "length": 2,
+      "words": 36,
+      "counts": {
+        "both_last": 26,
+        "disjoint": 484,
+        "incompatible": 600
+      },
+      "examples": {
+        "both_last": {
+          "left": [
+            5,
+            7
+          ],
+          "right": [
+            5,
+            17
+          ],
+          "p": 5,
+          "k": 14,
+          "endpoint": 81,
+          "starts": [
+            2811,
+            3085
+          ]
+        },
+        "disjoint": {
+          "left": [
+            5,
+            7
+          ],
+          "right": [
+            11,
+            13
+          ],
+          "h": 1,
+          "modulus": 143,
+          "overlap": 1,
+          "k": 17,
+          "endpoint": 2853,
+          "starts": [
+            22551,
+            11019
+          ]
+        }
+      }
+    },
+    {
+      "lo": 5,
+      "hi": 22,
+      "z": 3,
+      "length": 3,
+      "words": 52,
+      "counts": {
+        "disjoint": 102,
+        "incompatible": 1970,
+        "neither_last": 18,
+        "shared_variable": 4,
+        "single_variable": 52
+      },
+      "examples": {
+        "shared_variable": {
+          "left": [
+            5,
+            7,
+            11
+          ],
+          "right": [
+            7,
+            10,
+            19
+          ],
+          "p": 5,
+          "q": 7,
+          "vary_true": true,
+          "solution": 2,
+          "k": 19,
+          "endpoint": 2206,
+          "starts": [
+            91234,
+            67801
+          ]
+        },
+        "single_variable": {
+          "left": [
+            5,
+            7,
+            11
+          ],
+          "right": [
+            7,
+            17,
+            19
+          ],
+          "p": 7,
+          "q": 17,
+          "vary_true": false,
+          "solution": 3,
+          "k": 22,
+          "endpoint": 120058,
+          "starts": [
+            729606,
+            565742
+          ]
+        },
+        "disjoint": {
+          "left": [
+            5,
+            7,
+            11
+          ],
+          "right": [
+            13,
+            17,
+            19
+          ],
+          "h": 1,
+          "modulus": 4199,
+          "overlap": 1,
+          "k": 26,
+          "endpoint": 1299153,
+          "starts": [
+            11675311,
+            4874233
+          ]
+        },
+        "neither_last": {
+          "left": [
+            7,
+            11,
+            15
+          ],
+          "right": [
+            7,
+            17,
+            19
+          ],
+          "p": 7,
+          "q": 11,
+          "vary_true": true,
+          "solution": 4,
+          "k": 23,
+          "endpoint": 368993,
+          "starts": [
+            1096373,
+            1131427
+          ]
+        }
+      }
+    }
+  ]
+}

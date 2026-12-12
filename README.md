@@ -11,22 +11,26 @@ The target is to prove or refute
 The first milestone is `Q_k = Theta(k)`. Numerical agreement is not a proof.
 No independence assumption on successive remainders is accepted as a theorem.
 
-**December 12, 2026.** The [research notebook](paper/research.pdf) now
-gives a proof of the following lower bound for every sufficiently large
-integer denominator, with an absolute `c > 0` and natural logarithms.
+**December 12, 2026.** The [research notebook](paper/research.pdf)
+gives the following lower bound for powers of two, with natural logarithms.
+
+    Q(2^k) >= (2 - o(1)) sqrt(k log 2).
+
+For any fixed positive epsilon, the fraction of starts with length less
+than `(2 - epsilon) sqrt(k log 2)` tends to zero. Both conclusions hold
+also for odd starts. The [proof](paper/group-count.tex) bounds how many
+typical starting numerators reach the same remainder. Dividing out the
+accumulated power of two then allows a second interval of digits to be counted.
+
+For comparison, an [elementary argument](paper/reverse-coding.tex) for all
+sufficiently large integer denominators gives, for an absolute `c > 0`,
 
     Q(N) >= sqrt(2 log N) + c sqrt(log N) / log log N.
 
-A [second argument](paper/weighted-reverse.tex) gives a larger gain for
-powers of two, also on the odd starting numerators.
-
-    Q(2^k) >= sqrt(2 k log 2) + c' sqrt(k / log k).
-
-The [first argument](paper/reverse-coding.tex) controls how many typical
-initial paths merge at a remainder and counts the remainders with very
-short continuations. The second uses prime factors of consecutive states
-to distinguish competing paths. These are additive improvements. Both
-linear bounds remain open. The proofs have not received independent review.
+A [one-step calculation](paper/weighted-reverse.tex) explains how adjacent
+congruences give a further gain for powers of two and proves a residue
+estimate used in the group argument. Both linear bounds remain open.
+The proofs have not received independent review.
 
 The predecessor project is `../pierce-length-mean`, whose general square-root
 lower bound and arithmetic identity motivate this investigation. This repository
@@ -42,6 +46,7 @@ The optional sparse short-length counter additionally uses SymPy.
 mkdir -p build
 python3 code/reverse_coding.py > data/reverse_coding.json
 python3 code/weighted_reverse.py > data/weighted_reverse.json
+python3 code/group_count.py > data/group_count.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
