@@ -96,6 +96,18 @@ smaller bound requires control of what happens after this cutoff.
 [Exact checks](code/remaining.py) compare the stopped partition with
 integer trajectories on [small grids](data/remaining.json).
 
+A [second product cutoff](paper/spacing.tex) improves this to
+
+    log Q(N) <= L/4 - sqrt(6) W
+                + sqrt(3/2) (1 - EulerGamma + log zeta(5/4) + o(1)) W/u.
+
+For *every* denominator, a spacing argument compares an initial
+prefix with product crossing about sqrt(N) and a continuation with
+product crossing about N. It retains the count, crossing digit and
+gcd of the prefix and the entire continuation word up to its cut.
+The [code](code/spacing.py) gives [exact comparisons](data/spacing.json)
+on small grids, including products beyond N.
+
 ## Powers of two
 
 Research started October 27, 2026. The full dyadic asymptotic is **unsolved**.
@@ -296,6 +308,7 @@ python3 code/tuned_samples.py > data/tuned_samples.json
 python3 code/gain_counts.py > data/gain_counts.json
 python3 code/uncapped.py > data/uncapped.json
 python3 code/remaining.py > data/remaining.json
+python3 code/spacing.py > data/spacing.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv

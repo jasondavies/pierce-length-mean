@@ -3278,6 +3278,288 @@ the gcd identity at every start for $N<200$ with several
 product bounds.
 
 
+\section{Counting continuations by spacing}
+\label{sec:spacing}
+
+The saving in \eqref{eq:remaining-upper} can be increased.
+A single interval count has an error of order one per word.
+We now sum these errors with cancellation. The first part of
+the word supplies frequencies and the second supplies points
+of evaluation. We can even retain the full second word as a
+statistic. The estimate uses no hypotheses on the factorization
+of the denominator.
+
+\subsection{A two-part discrepancy estimate}
+
+Write $e(x)=\exp(2\pi i x)$. We record an elementary
+form of the large sieve. Let $x_1,\ldots,x_m\in[0,1]$ have
+pairwise distances at least $1/Z$, $Z\ge1$, and let
+$\mathcal F\subset[-F,F]$ have pairwise distances at least
+one. Then
+\begin{equation}\label{eq:space-sieve}
+ \sum_{\xi\in\mathcal F}
+        \left|\sum_{i=1}^m c_i e(\xi x_i)\right|^2
+       \ll (1+F+Z\log(2m))\sum_i|c_i|^2 .
+\end{equation}
+Indeed the integral of the squared modulus of
+$g(t)=\sum c_i e(t x_i)$ over $[-F-1,F+1]$ satisfies this
+bound. Expand and estimate the off-diagonal terms by
+$O(|c_i c_j|/|x_i-x_j|)$, then sum by spacing after using
+$2|c_i c_j|\le |c_i|^2+|c_j|^2$. The same bound holds for
+$g'$. Integrate $|g(\xi)|^2\le |g(t)|^2+
+2\int_{\xi-1/2}^{\xi+1/2}|g'g|$ over the unit interval about
+$\xi$ and use disjoint interiors and Cauchy--Schwarz.
+
+\begin{lemma}\label{lem:space-rectangle}
+Let $n\ge2$ be an integer and $1\le R$ with $4R^2\le n$.
+Use a family $\mathcal U$ of prefixes of the same parity of
+length, with products $R\le P_v<2R$, at most $M$ prefixes
+per product. For each prefix, the next real remainder $x$
+is tested for membership in the same collection of $m\ge1$
+intervals $I_i\subset[0,1]$ with disjoint interiors and
+\[
+             1/Z\le |I_i|\le 2/Z,\qquad 1\le Z\le n .
+\]
+The intervals are assumed admissible for each prefix, in the
+sense that inversion from their interiors gives inputs in
+$(0,1)$ with that prefix. Count starts on the grid $j/n$,
+$1\le j\le n$, with arbitrary inclusion decisions at endpoints.
+The sum of counts over pairs $(v,I_i)$ differs from
+\[
+                     n\sum_{v,i}|I_i|/P_v
+\]
+by at most
+\begin{equation}\label{eq:space-rectangle}
+                   O\big(M\sqrt{n m}\log^3(2n)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the scale of the integer $j$, the interval is the image of
+$I_i$ under
+\[
+              x\mapsto \epsilon n(x-C_v)/P_v,\qquad
+                        \epsilon=(-1)^{|v|}.
+\]
+Let $H$ range over powers of two and $H\le h<2H$ over
+integers. For $x_i$ any corresponding points of the intervals
+(all left endpoints, all right endpoints, or the same relative
+position in each interval), the $x_i$ have spacing at least
+$1/Z$. The distinct frequencies $\epsilon nh/P_v$ have
+spacing at least $n/(4R^2)\ge1$. The number of ordered pairs
+of representations of equal frequencies is
+\begin{equation}\label{eq:space-pairs}
+             \ll M^2 R H \log(2n).
+\end{equation}
+In fact given a product $p$ and an $h$, the second product
+is a multiple of $p/(p,h)$, giving $O((p,h))$ choices, each
+fixing the other frequency index. Sum by
+$(p,h)\le\sum_{d\mid p,\,d\mid h}d$.
+
+Consequently, uniformly for $|a_{v,h}|\le1$, $|c_i|\le1$,
+\begin{align}
+ \left|\sum_{v,h} a_{v,h}
+             \sum_i c_i e(\epsilon nh x_i/P_v)\right|
+   &\ll M\log(2n)\big(RH(nH/R+Z)m\big)^{1/2}.
+                   \label{eq:space-bilinear}
+\end{align}
+Group by the distinct frequencies, use Cauchy--Schwarz and
+apply \eqref{eq:space-sieve} and \eqref{eq:space-pairs}.
+Here $m\le Z$.
+
+For clarity we justify the treatment of endpoint errors
+and low frequencies. Put $\rho=n^{-3}/10$. For each
+interval in integer scale use the upper and lower tests
+obtained by expanding or contracting it at both ends by
+$\rho$ and then convolving with the triangular probability
+density on $[-\rho,\rho]$ vanishing at its two endpoints.
+They bound even arbitrary endpoint decisions. The contracted
+intervals exist, since the lengths are at least $n/(2RZ)$.
+Periodize with period one and evaluate at zero to count
+integers. The Fourier series are absolutely convergent,
+with the triangular multiplier bounded by
+$O(\min(1,(\rho h)^{-2}))$. The constant terms have total
+error $O(\rho M R m)$.
+
+For $H\ge RZ/n$ write each nonconstant Fourier integral as
+the difference of endpoint exponentials divided by
+$2\pi i h$, up to sign. The shifts $\pm\rho$ and the
+phases from $C_v$ are absorbed into $a_{v,h}$. Thus
+\eqref{eq:space-bilinear} bounds this group by
+\[
+          O\big(M\log(2n)\sqrt{nm}\min(1,(\rho H)^{-2})\big).
+\]
+For $H<RZ/n$ apply \eqref{eq:space-bilinear} inside the
+integral over relative position on the unshifted intervals,
+with the length factor $n|I_i|/P_v$ split between the two
+coefficients. Its size is at most $2n/(RZ)$. The two end
+corrections are integrals over lengths $\rho$ and use the
+endpoint version with the additional phases absorbed into
+$a_{v,h}$. The bound for the group is now
+\[
+       \ll M\log(2n)\frac{n}{RZ}\sqrt{RHZm}
+                \ll M\log(2n)\sqrt{nm}.
+\]
+Negative frequencies are handled by conjugation and summing
+the groups proves \eqref{eq:space-rectangle}.
+\end{proof}
+
+\subsection{A cut beyond the size of the grid}
+
+For arbitrary $N$ write $L=\log N$ and $S=\log L$. Use the
+parameters
+\[
+        \Delta=L/S^3,\qquad b_1=L/2-\Delta,\qquad
+        b_2=L-\Delta,\qquad 2\le X\le\exp(L/S^6).
+\]
+The stopping rule is as follows. Process digits below $X$
+until the product first exceeds $e^{b_1}$. If this occurs,
+start a fresh product at one, and process further digits below
+$X$ until the new product first exceeds $e^{b_2}$. In either
+part stop if there are no further digits below $X$.
+Let $v,w$ be the two resulting words, using $w=\varnothing$
+if the first threshold is never crossed. Put $q=0$ in that
+case and otherwise let $q$ be the crossing digit for the
+first threshold.
+
+\begin{theorem}\label{thm:space-transfer}
+For the real law and either grid the laws of
+\[
+       (q,\ |v|,\ (N,P_v),\ w)
+\]
+have pairwise total variation distance
+$O(\exp(-c L/S^5))$ for some absolute $c>0$.
+One may also record a label of $v$ taking at most
+$\exp(o(\Delta))$ values.
+\end{theorem}
+\begin{proof}
+First compare with a grid of size $n=N/d$ for $d\mid N$,
+$\log d\le\Delta/10$, retaining $N$ in the statistic.
+Every first word corresponds to an interval of length at
+least $e^{-b_1}/X^2$, by the first stopped partition argument.
+Hence the law of the entire first word differs from the real
+law in total variation by $O(e^{-L/3})$.
+
+Write $\Omega$ for the number of prime factors counted with
+multiplicity. In the real law
+\[
+ \E_*\exp(\Omega(P_v)/S)\le
+     \exp\left(\sum_{a<X}e^{\Omega(a)/S}/a\right)
+                                \le\exp(C(1+\log X)).
+\]
+Indeed the sum is bounded by the Euler product of
+$(1-e^{1/S}/p)^{-1}$ over $p\le X$, whose ratio to the usual
+Mertens product is bounded since $\log\log X\le S$.
+Delete prefixes with $\Omega(P_v)>10^{-3} L/S^4$.
+This costs $O(\exp(-cL/S^5))$ in both laws.
+
+Set aside noncrossings, already compared via first words.
+Among the retained words there are at most
+$\exp(0.003\Delta)$ possibilities for $(N,P_v)$,
+since $N$ has at most $L/\log 2$ distinct prime factors.
+The number of prefixes of a specified product is at most
+\[
+                 M=\exp(0.003\Delta).
+\]
+Indeed fix their length $j\le1+\Omega(P_v)$, and assign the
+prime factors one by one to $j$ positions in at most
+$j^{\Omega(P_v)}$ ways. Summing over $j$ gives the assertion.
+
+Test any event in the displayed statistics including the
+optional label. Group retained crossing prefixes by their
+statistics, parity and dyadic range $[R,2R)$ of product.
+Here $2R\le 2e^{b_1}X\le\sqrt n$ and the number of groups
+is at most $\exp(0.005\Delta)$ for large $N$. In each group
+the event uses a common subset of the second words.
+The allowed second words give intervals of remainders
+$x\in(0,1/(q+1))$ of length at least $e^{-b_2}/X^2$.
+Indeed the length is $1/(P_w C)$, with $C=X$ or one
+more than the second crossing digit. This also works for
+empty words and for the last possible $q=X-1$. Each
+interior point is admissible after each prefix of the
+group. An exact rational trajectory may terminate right at
+either cut, but this is just an endpoint decision in
+the corresponding inverse interval.
+
+Group these intervals by lengths in $[1/Z,2/Z)$ for powers
+of two $Z\le 2e^{b_2}X^2\le ne^{-0.8\Delta}$. Apply
+Lemma~\ref{lem:space-rectangle} to each such group of $m$
+intervals. After dividing the error by $n$, we obtain
+\[
+         \ll M\log^3(2n)\sqrt{m/n}
+           \le M\log^3(2n)e^{-0.4\Delta}.
+\]
+This allows summation over all groups, proving the
+comparison for the grid of size $n$.
+
+For the coprime law use exact inclusion and exclusion over
+$d\mid N$. A term with $\log d\le\Delta/10$ has the comparison
+just proved with coefficient $\mu(d)/d$ before normalization.
+The absolute coefficients sum to at most $N/\varphi(N)$,
+which is polynomial in $S$. For the remaining terms use
+\[
+ \sum_{\substack{d\mid N\\ \log d>\Delta/10}}\frac1d
+ \le e^{-\Delta/(40S)}
+      \prod_{p\mid N}(1-p^{-1+1/(4S)})^{-1}
+             \le e^{-\Delta/(40S)}(1+S)^{O(1)}
+\]
+by the product estimate of \eqref{eq:un-budget}. Normalizing
+by $\varphi(N)/N$ completes the proof.
+\end{proof}
+
+\subsection{A second estimate for the complete mean}
+
+Return to $N=n_y$, $W=\sqrt{Lu}$, $D=W/u$,
+$X=\lfloor e^{4W}\rfloor$. For the two words just defined
+write $G_{12}=(N,P_vP_w)$ and $G'_{12}=(N,mP_vP_w)$.
+
+\begin{corollary}\label{cor:space-mean}
+For fixed $0<\lambda\le\infty$, $G$ equal to $G_{12}$ or
+$G'_{12}$ on either grid, or $G_{12}$ on the real experiment,
+\begin{equation}\label{eq:space-moment}
+  \log \E G^{-\lambda}=-\sqrt6\, W
+               +\sqrt{3/2}\,(1+\log c_\lambda+o(1))D .
+\end{equation}
+In particular the complete mean on either grid satisfies
+\begin{equation}\label{eq:space-mean}
+ \log Q(n_y)\le L/4-\sqrt6\, W+
+       \sqrt{3/2}\,(1-\gamma+\log\zeta(5/4)+o(1))D .
+\end{equation}
+\end{corollary}
+\begin{proof}
+On the real side, the word $vw$ ends between the stopping
+positions for the single product thresholds with logarithms
+$b_1+b_2$ and $b_1+b_2+\log X$, retaining the same digit
+cutoff. Indeed the first product, if crossing, overshoots by
+a factor at most $X$. This gives a sandwich for the gcd and
+its negative moment. For either threshold $b'$ we have
+$b'=3L/2+o(L/u)$. The proof of Theorem~\ref{thm:remaining}
+on the real side gives \eqref{eq:space-moment} for both.
+In detail the upper exponent is now
+$-2\sqrt{(1-1/u) v_0 b'}+o(D)$ with
+$v_0=u-\log c_\lambda$. Noncrossings still cost at most
+$e^{-4W+o(W)}$. For the lower bound replace $W$ in the
+change of measure by $\sqrt{3/2}\,W$. The second main term
+in \eqref{eq:remaining-saddle} at $v_0$ becomes asymptotic
+to $3L/2$ and all error terms are still $o(D)$ in the
+logarithm of the resulting lower bound.
+
+Since $G_{12}=g\cdot\gcd(N/g,P_w)$ with $g=(N,P_v)$, its negative
+moment is a bounded test of the statistics in
+Theorem~\ref{thm:space-transfer}. The transfer error is
+$o(e^{-4W})$. The coprime restriction and divisibility
+$G_{12}\mid G'_{12}$ handle the starting numerator exactly
+as in Theorem~\ref{thm:remaining}. Apply the same maximum
+bound \cite[Theorem~1.1]{quarter} at the end of the second
+word to obtain \eqref{eq:space-mean}.
+\end{proof}
+
+The exact comparisons in \texttt{code/spacing.py} and its tests
+use rational interval endpoints. They enumerate all starts
+on several small grids and all words in the corresponding
+real partitions. They check the bounds on the two stopping
+positions, the composition of removed factors and the
+frequency multiplicities used in \eqref{eq:space-pairs}.
+
 \begin{thebibliography}{9}
 \bibitem{ahn} M.~W.~Ahn, Uniform lower bounds for the average length
 of finite Pierce expansions (2026), \url{https://arxiv.org/abs/2610.26594}.
