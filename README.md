@@ -80,6 +80,36 @@ The [finite checks](code/test_sparse_grids.py) and
 [data](data/sparse_grids.json) cover both types of shared remainders,
 the congruence lattice and the passage to primitive pairs.
 
+## The sublogarithmic upper bound question
+
+The immediate target is **Q(n_y) = o(log n_y)**. It is open here.
+It would already refute the proposed uniform logarithmic lower
+bound. The [full trajectory estimates](paper/descent.tex) give two
+results toward it. Write L = log n_y, S = log L and u = log S.
+
+- The expected log of the last digit and the expected log of the
+  full length are O(L/u). For K/u <= b < 1, the probability that
+  the log of the full length exceeds bL/4 + C S² is at most
+
+      O(exp(-c min(sqrt(L u), b S u/(1-b)))).
+
+  These bounds include coprime starts. Even the improved tail bound
+  allows exceptional starts to dominate the arithmetic mean.
+- On the full grid let w(x) be the fraction of starts visiting x and
+  z(x) = x/gcd(x,n_y). For 0 < eta <= log 2, give x the integer
+  level floor(log(z(x)/w(x))/eta). Edges within one level form
+  disjoint paths. On each such path the gcd stays fixed, and both
+  the remainder and w vary by a factor below exp(eta). The expected
+  number of levels visited is O(L/(eta u)). Taking eta = u^(-1/4),
+  the expected length after counting up to floor(sqrt(u)) visits
+  per level is O(L/u^(1/4)). The full target is equivalent to a
+  bound o(L) for the sum, over longer components, of component
+  size times the visit probability at its largest remainder.
+
+The [exact checks](code/test_descent.py) compare visit sets with
+counts from the inverse trees. [Data](data/descent.json) include
+all starts at n_7 and at each of 720719, 720720 and 720721.
+
 ## Highly divisible denominators
 
 For `n_y` having exponent `round(y/(p-1))` at each prime `p <= y`,
@@ -408,6 +438,7 @@ python3 code/ancestry.py > data/ancestry.json
 python3 code/reciprocals.py > data/reciprocals.json
 python3 code/average.py > data/average.json
 python3 code/sparse_grids.py > data/sparse_grids.json
+python3 code/descent.py > data/descent.json
 python3 code/records.py > data/records.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory

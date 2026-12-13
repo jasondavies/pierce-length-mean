@@ -118,6 +118,9 @@ bounds of order $y$ for the expected number of steps on the
 For a slightly modified family this expectation is asymptotic
 to $y$. The remaining problem for an upper bound on these
 families is to control the steps leaving the denominator unchanged.
+Section~\ref{sec:descent} gives an intermediate reduction for
+$Q(n_y)=o(\log n_y)$, isolating long stretches where both
+the remainder and the visit probability vary little.
 The order of the best uniform lower bound remains open.
 
 The comparison is for a pair of statistics. A comparison of all
@@ -5213,6 +5216,487 @@ compare the two cancellation conventions without reducing
 the initial numerator, enumerate the resampling law with
 rational probabilities, and verify the binomial factors
 by distributing small numbers of prime copies.
+
+\section{A sublogarithmic bound after counting short stretches}
+\label{sec:descent}
+
+Throughout this section take $N=n_y$, $L=\log N$, $S=\log L$,
+$u=\log S$, $W=\sqrt{Lu}$. A start $m$ is uniform on
+$\{1,\ldots,N\}$. Write $a_{\rm end}$ for its final digit,
+$m_i$ for the physical remainders, and $\ell=\ell_N(m)$.
+We study the intermediate goal
+\begin{equation}\label{eq:desc-goal}
+                          Q(n_y)=o(L).
+\end{equation}
+This would already rule out a uniform lower bound of order
+$\log N$. We obtain a bound for the full length on a logarithmic
+scale, and isolate collections of consecutive divisions whose
+total contribution would have to account for any failure of
+\eqref{eq:desc-goal}. We do not prove \eqref{eq:desc-goal}.
+
+\begin{theorem}\label{thm:desc-tail}
+There are absolute constants $c,C,K>0$ such that, uniformly
+for $K/u\le b<1$,
+\begin{align}
+ \Pr_N\left(\log a_{\rm end}>bL\ \text{or}\
+                   \log\ell>bL/4+C S^2\right)
+ &\ll \exp\left(-c\min\left\{ W,\frac{b S u}{1-b}\right\}\right).
+ \label{eq:desc-tail}
+\end{align}
+The same holds on restricting to coprime starts. In particular
+on either grid
+\begin{equation}\label{eq:desc-log}
+  (1-o(1))y\le \E\log a_{\rm end}\ll L/u,\qquad
+    \E(\log\ell)^r\ll_r (L/u)^r\quad (0<r<\infty).
+\end{equation}
+For some absolute $c_1>0$, on either grid
+\begin{equation}\label{eq:desc-orlicz}
+ \log\E\big(\max(a_{\rm end},\ell^4)^s\big)
+            \ll sL/u \qquad (0\le s\le c_1 S u/L).
+\end{equation}
+\end{theorem}
+
+The bound on $\log a_{\rm end}$ controls decreases in physical
+size along the entire trajectory. For example for $0<\eta\le1$
+the expected number of divisions with
+$m_i\le(1-\eta)m_{i-1}$ is $O(L/(\eta u))$, counting even the
+terminal one. Indeed
+\[
+        \sum_{1\le i<\ell}\log(m_{i-1}/m_i)
+              =\log(m/N)+\log a_{\rm end}.
+\]
+This is useful when $\eta u\to\infty$.
+
+There is a stronger form keeping track of how many paths merge.
+For $1\le x\le N$, write
+\[
+       w(x)=\Pr_N\{\text{the path visits }x\},\qquad
+       z(x)=x/(x,N),\qquad
+       B(x)=\log\big(z(x)/w(x)\big).
+\]
+The following statements about $w$ use the full grid. For
+$0<\eta\le\log 2$ form the integer levels
+$\lfloor B(x)/\eta\rfloor$. Join each $x$ to its positive
+successor when both are in the same level. Let $\mathcal C$
+be the resulting connected components. For $C_0\in\mathcal C$
+let $x(C_0)$ be its largest element and $k(C_0)$ its cardinality.
+Let $T_\eta$ count the distinct levels visited by a start.
+
+\begin{theorem}\label{thm:desc-chains}
+Each component is one directed path. Along the entire component
+the gcd with $N$ stays fixed, the ratio of largest to smallest
+remainder is below $e^\eta$, and the ratio of largest to smallest
+$w$ is below $e^\eta$. We have
+\begin{align}
+   \sum_{C_0\in\mathcal C} w(x(C_0))
+        &\le \E_N T_\eta\ll L/(\eta u),\label{eq:desc-heads}\\
+   \sum_{C_0\in\mathcal C} k(C_0) w(x(C_0))
+        &\le Q(N)\le e^\eta\sum_{C_0\in\mathcal C} k(C_0)w(x(C_0)).
+        \label{eq:desc-length}
+\end{align}
+Moreover $T_\eta$ satisfies the tail bound in
+\eqref{eq:desc-tail} with event $T_\eta>6bL/\eta$.
+
+For a positive integer $r$ define $\mathcal D_{r,\eta}$ to consist
+of positive integers $x\le N$ whose first $r$ successors are positive,
+with last one $s$, and such that
+\begin{equation}\label{eq:desc-test}
+        (x,N)=(s,N),\qquad x/s< e^\eta,\qquad
+                               w(s)/w(x)<e^\eta .
+\end{equation}
+Then
+\begin{equation}\label{eq:desc-untrimmed}
+    0\le Q(N)-\sum_{x\in\mathcal D_{r,\eta}} w(x)
+                              \ll \frac{rL}{\eta u}.
+\end{equation}
+\end{theorem}
+
+For example take $\eta=u^{-1/4}$ and $r=\lfloor u^{1/2}\rfloor$.
+The error in \eqref{eq:desc-untrimmed} is $O(L/u^{1/4})$.
+One can instead retain just the components with $k(C_0)>r$
+in \eqref{eq:desc-length}, with the same additive error on the
+right. Thus \eqref{eq:desc-goal} is equivalent to
+\[
+       \sum_{C_0:\ k(C_0)>r} k(C_0)w(x(C_0))=o(L).
+\]
+Counting at most $r$ visits per level gives a mean $o(L)$
+without excluding any starts. In \eqref{eq:desc-test} the last
+condition says that less than $1-e^{-\eta}$ of the starts
+visiting $s$ have avoided $x$. In particular the loss from
+counting only one visit to a level can be large even if there
+are very few extra starts at the later vertices.
+
+\subsection{A variable precision comparison}
+
+Let $X$ be an integer, $t=\log X$, and write $J,G$ for the
+count and removed factor of Theorem~\ref{thm:un-tv}. We need
+precision depending on the amount of denominator still available.
+
+\begin{lemma}\label{lem:desc-compare}
+For some absolute $K_0,c_0>0$, if
+\[
+       W\le t\le (1-K_0/u)y,\qquad
+       \delta=1-t/y,\qquad F=\min(W,\delta Lu/t),
+\]
+the sum of absolute differences of the two laws of $(J,G)$
+on the full grid and in the independent experiment is
+$O(\exp(-c_0F))$. The probability of termination below $X$
+has the same bound.
+\end{lemma}
+
+\begin{proof}
+We use the initial part of Theorem~\ref{thm:uc-exp} and change
+the block size once. We give details since using a factor
+$\exp(10^{-5}s)$ at the later scales $s$ would spoil the estimate.
+
+\paragraph{The later operator bound.}
+Keep the bins and regularity conditions of
+Lemma~\ref{lem:uc-operator}, including
+$P=\prod_{p\le y^{1/4}}p$ in the remaining denominator.
+For $s\ge L^{0.49}$ at a single scale, the centered comparison
+of Lemma~\ref{lem:tuned-ordered} with these bins and tests has
+the bound
+\begin{equation}\label{eq:desc-centered}
+               M(F_j)\le s^{O(1)} S^{-j/8}
+                   \qquad(0\le j+j_0\le s^{20}).
+\end{equation}
+Here $j_0$ is the count on the preceding interval and $j$
+the count on the interval receiving its centered output.
+We may specify the count on the last cell of the latter
+interval by the same scalar coefficient extraction as before.
+
+Indeed, in the proof of Lemma~\ref{lem:uc-operator} the
+polynomial term in \eqref{eq:un-v} comes from
+\eqref{eq:un-low-end}. For the main term there, summing
+$1/h$ up to $\exp(\rho s)$ still costs $O(1+s)$ and the
+envelope and divisor moments are unchanged. Its errors are
+exponentially small as checked in that lemma. The other
+terms multiplying earlier norms in \eqref{eq:un-v} remain
+exponentially small. In \eqref{eq:tuned-suffix} the proof for
+all $k$ in that lemma gives the same polynomial prefactor
+as before. Thus the maximum argument after
+\eqref{eq:un-sum} costs just a polynomial times the sum of
+the input norm and the first four norms, with the appropriate
+factor $S^{-j/8}$ on centered input. The geometric ratio is at
+most $S^{-1/8}$ and the shifts by bounded indices cost powers
+of $S$. For uniform input the first four norms are polynomial
+by the $1/(hg)$ bounds on the first three steps of
+Proposition~\ref{prop:un-run}. For the centered input use the
+result for uniform input on the joined interval, dropping
+the first count split, extra first-interval tests and any
+scalars by positivity before centering. The subtracted term
+starts at conductor one with total mass at most one.
+This gives the polynomial first four bounds also in the centered
+case and proves \eqref{eq:desc-centered}.
+
+At these scales the cost of dropping all nonregular bins
+on any pair of intervals at the scale is $O(e^{-c_2s})$
+for some absolute $c_2>0$. For repeated bins use the sum
+of the squared bin means. For the other tests use the single
+digit estimates in the proof of \eqref{eq:uc-weight}.
+These are temporary deletions.
+
+\paragraph{The initial comparisons.}
+Fix a sufficiently small constant $a>0$. Use the construction
+in the proof of Theorem~\ref{thm:uc-exp} with $B=10$ and
+upper cutoff $\lfloor e^{2aW}\rfloor$, taking $2a<c_{10}$
+and $2a<1/4$. Denote its count threshold by $M_0$.
+Use the real first block \eqref{eq:uc-early}, then the
+blocks made of cells of logarithmic width in $[1,2]$.
+We retain through the first complete block ending at a
+logarithmic cutoff at least $aW$. Require every block of cells
+so used to have logarithmic width at most $aW/100$. The
+additional real cost is $O(e^{-c_3 W})$. Indeed
+$M_0=O(W/u)$, and a failure forces fewer than $M_0$
+selections in an interval of width at least $aW/200$
+from some cell boundary. There are $O(W)$ possible boundaries.
+In particular the crossing is before the auxiliary upper
+cutoff and its last block lies between logarithmic cutoffs
+$0.99aW$ and $1.01aW$.
+
+Use the same two-block comparisons up to and including this
+crossing, leaving the last complete block on a fresh grid.
+The extra restriction and the decision to stop depend only
+on the endpoints at a fixed comparison. No final replacement
+of the last grid block by a real word is made. More explicitly,
+each comparison extending to a complete block replaces its
+predecessor by a real block and keeps this new block on the
+grid, with numerator retained. After the crossing we keep
+that output unchanged until the later comparisons. Inactive
+parts and real prefix weights are treated as in the iteration
+of Theorem~\ref{thm:tuned}. The sum of errors and real losses
+is $O(e^{-c_4 W})$ with absolute $c_4>0$. This uses
+\eqref{eq:uc-reserve} up to the crossing. We may discard the
+temporary tests within each comparison as before.
+
+\paragraph{The later comparisons.}
+Starting at the crossing boundary partition the remaining
+interval up to $X$ into cells of logarithmic width between
+1 and 2. This can be done deterministically given the
+boundary. Use
+\[
+    M=\lceil c_5 F/u\rceil,\qquad D=\lceil c_6 F\rceil
+\]
+with small positive constants, taking $c_6$ sufficiently
+small compared with $a$, then $c_5$ sufficiently small compared
+with $c_6$ and $a$. Use the first boundary reaching count $M$,
+requiring at most $2M$ digits and width at most $D$, with
+a possible incomplete block at $X$. We have
+$F\gg K_0 S$ and $\log M\ge u/2$ for large $N$.
+The real failure cost is $O(e^{-c_7F})$ on increasing
+$K_0$. Indeed an excessive count requires a cell with more
+than $M$ selections, costing at most $(3e/M)^M$. An excessive
+width has cost at most $e^{-D/5}$ at each possible beginning.
+The possible choices of cell partitions and beginnings are
+polynomial in $L$. All constants in the exponents are fixed
+before taking $K_0$.
+
+Require also $P\mid N/G$ and $\log(N/G)\ge\delta L/20$ at
+the later boundaries, where $G$ is cumulative. In the
+real experiment require the first inequality of
+\eqref{eq:tuned-reserve} just for $p\le y^{1/4}$. Its
+failure probability is $O(y\exp(-c\delta^2 y^{3/4}))$
+by the same exponential moment proof. The surviving
+exponents are at least $\delta y/(3(p-1))$ there, which
+gives both boundary conditions by \eqref{eq:tuned-primes}.
+The failure cost is $O(e^{-W})$. The boundary conditions
+pass to earlier positions.
+
+In a pair with the second block complete, including the
+pair overlapping the crossing, take $s$ to be the upper
+logarithmic cutoff. Both blocks are at this scale since
+$s\ge aW$ and both widths are at most $aW/100$.
+The two counts, and the conditions at the last cells
+ensuring the prescribed ends, are handled by
+\eqref{eq:desc-centered}. The stronger reserve at the
+crossing, when relevant, is an extra test on the first block.
+All conductor and count restrictions hold since the two
+counts together are $O(W)$ and $s\ge aW$. Thus the comparison
+at fixed ends costs at most
+\[
+               s^{O(1)} S^{-M/8}+O(e^{-c_2s})
+                      \ll e^{-c_8 F}
+\]
+on taking $K_0$ sufficiently large, before grid rounding.
+
+For two later blocks, the number of words and maximum
+product are at most $(4M+1)X^{4M}\le e^{\delta L/10^5}$.
+This follows from $Ft/u\le\delta L$, $t=o(\delta L)$
+and the choice of $c_5$. Hence \eqref{eq:un-grid} and
+\eqref{eq:un-grid-mass} give total rounding errors
+$O(e^{-c\delta L})$, since the entering denominator has
+logarithm at least $\delta L/20$. In the pair straddling
+the crossing the entering log denominator is at least $2L/3$
+by \eqref{eq:uc-reserve}. We may take $M\le M_0$ and the
+upper cutoff of that pair is at most $e^{1.02aW}$, so
+the word and product bounds from the initial comparisons
+apply. An incomplete last block uses the direct grid count
+on the pair without retaining the numerator. Iterating the
+comparisons, then restoring omissions by the real loss and
+the total errors, proves the lemma. All remaining polynomial
+factors in $L$ are absorbed by increasing $K_0$.
+\end{proof}
+
+\subsection{From the cutoff to the complete trajectory}
+
+\begin{lemma}\label{lem:desc-stop}
+Uniformly for $K/u\le b<1$ with $K$ sufficiently large,
+there is a deterministic $X$ with $W\le t=\log X<y$ such that
+\begin{equation}\label{eq:desc-stop}
+ \Pr_N\{J>2t\ \text{or}\ N/G>e^{bL}\}
+             \ll\exp\left(-c\min\left\{W,\frac{b S u}{1-b}\right\}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $\lambda=1-b$. We will choose $t$ by specifying the
+logarithm before rounding $X$ down to an integer, which changes
+$t$ by $o(1)$. The real cost of $J>2t$ is $O(e^{-ct})$.
+To bound $G$ from below write
+\[
+   U_z=\sum_{a<X} I_a f_z(a),\qquad
+                f_z(a)=\sum_{p\le z,\ p\mid a}\log p.
+\]
+In the independent experiment we have, for $2\le z\le y$,
+\begin{equation}\label{eq:desc-cumul}
+ \E_* U_z=t(\log z+O(1))+O(S^2),\qquad
+ \Pr_*\{U_z<\E_*U_z-v t S\}\le\exp(-c v^2 t)
+                     \quad(v>0).
+\end{equation}
+Indeed the harmonic sum over multiples of $p$ is
+$(t-\log p+O(1))/p$ with the selection weights $1/(a+1)$.
+Use \eqref{eq:tuned-primes}, removing the summable
+$\log p/(p(p-1))$ corrections. Also
+$\sum_{a<X} f_z(a)^2/(a+1)\ll t S^2$, by expanding over
+two primes and summing multiples of their least common multiple.
+Apply $e^{-x}\le1-x+x^2/2$ for $x\ge0$ in the centered
+negative exponential moment, with parameter a sufficiently
+small constant times $v/S$. If $V_p\le e_p$ for all $p\le z$
+then $\log G\ge U_z$.
+
+If $\lambda\le1/10$ choose
+\[
+                      t=\max(2W,8\lambda y),\qquad z=y^{1/4}.
+\]
+Here $\delta\ge1/5$. As in Lemma~\ref{lem:desc-compare},
+the event that some $V_p>e_p$ in this range costs $O(e^{-W})$.
+Outside a further set of cost $O(e^{-ct})$,
+\eqref{eq:desc-cumul} gives $U_z\ge t\log y/5>\lambda L$.
+In this range $F\gg\min(W,Su/\lambda)$.
+
+If $\lambda>1/10$ choose
+\[
+                       t=(1-b/2)y,\qquad z=y/S^6 .
+\]
+Use the proof of \eqref{eq:tuned-reserve} through $z$.
+The cost of any excess is at most $O(y\exp(-c b^2 S^6))$.
+In \eqref{eq:desc-cumul} we have $\log z=\log y-6u$ and
+$\E_*U_z=(1-b/2)L+O(y(1+u))$. Since $b\ge K/u$,
+this exceeds $\lambda L$ by at least $bL/3$ for large $N$.
+The lower tail to $\lambda L$ is $O(e^{-c b^2 t})$.
+Now $b S u\ll F\ll S u$ and $b S u/\lambda\le10b S u$.
+Applying Lemma~\ref{lem:desc-compare} in the two cases proves
+\eqref{eq:desc-stop}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:desc-tail}]
+On the good event of Lemma~\ref{lem:desc-stop}, if there
+are steps remaining after the $J$ divisions, divide by the
+physical gcd. The remaining denominator $A_J=N/(N,m_J)$
+divides $N/G$. Thus $a_{\rm end}\le e^{bL}$, and by the
+maximum theorem of Davies \cite[Theorem~1.1]{quarter},
+\[
+       \ell\le 2t+\exp\{bL/4+O(S^2)\}.
+\]
+If there are no steps left, $\ell=J$ and $a_{\rm end}<X$,
+with $t\le y=o(bL)$. This proves \eqref{eq:desc-tail}.
+Passing to coprime starts costs $O(S)$ in probability, which
+can be absorbed by reducing $c$. The lower bound in
+\eqref{eq:desc-log} uses the termination estimate of
+Theorem~\ref{thm:tuned} at $\log X=(1-K_0'/u)y+o(1)$
+with $K_0'$ sufficiently large, increasing it also for the
+coprime law.
+
+For the moment estimates write
+$Y=\log\max(a_{\rm end},\ell^4)$. We have deterministically
+$Y\le L+O(S^2)$ by the same maximum theorem, and
+$\Pr(Y>v)\ll \exp(-c'v S u/L)$ for
+$2K L/u\le v\le L+O(S^2)$, using \eqref{eq:desc-tail}
+with $b=v/(2L)$. Integration gives $\E Y^r\ll_r(L/u)^r$.
+For $0<s\le c'Su/(2L)$,
+\[
+  \E e^{sY}
+   =1+s\int_0^\infty e^{sv}\Pr(Y>v)\,dv
+     \le \exp(2KsL/u)+O(s L/(Su)).
+\]
+This proves \eqref{eq:desc-orlicz}.
+\end{proof}
+
+A further consequence useful for individual levels of the
+upper tail is, for $C_1 S u/L\le s\le1$,
+\begin{equation}\label{eq:desc-medium}
+       \log\E\ell^s
+            \le s L/4-c_9\min(W,\sqrt{s L S u}) .
+\end{equation}
+Here $C_1$ is sufficiently large and $c_9>0$ sufficiently
+small. To see this, set
+$\lambda=\min(1/2,\sqrt{Su/(s L)})$ and use
+\eqref{eq:desc-tail} at $b=1-\lambda$. On its exceptional
+set use the uniform maximum bound, and on its complement use
+the threshold. The two savings before the $O(s S^2+1)$
+errors are $c\min(W,Su/\lambda)$ up to an absolute factor,
+and $s\lambda L/4$. Both dominate that error uniformly.
+This bound concerns varying powers and does not reach
+\eqref{eq:desc-goal} for $s=1$.
+
+\subsection{Levels of the visit probability and reduced numerator}
+
+\begin{proof}[Proof of Theorem~\ref{thm:desc-chains}]
+Every positive $s$ has
+\begin{equation}\label{eq:desc-in}
+        w(s)=\frac1N+\sum_{\substack{1\le x\le N\\N\bmod x=s}} w(x).
+\end{equation}
+Indeed the starting sets on the right are disjoint. For
+a positive successor $s$ of $x$ we have
+\begin{equation}\label{eq:desc-dec}
+    B(x)-B(s)=\log\frac xs+\log\frac{(s,N)}{(x,N)}
+                                   +\log\frac{w(s)}{w(x)}.
+\end{equation}
+All terms are nonnegative and the first is positive. At the
+same level the difference is $<\eta$, forcing equal gcds and
+$w(x)>w(s)/2$. By \eqref{eq:desc-in} at most one such incoming
+edge exists. Since $x$ decreases, the components are paths,
+and summing \eqref{eq:desc-dec} from first to last proves
+the ratio assertions.
+
+For the tail of $T_\eta$ use Lemma~\ref{lem:desc-stop}.
+The initial $J$ divisions have at most $2t$ positive inputs
+on its good event. If $m_J>0$, then $z(m_J)\le A_J\le e^{bL}$.
+There are at most $e^{bL}\tau(N)$ positive integers $x\le N$
+with $z(x)\le e^{bL}$, by specifying $(x,N)$ and $z(x)$.
+The probability of ever visiting such an $x$ with
+$w(x)<e^{-2bL}$ is therefore at most
+\[
+           \tau(N)e^{-bL}\le e^{-bL/2},
+\]
+using $\log\tau(N)=O(L/S)=o(bL)$ from \eqref{eq:anc-max}.
+Otherwise $0\le B(m_J)\le 3bL$. There are at most
+$1+3bL/\eta$ subsequent levels including the one at $m_J$.
+This proves the asserted tail since $t=o(bL)$. Always
+$0\le B(x)\le 2L$, so applying the tail at $b=K/u$
+gives the expectation estimate.
+
+Along any trajectory there is at most one visit to a component
+head per level. This proves the first inequality of
+\eqref{eq:desc-heads}. Summing the probabilities of visiting
+each positive integer gives $Q(N)=\sum_{x=1}^N w(x)$,
+hence \eqref{eq:desc-length} by the ratio bounds.
+In each visited level only the last $r$ or fewer visits
+can lack $r$ more successors in that level. All others satisfy
+\eqref{eq:desc-test}, proving \eqref{eq:desc-untrimmed} by
+taking expectations.
+\end{proof}
+
+One may impose \eqref{eq:desc-test} on both sides of each
+interior visit, with the same order of error. Indeed in
+each visited level remove the first and last $r$ visits.
+Each remaining visit then lies between two states at distance
+$r$ on either side satisfying \eqref{eq:desc-test} with one
+another. This argument counts occurrences on actual paths,
+so it is unaffected by starts that enter a component in its
+interior.
+
+For comparison, the use of $w$ can be omitted if only
+the size of remainders matters. On the full trajectory mark
+the starts of runs of $r$ steps with unchanged denominator.
+For $0<\eta\le1$, the expected number of steps which do
+not start such a run with $m_{i+r}\ge e^{-\eta}m_i>0$ is
+\[
+                  O\left(ry+\frac{rL}{\eta u}\right).
+\]
+Indeed the steps changing denominator account for at most
+$rD_1$ exceptions including the preceding steps. Use
+Theorem~\ref{thm:gains}, allow $r$ further steps for the end,
+and sum the log decreases over the remaining windows, counting
+each decrease at most $r$ times. The levels of
+Theorem~\ref{thm:desc-chains} also give disjointness and
+control of the weights on these paths.
+
+\paragraph{Exact checks.}
+The calculations in \path{code/descent.py} use
+$Nw(x)$ and integer comparisons of powers for
+$\eta=(\log 2)/d$. The output is in \path{data/descent.json}.
+For $N=n_7=1814400$ and $d=1$, the graph has $562$
+components of size two and two of size three. All others
+are singletons. The total number of visits over all starts
+is $10824335$, and the number of distinct levels summed over
+starts is $10777491$. The contribution to the total visits
+of the two components of size three is $258$. The same
+calculation at $720719$, one below a highly divisible
+integer, gives a single four-vertex component contributing
+$1675724$ of the $12487258$ visits. These examples illustrate
+why the component sizes need to be weighted.
+The tests in \path{code/test_descent.py} also compare the
+weights with visit sets formed by direct iteration.
 
 \begin{thebibliography}{99}
 \bibitem{ahn} M.~W.~Ahn, Uniform lower bounds for the average length
