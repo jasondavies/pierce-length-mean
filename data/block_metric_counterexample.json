@@ -1,0 +1,55 @@
+{
+  "level": 28,
+  "original_exponent": 28,
+  "entries": 134217727,
+  "divisor_sums": [
+    5251282902,
+    2532608855,
+    1219788256
+  ],
+  "odd_first_quotients": 93032849,
+  "mersenne_factorization": [
+    [
+      3,
+      1
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      29,
+      1
+    ],
+    [
+      43,
+      1
+    ],
+    [
+      113,
+      1
+    ],
+    [
+      127,
+      1
+    ]
+  ],
+  "mersenne_divisor_count": 64,
+  "blocks_longer_than_one": 93032786,
+  "first_tail": {
+    "numerator": 13290398,
+    "denominator": 19173961
+  },
+  "metric_first_tail_lower": {
+    "numerator": 346617686907988864,
+    "denominator": 500063617986634845
+  },
+  "metric_first_tail_upper": {
+    "numerator": 6932353738160839627,
+    "denominator": 10001272359732696900
+  },
+  "certified_excess_lower": {
+    "numerator": 209953546564679013653,
+    "denominator": 191764006175892700785420900
+  }
+}

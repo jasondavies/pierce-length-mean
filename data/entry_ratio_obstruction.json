@@ -1,0 +1,403 @@
+[
+  {
+    "h": 3,
+    "quotient": 8,
+    "small_modulus": 3,
+    "large_primes": [
+      5,
+      7
+    ],
+    "complement": 70,
+    "residue": 246,
+    "modulus": 315,
+    "exponent": 17,
+    "odd_numerator": 16377,
+    "ancestor_polynomial": [
+      8,
+      12,
+      12,
+      14,
+      6
+    ],
+    "entry_polynomial": [
+      1,
+      2,
+      4,
+      4
+    ],
+    "discounted_visits": {
+      "numerator": 153,
+      "denominator": 8
+    },
+    "discounted_entries": {
+      "numerator": 7,
+      "denominator": 2
+    },
+    "ratio": {
+      "numerator": 153,
+      "denominator": 28
+    },
+    "ratio_decimal": 5.464285714285714,
+    "explicit_ratio_lower_bound": {
+      "numerator": 24,
+      "denominator": 7
+    },
+    "existential_maximum_lower_bound": {
+      "numerator": 25,
+      "denominator": 8
+    },
+    "total_ancestors": 52
+  },
+  {
+    "h": 4,
+    "quotient": 16,
+    "small_modulus": 315,
+    "large_primes": [
+      11,
+      13
+    ],
+    "complement": 21736,
+    "residue": 638491140,
+    "modulus": 638512875,
+    "exponent": 40,
+    "odd_numerator": 67531095765,
+    "ancestor_polynomial": [
+      12,
+      16,
+      20,
+      32,
+      32,
+      36,
+      28,
+      16,
+      8
+    ],
+    "entry_polynomial": [
+      1,
+      2,
+      4,
+      8,
+      4,
+      4,
+      4
+    ],
+    "discounted_visits": {
+      "numerator": 1047,
+      "denominator": 32
+    },
+    "discounted_entries": {
+      "numerator": 71,
+      "denominator": 16
+    },
+    "ratio": {
+      "numerator": 1047,
+      "denominator": 142
+    },
+    "ratio_decimal": 7.373239436619718,
+    "explicit_ratio_lower_bound": {
+      "numerator": 222,
+      "denominator": 71
+    },
+    "existential_maximum_lower_bound": {
+      "numerator": 272,
+      "denominator": 121
+    },
+    "total_ancestors": 200
+  },
+  {
+    "h": 5,
+    "quotient": 32,
+    "small_modulus": 638512875,
+    "large_primes": [
+      17,
+      19,
+      23,
+      29,
+      31
+    ],
+    "complement": 1717178853765376,
+    "residue": 122529844255189372533031500,
+    "modulus": 122529844256906551386796875,
+    "exponent": 99,
+    "odd_numerator": 19569402021604260642097656375,
+    "ancestor_polynomial": [
+      36,
+      84,
+      140,
+      242,
+      342,
+      410,
+      442,
+      464,
+      444,
+      396,
+      344,
+      238,
+      158,
+      108,
+      56,
+      26,
+      6
+    ],
+    "entry_polynomial": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      28,
+      32,
+      32,
+      24,
+      24,
+      28,
+      16,
+      8,
+      4
+    ],
+    "discounted_visits": {
+      "numerator": 6258189,
+      "denominator": 32768
+    },
+    "discounted_entries": {
+      "numerator": 13933,
+      "denominator": 2048
+    },
+    "ratio": {
+      "numerator": 6258189,
+      "denominator": 222928
+    },
+    "ratio_decimal": 28.072691631378742,
+    "explicit_ratio_lower_bound": {
+      "numerator": 61881,
+      "denominator": 13933
+    },
+    "existential_maximum_lower_bound": {
+      "numerator": 53513,
+      "denominator": 17552
+    },
+    "total_ancestors": 3936
+  },
+  {
+    "h": 6,
+    "quotient": 64,
+    "small_modulus": 122529844256906551386796875,
+    "large_primes": [
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61
+    ],
+    "complement": 29982973078993267478468603662647890626,
+    "residue": 13757108753595648665519665029568315121492670229021903874055437693906250,
+    "modulus": 13757108753595648665519665029568345104465749222289382342659100341796875,
+    "exponent": 248,
+    "odd_numerator": 7057228312666289736668157089157750657579820955514107318044509732641953125,
+    "ancestor_polynomial": [
+      70,
+      160,
+      250,
+      430,
+      610,
+      918,
+      1240,
+      1636,
+      2058,
+      2448,
+      2846,
+      3226,
+      3454,
+      3456,
+      3388,
+      3092,
+      2696,
+      2312,
+      1866,
+      1436,
+      1056,
+      790,
+      552,
+      308,
+      186,
+      76,
+      20,
+      4
+    ],
+    "entry_polynomial": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      36,
+      36,
+      40,
+      56,
+      64,
+      52,
+      52,
+      56,
+      48,
+      36,
+      24,
+      8
+    ],
+    "discounted_visits": {
+      "numerator": 12885909819,
+      "denominator": 33554432
+    },
+    "discounted_entries": {
+      "numerator": 118313,
+      "denominator": 16384
+    },
+    "ratio": {
+      "numerator": 12885909819,
+      "denominator": 242305024
+    },
+    "ratio_decimal": 53.18053091214485,
+    "explicit_ratio_lower_bound": {
+      "numerator": 664842,
+      "denominator": 118313
+    },
+    "existential_maximum_lower_bound": {
+      "numerator": 269206535,
+      "denominator": 92131139
+    },
+    "total_ancestors": 40584
+  },
+  {
+    "h": 7,
+    "quotient": 128,
+    "small_modulus": 13757108753595648665519665029568345104465749222289382342659100341796875,
+    "large_primes": [
+      67,
+      71,
+      73,
+      79,
+      83,
+      89,
+      97,
+      101,
+      103,
+      107,
+      109,
+      113,
+      127
+    ],
+    "complement": 48635803611618083488206260398807817203734244709880192160780642556853964998349346380517578125001,
+    "residue": 2266473492892894213172669801297728855456125068602158955680618267315816729004826866804225801055153477049389941552666766025195973293562617969632025198662806335874102849676513671875,
+    "modulus": 2266473492892894213172669801297728855456125068602158955680618267315816729004826866852861604666771560537596201951474583228930218003442810130412667755516771334223449230194091796875,
+    "exponent": 606,
+    "odd_numerator": 2074355951552110948645501708226736891049652278733622839763061125949171502995483309948828841170780232756271055621318524071775830671747614869147985667454754985009116206774285888671875,
+    "ancestor_polynomial": [
+      184,
+      488,
+      968,
+      1974,
+      3260,
+      4998,
+      7404,
+      10242,
+      13828,
+      18130,
+      22866,
+      28158,
+      33750,
+      39326,
+      44546,
+      49584,
+      54394,
+      58276,
+      61950,
+      64688,
+      65622,
+      65238,
+      63582,
+      60390,
+      56672,
+      52632,
+      48314,
+      43852,
+      38946,
+      33944,
+      29056,
+      24040,
+      19292,
+      14892,
+      11106,
+      8158,
+      5514,
+      3714,
+      2374,
+      1410,
+      840,
+      530,
+      312,
+      180,
+      82,
+      24,
+      8,
+      2
+    ],
+    "entry_polynomial": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      124,
+      204,
+      324,
+      500,
+      688,
+      884,
+      1172,
+      1344,
+      1432,
+      1516,
+      1464,
+      1428,
+      1376,
+      1364,
+      1188,
+      956,
+      800,
+      500,
+      332,
+      224,
+      112,
+      104,
+      56,
+      16,
+      16
+    ],
+    "discounted_visits": {
+      "numerator": 113780942408905185,
+      "denominator": 70368744177664
+    },
+    "discounted_entries": {
+      "numerator": 1443093445,
+      "denominator": 134217728
+    },
+    "ratio": {
+      "numerator": 22756188481781037,
+      "denominator": 151319315218432
+    },
+    "ratio_decimal": 150.38521981765575,
+    "explicit_ratio_lower_bound": {
+      "numerator": 9768808773,
+      "denominator": 1443093445
+    },
+    "existential_maximum_lower_bound": {
+      "numerator": 22044772085405327,
+      "denominator": 6112475090861327
+    },
+    "total_ancestors": 1169740
+  }
+]

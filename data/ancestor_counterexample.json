@@ -1,0 +1,35 @@
+{
+  "level": 9,
+  "odd_numerator": 77,
+  "current_quotient": 6,
+  "modulus": 15,
+  "residue": 1,
+  "ancestor_polynomial": [
+    6,
+    6,
+    6,
+    6
+  ],
+  "entry_polynomial": [
+    1,
+    2,
+    2,
+    2
+  ],
+  "discounted_ancestors": {
+    "numerator": 45,
+    "denominator": 4
+  },
+  "discounted_entries": {
+    "numerator": 11,
+    "denominator": 4
+  },
+  "ratio": {
+    "numerator": 45,
+    "denominator": 11
+  },
+  "ancestors_minus_three_entries": {
+    "numerator": 3,
+    "denominator": 1
+  }
+}

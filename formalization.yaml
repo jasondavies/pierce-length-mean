@@ -170,8 +170,8 @@ review:
     axioms, and prepares the independent statement comparison. A second
     review the same day in Claude Code rechecked the proofs, citations, Lean
     statements (including a sandboxed Comparator run), numerics, and CI, and
-    corrected the findings recorded in PUBLICATION.md. Detailed checks
-    and remaining publication steps are recorded in PUBLICATION.md. Palomar
+    corrected the findings recorded in OCTOBER-REVIEW.md. Detailed checks
+    and remaining publication steps are recorded in OCTOBER-REVIEW.md. Palomar
     verification and editorial review remain outstanding. No external
     endorsement or independent human peer review is claimed.
 

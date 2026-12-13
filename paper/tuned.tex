@@ -1,0 +1,342 @@
+\section{A comparison up to nearly the predicted length on highly divisible denominators}
+\label{sec:tuned}
+
+This section concerns the family of \cite{meanproject}.
+For integers $y$ tending to infinity let
+\[
+     e_p=\max(1,\operatorname{round}(y/(p-1))),\qquad
+     N=n_y=\prod_{p\le y}p^{e_p},\qquad L=\log N,\quad S=\log L.
+\]
+We use nearest integer rounding with ties to even. Either tie
+convention works throughout. Put $u=\log S$. The constant $K_B$
+below is independent of $y$.
+
+\begin{theorem}\label{thm:tuned}
+For any fixed $B>0$ there exists $K_B$ such that uniformly for
+\[
+           2S^{60}\le t=\log X\le y(1-K_B/u)
+\]
+with integer $X$, the conclusions of Theorem~\ref{thm:un-tv} hold
+at $N=n_y$. In particular
+\[
+ \Pr_N\{\ell_N(m)<y(1-2K_B/u)\}\ll_B L^{-B},\qquad
+         \liminf_{y\to\infty}\frac{Q(n_y)\log\log n_y}{\log n_y}
+                    \ge 1 .
+\]
+\end{theorem}
+
+It will be convenient to write $\Pr_N,\E_N$ for the grid law
+and $\Pr_*,\E_*$ for the independent word law. In this result the
+mean is bounded below on a scale with leading constant one, even
+on restricting to numerators coprime to $n_y$. The proof uses
+two additional facts. The remaining denominator still contains
+many small primes. In the sum over a common ending, many
+lists of removed factors can produce the same product. This
+gives extra decay with the number of digits. To realize this
+saving we choose intervals with a prescribed minimum digit count,
+allowing their endpoints to vary over a coarse deterministic grid.
+
+\subsection{The remaining denominator}
+
+We will use the elementary estimates
+\begin{equation}\label{eq:tuned-primes}
+   \sum_{p\le x}\log p\ll x,\qquad
+   \sum_{p\le x}\frac{\log p}{p-1}=\log x+O(1).
+\end{equation}
+For the first use the central binomial coefficient on successive
+dyadic intervals. For the second use the prime exponents in
+$\lfloor x\rfloor!$. For $p\le x$ the exponent is
+$x/(p-1)+O(\log x/\log p)$, from summing the floors of $x/p^i$.
+The first bound gives $\pi(x)\ll x/\log x$ by separating
+$p\le\sqrt x$. Thus the error after multiplying by $\log p$ and
+summing is $O(x)$. Integral comparison for $\log(\lfloor x\rfloor!)$
+proves the second bound. In particular
+\[
+                L=y\log y+O(y),\qquad L/S\sim y.
+\]
+
+Let $V_p=\sum_{a<X} v_p(a) I_a$ where the $I_a$ are independent
+with expectations $1/(a+1)$. If $t\le y(1-\delta)$,
+$\delta=K_B/u$, then except on a set of real probability
+$O(\exp(-y^{1/3}))$ we have
+\begin{equation}\label{eq:tuned-reserve}
+    V_p\le (1-\delta/2)y/(p-1)\quad(p\le\sqrt y),
+    \qquad \log(N/G)\ge \delta L/10,\quad
+                   \prod_{p\le\sqrt y} p\mid N/G .
+\end{equation}
+Indeed $\E_* V_p\le(1+t)/(p-1)$ by summing multiples.
+For $0\le v\le 1/4$,
+\[
+ \log\E_* e^{v(V_p-\E_* V_p)}
+ \ll v^2\sum_{a<X}\frac{v_p(a)^2 e^{v v_p(a)}}{a+1}
+ \le v^2(1+t)\sum_{j\ge1}\frac{j^2 e^{j/4}}{p^j}
+ \ll v^2(1+t)/p ,
+\]
+where an absolute constant is understood in the intermediate
+bound. Taking $v$ a small constant times $\delta$ in the
+exponential moment bound and summing over $p\le\sqrt y$
+proves the first assertion. Then $e_p-V_p\ge \delta y/(3(p-1))$
+there, so both other assertions follow from \eqref{eq:tuned-primes}.
+The last two conditions are monotone along prefixes in the sense
+that they hold earlier if they hold later.
+
+\subsection{A faster comparison when small primes remain}
+
+We detail the modifications to Proposition~\ref{prop:un-run}.
+Use $S^{60}\le T\le L$, initial denominator $n\mid N$,
+and the same bins, weights and tests. Impose the extra restriction
+\begin{equation}\label{eq:tuned-proj}
+                P=\prod_{p\le\sqrt y}p\mid n/r
+\end{equation}
+at the initial and all later positions $r$. Thus a route
+disappears as soon as it would lose one of these primes.
+We can also multiply the contribution of each retained
+digit by a complex scalar of absolute value one constant on
+its bin. The scalars may vary from bin to bin.
+
+\begin{lemma}\label{lem:tuned-ordered}
+Suppose the input to a second interval of bins is the output
+on an immediately preceding interval, from uniform residues
+at $r=1$, keeping a fixed count $j_0\le T^{10}$ and any
+additional exclusions depending on that first word. Use the
+digit and bin tests at scale $T$ on both intervals. Subtract
+the vector of input masses to the second interval times the
+uniform density. For this centered input we have, at count $j$
+in the second interval,
+\[
+          M(F_j)\le T^{O(1)} S^{-j/8}
+                   \qquad (0\le j\le S^2).
+\]
+The bound is uniform in the bin scalars in the second interval.
+\end{lemma}
+\begin{proof}
+The uncentered positive input is bounded pointwise by dropping
+the extra exclusions on the first interval. The first four
+norms of the centered evolution are thus polynomial in $T$ as
+in the proof of \eqref{eq:un-run-signed}. Indeed, for the
+absolute values of the contribution from the uncentered input
+drop all bin scalars by positivity in residue space, then
+use the positive bound for uniform input on the joined
+interval. For the part subtracted at conductor one the same
+positive bound applies on the second interval. In particular
+$\|f\|_*\le T^{O(1)}$ for the centered input.
+
+The bin scalars and the extra deletion of routes do not change
+the high-conductor estimates. This follows by the triangle
+inequality over bins and the allowance of block deletions in
+the proof of \eqref{eq:un-plus}. In \eqref{eq:un-D} the
+last bin scalar has modulus one and is common to all positions
+for a fixed digit, so drops out. For the low conductors
+one may take $s_0=S^{-1}$ on zero-mass input. Indeed every
+contributing $d>1$ has all its primes above $\sqrt y$. Thus
+\[
+  \frac1{\tau(d)^2}\sum_{\substack{m\mid d\\m>1}}
+               |\mu(m)|\frac{\tau(m)^2}m
+ \le \frac{(1+4/\sqrt y)^{\omega(d)}-1}{4^{\omega(d)}}
+                       \ll y^{-1/2}\le S^{-1}
+\]
+for large $y$, writing $\omega$ for the number of distinct prime
+factors. The bound with the implicit constant is uniform since
+$k(1+4/\sqrt y)^{k-1}/4^k$ is bounded for $k\ge1$.
+After two ideal steps use the same envelope as in
+\eqref{eq:un-envelope} with factor $O(S^2)$ to allow the first
+two steps. This factor is absorbed into the polynomial, including
+in the expansion over errors since $S\le T$. The bin scalars
+factor out at fixed bins. It follows that \eqref{eq:un-recurse}
+and \eqref{eq:un-v} hold with the new $s_0$.
+
+We improve the common suffix bound. Keep the notation
+$B_R(\xi)$ in the proof of \eqref{eq:un-sum}. Fix an entering
+position $r$ and a product of removed factors $t'$. For an
+allowed suffix $\xi$ of $k$ digits require $(n/r,P_\xi)=t'$.
+Then
+\begin{equation}\label{eq:tuned-mult}
+ \sum_{\xi} B_R(\xi)
+          \le \left(\frac{C}{S}\right)^k\frac{\tau_k(t')}{t'}
+               \qquad (1\le k\le S^2)
+\end{equation}
+for an absolute constant $C$, where $\tau_k(t')$ is the
+number of ordered factorizations into $k$ positive integers.
+To see this fix one such list of $h$'s. It specifies the entering
+denominator at every step. On each bin the proportion by
+harmonic weight for a given $h$ is at most
+\[
+                2u_h(n_0)\le \frac{C}{S h},
+\]
+by \eqref{eq:un-sieve} at $d=1$ and
+$P\mid n_0/h$, since $\prod_{p\le\sqrt y}(1-1/p)\ll S^{-1}$
+by \eqref{eq:weighted-mertens}. On that bin the weight
+$w_a(R)^2a=Y_a^2/(a R^2)$ is a constant times the harmonic
+weight. Sum over the final bin, using the bound
+$\sum_{a<R} w_a(R)^2a\le1/2$ for all bins together and
+the uniform bound for the earlier list inductively.
+Summing over lists gives \eqref{eq:tuned-mult}.
+
+After taking square roots and summing over $t'$, the cost
+at $r$ from a $k$-digit shared suffix is now at most
+\begin{equation}\label{eq:tuned-suffix}
+ \left(\frac C S\right)^{k/2}\!
+ \sum_{t'\mid N}\frac{\sqrt{\tau_k(t')}}{t'}
+              \le S^{O(1)} S^{-k/4}.
+\end{equation}
+Here the supremum over $R$ can be taken separately at
+each $t'$ in \eqref{eq:tuned-mult}. For the last inequality,
+at $p\le 2k$ bound the local series by $(1-1/p)^{-k}$
+using $\sqrt{\tau_k}\le\tau_k$. For $p>2k$ use
+$\tau_k(p^i)\le k^i$, giving a local bound
+$1+O(\sqrt{k}/p)$. By \eqref{eq:weighted-mertens} the
+logarithm of the sum is
+\[
+        O\big(k(1+\log\log(3k))+\sqrt{k}\log S\big) .
+\]
+Since $k\le S^2$, the first term is $o(k\log S)$ uniformly.
+The second is at most $(k/8+O(1))\log S$. This proves
+\eqref{eq:tuned-suffix}, which holds also at $k=0$ with cost one.
+
+Consequently \eqref{eq:un-sum} holds with $S^{-(j-i)/4}$ in
+place of $2^{-(j-i)/2}$ and an adjusted absolute polynomial.
+Apply the same maximum argument with $s_1=S^{-1/8}$.
+All additional powers of $s_1^{-1}$ for the bounded offsets in
+\eqref{eq:un-v} are absorbed by the polynomial and exponentially
+small terms there. The geometric sum has ratio $S^{-1/8}$.
+This proves the lemma.
+\end{proof}
+
+The same bound holds when one also specifies the count in the
+last portion of the second interval, ending at its right endpoint
+and starting at any bin boundary. Multiply the digits in this
+portion by the scalar $e(v)$ in \eqref{eq:un-K} and extract
+the desired coefficient by integration over $0\le v\le1$.
+Use the triangle inequality for $M$. The subtracted masses at the
+start of the second interval do not use these scalars.
+
+\subsection{Intervals selected by their counts}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tuned}]
+In the range below $R_1$ of the proof of Theorem~\ref{thm:un-tv}
+use the same starting comparison, with the same count conditions.
+Take the fixed interval $[R_0,R_1)$ there as the first block
+following the initial real portion. Put
+\[
+                  M=\lceil A_B S/u\rceil,\qquad
+                  D=\lceil C_B S\rceil ,
+\]
+where $A_B,C_B$ are sufficiently large constants. We choose them
+before $K_B$. Partition $[R_1,X)$ into cells with integer
+endpoints of logarithmic widths between 1 and 2, possible since
+$\log(X/R_1)\to\infty$. A block ends at the first cell boundary
+at which it has at least $M$ digits. Call it complete at that
+boundary, including if that boundary is $X$. Begin the next block
+at the same boundary if it is less than $X$. The possible last
+incomplete block ends at $X$ and has fewer than $M$ digits.
+Require each block after $R_1$ to have at most $D$ cells and at
+most $2M$ digits. No lower count bound is imposed on the incomplete
+block. Whether a specified interval of cells is a complete block
+is tested by its count and the count in its last cell, since
+the count before that cell must be less than $M$.
+
+The real cost of failing these conditions is $O_B(L^{-B-4})$.
+Indeed a block with too many digits must end with a cell of
+more than $M$ digits, which for a specified cell costs at most
+$(3e/M)^M$ by the exponential moment bound. A block longer than
+$D$ cells requires fewer than $M$ selections on its first $D$
+cells, with expected count at least $D-O(1)$ there, so costs
+at most $\exp(-D/4)$ for each starting cell for large $y$.
+Sum over at most $L$ cell locations, choosing $A_B,C_B$ large.
+We also require the two denominator conditions on the right
+of \eqref{eq:tuned-reserve} at the ends of blocks. Their
+failure has negligible probability in the real law. Both may
+be imposed at the end of a pair of blocks whenever the starting
+denominator meets them, by monotonicity.
+
+At fixed consecutive complete blocks, including pairs starting
+at $R_0$ with the fixed first block, compare the grid law and
+the law with uniform residues resampled between the blocks.
+Take $T$ equal to the log of the right endpoint. Both blocks are
+in the required digit range. Use bins respecting the block
+boundaries and the start of the last cell, with temporary tests
+at scale $T$. The starting denominator $n$ now satisfies
+$\log n\ge\delta L/10$, $P\mid n$. Use
+Lemma~\ref{lem:tuned-ordered}, taking fixed counts and extracting
+the last-cell count on the second block as described above.
+The first block can be tested by its own digit conditions as
+allowed in that lemma. Both denominator tests depend only on
+the final removed factor, and \eqref{eq:tuned-proj} can be imposed
+throughout. The signed norm summed over the counts is at most
+\[
+                   T^{O(1)} S^{-M/8}\ll_B L^{-B-10}
+\]
+on taking $A_B$ sufficiently large. There are only polynomially
+many count choices at fixed boundaries, even for the first pair.
+The temporary tests cost $O(e^{-T^{1/5}/2})$ by
+\eqref{eq:un-budget} and the estimates following it.
+
+For the transfer to the grid, the product of the digits on
+two complete blocks after $R_1$ is at most $X^{4M}$, and
+the number of words is at most $(4M+1)X^{4M}$. The same
+bounds apply with an incomplete second block. Choose $K_B$
+large enough compared with $A_B$ that
+\[
+                  (4M+1)X^{4M}\le e^{\delta L/10000}.
+\]
+Indeed $M\sim A_B S/u$, $L\sim yS$ and $\log X\le y$.
+For an initial pair involving the interval $[R_0,R_1)$
+these bounds with right side $e^{\delta L/10000}$ hold
+directly since the right logarithmic cutoff is $O(S^{60})$.
+Every cutoff is also at most $e^{\delta L/10000}$.
+The argument of \eqref{eq:un-grid}--\eqref{eq:un-grid-mass}
+therefore applies with the above lower bound on $\log n$.
+More explicitly $n'\ge\exp(\delta L/10-\delta L/10000)$,
+the per-class discrepancy is at most $X/n'$, and the
+factor in a product of densities is at most
+$e^{2\delta L/10000}$. Even summing the square roots over all
+the components costs $O(e^{-\delta L/40})$ in rounding
+errors. We use the strict grid condition at block boundaries.
+Intervening cell boundaries only specify counts of digits and
+need no endpoint deletion. Removing the temporary tests at
+their word-probability cost gives an absolute grid error
+$O_B(L^{-B-10})$ per pair of fixed ends.
+
+Here are details of the iteration with variable block endpoints.
+After a replacement the law is a real prefix followed by
+one complete block on a fresh grid. We can represent this
+law as a sum indexed by real prefixes, each with its original
+real probability and its deterministic boundary, followed by
+the subprobability for the actual block. At equal block number
+the sum of the prefix weights is at most one because the real
+prefixes stop at the specified numbered boundary. All count
+and denominator conditions so far are imposed. For the fixed
+first block this description is furnished by
+\eqref{eq:un-start} and the initial transfer. Carry the current
+cutoff, total count, removed factor and numerator.
+
+Append one more block, keeping completed paths at $X$ without
+further change. For a given real prefix there are at most
+$(1+D)^2$ choices of the two successive ends for the active
+paths. If the second block is complete, use the comparison
+just proved at those ends. The first of the two blocks now
+extends the real prefix and the second starts from a fresh
+grid. The events of the possible complete first blocks are
+disjoint, and the real probabilities multiply by
+\eqref{eq:reverse-law}. When the second block is incomplete,
+the process has reached $X$. In that case compare the whole
+pair to its real law by \eqref{eq:un-grid} alone, retaining
+the word counts and factor and forgetting the numerator.
+The same direct count applies if the first block ends at $X$.
+These operations compare subprobabilities without conditioning
+on the event that a block has passed its tests. Thus the
+bounds at fixed ends are summed, without division by a
+possibly small stopping probability.
+
+On the actual side each appended transition is the same rule
+from the current state, with possible deletion. This is a
+contraction for absolute errors, including the outputs already
+at $X$. There are at most $1+L$ stages. Adding all comparison
+errors and then the omitted real probabilities gives the
+claimed comparison and the bound for early termination as in
+Theorem~\ref{thm:un-tv}. Finally use $X=\lfloor e^{y(1-K_B/u)}\rfloor$
+and the independent count tail to obtain the lower bound for
+the length, using $L/S\sim y$. The same conclusion for
+coprime starts follows by taking $B$ larger and using
+$N/\varphi(N)\ll S$.
+\end{proof}

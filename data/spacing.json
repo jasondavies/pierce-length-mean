@@ -1,0 +1,98 @@
+[
+  {
+    "b1": 3,
+    "b2": 17,
+    "complete_words": 632,
+    "cutoff": 12,
+    "full_tv": "10650161/111196800",
+    "grouped_tv": "32207797/389188800",
+    "n": 1001,
+    "past_n": "2/1001",
+    "statistics": 353,
+    "units": false
+  },
+  {
+    "b1": 3,
+    "b2": 17,
+    "complete_words": 632,
+    "cutoff": 12,
+    "full_tv": "1150007/8553600",
+    "grouped_tv": "3285019/29937600",
+    "n": 1001,
+    "past_n": "1/360",
+    "statistics": 353,
+    "units": true
+  },
+  {
+    "b1": 7,
+    "b2": 70,
+    "complete_words": 2534,
+    "cutoff": 14,
+    "full_tv": "2150992133/29059430400",
+    "grouped_tv": "1935428777/29059430400",
+    "n": 4096,
+    "past_n": "11/1024",
+    "statistics": 1790,
+    "units": false
+  },
+  {
+    "b1": 7,
+    "b2": 70,
+    "complete_words": 2534,
+    "cutoff": 14,
+    "full_tv": "804493793/7264857600",
+    "grouped_tv": "2888497889/29059430400",
+    "n": 4096,
+    "past_n": "7/512",
+    "statistics": 1790,
+    "units": true
+  },
+  {
+    "b1": 7,
+    "b2": 120,
+    "complete_words": 4958,
+    "cutoff": 15,
+    "full_tv": "1059121858811/19473061608000",
+    "grouped_tv": "16239860773561/408934293768000",
+    "n": 10007,
+    "past_n": "76/10007",
+    "statistics": 1665,
+    "units": false
+  },
+  {
+    "b1": 7,
+    "b2": 120,
+    "complete_words": 4958,
+    "cutoff": 15,
+    "full_tv": "529121634719/9735557832000",
+    "grouped_tv": "8111064013669/204446714472000",
+    "n": 10007,
+    "past_n": "38/5003",
+    "statistics": 1665,
+    "units": true
+  },
+  {
+    "b1": 8,
+    "b2": 300,
+    "complete_words": 8686,
+    "cutoff": 16,
+    "full_tv": "31588796579/871782912000",
+    "grouped_tv": "61692372019/1743565824000",
+    "n": 27720,
+    "past_n": "13/6930",
+    "statistics": 7638,
+    "units": false
+  },
+  {
+    "b1": 8,
+    "b2": 300,
+    "complete_words": 8686,
+    "cutoff": 16,
+    "full_tv": "23520441731/217945728000",
+    "grouped_tv": "178789012189/1743565824000",
+    "n": 27720,
+    "past_n": "1/360",
+    "statistics": 7638,
+    "units": true
+  }
+]

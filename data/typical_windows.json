@@ -1,0 +1,48 @@
+{
+  "scope": "Exact small-grid identities. The switching threshold is illustrative.",
+  "triple": {
+    "lo": 5,
+    "hi": 10,
+    "z": 3,
+    "words": 17,
+    "triples": 4913,
+    "counts": {
+      "aligned": 3599,
+      "three_at_one_label": 39,
+      "unaligned_changed": 996,
+      "unaligned_same": 318
+    }
+  },
+  "contrast": {
+    "cutoffs": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "z": 3,
+    "period": 315,
+    "terms": 6912,
+    "square": "81/896"
+  },
+  "reverse": {
+    "k": 12,
+    "cutoffs": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "threshold": "4/5",
+    "nonterminal": 1024,
+    "used_triple": 677,
+    "used_both": 677,
+    "max_paths": 9,
+    "max_total_weight": "32/63"
+  }
+}

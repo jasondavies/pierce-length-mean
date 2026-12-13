@@ -1,0 +1,307 @@
+\section{The remaining denominator at a product cutoff}
+\label{sec:remaining}
+
+We give a bound for the \emph{complete} mean on $N=n_y$.
+It still has power $1/4$. We determine the exponential
+saving obtainable by estimating a negative moment of the
+removed factor at a specified product cutoff. The same
+moment quantifies a limitation on treating the whole
+continuation by a bound depending just on the remaining
+denominator.
+
+Put $L=\log N$, $S=\log L$, $u=\log S$ as above and
+\[
+              W=\sqrt{Lu},\qquad b=L-10W,\qquad
+              X=\lfloor e^{4W}\rfloor .
+\]
+Take the shortest prefix of digits $<X$ whose product
+exceeds $e^b$. Use the entire word below $X$ if there is no
+such prefix. Let $P_*$ denote this stopped product on either
+the grid or the real experiment and let $G_*=(N,P_*)$.
+The subscript on a probability or expectation will still
+specify the law. Thus $G_*$ only counts the factors from
+digits. On the grid $G_*'=(N,mP_*)$ includes the initial
+numerator as well.
+
+For $0<\lambda\le\infty$ put
+\[
+ c_\lambda=e^{-\gamma}\zeta(1+\lambda),\qquad
+ D=W/u,
+\]
+with $\gamma$ Euler's constant, $\zeta(+\infty)=1$ and
+$g^{-\infty}=\boldsymbol1_{g=1}$ for $g\ge1$.
+
+\begin{theorem}\label{thm:remaining}
+For fixed $0<\lambda\le\infty$ we have
+\begin{equation}\label{eq:remaining-moment}
+    \log\E G^{-\lambda}
+         = -2W+(1+\log c_\lambda+o(1))D .
+\end{equation}
+Here $G$ can be $G_*$ on the real experiment or either
+grid, or $G_*'$ on either grid. In particular
+\begin{equation}\label{eq:remaining-none}
+       \log\Pr_N(G_*'=1)=-2W+(1-\gamma+o(1))D .
+\end{equation}
+For the complete mean we obtain
+\begin{equation}\label{eq:remaining-upper}
+      Q(n_y)\le N^{1/4}
+           \exp\big(-2W+(1-\gamma+\log\zeta(5/4)+o(1))D\big).
+\end{equation}
+The bound holds also for the coprime mean.
+\end{theorem}
+
+\subsection{Comparison on the stopped partition}
+
+On an atom of the stopped partition the stopping rule is
+determined by the word and a deterministic cutoff. This
+cutoff is $X$ for a noncrossing atom and $q+1$ when crossing
+at $q$. The corresponding interval has length equal to the
+real probability by \eqref{eq:reverse-law}. Any ambiguities
+on the grid concern just its endpoints, so the absolute atom
+error is $O(1/N)$. Every stopped interval has length at least
+$e^{-b}/X^2$, so its expected number of grid points is at
+least $e^{2W}$. Avoiding primes up to $y$ by inclusion and
+exclusion to adjacent orders $\lceil 20u\rceil,\lceil 20u\rceil+1$
+costs $\exp(O(Su))$ points per interval in rounding errors.
+The main term differs from the product $\varphi(N)/N$
+times the expected count by a relative $o(1)$, by the
+argument of Theorem~\ref{thm:zero-gain} with
+$\sum_{p\le y}1/p=u+O(1)$. Hence the proportion in any
+stopped interval, on the coprime grid, is its length times
+$1+o(1)$ uniformly. This holds on the whole grid as well.
+
+\subsection{Mean weight for a single digit}
+
+We use a tilted product of digits and keep the full gcd in
+the weight. One cannot in general replace the gcd by the
+product of the individual gcds. We give a uniform estimate
+that avoids this replacement.
+
+Fix a positive constant $K$ and consider remaining denominators
+$n\mid N$ with $\log(N/n)\le KW$. For a digit $a$ define
+\[
+          f_n(a)=(a,n)^{-\lambda},\qquad
+          f_{\rm all}(a)=
+          \left(\prod_{p\le y}p^{v_p(a)}\right)^{-\lambda}.
+\]
+The second weight is always at most the first. On every
+interval of digits with logarithms in $[t,t+1/S)$ for
+$S^{60}\le t\le 4W$, either weight $f$ satisfies, uniformly,
+\begin{equation}\label{eq:remaining-harmonic}
+       \sum_{\log a\in[t,t+1/S)}\frac{f(a)}a
+                 =(c_\lambda+o(1))S^{-2}.
+\end{equation}
+
+Indeed write $e_p=v_p(N)\ge y/(2p)$. Missing primes obey
+\[
+       \sum_{\substack{p\le y\\p\nmid n}}\frac1p
+           \le \frac{2KW}{y\log 2}=o(1),
+\]
+and the exponent in $n$ of every fixed prime tends uniformly
+to infinity. Therefore
+\begin{align*}
+        \sum_{h\mid n}h^{-\lambda}u_h(n)
+        &=\frac{\varphi(n)}n
+          \prod_{p^d\parallel n}
+          \left(\sum_{i=0}^{d-1}p^{-(1+\lambda)i}
+                     +\frac{p^{-(1+\lambda)d}}{1-1/p}\right)
+        =\frac{c_\lambda+o(1)}S .
+\end{align*}
+For $\lambda=\infty$ the factors in the product are one.
+For finite $\lambda$ their deviations from one are uniformly
+$O_\lambda(p^{-1-\lambda})$, so the product tends to
+$\zeta(1+\lambda)$. We used Mertens' product formula and
+$\log y\sim S$. The proof of \eqref{eq:un-sieve} with $d=1$
+applies unchanged on these wider intervals with $T=t+1$.
+Keep $h\le\exp(t^{1/3})$, so the discarded weight on each
+side of the average is $o(1/S)$. This gives
+\eqref{eq:remaining-harmonic}. For $f_{\rm all}$ use the
+same argument with $n=\prod_{p\le y}p^{\lceil 5W\rceil}$,
+whose exponents exceed all those needed. The sieve estimate
+uses just the number and reciprocal sum of the distinct
+primes, so is valid for this $n$ too.
+
+\subsection{An upper bound on the stopped moment}
+
+Write $v=u-\log c_\lambda$, positive for large $y$. For
+$0<s\le4W$ let $P(s)$ be the product of selected digits
+below $e^s$, and $G(s)=(N,P(s))$. We claim that, uniformly,
+\begin{align}
+ &\log\E_*\left[
+    G(s)^{-\lambda}P(s)^{v/s}
+    \boldsymbol1_{\log G(s)\le KW}\right]\notag\\
+ &\hspace{30mm}\le -s+\frac{s}u+o(D).
+                  \label{eq:remaining-exponent}
+\end{align}
+By \eqref{eq:reverse-law} the probability of each word is
+$\lceil e^s\rceil^{-1}$ times its reciprocal product.
+On removing that common prefactor the digits below
+$\exp(S^{60})$ cost at most $\exp(O(e^v(1+S^{60})))=\exp(o(D))$
+in the sum, by ignoring their gcd weights. Use logarithmic
+intervals of width $1/S$ above this point and extend the
+last interval to full width for an upper bound.
+
+In a single interval $I$ let
+\[
+    B_I=\sup_{\substack{n\mid N\\\log(N/n)\le KW}}
+                    \sum_{a\in I}f_n(a)a^{v/s-1}.
+\]
+For a choice of $j$ digits in $I$, their successive weights
+at the changing denominator multiply to a quantity independent
+of the ordering, since the combined gcd is the gcd of the
+incoming denominator and the digit product. The bound on
+total removal also holds after each partial product, for any
+permutation. We can thus sum over ordered distinct choices
+and divide by $j!$. The result is at most $B_I^j/j!$ by
+successive summation, uniformly in the incoming state. Hence
+the interval costs at most $\exp(B_I)$ including all counts.
+For $s\ge S^{60}$, \eqref{eq:remaining-harmonic} gives
+\[
+      \sum_I B_I\le \frac{c_\lambda+o(1)}S
+                     \int_0^{s+1/S}e^{v x/s}\,dx
+          \le (1+o(1))s/u
+\]
+since $e^v=S/c_\lambda$ and $v\sim u$. For smaller $s$ only
+the small digits are needed. This proves
+\eqref{eq:remaining-exponent}. Without the tilt the same
+estimate holds, or one can just use $P(s)\ge1$.
+
+Take $K$ large enough that $K\lambda>4$, with any positive
+$K$ in the case $\lambda=\infty$. The part with $\log G_*>KW$
+contributes at most $e^{-4W}$. For the rest, noncrossing
+words contribute at most $\exp(-4W+o(W))$ by taking
+$s=\log X$. At a crossing digit $q$, with $s=\log q>0$,
+the preceding product exceeds $e^b/q$. Discard the weight
+of $q$ and use independence and \eqref{eq:remaining-exponent}.
+The resulting bound on this contribution is
+\[
+ \frac1{q+1}\exp\left(-s(1-1/u)-vb/s+v+o(D)\right)
+       \le \frac1{q+1}\exp\left(-2\sqrt{(1-1/u)vb}+o(D)\right).
+\]
+The harmonic sum costs $O(W)$ and
+\[
+        -2\sqrt{(1-1/u)vb}
+         =-2W+(1+\log c_\lambda)D+o(D).
+\]
+This proves the upper bound on the real experiment, hence
+on both grids by the stopped partition. Also $G_*\mid G_*'$.
+
+\subsection{A matching lower bound by a change of measure}
+
+Take $T=\lceil e^W\rceil$ and on the real experiment consider
+all the digits below $T$. Write $P$ for their product.
+On $\log P>b$, crossing occurs before $T$, so
+\[
+    G_*^{-\lambda}\ge
+                   \prod_{1\le a<T} f_{\rm all}(a)^{I_a},
+\]
+where $I_a$ indicates a selection and a factor with $I_a=0$
+is one. For a real parameter $w$ set
+\[
+    z_a=f_{\rm all}(a)a^{w/W-1},\qquad
+    Z(w)=\prod_{1\le a<T}(1+z_a).
+\]
+Use an auxiliary law $\Pr_w$ selecting these digits
+independently with probabilities $z_a/(1+z_a)$. Uniformly
+for $|w-v|\le1$, we have
+\begin{align}
+     \log Z(w)&\sim \frac{c_\lambda W e^w}{S w},&
+     \E_w \log P&\sim \frac{c_\lambda W^2 e^w}{S w}.
+                   \label{eq:remaining-saddle}
+\end{align}
+In fact $\sum z_a^2(1+\log a)=O(1)$ since $w/W<1/4$.
+Thus one can use $\sum z_a$ and $\sum z_a\log a$,
+respectively, with additive errors $O(1)$. The terms with
+$\log a<S^{60}$ cost only a polynomial in $S$.
+Apply \eqref{eq:remaining-harmonic} as above, now integrating
+$e^{w x/W}$ and $x e^{w x/W}$ over $[0,W]$. In the final
+partial interval the upper bound from a whole interval is
+negligible compared with either main term.
+
+At $w=v$ the second main term in
+\eqref{eq:remaining-saddle} is asymptotic to $L$ and changing
+$w$ by any fixed $\delta\in[-1,1]$ multiplies the asymptotic
+by $e^\delta$. Hence by continuity and monotonicity we can
+choose $w=v+o(1)$ such that $\E_w\log P=b+W^{9/5}$.
+The variance is at most $W\E_w\log P=O(W^3/u)$ by
+independence. Thus the event
+$\mathcal A=\{b<\log P\le b+2W^{9/5}\}$ has
+$\Pr_w(\mathcal A)=1-o(1)$. Changing measure gives
+\[
+     \E_* G_*^{-\lambda}\ge
+       \frac{Z(w)}{T}
+       \exp\left(-\frac wW(b+2W^{9/5})\right)\Pr_w(\mathcal A).
+\]
+Here $\log Z(w)\sim D$, $wW^{4/5}=o(D)$ and
+$wb/W=W-(\log c_\lambda)D+o(D)$. This is the required
+lower bound. Transfer it to the coprime grid, where
+$G_*'=G_*$. The restriction to that grid costs a factor
+$\varphi(N)/N\gg 1/S$ on the full grid, with logarithmic
+cost $o(D)$. This proves \eqref{eq:remaining-moment}
+and \eqref{eq:remaining-none}.
+
+\subsection{Continuation to the end}
+
+By the uniform maximum estimate of Davies
+\cite[Theorem~1.1]{quarter}, for $1\le d\le N$ the maximum
+length at denominator $d$ is at most
+$d^{1/4}\exp(O(S^2))$, also allowing initial numerator $d$.
+At the end of the stopped prefix the remaining denominator
+is $N/G_*'$ unless the trajectory has terminated. The prefix
+itself has at most $X$ digits, so
+\[
+            Q(N)\le X+N^{1/4}e^{O(S^2)}
+                                 \E_N(G_*')^{-1/4}.
+\]
+The same inequality holds on the coprime grid. This gives
+\eqref{eq:remaining-upper} since $S^2=o(D)$ and $W=o(L)$.
+In particular \eqref{eq:remaining-none} shows why an iteration
+using additional information on the continuations is desirable.
+The upper bound on a length obtained solely by substituting
+the remaining denominator in a quarter-power estimate
+still allows a contribution of order $N^{1/4}\exp(-(2+o(1))W)$
+from paths with no removal at the cutoff.
+
+\subsection{Small values of the removed factor}
+
+In fact for any of the variables $G$ of
+Theorem~\ref{thm:remaining}, and every fixed $x\ge0$,
+\begin{equation}\label{eq:remaining-deviation}
+    \log\Pr(\log G\le xD)=-2W+
+    \left(1-\gamma+\inf_{\lambda>0}
+          \{\log\zeta(1+\lambda)+\lambda x\}+o(1)\right)D.
+\end{equation}
+At $x=0$ use $\lambda=\infty$ in the theorem. For $x>0$,
+write $F(\lambda)=\log\zeta(1+\lambda)$. The upper bound
+follows by applying Markov's inequality at fixed $\lambda$.
+For the reverse, $-F'$ is the mean of $\log j$ under weights
+proportional to $j^{-1-\lambda}$ on positive integers.
+It decreases continuously from infinity to zero since $F''$
+is the strictly positive variance and the probability of any
+finite set tends to zero at $\lambda\downarrow0$.
+
+Take $0<z<x$ and choose $\lambda$ with $-F'(\lambda)=z$.
+Under the measure weighted by $G^{-\lambda}$ and normalized,
+$\log G/D$ tends in probability to $z$. Indeed for fixed
+$\delta>0$ the upper tail above $z+\delta$ has probability
+at most
+\[
+        \exp\left(D\{F(\lambda-t)-F(\lambda)
+                              -t(z+\delta)+o(1)\}\right)
+\]
+for small fixed $t>0$, by the moment theorem. The expression
+in braces has negative limit for sufficiently small $t$.
+The lower tail follows by replacing $t,\delta$ with
+$-t,-\delta$. On $|\log G/D-z|<\delta<x-z$ one can thus
+undo the weighting at a gain at least $e^{\lambda(z-\delta)D}$
+times the normalizing moment. Let $\delta\downarrow0$ and
+then $z\uparrow x$. Continuity of the inverse of $-F'$ and
+strict convexity of $F$ give the required infimum.
+
+The exact enumeration in \texttt{code/remaining.py} compares
+the stopped words, the probability of no removal and the
+reciprocal moment on small grids and their coprime subsets
+with the real experiment. The tests also sum complete word
+probabilities over extensions of each stopped word and check
+the gcd identity at every start for $N<200$ with several
+product bounds.

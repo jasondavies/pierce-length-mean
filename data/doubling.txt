@@ -1,0 +1,2 @@
+Exact check passed for every 1<=n<=50000.
+Exact check passed for 1000 pseudorandom n<=10000000; initial seed 20261027.

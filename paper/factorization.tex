@@ -1,0 +1,280 @@
+\section{Dependence on the factorization and the independent model}
+\label{sec:factor}
+
+\subsection{A formula on actual grids}
+
+Theorem~\ref{thm:un-tv} compares the count and the gcd to a law
+with independent selections, but the prime valuations in one
+selected integer are linked. We give an additive formula which
+removes this dependence from the leading term for the logarithm
+of the removed factor. Write $Z_\lambda$ for a Poisson variable
+of mean $\lambda$, and put
+\[
+ \mathcal A_N(t)=\sum_{p^e\parallel N}\log p\,
+             \E \min(e,Z_{t/(p-1)}).
+\]
+In this section $t=\log X$, $L=\log N$, $S=\log L$.
+
+\begin{proposition}\label{prop:factor}
+For $B\ge4$ and the range of Theorem~\ref{thm:un-tv}, or the
+extended range of Theorem~\ref{thm:tuned} on its family,
+\begin{align}
+   \E_N\log G &= \mathcal A_N(t)+O_B(t^{2/3}),\label{eq:factor-mean}\\
+   \operatorname{Var}_N(\log G)&\ll_B t S^2 .\label{eq:factor-var}
+\end{align}
+Here $G=(N,P_w)$ for the word $w$ below $X$. The estimates
+also hold for $G'=(N,mP_w)$ where $m$ is the initial numerator.
+This is the actual gcd with the physical remainder after
+$w$, equal to $N$ if the trajectory has terminated.
+\end{proposition}
+\begin{proof}
+In the real law let $V_p$ be as in the proof of
+\eqref{eq:tuned-reserve}. By summing multiples we have
+\[
+ \E_* V_p=\frac{t}{p-1}+O\left(\frac{\log(2p)}p\right),
+       \qquad
+ \operatorname{Var}_* V_p\ll\frac{1+t}p.
+\]
+Indeed for $p^i<X$ the mean contribution of multiples of
+$p^i$ is $(t-i\log p+O(1))/p^i$, by the harmonic sum and
+the error in replacing $1/(a+1)$ by $1/a$. The same formula
+with the positive part of $t-i\log p$ works for all $i$.
+For the variance sum the second moments over selected digits,
+using $v_p(a)^2=\sum_{1\le i\le v_p(a)}(2i-1)$.
+The expected value of the truncated variable differs from
+that for the Poisson variable in the statement by at most
+$O(\sqrt{t/p}+\log(2p)/p)$ by the Lipschitz property of
+truncation. For $p\le t^{1/3}$ this gives a total weighted
+error $O(t^{2/3})$ by partial summation with
+\eqref{eq:tuned-primes}.
+
+For $p>t^{1/3}$ use only the indicators at multiples of $p$,
+at expected cost $O((1+t)/p^2)$ from higher powers.
+A Bernoulli variable of mean $q$ and a Poisson variable of mean
+$q$ can be coupled with expected absolute difference at most
+$q^2$. Indeed first replace the Poisson variable by its
+positivity indicator and then increase the indicator's mean
+to $q$, paying $q-1+e^{-q}$ twice. Sum this coupling independently
+over multiples of $p$, with total cost $O(p^{-2})$.
+Change the resulting Poisson mean to $t/(p-1)$ by adding an
+independent Poisson variable to the smaller law, paying the
+absolute difference of means. Thus the weighted error for
+these primes is
+\[
+ \ll \sum_{p> t^{1/3}}\frac{t\log p}{p^2}
+         +\sum_{p\mid N}\frac{(\log p)^2}{p}
+                 \ll t^{2/3}+S^2 .
+\]
+Use partial summation for the first sum and split the second
+at $L^2$, using $\sum_{p\mid N}\log p\le L$ in the tail.
+Since $t\ge2S^{60}$ this proves the real mean estimate.
+
+For the variance expose the independent selections one by
+one. Changing just the selection at $a$ changes $\log G$
+by at most $\log a_N$, where $a_N$ is as in \eqref{eq:un-budget}.
+The conditional variance of the corresponding martingale
+increment is at most $(\log a_N)^2/(a+1)$, by averaging
+over the still unexposed digits. Summing and using
+$x^2\ll e^x$ for $x\ge0$, with $x=\log a_N/(4S)$,
+gives $O(t S^2)$ by \eqref{eq:un-budget}. The grid comparisons
+transfer both estimates since the two quantities $\log G$ and
+$(\log G)^2$ are bounded by $L$ and $L^2$, respectively.
+
+The affine formula gives $G'=(N,mP_w)$ even at termination.
+Moreover $0\le\log G'-\log G\le\log(N,m)$.
+Expanding the nonnegative divisor sum in the proof of
+\eqref{eq:un-budget} and using the probability at most $1/d$
+of $d\mid m$ gives $\E_N (N,m)^{1/(4S)}\ll1$.
+The first two moments of the log difference are respectively
+$O(S)$ and $O(S^2)$, as required.
+\end{proof}
+
+\subsection{The predicted correction on the tuned family}
+
+Define $k(x)=\operatorname{round}(x)$ for $x\ge1$, and set
+\begin{equation}\label{eq:factor-C}
+                C_*=\int_1^\infty
+                    \frac{\E(k(x)-Z_x)_+}{x^2}\,dx.
+\end{equation}
+The integrand is piecewise continuous, and the numerator
+is at most $\frac12+\frac12\sqrt{x}$ by centering and
+Cauchy--Schwarz. In particular $0<C_*<1$. For the strict
+upper bound, on $[j/2,(j+1)/2)$, $2\le j\le16$, use
+$k=\lfloor(j+1)/2\rfloor$ apart from ties, and replace the
+Poisson mean by $j/2$. The expectation decreases with the
+mean at fixed $k$. An explicit rational upper bound for the
+integral over these intervals is
+\[
+ \sum_{j=2}^{16}\left(\frac2j-\frac2{j+1}\right)
+   \frac{\sum_{i=0}^{k-1}(k-i)(j/2)^i/i!}
+        {\sum_{i=0}^{24}(j/2)^i/i!}<\frac{29}{50}.
+\]
+The inequality follows by clearing denominators. The remaining
+integral is at most $\sqrt{2/17}+1/17<41/100$.
+
+\paragraph{A narrower enclosure.}
+The accompanying calculation in \path{code/tuned.py} gives
+\[
+                  0.765541<C_*<0.765611.
+\]
+We give the details for reproducing the error bounds. Write
+$F_k(x)=\E(k-Z_x)_+$ and $f_k(x)=F_k(x)/x^2$. Then
+\[
+ F_k'(x)=-\Pr(Z_x<k),\qquad
+ F_k''(x)=\Pr(Z_x=k-1).
+\]
+Thus $f_k$ is convex. On the intersection of $[1,\infty)$ with
+each interval $[k-1/2,k+1/2]$, $1\le k\le256$, use the
+midpoint and trapezoidal rules as lower and upper bounds, with
+step $1/(2\lfloor64/\lfloor\sqrt{k}\rfloor\rfloor)$.
+Take one-sided values at jumps. Compute $F_k$ as the ratio of
+$\sum_{i<k}(k-i)x^i/i!$ and $e^x$, using terms up to
+$i=2k+113$ in the exponential series and bounding the remaining
+sum by the last term as every subsequent ratio is at most $1/2$.
+All term recursions, divisions and contributions are rounded
+outwards with denominator $2^{112}$.
+
+For $z=K+1/2$, $K\ge32$, the tail after $z$ differs from
+$\sqrt{2/(\pi z)}$ by less than $z^{-3/2}/10$. Indeed put
+$g(x)=1/\sqrt{2\pi x^3}$. At an integer $k>K$ we have
+$F_k(k)=k\Pr(Z_k=k)$ by telescoping. The Stirling bound
+with remainder between $0$ and $1/(12k)$ \cite{robbins}
+gives $|f_k(k)-g(k)|\le k^{-5/2}/30$. On $|x-k|\le1/2$
+we have $\Pr(Z_x=k-1)\le 1/\sqrt{2\pi(k-1)}$
+by maximizing in $x$ and applying the same bound.
+Also $F_k(x)\le (1+\sqrt x)/2\le 0.6\sqrt k$. Hence
+\[
+  0\le f_k''(x)=
+  \frac{\Pr(Z_x=k-1)}{x^2}+
+  \frac{4\Pr(Z_x<k)}{x^3}+\frac{6F_k(x)}{x^4}
+                   \le 2k^{-5/2},\qquad
+    0<g''(x)\le2k^{-7/2}.
+\]
+Taylor expansion about $k$ and symmetry give an integrated
+error at most $(1/30+(2+2/33)/24)k^{-5/2}<0.13k^{-5/2}$.
+By convexity the sum of $k^{-5/2}$ over $k>K$ is at most
+$\int_z^\infty x^{-5/2}\,dx$. This proves the tail bound.
+The computation uses $K=256$, integer square roots and
+$3.141592<\pi<3.141593$ (for example by the alternating
+series through ten terms in Machin's formula).
+
+
+For the independent arithmetic model take independent
+$E_i$ of exponential law with mean one, and independently
+$W_{p,i}$ with $\Pr(W_{p,i}\ge j)=p^{-j}$ for integers
+$j\ge0$, all independent over primes and times. The stopping
+time of the arithmetic model of \cite{meanproject} is
+\begin{equation}\label{eq:factor-stop}
+ \mathcal T_y=\min\left\{m\ge1:\ \sum_{i=1}^m E_i
+        \ge \sum_{p\le y}\log p\,
+                    \left(e_p-\sum_{i=1}^m W_{p,i}\right)_+\right\}.
+\end{equation}
+In this formulation $E_1$ represents the initial negative log
+of a uniform variable, and the first valuation gain represents
+that of the initial numerator. In the remainder of this section
+we distinguish this model from both the real digit experiment
+and the grid.
+
+\begin{theorem}\label{thm:factor-model}
+For the independent model,
+\[
+      \mathcal T_y=y-(1-C_*)\frac{y}{\log y}
+                           +o_{L^1}\left(\frac{y}{\log y}\right).
+\]
+For the actual grid at $t=\log X=y(1-o(1))$ in the range of
+Theorem~\ref{thm:tuned} with $B\ge4$, the logarithm of the
+remaining denominator satisfies
+\begin{equation}\label{eq:factor-actual}
+         \log(N/G)=(y-t)\log y+C_*y+o_{L^1}(y).
+\end{equation}
+The latter result holds also with $G'$ in place of $G$.
+\end{theorem}
+\begin{proof}
+Write $x_p=y/(p-1)$. For any $s\le y$, $s/y\to1$, we claim
+\begin{equation}\label{eq:factor-tail}
+  \sum_{p\le y}\log p\ \E (e_p-Z_{s/(p-1)})_+
+                     =(y-s)\log y+C_*y+o(y).
+\end{equation}
+Subtract $(y-s)/(p-1)$ inside the weighted sum. The subtracted
+part sums to $(y-s)\log y+o(y)$ by \eqref{eq:tuned-primes}.
+The absolute value of the remaining summand before weighting
+is at most $1+\sqrt{x_p}$ by comparison to the deterministic
+mean. Thus the contribution from $p\le\varepsilon y$ is
+$O(\sqrt{\varepsilon}\,y)$ by the first part of
+\eqref{eq:tuned-primes} and partial summation. For
+$\varepsilon y<p\le y$, the prime number theorem \cite{pnt}
+gives weak convergence of the measures
+$y^{-1}\sum\log p\,\delta_{p/y}$ on $[\varepsilon,1]$ to
+Lebesgue measure there. The remaining function at $p/y=v$
+tends to $\E(k(1/v)-Z_{1/v})_+$, uniformly away from
+arbitrarily small neighborhoods of the finitely many jumps.
+Indeed $y/(p-1)=1/(v-1/y)$ and the Poisson expectation is
+Lipschitz in the mean. The functions are bounded on this
+range. The limit after division by $y$ is consequently the
+integral over $\varepsilon\le v\le1$. Put $x=1/v$ and
+let $\varepsilon$ decrease to zero to get
+\eqref{eq:factor-tail}.
+
+Together with Proposition~\ref{prop:factor} at $s=t$, this
+proves \eqref{eq:factor-actual}. For integer $s$ the sum in
+\eqref{eq:factor-tail} can equally use $\sum_{i\le s}W_{p,i}$
+in place of the Poisson variable. On $p\le\varepsilon y$ its
+mean is the same and its variance $sp/(p-1)^2\le2x_p$.
+For the other primes the expected absolute coupling cost is
+$O(s/p^2)$ by the same Bernoulli coupling, first dropping
+multiplicities greater than one and finally adjusting the mean.
+This is uniformly $o(1)$ there.
+
+For $s=\lfloor y-c y/\log y\rfloor$ with $c>0$ fixed, the
+expected left side minus right side of the stopping test in
+\eqref{eq:factor-stop} is now
+$(1-c-C_*)y+o(y)$. Its variance is $O(y(\log y)^2)$ by
+independence and summation of
+$sp(\log p)^2/(p-1)^2$ over $p\le y$, using that taking a
+positive part cannot increase variance. Choose $c=1-C_*\pm
+\varepsilon$ with $0<\varepsilon<1-C_*$. By Chebyshev and
+monotonicity, outside probability
+$O_\varepsilon((\log y)^2/y)$ the stopping point lies between
+these two bounds up to rounding. Finally $\mathcal T_y$ is
+bounded by the number of exponential arrivals needed to exceed
+$L$, distributed as $1+Z_L$. Its second moment is $O(L^2)$.
+Cauchy--Schwarz bounds the exceptional contribution by
+$O_\varepsilon(\sqrt y(\log y)^2)=o(y/\log y)$.
+Let $\varepsilon$ tend to zero.
+\end{proof}
+
+The grid comparison ends earlier than the model stopping point
+by more than $y/\log y$. Even though most of $\log N$ is already
+accounted for at the last cutoff, this does not control the
+number of subsequent steps. In particular the upper bound
+$Q(n_y)=O(y)$ is still a separate question.
+
+\subsection{Numerical check on the grids}
+
+Table~\ref{tab:factor} uses fresh samples with replacement from
+$1\le m\le n_y$, with the final division counted in each
+length. The standard error is the sample standard deviation
+divided by the square root of the sample size. Here $\overline
+\ell$ is the sample mean. The last column would tend to
+$1-C_*$ in the arithmetic model with exact expectations.
+The finite grid measurements alone do not establish this limit
+or give control of exceptional trajectories.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrrrr}
+\toprule
+$y$ & Sample size & $\overline\ell$ & Std.\ error
+ & $\overline\ell\, S/L$ & $(1-\overline\ell/y)\log y$\\
+\midrule
+100  & 5000 &   89.251 & 0.090 & 1.3129 & 0.4950\\
+300  & 3000 &  277.682 & 0.202 & 1.3075 & 0.4243\\
+1000 & 1000 &  937.262 & 0.637 & 1.2957 & 0.4334\\
+2000 &  400 & 1888.208 & 1.434 & 1.2852 & 0.4249\\
+4000 &  120 & 3805.958 & 3.441 & 1.2777 & 0.4023\\
+\bottomrule
+\end{tabular}
+\caption[Direct integer iterations]{Direct integer iterations, reproducible by
+\path{code/tuned_samples.py}. Raw sums and seeds are in
+\path{data/tuned_samples.json}.}
+\label{tab:factor}
+\end{table}

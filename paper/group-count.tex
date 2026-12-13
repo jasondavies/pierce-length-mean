@@ -1,0 +1,581 @@
+\section{A second interval of typical digits}
+\label{sec:group-count}
+
+We count several successive reverse steps together. This gives a
+multiplicity bound precise enough to restart the digit argument after
+removing a common power of two. Throughout this section logarithms are
+natural.
+\begin{theorem}\label{thm:group-count}
+As $k\to\infty$,
+\[
+ Q_k\ge (2-o(1))\sqrt{k\log2}.
+\]
+For every fixed $\varepsilon>0$, the proportion of numerators whose
+length is less than $(2-\varepsilon)\sqrt{k\log2}$ tends to zero.
+Both conclusions hold also on any subset of fixed positive lower density,
+including the odd starting numerators.
+\end{theorem}
+
+We give a proof below. It uses the elementary count and the
+period-averaging argument of the preceding sections, but does not need
+the estimate for $Z$ in Lemma~\ref{lem:weighted-off}. The conclusion
+is still of square-root order. The proof gives no linear estimate.
+
+\subsection{Dividing the prefix into groups}
+
+Take $N=2^k$, $L=\log N$, and the parameters $H,\delta,R,X$ of the proof
+of Theorem~\ref{thm:reverse-lower}. In particular put
+\begin{gather*}
+ T=\log R\sim\sqrt{2L},\qquad \lambda=\log T,\qquad
+ B=\lceil\lambda^4\rceil,\qquad U=(1+\lambda^{-1/2})B,\\
+ z=\exp(T/\lambda^{40}),\qquad Y=\exp(T/\lambda^3),\qquad
+ F=\exp(T/\lambda^6).
+\end{gather*}
+All estimates below are for sufficiently large $N$. We use $w$ for
+a word, $P_w,C_w$ for its product and phase as in
+\eqref{eq:reverse-affine}, and $\Omega(n)$ for the number of prime
+factors counted with multiplicity. For an integer $n\ge1$, write
+$n_s$ for the part supported on primes at most $z$, $n_r=n/n_s$,
+and $n_o$ for its odd part. In this section a large prime means a prime
+strictly greater than $z$. We have $F<Y$ and $z<Y$.
+
+As before, work on $\mathcal G=\{P_W\le X,\ m_J>0\}$. Given a whole
+word on this event, its starts form an interval of at least
+\begin{equation}\label{eq:group-margin}
+ N/(R X)-2=\exp(\delta L-T)-2\ge R^{20 B}
+\end{equation}
+consecutive integers. The probability of such a word is at most twice
+its real probability~\eqref{eq:reverse-law}. In particular, if an event
+conditional on the word prescribes one residue class for the start
+modulo $M\le R^{20B}$, its conditional probability is at most $2/M$.
+When the class is impossible we keep the bound zero. Equivalently, we
+can replace the start by a uniform residue at a cost of a factor two for
+any nonnegative function modulo $M$.
+
+Set aside digits below $Y$. Partition $[Y,R)$ into successive intervals
+$I=[D,\min(D e^B,R))$, starting with $D=Y$ and multiplying $D$ by $e^B$
+at each step. There are $O(T/B)$ such intervals. The group indexed by $I$
+is the consecutive subword of $W$ in $I$. We call a word $w$ admissible
+for $I$ if its digits belong to $I$ and are strictly increasing, and
+\begin{equation}\label{eq:group-admissible}
+ |w|\le10B,\qquad v_2(P_w)\le U,\qquad
+ \Omega(P_w)\le K=\lceil\lambda^{12}\rceil,\qquad (P_w)_s\le F,
+\end{equation}
+and if it satisfies the following two conditions.
+\begin{itemize}
+\item No large prime occurs more than once in $P_w$.
+\item For every prefix $u$ of $w$ and every large prime $p\mid P_u$,
+one has $C_u\not\equiv0\pmod p$.
+\end{itemize}
+These last two conditions will also be imposed on the complete true
+word $W$ when we use the count of competitors. Note that every digit
+of an admissible word has a large prime factor since each digit is at
+least $Y>F$. The phase condition passes to consecutive subwords.
+Indeed, appending a digit divisible by $p$ sets the phase to one
+modulo $p$, regardless of the earlier prefix.
+
+A group is called good if it is admissible and the last two conditions
+hold for the complete true word. All other groups are called exceptional.
+These classes depend only on the word.
+
+\begin{lemma}\label{lem:group-bad}
+In the real word law, uniformly in $I$, the probability of an exceptional
+group is $O(\lambda^{-6})$. Writing $J_I$ for the group length, we also
+have $\E[J_I\boldsymbol1_{\text{exceptional}}]\ll B\lambda^{-3}$.
+\end{lemma}
+\begin{proof}
+The selection indicators are independent, with means $1/(a+1)$.
+The expected count in $I$ is at most $B+1$, and its second moment
+is $O(B^2)$. The bound
+$\E 2^{J_I}\le\exp(B+1)$ gives an exponentially small probability
+of exceeding $10B$. For any integer $d$,
+\[
+ \sum_{a\in I:\,d\mid a}\frac1{a+1}\le (1+B)/d,
+\]
+by summing over the multiples. For $s=e^\theta$, $0<\theta<1/4$, independence gives
+\[
+ \log\E s^{v_2(P_{W\cap I})}
+ \le(1+B)\sum_{j\ge1}\frac{s^j-s^{j-1}}{2^j}
+ =(1+B)\frac{s-1}{2-s}=(1+B)(\theta+O(\theta^2)).
+\]
+Taking $\theta=c/\sqrt\lambda$ for a sufficiently small absolute $c>0$,
+the probability of exceeding $U$ is at most $\exp(-c' B/\lambda)$
+for some $c'>0$. Summing over prime powers gives
+\[
+ \E\Omega(P_{W\cap I})\ll B(1+\lambda),\qquad
+ \E\log (P_{W\cap I})_s\ll B(1+\log z),
+\]
+by~\eqref{eq:weighted-mertens} and the factorial estimate in
+Lemma~\ref{lem:reverse-mean}. Markov's inequality gives the required
+bounds for the last two cutoffs in~\eqref{eq:group-admissible}.
+
+For the full word, the probability of a repeated large prime is
+$O((1+T)^2/z)$, by summing the probabilities of selecting a multiple
+of $p^2$ or two different multiples of $p$.
+For the phase condition we use a refinement of
+Lemma~\ref{lem:reverse-phase}. At any cutoff $a\le R$, the probability
+of $p\mid P_u,\ p\mid C_u$ for the random word $u$ below $a$ is
+$O((1+T)/p^2)$. In the proof of that lemma keep the restriction
+$p\mid P$ on the earlier word below $2T'$ in each dyadic range
+$[T',2T')$. This costs an extra factor at most
+$(1+\log(2T'))/p$ by the union bound over multiples of $p$.
+Every prefix of $W$ is either $W$ itself or the word below a selected
+digit. Conditional on selecting that digit, the preceding word has its
+original real law. Hence the failure probability for all prefixes
+together is $O((1+T)^2\sum_{p>z}1/p^2)=O((1+T)^2/z)$.
+This gives the first assertion. Cauchy--Schwarz and the second moment
+of $J_I$ give the second.
+\end{proof}
+
+\subsection{Competitors at the first differing reverse step}
+
+Given the positive endpoint and length of a group, let $M_I$ count the admissible words
+consistent with these data. Consistency requires that every reverse
+step gives a positive integer predecessor with the specified digit.
+In particular, when the true group is good, $M_I\ge1$. We prove
+\begin{equation}\label{eq:group-main}
+ \E[\boldsymbol1_{\mathcal G}\boldsymbol1_{\text{good}} M_I]
+ \le \exp\big(B+U\log2+O(\lambda)\big).
+\end{equation}
+The group endpoint varies with the start. The expectation in
+\eqref{eq:group-main} is over the original uniform grid.
+
+Remove the common suffix from a competing word different from the true
+one. At the first differing step in reverse order let $a$ denote the
+true digit and $b$ the competing digit. Let $\alpha$ be the full true
+word before $a$, including earlier groups, and $\beta$ the part of the
+competing group before $b$. Thus $a,b\in I$, $a\ne b$,
+and $(\beta,b)$ is admissible. Put
+\[
+ P=P_\alpha,\quad C=C_\alpha,\quad D'=(P_\beta)_o,\quad E=C_\beta.
+\]
+Write $m,m'$ for the two inputs to the differing step. The same output
+requires $a m=b m'$. With $u=a/(a,b)$, $v=b/(a,b)$ we have $u,v$
+coprime, and $m'=um/v$. The necessary congruence for $x=m/N$
+on the odd part of the competing progression is
+\begin{equation}\label{eq:group-congr}
+ u x\equiv v E\pmod{v_o D'}.
+\end{equation}
+This includes $v_o\mid m$. It follows by multiplying
+$m'\equiv N E\pmod{D'}$ by $v$ and keeping the odd part of the modulus.
+A competitor for a given start is determined by the choice of
+$a,b,\beta$, since the true suffix is already fixed. In upper bounds
+we can sum over all such choices satisfying necessary conditions, ignoring
+the later true digits after $a$. We always count at most the contribution
+from twice the full real word law after the grid estimate
+\eqref{eq:group-margin}. Conditional on selecting $a$, the preceding
+word $\alpha$ has probability $1/(aP)$ under that law.
+
+No large prime can divide both $a$ and $P_\beta$, or both $b$ and $P$.
+For example, if $p\mid a,P_\beta$, then $p\nmid b$ by admissibility.
+Thus $p\mid m'$, in contradiction to $p\nmid E$ and $p\nmid N$.
+The other assertion follows from the true-word conditions in the same
+way. A large prime common to the two extended words can therefore occur
+only in $a,b$ together or in $P,P_\beta$ together. It occurs exactly once
+on each side.
+
+\subsubsection{No large prime common to the two preceding products}
+
+First suppose $(P,P_\beta)$ has no large prime factor. Put $h=(u,D')$.
+Then $h\mid E$ is necessary, $h$ has no large prime factor, and
+\eqref{eq:group-congr} specifies one residue $x_0$ modulo $M=v_o D'/h$.
+We have
+\[
+ M_s\le F,\qquad (M_r,P)=1.
+\]
+Indeed $v_o D'$ divides $bP_\beta$ and we have just excluded common large
+factors with $P$. Conditional on the full true word, a uniform residue
+for the start makes $x$ uniform modulo $M_r$ and independent of its
+projection modulo $M_s$, by the affine formula and the Chinese
+remainder theorem. Apply~\eqref{eq:group-margin} first, incurring at
+most a factor two. We can then keep the factor $1/M_r$ and extend the
+nonnegative sum for the smooth condition to all true words in the
+real law. In this extension the two restrictions on $h$ and $M_s$
+are retained, since they only concern $a,b,\beta$.
+
+We use Lemma~\ref{lem:weighted-mix} with arbitrary prime powers in the
+modulus. The proof is unchanged, since nonunits still give units and
+units still give uniform output. At a prime power $p^e$ the
+stationary mass of a given residue $x_0$ is at most
+\[
+ p^{-e}\sum_{j=0}^e\boldsymbol1_{x_0\equiv1\ (p^j)}.
+\]
+Indeed the input mass of valuation $j$ capped at $e$, for $j>0$, is
+at most $p^{-j}$ since only a unit can give a nonunit and its output
+is uniform. Conditional on valuation $j$ the output is uniform modulo
+$p^e$ within the class $1\pmod{p^j}$. The same estimate with input
+mass at most one applies to $j=0$. The mixing error for $M_s\le F$,
+$a\ge Y$ is $O(1/M_s)$, since
+$(1+\log F)F(F/Y)^{1/3}=o(1)$. Hence, after averaging the earlier
+true word, the congruence costs at most a constant times
+\begin{equation}\label{eq:group-density}
+ \frac{h}{v_o D'}
+ \sum_{\substack{d\mid M_s\\ hd\mid u-vE}}1 .
+\end{equation}
+Here $x_0\equiv1\pmod d$ for $d\mid M_s$ is equivalent to
+$hd\mid u-vE$ by dividing~\eqref{eq:group-congr} by $h$. In particular
+$(d,v)=1$. It is important to keep the product $hd$, since $h$ and $d$
+need not be coprime.
+
+We sum~\eqref{eq:group-density} over $\beta$ for fixed $a,b$.
+Since $v\mid b$ and $(\beta,b)$ is admissible, we have
+\[
+ \frac1{v_o D'}\le \frac{2^U}{vP_\beta}.
+\]
+When $\beta$ is empty, $h=1$ and only $d=1$ occurs. Otherwise write
+$\beta=(\gamma,t)$, $E=1-tC_\gamma$. In the remaining sum allow $h$ to run over
+all divisors of $u$ at most $F$, and $d$ over all integers at most $F$
+coprime to $v$. The congruence
+\[
+ v t C_\gamma\equiv v-u\pmod{hd}
+\]
+has at most $(d,|u-v|)$ solutions for $t\bmod hd$. Indeed, when
+solvable the number is $(v C_\gamma,hd)$, which divides $v-u$
+and is coprime to $h$ since $h\mid u$ and $(u,v)=1$.
+For any one class the sum of $1/t$ in $I$ is at most $(1+B)/(hd)$,
+since $hd\le F^2<Y$. This cancels the factor $h$ in~\eqref{eq:group-density}.
+Using the divisor count $\tau$ and
+\[
+ \sum_{d\le F}\frac{(d,|u-v|)}d\le (1+\log F)\tau(|u-v|),
+ \qquad
+ \sum_{\gamma\subset I}\frac1{P_\gamma}
+ =\prod_{j\in I}(1+1/j)\le e^{B+1},
+\]
+the total for $\beta$ is at most
+$2^U e^{B+O(\lambda)}\tau(u)\tau(|u-v|)/v$.
+Here $1+T\le e^{O(\lambda)}$. The first displayed inequality follows from
+$(d,n)\le\sum_{l\mid(d,n)}l$.
+
+It remains to sum over $a,b$ with selection weight $1/(a+1)$. For each
+$u$ the sum of $1/a$ over multiples in $I$ is at most $(1+B)/u$,
+and each $v$ gives at most one $b$ for fixed $a,u$. We use
+\[
+ \sum_{\substack{u,v\le R\\ u\ne v}}
+ \frac{\tau(u)\tau(|u-v|)}{uv}\ll (1+T)^5.
+\]
+Indeed $\sum_{n\le y}\tau(n)^2\ll y(1+\log y)^3$, since
+$\tau(n)^2$ is bounded by the count of ordered factorizations into
+four positive integers, as is seen on prime powers. In a dyadic box
+$u\asymp H_1$, $v\asymp H_2$, each positive difference in absolute
+value occurs $O(\min(H_1,H_2))$ times. Hence the sums of both
+$\tau(u)^2$ and $\tau(|u-v|)^2$ in the box off the diagonal are
+$O(H_1H_2(1+T)^3)$. Apply Cauchy--Schwarz and sum the boxes. This proves
+\eqref{eq:group-main} for the competitors of this first type.
+
+\subsubsection{A large prime common to the two preceding products}
+
+For this second type of competitor the congruence at just one large
+prime will save more than the loss from a crude count of all the common
+factors. Put
+\[
+ G=(aP,(bP_\beta)_o),\qquad
+ \mathcal S=\{p>z:\ p\text{ prime},\ p\mid P,\ p\mid P_\beta\}.
+\]
+Now $\mathcal S$ is nonempty and each of its members occurs exactly once
+in each extended word. For a fixed $\alpha,a,\beta,b$, the common
+remainder has phase $1-aC$ on the true side and $1-bE$ on the
+competing side. Thus the congruence on the initial numerator modulo
+$(bP_\beta)_o$ is impossible unless $G\mid aC-bE$, and if possible
+specifies one residue class modulo $(bP_\beta)_o/G$. By
+\eqref{eq:group-margin}, the real word majorization and
+$v_2(bP_\beta)\le U$, it suffices to bound
+\begin{equation}\label{eq:group-pair-sum}
+ 4\cdot 2^U\sum_{\substack{a,b\in I\\a\ne b}}\frac1{ab}
+ \sum_{\alpha,\beta}\frac{G\boldsymbol1_{G\mid aC-bE}}{a P P_\beta}.
+\end{equation}
+Here $\alpha$ ranges over words below $a$, $\beta$ over words in $I$
+below $b$, with the true and competing restrictions already specified.
+The factor $1/a$ inside the inner sum is the normalizing factor of the
+preceding word. We used $1/(a+1)\le1/a$ for selection.
+We show that~\eqref{eq:group-pair-sum} is $o(1)$.
+
+We give the counting details, since a bound ignoring all the phases
+would lose the required saving. There are two possibilities.
+\begin{enumerate}
+\item Some $p\in\mathcal S$ divides both last digits of $\alpha,\beta$.
+Then $C=E=1\bmod p$, so $p\mid a-b$. Keep this restriction, and set
+aside $p$ as a variable in both of its occurrences.
+\item Otherwise choose $p\in\mathcal S$ as follows. If some member
+of $\mathcal S$ divides the last digit of one of $\alpha,\beta$, use
+such a prime. It does not divide the last digit on the opposite side.
+Call the opposite side the varying side. If no such member exists, take
+any $p\in\mathcal S$ and use the true side as the varying side.
+Let $t$ be the last digit on the varying side. This digit lies in $I$.
+Indeed $\beta$ is nonempty, and equality of the group lengths after
+stripping the same suffix implies that $\alpha$ has at least one
+digit in $I$. Thus $t$ has a large prime factor $q$, necessarily distinct
+from $p$. Set aside $q$ as a variable in all of its occurrences.
+\end{enumerate}
+
+In the second case the phase on the varying side is
+$1-q(t/q) C_0$, where $C_0$ is the phase just before $t$.
+We have $p\nmid C_0$ by the prefix condition, since $p$ occurs earlier
+on that side. Also $p\nmid ab(t/q)$. The phase on the other side
+modulo $p$ is independent of $q$. In fact it is one if $p$ divides its
+last digit. In the remaining case $q$ is not shared, since no member of
+$\mathcal S$ occurs on a last digit. The cross exclusions above ensure
+$q\nmid ab$, and there are no repeated large prime factors within a
+side. Consequently $p\mid aC-bE$ requires a single residue class for $q$
+modulo $p$, with all other digits and the cofactors at occurrences of $q$
+fixed. If $q$ occurs on both sides it is varied in the two places
+simultaneously. In every sum here we can enforce the positions in the
+ordered words before dropping order inequalities. In particular the
+word before $t$ stays fixed on the varying side.
+
+Here is an explicit upper count for both cases. Denote the set-aside
+prime by $l$, and its number of occurrences on the two sides together
+by $s\in\{1,2\}$. It occurs only in the preceding words. Write
+$G=G_0 l^{s-1}$, so $l\nmid G_0$. The two sides each have a product
+divisible by $G_0$. The number of prime factors of $G_0$ with
+multiplicity is at most $K$ by admissibility on the competing side.
+Assign each prime factor of $G_0$, with its multiplicity, to a digit
+on each side divisible by the assigned part. More precisely, the product
+of the assigned copies at each digit must divide that digit. Such
+assignments always exist. Mark the digits receiving copies, the two
+final digits $a,b$, the last digits of the preceding words, and the
+occurrences of $l$. On each side there are at most $K+4$ marked digits.
+One may use ordered lists of these marked digits with their roles and
+the indices of the assigned copies. There are at most
+$\exp(O((K+4)\log(K+4)))$ possible patterns for each $G_0$.
+In case two, designate $p$ among the factors of $G_0$ and its positions
+on the two sides, which is covered by this bound. The assigned divisor
+at each marked digit will be denoted by $d$, possibly one. Their product
+over both sides is $G_0^2$.
+
+In the weighted sum the occurrences of $l$ contribute a factor $l^{-s}$
+on writing the marked digits there as $l$ times cofactors. With the
+factor $l^{s-1}$ in $G$ this leaves $1/l$. The cofactors are still
+multiples of their assigned $d$. After fixing the other variables,
+the sum over $l$ is bounded in the two cases respectively by
+\begin{equation}\label{eq:group-saving}
+ \sum_{\substack{l>z\ \mathrm{prime}\\l\mid a-b}}\frac1l
+ \ll\frac{1+T}{z},\qquad
+ \sum_{\substack{z<l<R\\l\equiv l_0\ (p)}}\frac1l
+ \le \frac1z+\frac{1+T}p\ll\frac{1+T}{z}.
+\end{equation}
+The first bound uses $0<|a-b|<R$, and the second follows by comparison
+with the harmonic sum in a single progression. The residue $l_0$ need
+only be defined when the other variables can occur in a valid pair.
+When the varying last digit belongs to $\alpha$, all earlier digits of
+$\alpha$ are fixed for this inner sum, and likewise for $\beta$ in the
+other direction. Constraints on the order or the factorization can only
+reduce this sum.
+
+For clarity, in applying~\eqref{eq:group-saving} we may first fix the
+unmarked words on each side, and the values of the marked digits or their
+cofactors, without paying for arbitrary interleavings of the two lists.
+For a given $l$ the ordered union on each side is unique if it exists.
+The phase $C_0$ is computed from the entire ordered union on its side
+excluding the designated last digit, hence is independent of $l$.
+For the other side, if its phase is not fixed to one modulo $p$ then
+none of its digits depends on $l$. Thus the same progression applies
+throughout the inner sum.
+
+Summing all unmarked digits on the true side costs at most
+$\prod_{j<a}(1+1/j)=a$, cancelling the inner $1/a$ of
+\eqref{eq:group-pair-sum}. On the competing side the cost is at most
+$e^{B+1}$. Each remaining marked digit or cofactor, including the final
+digits $a,b$, costs at most
+$\sum_{n\le R,\ d\mid n}1/n\le(1+T)/d$. These bounds are upper
+bounds after dropping distinctness and ordering restrictions. Combining
+the factors $1/d$ with the numerator $G_0$ gives $1/G_0$. We have
+\[
+ \sum_{G_0}\frac1{G_0}\le
+ \prod_{p\le R}(1-1/p)^{-1}\ll 1+T
+\]
+by~\eqref{eq:weighted-mertens}. The total in
+\eqref{eq:group-pair-sum} is therefore at most
+\[
+ \frac1z\exp\big(O((K+4)\log(K+4)+(K+4)\log(1+T)+B)\big)
+ =o(1)
+\]
+because $\log z=T/\lambda^{40}$ dominates every fixed power of
+$\lambda$. This completes the second case and
+\eqref{eq:group-main}, including the one true word.
+
+\subsection{A typical multiplicity bound}
+
+Read the groups in decreasing order from $m_J$. For each group reserve
+weight $1/2$ for each of two options, individual reconstruction and
+reconstruction from the list of admissible words. For a good group,
+use the second option. Give its length weight $1/(10B+1)$, and divide
+the remaining weight equally among the $M_I$ consistent words of that
+length. For an exceptional group use the first option, giving its length
+$j$ weight $2^{-j-1}$, and use the edge weights~\eqref{eq:reverse-price}
+for the $j$ digits. Use individual reconstruction also for all the digits
+below $Y$, giving their count the same geometric weights. Empty choices
+discard unused weight. At every endpoint the total weight over complete
+paths is at most one. Both options are included in this upper bound,
+so the choice on the true word may depend on information outside the
+current group. Each complete path determines one initial numerator.
+
+\begin{lemma}\label{lem:group-typical}
+For each fixed $\xi>0$, outside a fraction $o(1)$ of all starts, the
+start lies in $\mathcal G$ and its assigned weight is at least
+$\exp(-(1+\log2+\xi)T)$. In particular, at most $\exp((1+\log2+\xi)T)$
+of these starts have any specified final remainder $m_J$.
+\end{lemma}
+\begin{proof}
+We bound the negative log of the assigned weight. The number of groups
+is at most $T/B+1$. The option costs and the good length costs sum to
+$O((1+T/B)\log(2+B))=o(T)$. By~\eqref{eq:group-main} there is a
+constant $C_1$ such that, on $\mathcal G$, each good group contributes
+a cost $\log M_I$ whose excess above $B+U\log2+C_1\lambda$ has
+positive part of expectation at most one, taking the excess as zero
+outside the event. Indeed $(\log x)_+\le x$ for $x>0$.
+Summing the thresholds gives at most $(1+\log2)T+o(T)$ and the total
+expected excess is $o(T)$.
+
+It remains to bound the expected cost of individual reconstruction on
+$\mathcal G$ by $o(T)$. The digits below $Y$ contribute at most
+$O((1+\log Y)\log(2+T))=o(T)$ by the proof of
+Lemma~\ref{lem:reverse-mean}. The expected number of digits in exceptional
+groups is $O(T\lambda^{-3})$ by Lemma~\ref{lem:group-bad} and word
+majorization. This takes care of count costs and constant terms. The
+terms $\log s(a),\log t(a)$ of~\eqref{eq:reverse-price} also contribute
+$o(T)$ there. To see this, truncate their prime-power sums to finitely
+many prime powers, giving a bounded cost per digit. The omitted parts
+over all digits have expected total bounded by $O(1+T)$ times the tails
+of the convergent series
+\[
+ \sum_{j\ge1}\frac{\log 2}{2^j},\qquad
+ \sum_{p>2}\sum_{j\ge2}\frac{\log p}{p^j},
+\]
+respectively. Taking the finite cutoffs to infinity gives the claim.
+
+For $A_R(r)$ at output $r=N-am$, split into dyadic ranges
+$A\le a<2A$ meeting $[Y,R)$. For $p>A^{1/100}$, the number of such
+primes dividing $a$ is bounded by $200$. For $p\mid m$, drop the
+exceptional restriction on the terms with $p\mid P_\alpha$, where
+$\alpha$ is the word before $a$. By the refined forced-prime estimate
+in Lemma~\ref{lem:group-bad}, these terms have expectation
+$O((1+T)A^{-1/100})$ in this range. For $p\nmid P_\alpha$, conditional
+on the whole word and positive endpoint on $\mathcal G$, their expected
+count per digit is at most
+\[
+ \sum_{A^{1/100}<p<R}\left(1/p+1/(R^2-2)\right)
+ \ll 1+\log(T/\log A)\ll1+\log\lambda .
+\]
+Here we used~\eqref{eq:weighted-mertens}, the affine progression
+and $2A>Y$. The exceptional restriction depends only on the word
+and so can be kept in this conditional bound. These costs total $o(T)$.
+
+Let $Z_A(r)$ count the odd primes $p\le A^{1/100}$ dividing $N-r$.
+In each dyadic range,
+\begin{equation}\label{eq:group-fallback}
+ \E\left[\boldsymbol1_{\mathcal G}
+  \sum_{i:\, A\le q_i<2A} Z_A(m_i)^2\right]\ll (1+\lambda)^2.
+\end{equation}
+Expand the square into at most $A^{2/100}$ terms, each a test of
+$ax=0$ modulo one or two odd primes, with modulus at most $A^{2/100}$.
+Use~\eqref{eq:group-margin} for the test, extend to the real word
+law, then sum over the digit using $1/(a+1)\le1/A$ as in
+Lemma~\ref{lem:weighted-transfer}. The total error for replacing the
+law of $x$ by the stationary product is
+$O(A^{2/100}(1+\log A)(A^{2/100}/A)^{1/3})=o(1)$, and replacing
+the uniform $a$ in the dyadic range by uniform residues adds
+$O(A^{4/100-1})$. Under the product law the indicators are independent
+with probabilities $2/(p+1)$, proving~\eqref{eq:group-fallback}.
+Cauchy--Schwarz on the sum over starts and their selected digits bounds
+the remaining exceptional cost by
+$O((T\lambda^{-3})^{1/2}(T(1+\lambda)^2)^{1/2})=o(T)$.
+
+This proves the claimed bound for the cost, up to an exceptional
+proportion $o(1)$ by Markov's inequality. The event $\mathcal G$ itself
+has probability $1-o(1)$ by~\eqref{eq:reverse-good}. The multiplicity
+assertion follows by summing the assigned weights at a fixed endpoint.
+\end{proof}
+
+\subsection{Restarting on a smaller grid}
+
+\begin{proof}[Proof of Theorem~\ref{thm:group-count}]
+The exponent of two accumulated by the initial word is
+$e=v_2(P_W)$. On $\mathcal G$, the remainder $m_J$ is divisible
+by $2^e$ by~\eqref{eq:reverse-affine} since $P_W<N=2^k$. We have
+$e/T\to1$ in probability. Indeed, in the real word law
+\[
+ \E e=\sum_{a<R}\frac{v_2(a)}{a+1}=T+O(1),\qquad
+ \operatorname{Var} e\le\sum_{a<R}\frac{v_2(a)^2}{a+1}\ll1+T.
+\]
+For the first estimate, summing over multiples of $2^j<R$ gives
+$2^{-j}(T-j\log2+O(1))$ at each $j$. For the second, use
+$v^2=\sum_{1\le j\le v}(2j-1)$. Apply Chebyshev's inequality and
+the word majorization on $\mathcal G$.
+
+Fix $0<\rho<1/10$. Set $R'=\lfloor\exp((2-\rho)\sqrt L)\rfloor$,
+$T'=\log R'$. We first show that for some $c_\rho>0$, uniformly
+for integers $0\le e\le2T$ and $n=N/2^e$, all but at most
+\begin{equation}\label{eq:group-restart}
+ (n/R)\exp(-c_\rho\sqrt L)
+\end{equation}
+of the integers $1\le t\le n/R$ have at least
+$T'-T-\rho\sqrt L$ digits in $[R,R')$ at denominator $n$.
+
+In the real law conditional on starting in $(0,1/R)$, the selection
+indicators in $[R,R')$ are independent with probabilities $1/(a+1)$.
+This follows from~\eqref{eq:reverse-law} by requiring all smaller
+digits absent. Their sum has mean $T'-T+O(1)$, and the log of their
+product has mean
+\[
+ (T'^2-T^2)/2+O(1+T')\le (1-\rho)L
+\]
+for large $N$. Except for a conditional probability
+$O_\rho(\exp(-c'_\rho\sqrt L))$ with $c'_\rho>0$, the count is at
+least $T'-T-\rho\sqrt L$ and the product is at most
+$X'=\exp((1-\rho/2)L)$. To verify the exponential bound, give the
+indicators weights $w_a=1$ or $w_a=(\log a)/T'$ so that $0\le w_a\le1$.
+The log moment generating function of either centered sum is at most
+$C\theta^2\sum_{R\le a<R'}1/(a+1)\ll\theta^2\sqrt L$
+for $|\theta|\le1$, by $e^x-1-x\ll x^2$ there. The deviations required
+are at least a positive multiple of $\rho\sqrt L$, so taking a small
+fixed $|\theta|$ depending on $\rho$ proves the bound.
+
+Count the open intervals for the complementary good words. Their
+total length is at least $(1-O_\rho(\exp(-c'_\rho\sqrt L)))/R$.
+There are at most $S(X')$ of them, so the rounding loss is at most
+$2S(X')$, which by~\eqref{eq:reverse-rankin} is at most
+$2\exp((1-\rho/2)L+1+2\sqrt L)$. This is negligible relative to
+$n/R\ge N\exp(-(1+2\log2)T)$. This proves~\eqref{eq:group-restart}
+after decreasing $c_\rho$.
+
+For the actual continuation take $t=m_J/2^e$ and $n=N/2^e$.
+It is a positive member of the indicated interval on $\mathcal G$,
+and simultaneous scaling preserves all remaining digits. Restrict to
+$(1-\xi)T\le e\le2T$ and the starts in
+Lemma~\ref{lem:group-typical} with parameter $\xi>0$. This omits
+only a fraction $o(1)$ for any fixed $\xi$. For each fixed $e$,
+multiplying~\eqref{eq:group-restart} by the maximum number of these
+starts at $m_J=2^e t$ and dividing by $N$ gives at most
+\[
+ \exp\big((1+\log2+\xi)T-T-e\log2-c_\rho\sqrt L\big)
+ \le \exp\big(\xi(1+\log2)T-c_\rho\sqrt L\big).
+\]
+Choose $\xi$ small enough in terms of $\rho$. Summing over $O(T)$
+values of $e$ still gives $o(1)$. Hence, by~\eqref{eq:reverse-good},
+all but a fraction $o(1)$ of starts have at least
+\[
+ (1-2\delta)H+T'-T-\rho\sqrt L
+ \ge (2-2\rho-o(1))\sqrt L
+\]
+divisions. Taking $\rho$ arbitrarily small proves the claims.
+\end{proof}
+
+\paragraph{Checks on the two types of collisions.}
+The program \path{code/group_count.py} enumerates forward and reverse
+paths and constructs actual pairs with a prescribed common endpoint by
+the Chinese remainder theorem. The small test windows use the two
+prime restrictions and the presence of a large prime in every digit,
+without the asymptotic choices of thresholds.
+For example the inputs $91234,67801$ at denominator $2^{19}$ have
+words $(5,7,11)$ and $(7,10,19)$ below $22$, respectively, and both
+reach $2206$. With $z=3$, the comparison modulo $p=5$ varies the
+prime $q=7$ on both sides and requires $q\equiv2\pmod5$.
+In another example the two words $(7,11,183)$ and $(45,52,61)$ at
+$2^{31}$ reach $4640756$ from $279046052$ and $46819143$.
+Here $h=3$ and the term $d=3$ in~\eqref{eq:group-density} tests a
+congruence modulo nine. The tests in \path{code/test_group_count.py}
+include earlier true digits outside the group, different powers of
+two in the differing digits, and a comparison with full odd periods.
+The saved checks in \path{data/group_count.json} include $65254$
+positive restarts at $2^{16}$ with cutoff $40$. These finite checks
+are separate from the asymptotic argument.

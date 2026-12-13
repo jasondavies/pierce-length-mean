@@ -1,0 +1,8 @@
+{
+  "max_j": 48,
+  "euler_terms": 48,
+  "denominator": 1000000000000,
+  "lower_numerator": 812426711415,
+  "upper_numerator": 812426711416,
+  "exact_remainder_bound": "3/281474976710656"
+}

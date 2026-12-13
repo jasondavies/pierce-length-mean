@@ -1,0 +1,135 @@
+{
+  "odd_starts": [
+    {
+      "k": 6,
+      "D": 4,
+      "width": 1,
+      "grid_records": 30,
+      "model_records": 4224,
+      "common_mass": "3713531/8648640",
+      "total_variation": "4935109/8648640"
+    },
+    {
+      "k": 9,
+      "D": 4,
+      "width": 1,
+      "grid_records": 146,
+      "model_records": 4224,
+      "common_mass": "2589790597/3632428800",
+      "total_variation": "1042638203/3632428800"
+    },
+    {
+      "k": 12,
+      "D": 4,
+      "width": 1,
+      "grid_records": 410,
+      "model_records": 4224,
+      "common_mass": "49287749633/54486432000",
+      "total_variation": "5198682367/54486432000"
+    },
+    {
+      "k": 15,
+      "D": 4,
+      "width": 1,
+      "grid_records": 884,
+      "model_records": 4224,
+      "common_mass": "2548839287543/2615348736000",
+      "total_variation": "66509448457/2615348736000"
+    },
+    {
+      "k": 6,
+      "D": 4,
+      "width": 2,
+      "grid_records": 20,
+      "model_records": 522,
+      "common_mass": "33541681/64864800",
+      "total_variation": "31323119/64864800"
+    },
+    {
+      "k": 9,
+      "D": 4,
+      "width": 2,
+      "grid_records": 71,
+      "model_records": 522,
+      "common_mass": "342579113/419126400",
+      "total_variation": "76547287/419126400"
+    },
+    {
+      "k": 12,
+      "D": 4,
+      "width": 2,
+      "grid_records": 138,
+      "model_records": 522,
+      "common_mass": "1245454806361/1307674368000",
+      "total_variation": "62219561639/1307674368000"
+    },
+    {
+      "k": 15,
+      "D": 4,
+      "width": 2,
+      "grid_records": 191,
+      "model_records": 522,
+      "common_mass": "10332080345423/10461394944000",
+      "total_variation": "129314598577/10461394944000"
+    },
+    {
+      "k": 6,
+      "D": 4,
+      "width": 4,
+      "grid_records": 12,
+      "model_records": 122,
+      "common_mass": "4064963131/6810804000",
+      "total_variation": "2745840869/6810804000"
+    },
+    {
+      "k": 9,
+      "D": 4,
+      "width": 4,
+      "grid_records": 28,
+      "model_records": 122,
+      "common_mass": "71637973489/81729648000",
+      "total_variation": "10091674511/81729648000"
+    },
+    {
+      "k": 12,
+      "D": 4,
+      "width": 4,
+      "grid_records": 46,
+      "model_records": 122,
+      "common_mass": "1273831934069/1307674368000",
+      "total_variation": "33842433931/1307674368000"
+    },
+    {
+      "k": 15,
+      "D": 4,
+      "width": 4,
+      "grid_records": 57,
+      "model_records": 122,
+      "common_mass": "51934954171/52306974720",
+      "total_variation": "372020549/52306974720"
+    }
+  ],
+  "equal_records": [
+    {
+      "width": 1,
+      "D": 3,
+      "records": 96,
+      "pairs": 32,
+      "largest_count_plus_drift_gap": 2
+    },
+    {
+      "width": 2,
+      "D": 3,
+      "records": 72,
+      "pairs": 80,
+      "largest_count_plus_drift_gap": 2
+    },
+    {
+      "width": 3,
+      "D": 3,
+      "records": 26,
+      "pairs": 412,
+      "largest_count_plus_drift_gap": 5
+    }
+  ]
+}

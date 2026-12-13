@@ -1,0 +1,199 @@
+{
+  "numerator_cap": 45,
+  "stable_from_exponent": 6,
+  "exponent_period": 27720,
+  "checked_prefixes": 609866,
+  "first_factor_two_failure": {
+    "numerator_cap": 45,
+    "exponent": 66,
+    "population": 23,
+    "nonterminal_sum": 45,
+    "positive_square_sum": 93
+  },
+  "largest_ratio": {
+    "numerator_cap": 45,
+    "exponent": 1578,
+    "population": 23,
+    "nonterminal_sum": 53,
+    "positive_square_sum": 157,
+    "ratio": "157/53"
+  },
+  "maxima": [
+    {
+      "numerator_cap": 3,
+      "exponent": 2,
+      "population": 2,
+      "nonterminal_sum": 1,
+      "positive_square_sum": 1,
+      "ratio": "1"
+    },
+    {
+      "numerator_cap": 5,
+      "exponent": 4,
+      "population": 3,
+      "nonterminal_sum": 2,
+      "positive_square_sum": 2,
+      "ratio": "1"
+    },
+    {
+      "numerator_cap": 7,
+      "exponent": 12,
+      "population": 4,
+      "nonterminal_sum": 3,
+      "positive_square_sum": 3,
+      "ratio": "1"
+    },
+    {
+      "numerator_cap": 9,
+      "exponent": 12,
+      "population": 5,
+      "nonterminal_sum": 4,
+      "positive_square_sum": 4,
+      "ratio": "1"
+    },
+    {
+      "numerator_cap": 11,
+      "exponent": 24,
+      "population": 6,
+      "nonterminal_sum": 6,
+      "positive_square_sum": 8,
+      "ratio": "4/3"
+    },
+    {
+      "numerator_cap": 13,
+      "exponent": 24,
+      "population": 7,
+      "nonterminal_sum": 7,
+      "positive_square_sum": 9,
+      "ratio": "9/7"
+    },
+    {
+      "numerator_cap": 15,
+      "exponent": 24,
+      "population": 8,
+      "nonterminal_sum": 8,
+      "positive_square_sum": 10,
+      "ratio": "5/4"
+    },
+    {
+      "numerator_cap": 17,
+      "exponent": 24,
+      "population": 9,
+      "nonterminal_sum": 9,
+      "positive_square_sum": 11,
+      "ratio": "11/9"
+    },
+    {
+      "numerator_cap": 19,
+      "exponent": 48,
+      "population": 10,
+      "nonterminal_sum": 12,
+      "positive_square_sum": 20,
+      "ratio": "5/3"
+    },
+    {
+      "numerator_cap": 21,
+      "exponent": 48,
+      "population": 11,
+      "nonterminal_sum": 13,
+      "positive_square_sum": 21,
+      "ratio": "21/13"
+    },
+    {
+      "numerator_cap": 23,
+      "exponent": 624,
+      "population": 12,
+      "nonterminal_sum": 15,
+      "positive_square_sum": 25,
+      "ratio": "5/3"
+    },
+    {
+      "numerator_cap": 25,
+      "exponent": 1416,
+      "population": 13,
+      "nonterminal_sum": 18,
+      "positive_square_sum": 34,
+      "ratio": "17/9"
+    },
+    {
+      "numerator_cap": 27,
+      "exponent": 1416,
+      "population": 14,
+      "nonterminal_sum": 22,
+      "positive_square_sum": 50,
+      "ratio": "25/11"
+    },
+    {
+      "numerator_cap": 29,
+      "exponent": 1416,
+      "population": 15,
+      "nonterminal_sum": 26,
+      "positive_square_sum": 66,
+      "ratio": "33/13"
+    },
+    {
+      "numerator_cap": 31,
+      "exponent": 1416,
+      "population": 16,
+      "nonterminal_sum": 27,
+      "positive_square_sum": 66,
+      "ratio": "22/9"
+    },
+    {
+      "numerator_cap": 33,
+      "exponent": 1578,
+      "population": 17,
+      "nonterminal_sum": 32,
+      "positive_square_sum": 82,
+      "ratio": "41/16"
+    },
+    {
+      "numerator_cap": 35,
+      "exponent": 1578,
+      "population": 18,
+      "nonterminal_sum": 35,
+      "positive_square_sum": 91,
+      "ratio": "13/5"
+    },
+    {
+      "numerator_cap": 37,
+      "exponent": 1578,
+      "population": 19,
+      "nonterminal_sum": 38,
+      "positive_square_sum": 100,
+      "ratio": "50/19"
+    },
+    {
+      "numerator_cap": 39,
+      "exponent": 1578,
+      "population": 20,
+      "nonterminal_sum": 43,
+      "positive_square_sum": 125,
+      "ratio": "125/43"
+    },
+    {
+      "numerator_cap": 41,
+      "exponent": 1578,
+      "population": 21,
+      "nonterminal_sum": 45,
+      "positive_square_sum": 125,
+      "ratio": "25/9"
+    },
+    {
+      "numerator_cap": 43,
+      "exponent": 1578,
+      "population": 22,
+      "nonterminal_sum": 49,
+      "positive_square_sum": 141,
+      "ratio": "141/49"
+    },
+    {
+      "numerator_cap": 45,
+      "exponent": 1578,
+      "population": 23,
+      "nonterminal_sum": 53,
+      "positive_square_sum": 157,
+      "ratio": "157/53"
+    }
+  ]
+}

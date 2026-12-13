@@ -1,0 +1,287 @@
+\section{A lower bound beyond the initial digit-product threshold}
+\label{sec:reverse-coding}
+
+In this section $N$ can be any positive integer. All logarithms are natural.
+We obtain a growing improvement over the square-root lower bound for the
+actual mean. The argument uses two applications of digit-product counting,
+separated by a bound on how many typical starts can have the same remainder.
+It does not assume that these remainders are uniformly distributed.
+
+\begin{theorem}\label{thm:reverse-lower}
+There is an absolute constant $c>0$ such that, for all sufficiently large
+integers $N$,
+\[
+ Q(N)\ \ge\ \sqrt{2\log N}+
+      c\frac{\sqrt{\log N}}{\log\log N}.
+\]
+In particular, for some absolute $c'>0$ and all sufficiently large $k$,
+\[
+ Q_k\ \ge\ \sqrt{2k\log 2}+c'\frac{\sqrt{k}}{\log k}.
+\]
+For any fixed $\rho>0$, the first conclusion holds with a constant
+$c_\rho>0$ for the mean on any subset of at least $\rho N$ starts.
+In particular, the dyadic conclusion also holds for the mean over odd
+starting numerators.
+\end{theorem}
+
+We give the details, including the elementary digit and divisor estimates.
+The first-crossing argument is related to the product cutoff in
+Ahn~\cite{ahn} and the predecessor project. The additional ingredient is
+an estimate for the cost of specifying a typical prefix in reverse, given
+its endpoint. Throughout the proof put $L=\log N$ and take $N$ sufficiently
+large. We use $m_0=b$, $q_i=\lfloor N/m_{i-1}\rfloor$ and
+$m_i=N-q_i m_{i-1}$ for $i\ge1$ until termination.
+
+\subsection{Two elementary counting estimates}
+
+For an integer $R\ge2$, let $W$ be the increasing word of all digits
+strictly below $R$. For a word $w$ put $P_w=\prod_{a\in w}a$, and form
+$C_w$ by starting at zero and replacing $C$ by $1-aC$ on appending $a$.
+Empty products are one. After this word the physical remainder is
+\begin{equation}\label{eq:reverse-affine}
+ m_{|w|}=N C_w+(-1)^{|w|}P_w b.
+\end{equation}
+For a uniform real start the word law is
+\begin{equation}\label{eq:reverse-law}
+ \Pr(W=w)=\frac{1}{R P_w},\qquad w\subseteq\{1,\ldots,R-1\}.
+\end{equation}
+Indeed, one can invert the digits successively by $x\mapsto(1-x)/a$
+from a final real remainder in $(0,1/R)$. The images are intervals of
+length $1/(R P_w)$, disjoint up to endpoints. Equivalently the inclusion
+indicators are independent with probabilities $1/(a+1)$, by multiplying
+out this product law. On the rational grid a word can also terminate at
+zero, which only affects endpoint assignments. In particular the number
+of starts with word $w$ and positive final remainder differs from
+$N/(R P_w)$ by at most two. The positive final remainders in this interval
+form one arithmetic progression of step $P_w$. These statements follow
+also by using the open interval and~\eqref{eq:reverse-affine} directly.
+
+Let $S(X)$ count increasing words of arbitrary finite length with product
+at most $X$, including the empty word. For $1\le X\le N$,
+\begin{equation}\label{eq:reverse-rankin}
+ S(X)\le X^{1+1/\sqrt L}\prod_{a\ge1}(1+a^{-1-1/\sqrt L})
+       \le X\exp(1+2\sqrt L).
+\end{equation}
+The last step uses the integral bound for the zeta sum.
+
+\begin{lemma}[Very short continuations]\label{lem:reverse-short}
+For $d\ge1$ and $1\le X\le N$,
+\[
+ \frac1N\#\{1\le m\le N:\ell_N(m)\le d\}
+ \le 2S(X)/N+
+ \exp\left(-\frac{\log X}{2d}+\frac{\log((d+1)!)}{2d}+d\log2\right).
+\]
+\end{lemma}
+\begin{proof}
+A complete word of product at most $X$ determines at most one start by
+\eqref{eq:reverse-affine} at zero. Otherwise take the prefix immediately
+before the first time its product exceeds $X$. For each such prefix of
+length less than $d$ the crossing condition is a single interval, since
+it prescribes that the next digit exceed a given threshold. These intervals
+are disjoint up to endpoints and lie in the real event that the product
+of the first $d$ digits exceeds $X$. Each interval contributes at most
+its length times $N$ plus one, and there are at most $S(X)$ of them.
+
+For a uniform real start, given the last digit $j$ the remaining real
+remainder is uniform on $(0,1/(j+1))$. Thus the digits have the distribution
+obtained recursively from $q_0=0$ by
+$q_i=\lfloor(q_{i-1}+1)/U_i\rfloor$ for independent uniforms $U_i$ on
+$(0,1)$. Since $q_{i-1}+1\ge i$, induction gives
+$q_i+1\le(i+1)\prod_{h\le i}U_h^{-1}$. The $1/(2d)$-moment of the
+digit product is consequently at most
+$((d+1)!)^{1/(2d)}\prod_{h=1}^d(1-h/(2d))^{-1}
+\le ((d+1)!)^{1/(2d)}2^d$.
+Markov's inequality proves the claim.
+\end{proof}
+
+\subsection{Bounding the number of starts per endpoint}
+
+For $0<r<N$, put
+\[
+ A_R(r)=\#\{p<R:p\text{ prime},\ p\nmid N,\ p\mid N-r\}.
+\]
+A possible reverse digit $a<R$ from $r$ is a divisor of $N-r$, and fixes
+the preceding state $(N-r)/a$. Factor $a$ uniquely as $s(a)d(a)t(a)$,
+where $s(a)$ is the part supported on primes dividing $N$, $d(a)$ is the
+product of the distinct primes of $a$ not dividing $N$, and
+$t(a)=a/(s(a)d(a))$. Thus $d(a)$ is a squarefree divisor of the product
+of the primes counted by $A_R(r)$. Assign this reverse edge cost
+\begin{equation}\label{eq:reverse-price}
+ c_R(r,a)= (A_R(r)+2)\log 2+2\log s(a)+2\log t(a).
+\end{equation}
+At each $r$, the weights $\exp(-c_R(r,a))$ of all possible reverse
+edges sum to at most one. Indeed, there are at most $2^{A_R(r)}$ choices
+for $d$, and $\sum_{j\ge1}j^{-2}\le2$ for each of $s,t$. This bound
+allows incompatible triples and therefore remains an upper bound after
+requiring valid Pierce transitions.
+
+If $m_j>0$, all $q_i<R$ for $1\le i\le j$, define
+$B_j=\sum_{i=1}^j c_R(m_i,q_i)$. For any fixed positive endpoint $m_j=r$
+and any fixed $j$, there are at most $e^B$ starting numerators with
+$B_j\le B$. In fact, starting at $r$, multiply the reverse weights along
+paths of length $j$. Their sum is at most one by induction, and each of
+the specified paths has weight at least $e^{-B}$. Distinct starts require
+distinct paths. This proof needs no estimate for the largest divisor count.
+
+The following elementary bound controls divisibility forced by the prefix.
+\begin{lemma}\label{lem:reverse-phase}
+Let $V$ be a random word of digits below $a$ with law
+$\Pr(V=v)=1/(a P_v)$. For any prime $p$,
+\[
+ \Pr(p\mid P_V,\ p\mid C_V)\le 8/p.
+\]
+\end{lemma}
+\begin{proof}
+The empty word has product one. Write a nonempty word as $V=(u,b)$,
+where $b$ is its largest digit. The two conditions imply
+$p\mid P_u$ and $b C_u\equiv1\pmod p$, since $C_V=1-bC_u$ excludes
+$p\mid b$. In particular $b>p$. Split $b$ into ranges
+$T\le b<\min(2T,a)$ with $T=2^i p$, $i\ge0$, $T<a$. For fixed $u$,
+the congruence permits at most $T/p+1\le2T/p$ choices. Dropping the
+restriction on $P_u$ and allowing all $u$ below $2T$, the total probability
+in this range is at most
+\[
+ \frac{1}{aT}\frac{2T}{p}\sum_{u\subseteq\{1,\ldots,2T-1\}}\frac1{P_u}
+ =\frac{4T}{ap}.
+\]
+The sum of the $T$ is less than $2a$, giving the assertion.
+\end{proof}
+
+\begin{lemma}[Mean reverse cost on long cylinders]\label{lem:reverse-mean}
+Take $\log R\asymp\sqrt L$ and $1\le X\le N/R^3$.
+For a uniform integer $b\in[1,N]$, write $J=|W|$ and
+$\mathcal G=\{P_W\le X,\ m_J>0\}$. Then
+\[
+ \E[\boldsymbol1_{\mathcal G} B_J]\ll \sqrt L\log L.
+\]
+Here the cost is evaluated only on $\mathcal G$. The implied constant is
+absolute if $\tfrac12\sqrt L\le\log R\le2\sqrt L$.
+\end{lemma}
+\begin{proof}
+For a word $w$ of product at most $X$, there are at least
+$N/(R P_w)-2\ge R^2-2$ consecutive integer starts with this word and
+positive endpoint. Its probability with this restriction is at most
+$2/(R P_w)$. Thus, for nonnegative functions of these words, we can
+majorize the rational-grid sum by twice the full real-law sum.
+
+Suppose $a$ is selected and the preceding word $v$ consists of all
+selected digits smaller than $a$. Write $m$ for the remainder just
+before $a$ and $r=N-am$ for the remainder after it. For $p\nmid N$,
+$p\mid N-r$ implies $p\mid a$ or $p\mid m$. Conditional on the whole
+word $w$ and positive endpoint, $m=NC_v\pm P_v b$ as $b$ runs over the
+consecutive starts. If $p\nmid P_v$, the fraction for which $p\mid m$
+is at most $1/p+1/(R^2-2)$. If $p\mid P_v$, the condition requires
+$p\mid C_v$. Under the real word law, conditional on $a$ being selected,
+$v$ has exactly the law in Lemma~\ref{lem:reverse-phase}, by independence.
+Consequently, writing $\omega(a)$ for the number of distinct prime factors,
+\begin{align*}
+ \E\left[\boldsymbol1_{\mathcal G}\sum_{i=1}^J A_R(m_i)\right]
+ &\le 2\sum_{a<R}\frac1{a+1}
+ \left(\omega(a)+\sum_{p<R}\left(\frac9p+\frac1{R^2-2}\right)\right)\\
+ &\ll (1+\log R)\log\log(3R).
+\end{align*}
+Here and below sums indexed by $p$ are over primes. We used
+$\sum_{a<R,\,h\mid a}1/(a+1)\le(1+\log R)/h$ and
+$\sum_{p<R}1/p\ll\log\log(3R)$. The latter follows by taking
+$\sigma=1+1/\log R$, since $\sum_{p<R}1/p\le e\log\zeta(\sigma)$
+and $\zeta(\sigma)\le1+\log R$.
+
+For the remaining terms in~\eqref{eq:reverse-price}, use the same word
+majorization and sum over prime powers. In the real law,
+\begin{align*}
+ \E\sum_{a\in W}\log s(a)
+ &\le (1+\log R)\sum_{p\mid N}\frac{\log p}{p-1}
+ \ll (1+\log R)\log L,\\
+ \E\sum_{a\in W}\log t(a)
+ &\le (1+\log R)\sum_p\frac{\log p}{p(p-1)}\ll 1+\log R.
+\end{align*}
+For the first estimate, primes $p>L$ cost at most $2\log N/L$ in the
+prime sum. For the others, $n=\lfloor L\rfloor$ satisfies
+$\log(n!)\ge\sum_{p\le n}\lfloor n/p\rfloor\log p
+\ge (n/2)\sum_{p\le n}\log p/p$. For the second estimate, only powers
+$p^j$ with $j\ge2$ contribute, so the resulting series converges.
+Finally $\E |W|\le1+\log R$ under the real law. Combining these estimates
+proves the lemma.
+\end{proof}
+
+\subsection{Combining the two counts}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reverse-lower}]
+Set $H=\sqrt{2L}$, $\delta=(\log L)^{-2}$,
+$R=\lfloor\exp((1-\delta)H)\rfloor$ and $X=N\exp(-\delta L)$.
+Then $X\le N/R^3$ for all sufficiently large $N$. In the real word law
+\eqref{eq:reverse-law}, independence and elementary sum--integral
+comparison give, for $T=\log R$,
+\begin{align*}
+ \E J&=T+O(1),& \operatorname{Var}J&\le T+O(1),\\
+ \E\log P_W&=T^2/2+O(1+T),&
+ \operatorname{Var}(\log P_W)&\ll 1+T^3.
+\end{align*}
+For instance $\E\log P_W=\sum_{a<R}\log a/(a+1)$ and the variance
+is bounded above by $\sum_{a<R}(\log a)^2/a$. The gap between $\log X$
+and $\E\log P_W$ is at least $\delta L/2$ for large $N$.
+By Chebyshev's inequality, the real probability of $P_W>X$ or
+$J<(1-2\delta)H$ is $O(1/(\delta^2\sqrt L))$.
+Counting on the open intervals of the complementary words and using
+\eqref{eq:reverse-rankin} shows that on the actual grid
+\begin{equation}\label{eq:reverse-good}
+ \Pr\big(\mathcal G,\ J\ge(1-2\delta)H\big)
+ \ge 1-O\left(\frac1{\delta^2\sqrt L}+\frac{S(X)}{N}\right)
+ =1-o(1/\log L).
+\end{equation}
+In particular the part of the mean already supplied by these initial
+visits is at least $H-o(\sqrt L/\log L)$.
+
+Choose a fixed $A\ge1$ so large that Lemma~\ref{lem:reverse-mean} and
+Markov's inequality give
+$\Pr(\mathcal G,\ B_J>A\sqrt L\log L)\le1/4$.
+Take $d=\lfloor\sqrt L/(16A\log L)\rfloor$, positive for large $N$.
+Apply Lemma~\ref{lem:reverse-short} to the continuation starts $m$ with
+its cutoff now equal to $N^{1/2}$. Equations~\eqref{eq:reverse-rankin}
+and $L/(4d)\ge4A\sqrt L\log L$ give
+\[
+ \#\{1\le m\le N:\ell_N(m)\le d\}
+ \le N\exp(-3A\sqrt L\log L)
+\]
+for large $N$. For each such positive endpoint $m_J=m$ and each
+$0\le J<R$, at most $\exp(A\sqrt L\log L)$ starts have cost at most
+$A\sqrt L\log L$. Thus the probability of being in $\mathcal G$, of
+having cost at most that threshold, and of having continuation length at
+most $d$, is at most $R\exp(-2A\sqrt L\log L)=o(1)$.
+This multiplication uses only a cardinality bound, with no independence
+between the two portions of a trajectory.
+
+Consequently at least half of all starts, for large $N$, belong to
+$\mathcal G$ and have more than $d$ further divisions. On $\mathcal G$,
+$\ell_N(b)=J+\ell_N(m_J)$. Together with~\eqref{eq:reverse-good} this gives
+\[
+ Q(N)\ge H-o(\sqrt L/\log L)+d/2,
+\]
+which proves the asserted bound. On any subset of at least $\rho N$ starts,
+the exceptional-set proportions increase by at most a factor $1/\rho$.
+Taking $A$ larger by this factor in the original argument proves the
+subset assertion, with the odd-input result following from $\rho=1/2$.
+\end{proof}
+
+The proof gives more precise probability information. For each fixed
+$\varepsilon>0$, increasing $A$ to make the cost exception smaller than
+$\varepsilon/2$ gives some $c_\varepsilon>0$ for which at least a fraction
+$1-\varepsilon$ of starts have length at least
+$\sqrt{2\log N}+c_\varepsilon\sqrt{\log N}/\log\log N$ for large $N$.
+The fixed positive gain in the mean uses only a fixed positive fraction
+of long continuations, together with the much smaller error in the
+initial count. This argument does not change the leading square-root order
+of the lower bound. For a further improvement one needs to control the
+number of preimages after the product of the prefix digits approaches or
+exceeds the denominator, or to sharpen the continuation count itself.
+
+\paragraph{Finite checks.}
+The program \path{code/reverse_coding.py} computes the reverse edge weights
+as fractions and compares entire inverse trees with forward paths at fixed
+positive endpoints and depths. The file \path{data/reverse_coding.json}
+records the checks, including $N=8192$, $R=16$, where the largest such
+set of starts has size $72$. The tests in \path{code/test_reverse_coding.py}
+also compare the word sum in Lemma~\ref{lem:reverse-phase} with a recurrence
+on $(\boldsymbol1_{p\mid P}, C\bmod p)$ and check the arithmetic progressions
+on grids where the prefix can force, exclude, or leave free the divisibility
+of a remainder by $p$. These computations have no role in the proof.

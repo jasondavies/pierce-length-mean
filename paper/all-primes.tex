@@ -1,0 +1,632 @@
+\section{An estimate at all odd primes}
+\label{sec:all-primes}
+
+We give a second argument for comparing count and valuation laws.
+It gives an exponential error, including at distances between
+the square-root and nearly linear ranges. The new step is an
+estimate for densities on \emph{all} the odd residue rings simultaneously.
+The norm of a single inverse image need not be small. When two different
+large multipliers might both contribute substantially to the norm, we
+project the earlier density onto an additive phase on a set of lifts.
+The phase required by the other multiplier differs from the natural
+phase of the affine map. Averaging the earlier multiplier then gives
+a saving.
+
+\begin{theorem}\label{thm:ap-tv}
+For each fixed positive integer $r$ there are positive constants
+$a,c$ with the following
+property. Put $L=k\log 2$, and suppose
+\[
+             1\le D\le k-1,\qquad D\log(2+D)\le a L,
+             \qquad H=\min(D,L/D).
+\]
+For prescribed $1\le D_1\le\cdots\le D_r=D$,
+the sum of absolute differences in Theorem~\ref{thm:fr-tv}
+is $O_r(\exp(-cH))$ on both grids. Moreover the comparison holds
+jointly with the starting valuation and the following list for
+some fixed integer $m_0\ge1$. In each successive interval
+$[2^{im_0},2^{(i+1)m_0})$, $i\ge0$, record the number of digits
+and the sum of their valuations, restricting to $q<2^D$. Use
+all nonterminal digits on the grid and all selected digits in the
+model in this list, independently of the band tests.
+\end{theorem}
+
+We prove the analytic estimate here and the transfer to the grid
+in the next section. All constants will be independent of the
+dimension of the space used for recording marks, until we sum the
+absolute errors in that section.
+
+\subsection{Notation for a range of large digits}
+
+Use the Fourier formula \eqref{eq:sp-update}, now at all odd
+conductors. We work with finitely supported vectors and finite
+computations, with counting measure in the Fourier norm. In
+particular $\mathcal H_m=\ell^2(U_m)$, $U_m=(\mathbb Z/m\mathbb Z)^\times$,
+including a singleton at $m=1$. Coordinates can take values in a
+Hilbert space $V$. The affine map for digit $b$ acts by
+\begin{equation}\label{eq:ap-b}
+ (T_b f)_d(x)=e(-x/d) f_{d/g}(-(b/g)x),\qquad g=(b,d),
+                   \quad x\in U_d .
+\end{equation}
+Arguments are always reduced at their indicated modulus.
+The lift has norm $\sqrt{\varphi(d)/\varphi(d/g)}\le\sqrt g$,
+since reduction on units has fibers of equal cardinality.
+On the whole space $\|T_b f\|_2^2=b_o\|f\|_2^2$ by the change of
+variables on the odd residue rings, where $b_o$ denotes the odd
+part of $b$. We also allow an isometry $V_b$ on $V$ multiplying
+$T_b$, constant in each bin at a given $v_2(b)$. It need not be
+the same in different bins. We use $e(u)=\exp(2\pi i u)$.
+
+Take $T$ sufficiently large. All digits are in
+$[e^{0.9T},e^T]$ and all conductors in our computations are at
+most $\exp(T^{50})$. We insert the orthogonal projection onto
+these conductors in operator bounds. For estimates involving
+inputs followed by many steps the input support will be contained
+in $d\le\exp(T^{50}/2)$, leaving room for $T^{20}$ steps.
+Fix constants
+\[
+ \xi=10^{-14},\qquad \gamma=10^{-19},\qquad
+ \eta=10^{-4},\qquad \lambda=10^{-7}.
+\]
+A digit is retained if
+\begin{equation}\label{eq:ap-good}
+   \Omega_{>T^{1/10}}(b)\le \xi T/\log T,\qquad
+   b/\operatorname{rad}(b)\le e^{0.001T}.
+\end{equation}
+Here the first function counts prime factors in the indicated
+range, with multiplicity, and $\operatorname{rad}$ is the product
+of distinct prime factors. The two restrictions pass to divisors.
+Call the divisors satisfying the first restriction eligible.
+For every $d\le\exp(T^{50})$ the number of eligible divisors of
+$d$ is at most
+\begin{equation}\label{eq:ap-row}
+                            E=\exp(10^{-12}T).
+\end{equation}
+Indeed the prime powers at $p\le T^{1/10}$ cost
+$(1+2T^{50})^{T^{1/10}}$, and a list of the other prime copies
+has at most $(1+2T^{50})^{1+\xi T/\log T}$ possibilities. We
+also use $\tau(b)=\exp(o(T))$ uniformly for $b\le e^{10T}$,
+by counting small prime powers in the same way and allowing
+$2^{100T/\log T}$ choices at the other primes.
+
+A bin is an interval of integers with left endpoint $Y$ and
+length between $Y e^{-\gamma T}/4$ and $4Y e^{-\gamma T}$. Use
+weights
+\[
+          p_b=(1/b)\bigg/\sum_{c\ {\rm in\ bin}}1/c
+\]
+in a bin, with zero weight on discarded digits and no
+renormalization. Thus $p_b\le e^{2\gamma T}/Y$. The lost mass
+per bin is $O(e^{-c_0 T})$ with $c_0>10^{-17}$. To verify this,
+weight the first count in \eqref{eq:ap-good} by
+$T^{1/20}$ per prime copy. The corresponding harmonic sum up to
+$e^T$ is $\exp(o(T))$ by an Euler product and
+\eqref{eq:weighted-mertens}. For the second test, failure gives
+a divisor $l^2$ with $l>e^{0.0005T}$ by taking half the exponents
+rounded down. Its harmonic cost, summed over $l$, is
+$O((1+T)e^{-0.0005T})$. Dividing by the bin normalization proves
+the assertion. The same reasoning bounds the total unnormalized
+harmonic cost of failures on the whole range by $O(e^{-c_0T})$.
+
+Write $K=\sum_b p_b V_b T_b$ for a bin operator. Its block
+$(d/g,d)$ uses just $(b,d)=g$. Subsets of the terms are allowed,
+even depending on the block. Split the blocks into two parts
+according as
+\begin{equation}\label{eq:ap-near}
+                             g\ge Ye^{-\eta T}
+\end{equation}
+or $g<Ye^{-\eta T}$. We use $K^+$ and $K^-$ respectively.
+In the second part we shall need whole blocks for a character
+estimate. Write $P_{\rm lo}$ for the low conductors
+$d\le e^{0.05T}$ and $P_{\rm hi}$ for the rest.
+
+Here are two frequently used norm bounds. For any of these
+operators or any subcollection of terms,
+\begin{align}
+ \|K\|_{2\to2} &\le E^2, \label{eq:ap-basic}\\
+ \sum_{d,g}\|K_{d,g} f_{d/g}\|^2
+      &\le e^{2\gamma T+o(T)} O(1)\|f\|^2 ,
+                    \label{eq:ap-squares}
+\end{align}
+where $K_{d,g}$ denotes the block just described. Indeed
+$\sum_{b:\,g\mid b}p_b\le
+2 e^{2\gamma T}/g$ by counting multiples of $g$ in $[1,2Y]$.
+Using Cauchy--Schwarz on its digits and the bound $\sqrt g$
+on the lift, the squared block norm applied to $f_{d/g}$ is at
+most $2e^{2\gamma T}\sum_{b:(b,d)=g}p_b\|f_{d/g}\|^2$.
+At fixed $m=d/g,b$ there are at most $\tau(b)$ choices of $g$.
+This proves \eqref{eq:ap-squares}, and \eqref{eq:ap-row} gives
+\eqref{eq:ap-basic}. In this argument all implicit factors
+$e^{o(T)}$ are uniform. On $d\le e^{10T}$ the same reasoning
+with $p_b\ll 1/Y$ gives norm $\exp(o(T))$ since now $\tau(d)$
+is subexponential.
+
+
+\subsection{Two applications with a small final gcd}
+
+\begin{lemma}\label{lem:ap-minus}
+For two bin operators as above,
+\[
+       \|K_2^- P_{\rm hi} K_1\|_{2\to2}\le \exp(-10^{-8}T).
+\]
+Here $K_1$ may be restricted to either part of \eqref{eq:ap-near}.
+\end{lemma}
+\begin{proof}
+Fix blocks with successive conductors $l,m,d$, and put
+$g_1=m/l$, $g_2=d/m$. In particular $m>e^{0.05T}$.
+First fix the valuation of the digit in each bin. This permits
+the isometries to be taken outside scalar operators and costs
+$O(T^2)$ on summing. As in the proof of Lemma~\ref{lem:sp-high},
+a block is a multiplicative convolution on units at the input
+conductor followed by a lift and the additive phase on the output.
+Factor out $1/\sqrt{g_i}$ by using the isometric normalization
+of the lift and multiplying the convolution weights by $g_i$.
+The additional scalar is at most one.
+
+For a bin with left end $Y$, gcd $g$ and input conductor $m'$, the
+rescaled convolution has eigenvalues, up to conjugation and unit
+factors,
+\[
+ S(\chi)=\sum_{v\le X,\ (v,m')=1}c_v\chi(v),
+ \qquad X=2Y/g,\qquad |c_v|\le e^{3\gamma T}/X.
+\]
+Its norm is at most $2e^{2\gamma T}$. When $X\ge e^{\eta T}$ we
+claim the following. For any $n\mid m'$ with $n\ge e^{0.001T}$,
+in each coset of the characters pulled back from $U_n$ there
+are at most $n^{0.18}$ characters with $|S(\chi)|>e^{-\lambda T}$.
+
+Indeed, put $r=\lceil0.85\log n/\log X\rceil$, so
+$rT\le 10^4\log n$ and $\log r\le 51\log T$ for sufficiently
+large $T$. By multiplicative orthogonality on $U_n$, the sum
+of $|S|^{2r}$ in the coset is bounded by
+\[
+ n e^{6r\gamma T}X^{-2r}X^r (1+X^r/n)
+           \max_{w}\tau_r(w),
+\]
+where $w$ ranges only over products of $r$ allowed factors $v$.
+The fixed character multiplying the coset does not change the
+absolute bound. Prime powers at $p\le T^{1/10}$ contribute at most
+$(1+2rT)^{rT^{1/10}}=\exp(o(rT))$ to $\tau_r$. For larger primes
+there are at most $r\xi T/\log T$ copies by
+\eqref{eq:ap-good}, each assignable in at most $r$ ways. Thus the
+remaining factor is at most $\exp(51\xi rT)$. Since
+$X^r\ge n^{0.85}$, multiplying the moment bound by
+$e^{2r\lambda T}$ proves the claim.
+
+Call the indicated characters exceptional. For the second bin
+$X\ge e^{\eta T}$. Its nonexceptional part gives a bound
+$2\exp(-\lambda T+2\gamma T)$ on the rescaled product. Suppose
+first that $g_1<e^{0.001T}$. Then $l>e^{0.049T}$ and the claim
+applies to the first bin as well. The two exceptional sets have
+cardinalities at most $l^{0.18}$ and $m^{0.18}$. Between them
+the isometric lift just pulls back normalized characters. The
+phase at $m$ has matrix entries of size at most
+$\sqrt m/\varphi(m)$ by the additive Parseval argument of
+Lemma~\ref{lem:sp-high}. The sum of squared entries therefore gives
+a bound $m^{-0.32+o(1)}$ on the norm between the exceptional
+sets. We used $m/\varphi(m)=\exp(o(\log m))$, which also follows
+from \eqref{eq:weighted-mertens}.
+
+For $g_1\ge e^{0.001T}$ we need a different argument because the
+first convolution may involve very few units. Write $g=g_1$.
+Let $P$ project onto the lifts from $U_l$ to $U_m$, let $D$ multiply
+by $e(-x/m)$ and let $A$ project onto the exceptional characters
+for the second bin. We bound $A D P D^* A$. The projection $P$
+averages over $t$ in the kernel of $U_m\to U_l$. Its cardinality
+is $\varphi(m)/\varphi(l)\ge\varphi(g)$. In the character basis,
+each term of the average between $\chi,\chi'$ has modulus
+\[
+ \frac{1}{\varphi(m)}
+ \left|\sum_{x\in U_m} e((t-1)x/m)
+                  \chi(x)\overline{\chi'(x)}\right|.
+\]
+For $t=1+ul$ this additive character has conductor $h=g/(g,u)$.
+The sum vanishes unless the quotient character factors modulo $h$,
+by averaging over the kernel of reduction to $U_h$. Otherwise it
+is bounded after normalization by $\sqrt h/\varphi(h)$, including
+$h=1$. At most $\varphi(h)$ choices of $u\bmod g$ have this
+conductor. Hence entries vanish between distinct cosets for $U_g$,
+and within each coset are bounded by
+$\tau(g)\sqrt g/\varphi(g)=g^{-1/2+o(1)}$. There are at most
+$g^{0.18}$ exceptional characters in each coset, by the claim with
+$n=g$. Thus $\|A D P\|\le g^{-0.16+o(1)}$, by taking the square
+root of the bound for the product with its adjoint.
+
+In either case, including the convolution norms and summing
+over the valuations gives a bound
+$\exp(-\lambda T/2)/\sqrt{g_1g_2}$ on the block product.
+The nonnegative matrix of entries $1/\sqrt g$ between $d/g$
+and $d$, over eligible $g\le e^T$, has norm at most
+$\sqrt{E(1+T)}$ by Cauchy--Schwarz on each row and the harmonic
+sum on each column of squared entries. Applying this twice proves
+the lemma.
+\end{proof}
+
+
+\subsection{Projections on a prescribed phase}
+
+For squarefree $D\mid m$ and $r\bmod D$, define $\Pi_{m,D}(r)$
+as the orthogonal projection at conductor $m$ onto functions of
+the form
+\[
+                   e(-r x/m) F(x\bmod m/D),\quad x\in U_m.
+\]
+Any integer representative of $r$ gives the same subspace.
+For a rational $r$ with denominator coprime to $D$ use its residue.
+The case $D=1$ gives the identity. The fibers of reduction
+$U_m\to U_{m/D}$ have size
+$h=\varphi(m)/\varphi(m/D)\ge\varphi(D)$. On each fiber the
+characters with $r\bmod D$ are restrictions of the $D$ additive
+characters on all lifts. Thus Parseval on the latter, with zero
+extension outside units, gives
+\begin{equation}\label{eq:ap-frame}
+        \sum_{r\bmod D}\|\Pi_{m,D}(r)F\|^2
+                  = (D/h)\|F\|^2.
+\end{equation}
+
+\begin{lemma}\label{lem:ap-proj}
+Take $\beta=0.02$ or $0.70$. For a fixed rational $r$, sum over
+eligible squarefree $D\mid m$ with $e^{\beta T}\le D\le e^T$
+for which $r$ is defined modulo $D$ and $r-1$ is a unit. Then
+\begin{equation}\label{eq:ap-proj}
+  \sum_m\sum_D\|\Pi_{m,D}(r)(K f)_m\|^2
+                  \le e^{-\beta T/3}\|f\|^2 .
+\end{equation}
+This also holds with $K$ restricted to either part, or with
+any other deletion of terms by digit and conductor.
+\end{lemma}
+\begin{proof}
+For a single digit $b$ put $g=(b,m)$, $l=m/g$,
+$D_1=(D,g)$, $D_2=D/D_1$. On the fibers used in the projection
+the lift of the previous vector is constant in the coordinates
+at primes of $D_1$. The phase remaining there after multiplication
+by $e(rx/m)$ is nontrivial at each such prime, since $r-1$ is a
+unit. When $p\mid D_1$ and $p^2\mid m$, averaging over the $p$
+lifts gives zero. For $p\parallel m$ averaging over the $p-1$
+unit lifts has modulus $1/(p-1)$. In the coordinates for $D_2$,
+$b$ is invertible and the earlier projection has parameter
+$s=(1-r)/b\bmod D_2$. In fact shifting $x$ by $m/p$ shifts the
+argument $-(b/g)x$ in \eqref{eq:ap-b} by $-b l/p$, and the phase
+before projection changes by $e(-1/p)$. The factors combine to
+give $e((-1+bs)/p)=e(-r/p)$. The Chinese remainder theorem
+separates these lift calculations, since $D$ is squarefree.
+Consequently
+\[
+ \|\Pi_{m,D}(r)(V_b T_b f)_m\|^2
+           \le\frac{g}{\varphi(D_1)^2}
+                    \|\Pi_{l,D_2}(s)f_l\|^2 .
+\]
+The same isometry is used on every lift at fixed $b$.
+
+Apply \eqref{eq:ap-row} and the block Cauchy--Schwarz calculation
+for \eqref{eq:ap-squares}. The resulting bound for the left
+side of \eqref{eq:ap-proj} is
+\[
+ 2E e^{2\gamma T}
+  \sum_{l,b}p_b\sum_{g\mid b}\sum_{D_1\mid g,\ D_2\mid l}
+          \frac{\|\Pi_{l,D_2}((1-r)/b)f_l\|^2}{\varphi(D_1)^2},
+\]
+retaining the restrictions including $(b,D_2)=1$.
+There are $e^{o(T)}$ choices of $g,D_1$ for fixed $b$,
+and at most $E$ choices of $D_2$ for fixed $l$. When
+$D_1\ge e^{\beta T/2}$ use
+$\varphi(D_1)^{-2}\le e^{-\beta T+o(T)}$ and projection norm one.
+Otherwise $D_2\ge e^{\beta T/2}$. At fixed $l,D_2$, prescribing
+$s$ costs at most
+\[
+               e^{2\gamma T}(1/D_2+1/Y),
+\]
+since $s$ must be a unit and determines $b\bmod D_2$.
+Now \eqref{eq:ap-frame} sums the squared projections with
+cost at most $D_2/\varphi(D_2)=e^{o(T)}$. This proves the estimate.
+\end{proof}
+
+
+\subsection{The contribution of different last digits}
+
+We now take account of ordering. Let $[A,R)$ consist of whole
+consecutive bins in the digit range above, and write $Y_b$ for the
+left endpoint of the bin containing $b$. Use the following
+operator on families $f=(f_Y)$, with $Y$ ranging over bin
+boundaries:
+\[
+ (\mathcal K f)_R=\frac1R
+       \sum_{A\le b<R}^{\rm retained}\frac{Y_b}{b}V_b T_b f_{Y_b}.
+\]
+Write $\mathcal K^\pm$ for its parts as in \eqref{eq:ap-near}.
+For fixed $R$ it is a sum of bin operations with weights
+$Y\sum_{b\ {\rm in\ bin}}(1/b)/R$ of total at most one.
+Consequently \eqref{eq:ap-basic} and Lemmas~\ref{lem:ap-minus}
+and~\ref{lem:ap-proj} hold for the corresponding one or two
+operations on families, with the maximum of the input norms
+on the right. Indeed, expand over one or two bins and use the
+triangle inequality, also in the direct sum of projection spaces.
+The family norm will be denoted by $\|f\|_{\max}$.
+
+\begin{lemma}\label{lem:ap-diag}
+If $h=\mathcal K^+ f$, then
+\begin{equation}\label{eq:ap-diag}
+ \|(\mathcal K^+ h)_R\|^2\le
+      \frac{1}{R^2}\sum_{A\le b<R} b\,\|h_{Y_b}\|^2+
+                            e^{-0.001T}\|f\|_{\max}^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $M=\|f\|_{\max}$. At conductor $d$ write $w_{b,d}$ for the
+summand in the output corresponding to $b$, including its scalar
+weight, restricted to its $+$ blocks. In the sum of squares the
+terms with the same $b$ are at most the first term of
+\eqref{eq:ap-diag}, by $\sum_d\|(T_b H)_d\|^2=b_o\|H\|^2$.
+We must sum the other inner products.
+
+At each $d$ there are at most $2Ee^{\eta T}$ possible last
+digits. Indeed $g=(b,d)$ has at most $E$ choices, and $b/g$
+is at most $2e^{\eta T}$. We have
+\begin{equation}\label{eq:ap-w}
+          \sum_{d,b}\|w_{b,d}\|^2\le E^4 M^2 .
+\end{equation}
+When splitting each $w_{b,d}$ by the previous gcd
+$k'\mid d/g$ in $h_{Y_b}$, the sum of squares over the resulting
+pieces is also at most $E^4 M^2$. To see this, for fixed $b$
+use \eqref{eq:ap-squares} on $h_{Y_b}$ and the triangle inequality
+over bins before applying $T_b$. The square norm of the lift on
+all conductors is at most $b$ and $\sum b/R^2\le 1/2$.
+
+Here is the corresponding estimate for a projected factor.
+After removing the common phase $e(-x/d)$ in \eqref{eq:ap-b},
+$w_{b,d}$ uses the vector $(h_{Y_b})_{m}$, $m=d/g$.
+Replace this vector with its projection $\Pi_{m,D}(r)$, writing
+$w_{b,d}[D,r]$ for the resulting summand. For any finite set
+$\mathcal R$ of rationals, with the restrictions on $D$ in
+Lemma~\ref{lem:ap-proj},
+\begin{equation}\label{eq:ap-wproj}
+ \sum_{b,d}\sum_{r\in\mathcal R}\sum_D
+              \|w_{b,d}[D,r]\|^2\le
+           |\mathcal R| e^{-\beta T/3} M^2.
+\end{equation}
+For fixed $b$ this again uses $\|T_b\|^2\le b$, applied
+separately for each $D,r$ to the vector of all projections
+over $m$, with zero at ineligible $m$.
+
+Consider distinct last digits $a,b$ at $d$. Put
+\[
+ g_a=(a,d),\quad g_b=(b,d),\quad j=(g_a,g_b),\quad
+ G=g_a/j,\quad H=g_b/j,\quad m_a=d/g_a,\quad m_b=d/g_b .
+\]
+First suppose $G\ge e^{0.025T}$. Its radical $D$ is at least
+$e^{0.024T}$ by \eqref{eq:ap-good}. After removal of the common
+phase the $a$ vector is a lift from $m_a$. Both vectors are lifts from
+$n=d/j$. In the inner product on $U_n$ we can therefore project
+the $b$ vector onto lifts from $n/D$. This is precisely the
+replacement $w_{b,d}[D,0]$, since $D\mid m_b$, $(D,H)=1$ and
+$b/g_b$ is invertible modulo $m_b$. The uniform reduction fibers
+from $U_n$ to $U_{n/D}$ map onto the corresponding uniform
+fibers from $U_{m_b}$ to $U_{m_b/D}$.
+If $H\ge e^{0.025T}$
+we can likewise project the $a$ vector.
+
+In the remaining case put $u=a/j$, $v=b/j$. Then $u\ne v$,
+and both are at most $e^{0.026T}$. Split just the $a$ vector
+by the previous gcd $k'$. Its piece, after removal of the
+common phase, is of the form
+\[
+                         e(a x/d)\,F(x\bmod m_a/k').
+\]
+This follows by using \eqref{eq:ap-b} at the preceding step.
+Also $k'\ge e^{(0.9-\eta)T}$ and its radical is at least
+$k'e^{-0.001T}$. From the radical remove primes dividing
+$uv(u-v)$ and call the result $D$. Then $D\ge e^{0.70T}$,
+$D\mid m_a$, and $D\mid m_b$ since it is coprime to $GH$.
+It is an eligible squarefree divisor. We may replace the
+$b$ vector by $w_{b,d}[D,u/v]$.
+
+For clarity, the last assertion can be checked after reducing from
+$d$ to $d/j$. Both vectors with common phase removed are lifts
+from this modulus $n=d/j$. At the $a$ piece the phase is
+$e(ux/n)$ times a lift from $n/D$. The argument on the $b$
+side is $y=-(b/g_b)x\bmod m_b$, with $m_b=n/H$.
+For $p\mid D$, changing $x$ by $n/p$ changes $y$ by
+$-v m_b/p$. This permutes the lift parameters locally since
+$(v,D)=1$ and $(H,D)=1$. A phase $e(-r y/m_b)$ has the required
+multiplier $e(u/p)$ precisely for $r=u/v\bmod p$. Averaging
+on the unit lifts with this phase gives the asserted projection.
+This argument also proves the zero-phase assertion of the
+previous case, using $n=d/j$ there as well.
+
+Finally use Cauchy--Schwarz on all ordered pairs and pieces in
+each case. In the zero-phase cases use \eqref{eq:ap-wproj} with
+$\beta=0.02$, $\mathcal R=\{0\}$. In the other case take
+$\beta=0.70$, $|\mathcal R|\le e^{0.052T}$. Either sum is at
+most
+\[
+       (2Ee^{\eta T})^2 E^2\cdot E^2 M^2
+                       |\mathcal R|^{1/2}e^{-\beta T/6}.
+\]
+Indeed the first factors overcount the number of possible partners
+and pieces at a fixed conductor, by \eqref{eq:ap-row}, and the
+two sums of squares are bounded by \eqref{eq:ap-w} and
+\eqref{eq:ap-wproj}. Including both orders and the cases
+gives the error in \eqref{eq:ap-diag}.
+\end{proof}
+
+
+\subsection{An estimate for an ordered word}
+
+For a starting Fourier vector $f$ write
+\begin{equation}\label{eq:ap-rec}
+ F_{0,R}=(A/R)f,\qquad
+ F_{j,R}=(\mathcal K F_{j-1})_R .
+\end{equation}
+Then $F_{j,R}$ is the output of $f$ over $j$-digit words on
+$[A,R)$, with at most one digit per bin and all digits retained,
+using the real word probabilities \eqref{eq:reverse-law}
+with the numerator $A$. Indeed for a last digit $b$ the preceding
+word has right cutoff $Y_b$ and multiplying its probability by
+$Y_b/(b R)$ gives the required word probability. For this
+proof the empty word counts as having zero digits, including
+at $R=A$. In all following estimates $0\le j\le T^{20}$.
+
+We shall need a low-conductor estimate that also gives polynomial
+bounds for short words. Let $P$ be the ideal uniform multiplier
+on the low conductors, as at the end of Section~\ref{sec:sp}:
+\[
+        (P u)_d(x)=\frac{e(-x/d)}d\sum_{l\mid d}\sum_{y\in U_l}u_l(y).
+\]
+For a bin operator on low conductors one has
+\begin{equation}\label{eq:ap-low}
+         P_{\rm lo} K P_{\rm lo} = B P + O_{\rm op}(e^{-c_1T}),
+           \qquad \|B\|\le1
+\end{equation}
+with an absolute $c_1>0$, where $B$ acts on marks alone.
+Here and below old conductors cannot decrease in a forward
+step, by \eqref{eq:ap-b}. First use the entire bin without
+\eqref{eq:ap-good}. At a fixed valuation the harmonic weights
+on the arithmetic progression decrease, and its step is coprime
+to each odd $d$. Thus the sum of absolute errors from uniform
+weights modulo $d$, with the given total mass, is at most
+$2d$ times the largest unconditioned weight. Sum over $O(T)$
+valuations, taking $B$ to be the average of $V_b$ over the bin.
+This gives an exponentially small error in operator norm since
+the number of low coordinates is at most $e^{0.1T}$ and each
+input coordinate has norm at most the norm of the input.
+To delete the bad digits, repeat the proof of \eqref{eq:ap-basic}
+on the low range using $\tau(d)=\exp(o(T))$ in the row bound.
+The sum over $b$ in the square estimate now has mass
+$O(e^{-c_0 T})$. This proves \eqref{eq:ap-low}, without imposing
+a restriction on $\Omega$ of the deleted digits.
+
+The powers of $P$ have norms $\exp(o(T))$ uniformly in the power.
+For the first power we use a weighted calculation.
+In the block from $l$ to $d$ the norm is at most $\sqrt{l/d}$.
+There are at most $\tau(d)$ blocks in a row, so the sum of the
+squares over the column $l$ costs at most
+$\max_{d\le e^{0.05T}}\tau(d)\sum_{h\le e^{0.05T}}1/h$ after
+the row inequality. This gives the asserted subexponential bound.
+
+After one step the result has the form $e(-x/d)h_d$, with
+$\|h_d\|\le d^{-1/2}\|u\|$. Further steps on these vectors use
+$h'_d=d^{-1}\sum_{l\mid d}\mu(l)h_l$. In particular after two
+steps $\|h_d\|\le \tau(d)\|u\|/d$. On zero-mass inputs
+($u_1=0$ in $V$), $\max_d d\|h_d\|/\tau(d)$ then contracts by
+at least the factor $5/6$ at every step, since for $d>1$ odd
+\[
+              \prod_{p\mid d}(1+2/p)\le (5/6)\tau(d).
+\]
+For general inputs subtract the stationary vector
+\eqref{eq:sp-stationary} on the low conductors times $u_1$.
+It has norm $O(\sqrt T)\|u_1\|$. We use the elementary estimates
+\begin{equation}\label{eq:ap-tau}
+       \sum_{d\le e^{10T}}\frac{\tau(d)^b}{d}\le T^{O_b(1)}
+                                 \qquad(b\ge1\text{ fixed}),
+\end{equation}
+as in Lemma~\ref{lem:fr-powers}. In particular the powers from
+two onward have polynomial norm.
+
+Let $s_0=1$ for general $f$ and $s_0=5/6$ if $f_1=0$.
+For any sequence of $j\le T^{20}$ occupied bins with one digit
+in each, the product of low operators in \eqref{eq:ap-low} is
+a contraction on marks times $P^j$, up to a norm error
+$O(e^{-c_1T/2})s_0^j$ on the indicated subspace. Expand by the
+positions of the errors. Each string of length $u$ between
+errors costs $\exp(o(T))s_0^u$ by the bound just proved.
+Both the actual and ideal operators preserve the zero-mass
+subspace, hence so does their difference. The sum for $h\ge1$
+errors costs at most
+$\sum_{h\ge1}\binom{j}{h}e^{-c_1Th+o(T)(h+1)}s_0^{j-h}$.
+The weights for the choices of bins in \eqref{eq:ap-rec} sum
+to at most one before deletion. It follows, for $j\ge2$, that
+$P_{\rm lo}F_{j,R}$ is a vector bounded in each coordinate by
+\begin{equation}\label{eq:ap-envelope}
+                       C s_0^j\,\tau(d)\|f\|/d
+\end{equation}
+plus a vector of norm $O(e^{-c_1 T/2})s_0^j\|f\|$.
+For $f$ supported at conductor one, \eqref{eq:ap-envelope}
+holds also at $j=0,1$, with $s_0=1$, by the formula for $P$.
+
+After applying either part of $\mathcal K$ to such a low family,
+the main term still has a polynomial norm bound
+$T^{O(1)}s_0^j\|f\|$. Indeed, its support is now below $e^{1.05T}$.
+For each $g\mid d$, the mass of multiples of $g$ under the
+outer sum is at most $1/g$ since each last digit has weight
+at most $1/R$. This bounds the main term coordinatewise by
+$C s_0^j\tau(d)^2\|f\|/d$. Use \eqref{eq:ap-tau}.
+For the error, the argument of \eqref{eq:ap-squares} with
+individual weights $1/R$ in place of $p_b$ gives operator
+cost $\exp(o(T))$ on this range, using the maximum input norm
+over bin boundaries. Thus the error is $O(e^{-c_1 T/3})s_0^j\|f\|$.
+
+
+\begin{proposition}\label{prop:ap-run}
+Uniformly in the indicated digit ranges, for vectors supported
+on $d\le\exp(T^{50}/2)$, we have
+\begin{align}
+ \|F_j\|_{\max}
+ &\le \exp(10^{-6}T)s_1^j\|f\|,
+                   \label{eq:ap-rough-start}
+\end{align}
+with $s_1=1$ for general input and $s_1=0.95$ for $f_1=0$.
+If $f$ is supported at conductor one, the
+bound is $T^{O(1)}\|f\|$. If $f$ is the output for $j_0$ digits
+of an immediately preceding interval of whole bins in the same
+range, starting with a unit vector at conductor one, minus its
+mass at conductor one, then
+\begin{equation}\label{eq:ap-signed}
+            \|F_j\|_{\max}\le T^{O(1)}(0.95)^j
+                         \qquad (j_0+j\le T^{20}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $M_j=\|F_j\|_{\max}$. For $j\ge2$,
+\[
+ \|\mathcal K^- F_{j-1}\|_{\max}
+ \le e^{-10^{-8}T} M_{j-2}
+         +\|\mathcal K^- P_{\rm lo} F_{j-1}\|_{\max}
+\]
+by Lemma~\ref{lem:ap-minus}. For $j\ge4$ decompose
+$\mathcal K F_{j-1}$ into this term, the two successive $+$ parts
+and $\mathcal K^+\mathcal K^- F_{j-2}$. In the last term separate
+the low input to $\mathcal K^-$ and apply the same lemma to the
+high input, followed by \eqref{eq:ap-basic}. The contribution
+starting from $P_{\rm lo} F_{j-2}$ still has polynomial cost
+and exponentially small error as in the paragraph after
+\eqref{eq:ap-envelope}: the second step has support at most
+$e^{2.05T}$, increases the exponent on $\tau(d)$ by at most
+one, and again costs $\exp(o(T))$ on the error.
+For the two $+$ parts take the square root of
+\eqref{eq:ap-diag} and use
+\[
+ \|\mathcal K^+ F_{j-2}\|_{\max}\le
+                  M_{j-1}+\|\mathcal K^- F_{j-2}\|_{\max}.
+\]
+Since $\sum_{b<R} b/R^2<1/2$, this gives for an absolute $C_1$
+and all sufficiently large $T$
+\begin{equation}\label{eq:ap-induct}
+ M_j\le 2^{-1/2} M_{j-1}
+   +e^{-10^{-9}T}(M_{j-2}+M_{j-3})
+   +T^{C_1}s_0^{j-2}\|f\|.
+\end{equation}
+
+For arbitrary input, $M_0,\ldots,M_3$ are at most
+$E^6\|f\|$. The recurrence implies, for a constant $C_2$,
+\[
+ M_j\le C_2(\max_{0\le i\le3}M_i+T^{C_1}\|f\|)s_1^j.
+\]
+Indeed division by $s_1^j$ in the homogeneous terms gives
+coefficient sum at most $0.8$, and $s_0\le s_1$. This proves the first assertion.
+
+For input at conductor one the first four norms are polynomial:
+each step bounds the coordinates by $\tau(d)^j\|f\|/d$ using
+the last-digit weights $1/R$, and $d\le e^{3T}$. This proves
+the second assertion. For the difference in the last assertion,
+the first four norms are again polynomial. For the positive
+part before centering, include the two intervals in a single
+ordered word, retaining the prescribed split of the count.
+In physical space the pointwise norm is dominated by the
+unmarked density with total count $j_0+j$ on the union, by the
+triangle inequality, since every branch has a positive weight
+and the marks preserve norms. The term subtracted at conductor
+one has mass of norm at most one. The second assertion therefore
+bounds both parts for $j\le3$. The input difference has zero mass
+and polynomial norm. Use \eqref{eq:ap-induct} once more to obtain
+\eqref{eq:ap-signed}.
+\end{proof}

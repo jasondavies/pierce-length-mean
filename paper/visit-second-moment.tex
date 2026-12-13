@@ -1,0 +1,273 @@
+\subsection{Divergence of the full residue second moment}
+
+The square-integrable limit of the fixed-modulus profiles does not extend
+to an $L^2$ limit of the full weights. All expectations in this subsection
+are over Haar measure on the odd profinite integers $\mathcal Z$.
+
+\begin{theorem}\label{thm:full-visit-second-moment}
+There are absolute constants $c_0>0$ and $q_0$ such that
+\[
+ \mathbb E\left(\frac{\Omega_q(r)}q\right)^2
+       \ge c_0\sqrt{\log q}\qquad(q\ge q_0).
+\]
+Consequently the full normalized weights are not bounded in $L^2$ and
+cannot converge in $L^2$ to $cH$ or to any other square-integrable function.
+This statement concerns uniform residues. It gives no lower or upper
+bound for the actual dyadic mean $Q_k$.
+\end{theorem}
+
+We give the quantitative Fourier argument, including the marked mixing
+estimate needed when the modulus grows. The period-averaging method and
+its stationary coefficients also occur in the related local research note
+\path{ahn-pierce-mean-length/research/merger-blocks.tex}. The argument is
+reproduced here with the normalization and valuation truncation for
+$\Omega_q$; no unproved transfer from residue averages is used.
+
+Put $e(x)=\exp(2\pi i x)$ and, for odd $d$,
+\[
+ \alpha_d=\frac1d\prod_{p\mid d}\frac p{p+1},\qquad
+ f_{t,j}(r)=\frac{2^{-j}}t[z^j]F_t(r;z),\qquad
+ \pi_{t,j}=\mathbb E f_{t,j}.
+\]
+Use the Fourier convention
+$\widehat f(d,a)=\mathbb E[f(r)e(-ar/d)]$, with $(a,d)=1$,
+and include $(d,a)=(1,0)$. The product formula gives
+\[
+ \pi_{t,j}=\Pr(S_t=j),\qquad
+ S_t=\sum_{b<t}v_2(b)I_b,\quad
+ \Pr(I_b=1)=\frac1{b+1},
+\]
+where the $I_b$ are independent.
+
+\begin{lemma}[Marked Fourier estimate]\label{lem:visit-marked-fourier}
+For every odd $d$ and $t\ge1$,
+\[
+ \sum_{j\ge0}\max_{(a,d)=1}
+ \left|\widehat f_{t,j}(d,a)-\pi_{t,j}\alpha_d e(-a/d)\right|
+ \le1024\left(\frac{d(1+\log t)}t\right)^{2/5}.
+\]
+\end{lemma}
+\begin{proof}
+Fix an odd $M$ and use all primitive frequency coordinates with $d\mid M$.
+For a collection $u$ indexed also by its nonnegative mark $j$, take
+$\|u\|=\sum_j\max_{d\mid M,a}|u(j;d,a)|$.
+The affine recurrence \eqref{eq:all-moduli-recurrence}, after Fourier
+transformation and division by $t$, updates the collection by
+\[
+ A_b=I+\frac{\mathcal T_b-I}{b+1}.
+\]
+Here $\mathcal T_b$ shifts the mark by $v_2(b)$ and acts on frequencies by
+\[
+ (T_bu)(d,a)=e(-a/d)u(d/g,-ab/g\bmod d/g),\qquad g=(d,b).
+\]
+Both $\mathcal T_b$ and $A_b$ are contractions in the stated norm.
+The actual collection has norm at most one, since
+$|\widehat f_{t,j}(d,a)|\le\pi_{t,j}$.
+
+The unmarked period average $P=M^{-1}\sum_{b=0}^{M-1}T_b$ satisfies
+\[
+ (Pu)(d,a)=\frac{e(-a/d)}d
+       \sum_{l\mid d}\sum_{(b,l)=1}u(l,b).
+\]
+Its stationary vector is $u_*(d,a)=\alpha_d e(-a/d)$: indeed
+$\sum_{l\mid d}\mu(l)\alpha_l=d\alpha_d$.
+After one application of $P$ a vector is of the form
+$e(-a/d)h_d$. On this subspace the update is
+$h_d\mapsto d^{-1}\sum_{l\mid d}\mu(l)h_l$.
+If the coordinate at $(1,0)$ is zero, the absolute row sum is at most
+$(2^{\omega(d)}-1)/d\le1/3$ for $d>1$. It follows that
+\[
+ \|P^n u\|\le3^{-(n-1)}\|u\|\quad(n\ge1),\qquad
+ \|\exp(s(P-I))u\|\le3e^{-2s/3}\|u\|
+\]
+on this zero-coordinate subspace. The assertions also hold for collections
+of marks, by summing their sup norms.
+
+Cap every mark increment at $L\ge0$, and put $b_0=2^L$.
+The true and capped labels differ only when a selected digit is divisible
+by $2b_0$, which has probability at most $(1+\log t)/(2b_0)$.
+The capped operators have period $B=b_0M$. The Chinese remainder theorem
+makes their average $K_LP$, where $K_L$ convolves marks with probabilities
+$2^{-j-1}$ for $0\le j<L$ and $2^{-L}$ at $j=L$.
+It commutes with $P$ and is a contraction. Define
+\[
+ (\mathcal Q u)(j;d,a)
+   =u(j;d,a)-u_*(d,a)u(j;1,0).
+\]
+This projection has norm at most two and commutes with $K_LP$.
+The preceding power estimate implies
+\[
+ \|\exp(s(K_LP-I))\mathcal Q u\|
+       \le3e^{-2s/3}\|\mathcal Q u\|.
+\]
+
+For completeness, a full block of $B$ updates beginning at $Q\ge B$
+differs in norm by at most $7B^2/Q^2$ from
+$\exp(\log(1+B/Q)(K_LP-I))$.
+To see this, put $x=B/Q$. Subtracting the linear term from the product
+costs at most $2x^2$, by telescoping and contraction. Replacing each
+$1/(b+1)$ by $1/Q$ costs at most $2x^2$. The exponential remainder
+costs at most $2x^2$, by its integral formula and contraction of its
+semigroup. Replacing $\log(1+x)$ by $x$ in the linear term costs
+at most $x^2$. These four bounds give the assertion.
+
+At $t=BJ$, propagate the projected block errors using the ideal
+semigroup. Each error acquires at most the projection factor two and
+the semigroup factor three. Since the initial projected norm is at most
+two, this gives
+\[
+ \|\mathcal Q f_{BJ}^{(L)}\|
+ \le6J^{-2/3}+42J^{-2/3}
+       \sum_{i=1}^{J-1}\frac{(i+1)^{2/3}}{i^2}
+ <273J^{-2/3}.
+\]
+Here $\sum_{i\ge1}i^{-4/3}\le4$. Within the next block, projected
+variation is at most $4/J$. Using $J\ge t/(2B)$, and the trivial
+bound two when $t<B$, gives a bound $512(B/t)^{2/3}$.
+Relabelling a word costs at most two in the collection norm, and
+projection at most two more. Restoring the uncapped labels therefore gives
+\[
+ \|\mathcal Q f_t\|
+ \le512(b_0M/t)^{2/3}+2(1+\log t)/b_0.
+\]
+For $M\le t$ choose a power of two $b_0$ between
+$(t/M)^{2/5}(1+\log t)^{3/5}$ and twice that value. The resulting
+constant is at most $512\cdot2^{2/3}+2<1024$.
+For $M>t$ the trivial bound two suffices. Take $M=d$ and restrict
+to the primitive coordinates of denominator $d$.
+\end{proof}
+
+\begin{lemma}[A central window of valuation mass]\label{lem:visit-window}
+Put $t_v=\lfloor q/2^v\rfloor$, $\ell=\log q$,
+$\tau=\ell/(1+\log2)$, and
+\[
+ w_{q,v}=\frac{t_v}{q}\sum_{j\le v}2^j\pi_{t_v,j}
+       \quad(0\le v\le\lfloor\log_2q\rfloor).
+\]
+There is an absolute fixed $A>0$ such that, for all sufficiently large $q$,
+the set $\mathcal I_q=\{v:|v-\tau|\le2A\sqrt\ell\}$ satisfies
+\[
+ \sum_{v\in\mathcal I_q}w_{q,v}\ge c/2,\qquad
+ \sum_{v\in\mathcal I_q}w_{q,v}^2\gg\ell^{-1/2},\qquad
+ \min_{v\in\mathcal I_q}t_v\ge q^{1/2}.
+\]
+Also $\sum_vw_{q,v}=W_q/q\le2$.
+\end{lemma}
+\begin{proof}
+Use the common independent variables defining $S_t$ above.
+Equation~\eqref{eq:marked-harmonic} gives
+\[
+ \mathbb ES_t=\log t+O(1),\qquad
+ \operatorname{Var}(S_t)=3\log t+O(1).
+\]
+For the variance, the correction
+$\sum_b v_2(b)^2/(b+1)^2$ is finite.
+As in Lemma~\ref{lem:averaged-visit-upper}, let $v_0$ be the first
+$v$ with $S_{t_v}\le v$. Eligibility is a suffix, since $S_{t_v}$
+is nonincreasing. For $v\ge v_0$ the path contribution to $w_{q,v}$ is
+at most $2^{v_0-v}$, and the total contribution is at most two.
+At $v=\tau\pm A\sqrt\ell+O(1)$ we have
+\[
+ \mathbb ES_{t_v}-v=\ell-(1+\log2)v+O(1),\qquad
+ \operatorname{Var}(S_{t_v})\le3\ell+O(1).
+\]
+Chebyshev's inequality thus bounds the probability that $v_0$ is outside
+this inner window by $O(A^{-2})$. If $v_0$ is in the inner window,
+the total path contribution outside $\mathcal I_q$ is at most
+$2^{-A\sqrt\ell+O(1)}$; otherwise it is at most two.
+The expected mass outside $\mathcal I_q$ is consequently
+$O(A^{-2})+o(1)$. Choose $A$ sufficiently large and use
+$W_q/q\to c$ from Theorem~\ref{thm:visit-average}.
+Cauchy's inequality and $|\mathcal I_q|=O(\sqrt\ell)$ give the second
+assertion. Finally
+$t_v=q^{1/(1+\log2)+o(1)}\ge q^{1/2}$ uniformly on this window.
+\end{proof}
+
+\begin{lemma}[Stationary frequency energy and positive correlations]
+\label{lem:visit-fourier-correlation}
+Let $c_d(n)=\sum_{(a,d)=1}e(an/d)$ be the Ramanujan sum. Then
+\[
+ A(D):=\sum_{\substack{d\le D\\d\ \mathrm{odd}}}\varphi(d)\alpha_d^2
+       =\kappa\log D+O(1),\qquad
+ \kappa=\frac12\prod_{p\ \mathrm{odd}}
+        \left(1-\frac{3p+1}{p(p+1)^2}\right)>0.
+\]
+For every positive integer $n$ the series below converges absolutely and
+\[
+ C_\infty(n):=\sum_{d\ \mathrm{odd}}\alpha_d^2c_d(n)
+ =\prod_{p\ \mathrm{odd}}
+   \left(1+\frac{p}{(p+1)^2}
+                -\frac{p^{-v_p(n)}}{p+1}\right)>0.
+\]
+Its truncation $C_D(n)$ at $d\le D$ satisfies
+$C_D(n)\ge-n/D$ for positive integral $D$.
+\end{lemma}
+\begin{proof}
+Write $\varphi(d)\alpha_d^2=g(d)/d$, where
+$g(p^a)=p(p-1)/(p+1)^2$ for $a\ge1$.
+The divisor expansion $g=1*h$ has squarefree support and
+$h(p)=-(3p+1)/(p+1)^2$.
+Both $\sum_{l\ \mathrm{odd}}|h(l)|/l$ and its logarithmically weighted
+version converge. Insert this expansion into $A(D)$ and use
+$\sum_{r\le x,\ r\ \mathrm{odd}}1/r=\tfrac12\log x+O(1)$.
+The logarithmically weighted convergence controls the truncation errors
+and yields the stated $\kappa$. Its factors are positive and their
+defects are summable.
+
+For $h=v_p(n)$ the Ramanujan sums at $p^a$ equal
+$\varphi(p^a)$ for $a\le h$, $-p^h$ for $a=h+1$, and zero afterwards.
+Summing the local series gives the displayed Euler factor.
+If $p\nmid n$ that factor is $1-1/(p+1)^2$; hence the product is
+strictly positive. Absolute convergence and the tail bound follow from
+$\alpha_d^2\le d^{-2}$ and $|c_d(n)|\le(d,n)\le n$:
+$\sum_{d>D}|\alpha_d^2c_d(n)|\le n/D$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:full-visit-second-moment}]
+Retain only the central valuation window, obtaining a nonnegative function
+\[
+ Y_q(r)=\frac1q\sum_{v\in\mathcal I_q}\sum_{j\le v}
+                  [z^j]F_{t_v}(2^vr;z),\qquad
+ 0\le Y_q\le\Omega_q/q.
+\]
+Multiplication by $2^v$ sends frequency $a$ to $a2^{-v}$ modulo odd $d$.
+Lemma~\ref{lem:visit-marked-fourier}, and $2^vt_v/q\le1$, give
+\[
+ \widehat Y_q(d,a)
+  =\alpha_d\sum_{v\in\mathcal I_q}w_{q,v}e(-a2^{-v}/d)
+       +\varepsilon_{q,d,a},\qquad
+ |\varepsilon_{q,d,a}|\le1024|\mathcal I_q|
+       \left(\frac{d(1+\log q)}{q^{1/2}}\right)^{2/5}.
+\]
+Take $D=\lfloor q^{1/16}\rfloor$. Both the actual Fourier coefficients
+and their displayed approximations have magnitude at most two.
+There are at most $D^2$ frequencies with odd denominator at most $D$.
+The error in their squared-energy sum is therefore
+\[
+ O\left(D^2\sqrt{\log q}
+       \left(\frac{D(1+\log q)}{q^{1/2}}\right)^{2/5}\right)
+ =O\left(q^{-1/20}(\log q)^{9/10}\right)=o(1).
+\]
+Bessel's inequality and the pointwise bound on $Y_q$ now imply
+\[
+ \mathbb E(\Omega_q/q)^2\ge
+ A(D)\sum_{v\in\mathcal I_q}w_{q,v}^2
+ +\sum_{\substack{u,v\in\mathcal I_q\\u\ne v}}
+       w_{q,u}w_{q,v}C_D(2^{|u-v|}-1)-o(1).
+\]
+In deriving this identity, multiplication of the Ramanujan argument by
+a unit modulo $d$ does not change its value.
+For indices in the window,
+$2^{|u-v|}-1\le2^{4A\sqrt{\log q}+O(1)}=q^{o(1)}$.
+Lemma~\ref{lem:visit-fourier-correlation} consequently bounds every
+off-diagonal coefficient below by $-q^{-1/16+o(1)}$.
+The sum of their nonnegative weights is at most four.
+The diagonal is at least a positive constant times
+$(\log D)/\sqrt{\log q}\gg\sqrt{\log q}$ by
+Lemma~\ref{lem:visit-window}. This proves the theorem.
+\end{proof}
+
+Thus even on the uniform residue space, convergence of all fixed
+congruence projections to the $L^2$ function $cH$ coexists with unbounded
+second moments of the full weights. The next subsection establishes
+convergence for some exponents strictly between one and two.

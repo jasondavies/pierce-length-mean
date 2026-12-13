@@ -1,0 +1,537 @@
+\section{Averaging the maximum over denominators}
+\label{sec:avmax}
+
+For $1\le x\le n$ start with $x_0=x$, and put
+\[
+ q_i=\lfloor n/x_{i-1}\rfloor,\qquad x_i=n-q_i x_{i-1},
+       \qquad h_i=x_{i-1}-x_i.
+\]
+Stop when $x_i=0$. Write $\ell_n(x)$ for the number of steps,
+$Q(n)$ for its mean over $1\le x\le n$, and
+$P(n)=\max_{1\le x\le n}\ell_n(x)$. This is the convention
+including the last division. The Pierce digits $q_i$ are strictly
+increasing and the drops $h_i$ are positive.
+
+Erd\H{o}s and Shallit \cite{es} gave $P(n)\ll_\varepsilon
+n^{1/3+\varepsilon}$. The uniform bound of Davies \cite{quarter}
+is $n^{1/4+o(1)}$. Here we take the maximum first and then
+average over denominators.
+
+\begin{theorem}\label{thm:avmax}
+For every $\varepsilon>0$,
+\[
+          \sum_{n\le X}P(n)\ll_\varepsilon X^{8/7+\varepsilon}.
+\]
+In particular, for any fixed $\eta>0$, the number of $n\le X$
+with $P(n)>n^{1/7+\eta}$ is
+$O_{\eta}(X^{1-\min(\eta/2,1/2)})$.
+\end{theorem}
+
+\begin{corollary}\label{cor:avprime}
+Over primes $p\le X$ the averages of $P(p)$ and of $Q(p)$
+are $O_\varepsilon(X^{1/7+\varepsilon})$.
+The bound holds for the average of either function over any
+set of $X^{1-o(1)}$ positive integers up to $X$.
+\end{corollary}
+
+Indeed, sum the theorem with a smaller $\varepsilon$ over dyadic
+ranges for the exceptional estimate, and divide by the size of
+the set in the corollary. The corollary allows, for instance,
+multiples of a prescribed integer $E=X^{o(1)}$ in $[X/2,X]$.
+It gives no bound of this strength for an individual prescribed
+denominator.
+
+\subsection{Runs of small drops}
+
+Call a visit to $x_i>0$ primitive if $(x_i,n)=1$. Let $F(n)$ be
+the maximum number of primitive visits on one trajectory.
+We have
+\begin{equation}\label{eq:avdil}
+                   P(n)\le\sum_{d\mid n}F(n/d).
+\end{equation}
+In fact $(x_i,n)$ divides $(x_{i+1},n)$. From the first visit
+with gcd $d$ we may divide all remaining remainders and $n$ by
+$d$. Visits with gcd exactly $d$ become primitive visits. Thus
+a bound $\sum_{X\le n<2X} F(n)\ll X^{1+\alpha}$ for any fixed
+$\alpha>0$ gives $\sum_{n\le X}P(n)\ll_\alpha X^{1+\alpha}$
+by geometric summation and $\sum_{d\ge1}d^{-1-\alpha}<\infty$.
+
+Fix $X\le n<2X$ and a band $A\le x<2A$ with $A$ a power of two.
+Set $R=X/A$, $H=A/T$ for a real $T\ge 2$. Let $B_j$ count the
+pairs $(n,x)$ in these ranges with $(x,n)=1$ for which the
+next $j$ drops exist and are all at most $H$. We may restrict
+attention to large $T$ and $1\le j\le 5$. The maximum number
+of primitive visits in the band, summed over $n$, is
+\begin{equation}\label{eq:avrun}
+           \ll_j XT+B_j,\qquad\text{and is also }\ll XR .
+\end{equation}
+For the first bound all steps starting in the band have total
+drop at most $2A$. At most $2T$ of them have drop greater
+than $H$. Exclude those steps and the preceding $j-1$ steps
+for each, and the last $j-1$ visits in the band. Every remaining
+primitive visit contributes a distinct pair. The second bound
+uses strict increase of the digits, which are $O(R)$.
+
+Two easy counts suffice away from the central bands.
+\begin{lemma}\label{lem:avbasic}
+If $A\le\sqrt X$ then $B_2\ll XA/T^2$. For $R\ge T$
+and $1\le j\le 5$,
+\begin{equation}\label{eq:avfarey}
+                B_j\ll_j XA/T^j+ R^j/T^{j-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $x$ and $h=h_1\le H$, and write $g=(x,h)$. We need
+$n\equiv-h\bmod x$, $n\equiv-h_2\bmod(x-h)$. The second drop
+must be congruent to $h$ modulo $g$, giving at most $2H/g$
+choices since $g\le H$. For each choice there are
+$O(1+Xg/A^2)=O(Xg/A^2)$ possibilities for $n$ in the first
+range. Summing proves the first claim, without using primitivity.
+
+For the second, throughout a run we have $x_i\asymp A$,
+$q_i\asymp R$ and $q_{i+1}-q_i\ll 1+R/T$. Thus there are
+$O_j(R^j/T^{j-1})$ possible digit strings. For each one,
+\[
+             0<(q_j+1)x_{j-1}/n-1=h_j/n\le H/X .
+\]
+Pulling the interval back through $j-1$ affine maps of slopes
+$-q_i$ puts $x/n$ in an interval of length $O_j(1/(T R^{j+1}))$.
+Distinct reduced fractions are separated by at least $1/(4X^2)$.
+Multiplying the resulting count by the number of strings proves
+\eqref{eq:avfarey}.
+\end{proof}
+
+\begin{proposition}\label{prop:avsimple}
+An elementary estimate is $\sum_{n\le X}P(n)\ll X^{7/6}$.
+\end{proposition}
+\begin{proof}
+For $A\le\sqrt X$ take $T=\max(2,A^{1/3})$ and use the pair
+count. For $A>\sqrt X$ take
+$T=\max(2,A^{1/(j+1)},R/X^{1/j})$, with the following choices.
+\[
+\begin{array}{c|ccc}
+ A&(\sqrt X,X^{3/5}]&(X^{3/5},X^{3/4}]&(X^{3/4},2X]\\ \hline
+ j&3&4&5
+\end{array}
+\]
+Each band costs $O(XT)$ by \eqref{eq:avrun} and
+\eqref{eq:avfarey}, using the digit bound alone for $R<T$.
+The sum of the $T$'s is $O(X^{1/6})$ by geometric series
+within each range. Apply \eqref{eq:avdil}.
+\end{proof}
+
+For Theorem~\ref{thm:avmax} henceforth use $T=X^{1/7}$.
+Here $U\lesssim V$ means $U\ll_\varepsilon X^\varepsilon V$
+for every $\varepsilon>0$. We absorb logarithms and divisor
+counts of nonzero integers of size $X^{O(1)}$ in this notation.
+For the latter bound, in $\prod_{p^e\parallel n}(e+1)$ use
+$e+1\le p^{\delta e}$ for sufficiently large $p$, and
+$e+1\ll_{\delta,p}p^{\delta e}$ for the remaining finitely
+many primes, with arbitrarily small $\delta>0$.
+
+The table gives the counts needed for $B_j\lesssim XT$.
+\begin{center}
+\begin{tabular}{cll}\toprule
+Range of $A$ & $j$ & Estimate\\\midrule
+$A\le T^3$ & 2 & congruences\\
+$T^3\le A\le T^4$ & 3 & Lemma~\ref{lem:avthree}\\
+$T^4\le A\le T^{17/4}$ & 4 & Proposition~\ref{prop:avfour}\\
+$T^{17/4}\le A\le T^5$ & 4 & \eqref{eq:avfarey}\\
+$T^5\le A\le T^6$ & 5 & \eqref{eq:avfarey}\\
+$A\ge T^6$ & & digit bound in \eqref{eq:avrun}\\\bottomrule
+\end{tabular}
+\end{center}
+For example, in the fourth row $R\le T^{11/4}$ and hence
+$R^4/T^3\le T^8$. Only the second and third rows need proof.
+
+
+\subsection{Counting three drops with a variable last threshold}
+
+Write $q=q_1$, $k=q_2-q_1$, $l=q_3-q_2$ and use
+\[
+       z=x_2,\qquad h=h_1,\qquad v=h_2,\qquad w=h_3 .
+\]
+Equating the three expressions for $n$ gives
+\begin{equation}\label{eq:avtri}
+        qh=kz+(k-1)v,\qquad (q+k)v=lz-w.
+\end{equation}
+We need an estimate also for formal solutions with $w$ of either
+sign. In the lemma $A$ and $R$ are independent scales, so the
+condition $AR=X$ is temporarily dropped.
+
+\begin{lemma}\label{lem:avthree}
+Let $T^2\le A\le X$, $T^{5/2}\le R\le X$,
+$A/T\le W\le A$. The number of positive integer tuples
+$(z,h,v,q,k)$ with
+\[
+  z\asymp A,\quad q\asymp R,\quad
+  h,v\ll A/T,\quad qh=kz+(k-1)v,\quad
+  \left\|\frac{(q+k)v}{z}\right\|\ll W/A
+\]
+is
+\begin{equation}\label{eq:avtri-est}
+   \lesssim \frac{R A^2}{T^2}
+     \left(\frac{W}{A}+\frac{T^4}{AR}+\frac{1}{A/T}
+                  +\frac{R}{W T^2}\right).
+\end{equation}
+Here $\|\cdot\|$ is distance to the nearest integer. The implicit
+constants may depend on the fixed constants defining the ranges.
+\end{lemma}
+\begin{proof}
+Put $H=A/T$. We have $k\asymp Rh/A$. Dropping the norm
+condition gives $\lesssim R H^2$ tuples by choosing $z,v,k$
+and then $q$ as a divisor of $kz+(k-1)v$. This suffices
+if $W/A$ is bounded below. It also shows that $h\le H/T$ or
+$v\le H/T$ costs $\lesssim R H^2/T$, by reducing the range of
+$k$ or $v$, respectively.
+
+Split the other $h,v$ into dyadic ranges $h\asymp U,v\asymp V$,
+where $H/T\ll U,V\ll H$. Thus $k\asymp R U/A\gg T^{1/2}$.
+Eliminating $q$, the congruence and the phase are
+\begin{equation}\label{eq:avphase}
+ h\mid kz+(k-1)v,\qquad
+       \frac{(q+k)v}{z}
+        =\frac{k v}{h}+\frac{k v+(k-1)v^2/h}{z}.
+\end{equation}
+We may dominate the indicator of $\|\theta\|\le c W/A$
+by a trigonometric polynomial of degree $O(A/W)$ with
+coefficients $O(W/A)$. Indeed use a constant multiple of
+$|\sum_{a=1}^J e(a\theta)|^2/J^2$ with $J$ a sufficiently
+small fixed multiple of $A/W$, rounded up, and
+$e(s)=\exp(2\pi i s)$. The zero frequency costs
+$\lesssim (W/A)R H^2$ by the preceding divisor bound.
+
+For a positive frequency $f\ll A/W$, majorize the $z,v$
+ranges before expanding the polynomial by fixed nonnegative smooth
+weights $\psi(z/A)\chi(v/V)$ of compact support in $(0,\infty)$.
+The restriction on $q$ has been relaxed to the displayed size
+condition on $k$. Detect the congruence by additive characters
+modulo $h$ and use Poisson summation in $z,v$.
+For fixed $h,k$ the result is $AV/h$ times a sum of integrals
+\begin{equation}\label{eq:avint}
+ \int\!\!\int \psi(s)\chi(t)
+   e\left(\frac{a t+b t^2}{s}-\frac{A\lambda s}{h}
+                                      -\frac{V\mu t}{h}\right)\,ds\,dt,
+ \quad a=\frac{f k V}{A},\qquad b=\frac{f(k-1)V^2}{Ah},
+\end{equation}
+where $\lambda,\mu$ are integers with
+\begin{equation}\label{eq:avdualc}
+              k(\mu+fk)-(k-1)\lambda\equiv0\pmod h .
+\end{equation}
+Indeed the two frequencies before scaling are
+$\lambda/h=m-rk/h$ and $\mu/h=n'-(r(k-1)+fk)/h$
+for integers $m,n'$ and a residue $r\bmod h$.
+There is at most one such $r$ since $(k,k-1)=1$.
+
+Put $B=f R V(U+V)/A^2\asymp a+b$. Repeated integration by
+parts restricts the dual sum, up to $O(X^{-100})$ in total, to
+\[
+ |\lambda|\ll X^\delta (1+B) U/A,\qquad
+ |\mu|\ll X^\delta(1+B) U/V
+\]
+for any fixed sufficiently small $\delta>0$. For instance outside
+the box the Fourier transform is
+$O_j((1+B)^j(1+|\lambda|A/h+|\mu|V/h)^{-j})$
+for any $j$. Crucially both bounds are $o(fk)$, since
+$U,V\ll A/T$ and $A/(R V)\ll T^{-1/2}$. Thus the integer on
+the left of \eqref{eq:avdualc} is nonzero. After fixing
+$k,\lambda,\mu$ this leaves $\lesssim 1$ choices for $h$.
+
+The integral \eqref{eq:avint} is $O(1/a)$ uniformly in the
+linear terms. To see this, Fourier invert $\chi$ and perform
+the resulting quadratic Fresnel integral in $t$. With linear
+coefficient $\xi$ in $t$ its value is a constant times
+\[
+          \sqrt{s/b}\ e\left(-\frac{a^2}{4bs}
+                   -\frac{a\xi}{2b}-\frac{\xi^2 s}{4b}\right).
+\]
+This operation can be justified by inserting $\exp(-\rho t^2)$
+and taking $\rho\downarrow0$, using the Gaussian integral bound
+$O(b^{-1/2})$ on the support of $\psi$ and
+$\int|\widehat\chi|<\infty$. The second derivative in $s$
+has magnitude $\asymp a^2/b$, giving $O(1/a)$ after integration.
+Here the second derivative bound for a smooth integral follows
+by separating the interval where the first derivative is at most
+$a/\sqrt b$ in absolute value and integrating by parts on either side.
+
+Consequently the absolute value at frequency $f$, divided by
+$R H^2$, is at most, up to $X^\varepsilon$,
+\[
+ \frac{V}{H^2 a}
+       \left(1+\frac{BU}{A}\right)
+       \left(1+\frac{(1+B)U}{V}\right).
+\]
+Here we used $O(RU/A)$ choices of $k$ and the factor $AV/h$.
+Since $a\asymp f R U V/A^2$ and $B/a\asymp (U+V)/U$, this is
+\[
+      \ll \frac{T^2}{f R}\left(\frac1U+\frac1V\right)
+                 +\frac1H+\frac{fR}{A T^2}.
+\]
+For the product of the two terms containing $B$, for example,
+use $f R UV(U+V)^2/(A^3 H^2)\ll fR/(A T^2)$.
+Use $U,V\gg A/T^2$ and $f\ll A/W$, and sum with the polynomial
+coefficients. The negative frequencies are conjugates. This proves
+\eqref{eq:avtri-est}.
+\end{proof}
+
+For $T^3\le A\le T^4$, take $R=T^7/A$ and $W=A/T$.
+Now $z\asymp A$, and each tuple determines $x,n$
+by $x=z+v+h,\ n=q x+z+v$. The bound in the lemma is
+$\lesssim XT$, since after division by $X=AR$ the four terms
+are $A/T^3,T^2/R,1/T,R/T^3$, all at most $T$.
+This proves the second row of the table.
+
+
+\subsection{Short vectors attached to three digits}
+
+In the remaining range set
+\begin{equation}\label{eq:av4params}
+  A=T^4D,\quad 1\le D\le T^{1/4},\quad R=T^3/D,\quad H=A/T,
+   \qquad M=\frac{AH}{R^2}=T D^4 .
+\end{equation}
+Consider triples $q\asymp R$, $1\le k,l\ll R/T$ as in
+\eqref{eq:avtri}, with a fixed sufficiently large constant in each
+range. There are $O(\mathcal N)$ such triples, where
+$\mathcal N=R^3/T^2$. For each triple let $\Lambda$ be the lattice
+of points
+\begin{equation}\label{eq:avlattice}
+  (s,t)=\left(\frac{z-w}{A},\frac{w}{H}\right)
+\end{equation}
+for integers $z,w$ for which there exist integers $v,h$
+satisfying \eqref{eq:avtri}. No positivity is imposed here.
+In the $(z,w)$ plane the index is $q(q+k)$. Indeed the
+first condition for recovering $v$ has index $q+k$ and
+then, in the free variables $z,v$, the second condition has
+index $q$ since $(k,k-1)=1$. Thus
+$\det\Lambda=q(q+k)/(AH)\asymp1/M$.
+The map from this lattice to $(n,x)$ is given by the integer
+formulas above. A primitive pair $(n,x)$ must come from a primitive
+vector of $\Lambda$, i.e.\ a vector that is not a multiple by
+an integer greater than one of another lattice vector.
+
+\begin{lemma}\label{lem:avshort}
+Suppose $C,W$ satisfy
+\[
+ R\ll C\ll R\sqrt T,\qquad C/T\ll W\ll R/D,\qquad
+ \frac R{\sqrt{TD}}\ll W,\qquad W=o(R).
+\]
+The number of triples for which a nonzero vector has
+$|z|\ll C$, $|w|\ll W$ is
+\[
+               \lesssim\mathcal N\left(\frac{CW}{R^2}+\frac1D\right).
+\]
+\end{lemma}
+\begin{proof}
+If $z=0$, then $q+k$ divides $w$, so $w=0$. Otherwise
+take the sign giving $z>0$. The equality $(q+k)v=l z-w$
+forces $v\ge0$. If $v=0$ then $z\le |w|\ll R/D$ and
+$q\mid kz$, so $(q,k)\gg D$. This costs $\lesssim\mathcal N/D$
+triples by summing over common divisors $d\gg D$ of $q,k$,
+using $O(R/d)$ and $O(R/(Td))$ choices respectively.
+
+For $v\ge1$ we have $v\ll z/T$ since
+$(q+k)v\le lz+o(R)$. Also $1\le h\ll z/T$.
+Split $z$ into dyadic ranges $z\asymp B$.
+When $B\le W$, choose $z,v,k$ and $q$ as a divisor as before,
+allowing $O(W/B)$ possibilities for $l$. This gives
+$\lesssim R B W/T^2$ triples.
+For $W<B\ll C$ apply Lemma~\ref{lem:avthree} at scale $B$,
+increasing $W$ by a constant if necessary, or using the trivial
+pair count if $B\asymp W$. Here $l$ has $O(1)$ choices. The
+hypotheses hold since $W\gg R/\sqrt{TD}\ge T^{17/8}$.
+All four terms inside the parentheses are $O(W/B)$.
+Indeed $RW\gg T^4$, $W\gg T$ and
+$BR\ll R^2\sqrt{T}\ll W^2 T^2$, by \eqref{eq:av4params}.
+This gives $\lesssim R B W/T^2$ again. Summing over $B$
+proves the lemma.
+\end{proof}
+
+We give the elementary lattice facts used below. For a plane
+lattice with determinant $\asymp1/M$ write $1/U$ for the
+Euclidean length of a shortest nonzero vector and $V=M/U$.
+A basis can be chosen with lengths $1/U,\asymp 1/V$ and angle
+bounded away from $0,\pi$. Complete a shortest vector to a basis
+and reduce the parallel component of the second vector to at most
+half the first length. Its perpendicular component is
+$\asymp U/M$, and is at least $\sqrt{3}/(2U)$ by minimality.
+In particular $U\gg V$. In a fixed bounded box the point count
+is $O((1+U)(1+V))$, and the primitive point count is $O(1+M)$
+even if $V$ is very small, since in that case all points lie
+on one line through the origin. For the dual lattice a box of
+radius $Y$ contains $O(1+Y/V+Y^2/M)$ points, by the dual basis.
+
+By Lemma~\ref{lem:avshort}, at cost $\lesssim\mathcal N/D$
+triples we can suppose
+\begin{equation}\label{eq:avshape}
+               U\le\sqrt{MD},\qquad V\ge\sqrt{M/D}.
+\end{equation}
+Indeed a shorter vector would give $|z|\ll C=A/\sqrt{MD}=
+R\sqrt{T/D}$ and $|w|\ll W=C/T$.
+
+We also need the first coordinates of short vectors to be
+separated. Set
+\[
+   j=\begin{cases}2&D\le T^{1/6},\\1&D>T^{1/6},\end{cases}
+  \qquad d_i=D^{2^{i-1}},\quad
+             \delta_i=d_i/\sqrt M\quad (1\le i\le j).
+\]
+For $1\le B\le D$ consider the property
+\begin{equation}\label{eq:avsep}
+  (s,t)\in\Lambda\setminus\{0\},\
+  \max(|s|,|t|)\le 2\delta_i
+        \quad\Longrightarrow\quad
+                 |s|\ge\frac{\delta_i}{B d_i^2}
+              \qquad(1\le i\le j).
+\end{equation}
+At most $\lesssim\mathcal N/B$ triples fail it. In fact for
+a violating vector we can use
+\[
+      C=\frac{R\sqrt T}{B d_i},\qquad W=\frac{R d_i}{\sqrt T}.
+\]
+Here $A\delta_i/(B d_i^2)=C$, $H\delta_i=W$, and $W\ll C$,
+so $|z|\ll C$. The requirements on $C,W$ in
+Lemma~\ref{lem:avshort} follow from $D d_i\le\sqrt T$
+and $d_i\le T^{1/3}$. We have $CW/R^2=1/B$, as desired.
+
+
+\subsection{Differencing on the lattice}
+
+\begin{lemma}\label{lem:avdiff}
+Assume \eqref{eq:avshape} and \eqref{eq:avsep}.
+For a fixed smooth function $g$ compactly supported in
+$(0,\infty)\times\mathbb R$, and $T^2/D\ll F\ll T^2$, we have
+\[
+  \frac1M\left|\sum_{(s,t)\in\Lambda}g(s,t)e(F t/s)\right|
+         \lesssim \frac{B^{j/2^j}}{D}.
+\]
+\end{lemma}
+\begin{proof}
+For each $i$, choose a set $\mathcal H_i$ of lattice shifts
+of maximum norm at most $\delta_i$ and size $m_i\gg d_i^2$.
+Indeed the average number of lattice points in a translate of
+a square of side $\delta_i$ is $\delta_i^2/\det\Lambda$ by
+integration over a fundamental domain. Subtract any one point
+in such a translate. If $a_i=(u_i,v_i)$ is the difference of
+two distinct shifts from this set, put $\rho_i=|u_i|/\delta_i$.
+By \eqref{eq:avsep} we have the harmonic bound
+\begin{equation}\label{eq:avharm}
+   \frac{1}{m_i^2}\sum_{\substack{b,b'\in\mathcal H_i\\ b\ne b'}}
+             \frac{\delta_i}{|(b-b')_1|}\lesssim B .
+\end{equation}
+Indeed order the first coordinates and sum reciprocal spacings,
+which are bounded by $B d_i^2/\delta_i$ divided by the index
+difference.
+
+For clarity, let $S$ be the normalized sum in the statement,
+before taking absolute values. Write $S_{a_1,\ldots,a_i}$ for
+the corresponding sum after replacing its summand successively
+by $G(y+a_r)\overline{G(y)}$, $1\le r\le i$, where $G$ denotes
+the current summand. Average the translated sum over
+$b\in\mathcal H_1$, use Cauchy--Schwarz over the $O(M)$ lattice
+points in the enlarged support and expand the square. This gives
+\[
+ |S|^2\ll m_1^{-1}+
+    \frac1{m_1^2}\sum_{b\ne b'} |S_{b-b'}|.
+\]
+The same reasoning at the next stage and Cauchy--Schwarz for
+the first average give, for $j=1$ or $2$,
+\begin{equation}\label{eq:avvdc}
+   |S|^{2^j}\ll D^{-2^j}+
+       \mathop{\mathrm{Avg}}_{a_1,\ldots,a_j}^{\ne}
+                       |S_{a_1,\ldots,a_j}|.
+\end{equation}
+The average uses weight $1/m_i^2$ for each ordered pair of
+distinct shifts at level $i$. In the two-stage case the diagonal
+terms are $O(m_1^{-2}+m_2^{-1})$.
+
+Put $Z=F\prod_{i=1}^j\delta_i$. The differenced phase has the form
+$t\,c(s)+b(s)$ where
+\[
+     c(s)=F\,\Delta_{u_j}\cdots\Delta_{u_1}(1/s),
+   \qquad \Delta_u f(s)=f(s+u)-f(s).
+\]
+All derivatives of fixed order of $c,b$ are $O(Z)$ on a
+fixed interval away from zero containing the support. Also
+\[
+                    |c'(s)|\asymp Z\prod_i\rho_i .
+\]
+To see this, use the iterated integral of the mixed directional
+derivative for the upper bounds. For the lower bound the
+$(j+1)$st derivative of $1/s$ has fixed sign and magnitude
+bounded below on the interval, including all required small
+translations. The new amplitude is smooth with uniformly bounded
+derivatives.
+
+Apply Poisson summation on $\Lambda$. The normalization leaves
+a bounded factor since $M\det\Lambda\asymp1$.
+Outside a dual box of radius $X^\delta Z$, repeated integration
+by parts gives a total $O(X^{-100})$ for any fixed $\delta>0$,
+by the dual lattice count and the derivative bounds. At any
+dual frequency $(\xi,\eta)$ integrate first in $t$. The resulting
+integral is bounded by
+\[
+               \ll \int (1+|c(s)-\eta|)^{-2}\,ds
+                    \ll \left(Z\prod_i\rho_i\right)^{-1},
+\]
+where the integral is over the fixed $s$ interval. The dual
+count now gives
+\begin{equation}\label{eq:avPoisson}
+    |S_{a_1,\ldots,a_j}|\lesssim
+       \left(\frac1Z+\frac1V+\frac{Z}{M}\right)\prod_i\rho_i^{-1}.
+\end{equation}
+
+The choice of $j$ ensures $D^{2^j}\ll Z\ll M/D^{2^j}$
+and $V\gg D^{2^j}$. In detail, if $j=2$,
+$T/D^2\ll Z\ll T/D$ and $D^6\le T$.
+If $j=1$, $T^{3/2}/D^2\ll Z\ll T^{3/2}/D$ with
+$D^6\ge T$ and $D^4\le T$. In both cases use
+$V\ge \sqrt{T D^3}$. Substitution of \eqref{eq:avPoisson}
+into \eqref{eq:avvdc} and use of \eqref{eq:avharm} proves the
+claim.
+\end{proof}
+
+\begin{proposition}\label{prop:avfour}
+For $T^4\le A\le T^{17/4}$ one has $B_4\lesssim XT$.
+\end{proposition}
+\begin{proof}
+Each pair counted has $s=x_3/A\asymp1$ and $0<t\le1$ in
+\eqref{eq:avlattice}. From $q_3 w=(q_4-q_3)x_3-h_4$ we obtain
+\[
+                  \left\|\frac{q_3}{T}\frac t s\right\|\ll1/T.
+\]
+As in Lemma~\ref{lem:avthree}, majorize this indicator by a
+trigonometric polynomial, this time of degree $O(D)$ with
+coefficients $O(1/D)$. Use a fixed nonnegative smooth majorant
+of the $(s,t)$ range. For triples satisfying \eqref{eq:avshape}
+and \eqref{eq:avsep}, count all lattice vectors. At frequency
+zero the bound is $O(M/D)$. Each positive frequency $f\ll D$
+uses $F=f q_3/T$, so that Lemma~\ref{lem:avdiff} applies.
+Including negative frequencies, the total for this triple
+is $\lesssim M B^{1/2}/D$.
+
+For triples failing \eqref{eq:avshape} or failing
+\eqref{eq:avsep} at $B=D$, count only primitive vectors.
+This costs $\lesssim\mathcal N M/D$ in all by the primitive
+point bound and the short vector estimates.
+Group the other triples by the first $B$ in the list
+$1,2,4,\ldots,D$ (ending with $D$) for which \eqref{eq:avsep}
+holds. Each group has size $\lesssim\mathcal N/B$.
+Thus $B_4\lesssim\mathcal N M/D=XT$, as asserted.
+\end{proof}
+
+This completes the table. Summing \eqref{eq:avrun} over
+$O(\log X)$ bands, followed by \eqref{eq:avdil}, proves
+Theorem~\ref{thm:avmax}.
+
+
+\paragraph{Reproducible checks.}
+The files \path{code/average.py} and \path{code/test_average.py}
+check the signed lattice maps, the congruence for the dual
+frequencies, dilation, the run argument and the affine inequalities
+in the exponents at their endpoints. For example, for
+$1024\le n<2048$ the sum of $P(n)$ is $12140$, while the sum of
+the right hand side of \eqref{eq:avdil} is $40411$.
+At test value $T=7$, using the dyadic band of the starting $x$,
+the numbers of primitive pairs with $j=2,3,4,5$ small drops
+are respectively $1106,120,15,2$. See \path{data/average.json}.
+These finite checks are separate from the asymptotic estimates.

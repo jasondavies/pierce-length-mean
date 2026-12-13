@@ -1,0 +1,113 @@
+\subsection{Entry-quotient conditioning has unbounded block means}
+
+A possible way to prove the coefficient inequality
+$3\mathcal E_K-\mathcal C_K\succeq0$ would be to separate entries by the
+last even quotient and prove the mean bound in each group. This fails even
+for actual full-grid source weights. In fact those conditional means are
+unbounded when the original exponent is just one larger than the remaining
+exponent.
+
+For $H>K$ and an even integer $a$, let $\mathcal B_{H,K,a}$ be the set
+of starting numerators at denominator $2^H$ whose trajectory enters level
+$K$ nonterminally through a division with quotient $a$. The conditional
+law is uniform on this set of original inputs, retaining their actual
+multiplicities at the entry state.
+
+\begin{proposition}[A small exact quotient-conditioned counterexample]
+\label{prop:entry-quotient-small}
+The entry law $\mathcal B_{17,14,200}$ has histogram
+\[
+ \#\{J=1\}=10,\qquad \#\{J=4\}=58,
+ \qquad \mathbb E(J\mid\mathcal B_{17,14,200})
+       =\frac{242}{68}=\frac{121}{34}>3.
+\]
+All these starting inputs are odd, so the same histogram holds after
+restriction of the source grid to odd inputs.
+\end{proposition}
+\begin{proof}
+At dividend $2^{17}$, the predecessor interval for quotient 200 contains
+653, 654, and 655. Their remainders are respectively 472, 272, and 72.
+Only the first and last enter level 14, with odd parts 59 and 9.
+At denominator $2^{14}$ these states have block lengths four and one:
+\[
+ 59\longmapsto41\longmapsto25\longmapsto9\longmapsto4,
+ \qquad 9\longmapsto4.
+\]
+The last division in each displayed chain has an even quotient.
+Exact inverse counts give 58 source ancestors of 653 and 10 of 655.
+Every ancestor of an odd state is odd, since an even input at a power-of-two
+denominator has only even remainders. Summing these source weights gives
+the histogram. Independent literal forward enumeration of all inputs
+confirms both ancestor counts and every histogram class.
+\end{proof}
+
+\begin{theorem}[Unbounded conditional means, even between adjacent levels]
+\label{thm:entry-quotient-unbounded}
+For every integer $t\ge1$, there exist $K$ and an even quotient $a$ with
+$v_2(a)=1$ such that $\mathcal B_{K+1,K,a}$ is nonempty and every input
+in it has the same level-$K$ block length $J\ge t$.
+Consequently no absolute constant bounds the block mean separately for
+every last-even-quotient group, even on the full dyadic grid or on its
+odd-input restriction.
+\end{theorem}
+\begin{proof}
+First choose a nonterminal odd dyadic state $\mu/2^{K_0}<1/3$ whose
+initial block has length $J\ge t$. Such states exist: prescribe the
+strictly increasing odd quotients $3,5,\ldots,2t+1$, choose a positive
+tail in $(0,1/(2t+2))$, and apply the inverse branches $(1-x)/q$.
+The resulting open cylinder contains a dyadic fraction with odd numerator.
+Its first $t$ quotients are odd and all their remainders are positive.
+
+Let $m_0=\mu,m_1,\ldots,m_{J-1}$ be its odd states at the nonterminal
+visits in that block. Set
+\[
+ d=2^{K_0}-\mu>2\mu,\qquad
+ M=\operatorname{lcm}(d,m_0,\ldots,m_{J-1}),\qquad
+ T=\operatorname{ord}_M(2).
+\]
+These moduli are odd. Choose $K=K_0+sT$, with $s\ge1$ sufficiently large
+that $2^{K+1}>d(d+1)$. The congruences
+$2^K\equiv2^{K_0}\pmod{m_i}$ preserve every remainder in the block,
+including its exit. Thus the state $\mu/2^K$ has exactly the same
+nonterminal block length $J$.
+
+The congruence modulo $d$ gives $2^K\equiv\mu\pmod d$. Define
+\[
+ N=2^{K+1},\qquad a=\frac{2(2^K-\mu)}d.
+\]
+The integer $(2^K-\mu)/d$ is odd, so $v_2(a)=1$.
+Also $N=ad+2\mu$ with $0<2\mu<d$, hence the division at predecessor
+$d$ has quotient $a$ and remainder $2\mu$. It enters level $K$ at
+odd part $\mu$.
+
+There is no other predecessor with quotient $a$. Indeed $N>d(d+1)$
+implies $a>d$, and $N=ad+2\mu<d(a+1)$ gives
+\[
+ \frac Na-\frac N{a+1}=\frac{N}{a(a+1)}<\frac da<1.
+\]
+The quotient interval $(N/(a+1),N/a]$ contains $d$ and therefore no
+other integer. Every input in $\mathcal B_{K+1,K,a}$ consequently passes
+through this one predecessor and then through the same length-$J$ block.
+The set is nonempty because the input $d$ itself belongs to it.
+All its inputs are odd, by the parity argument in the preceding proof.
+\end{proof}
+
+The theorem specifically conditions on the \emph{exact quotient} $a$.
+It does not assert unbounded means when conditioning only on $v_2(a)=1$,
+nor does it refute the aggregate bound of three. For the adjacent-level
+construction, the offending groups occur already within the coefficient
+of $z$ in the entry polynomials. A proof of the coefficient inequality
+cannot give each of these groups a nonnegative contribution separately.
+
+The file \path{code/entry_quotient_obstruction.py} implements the construction
+and the independent counts for the small witness. The saved certificates
+in \path{data/entry_quotient_obstruction.json} prescribe odd prefixes of
+lengths two through seven and certify conditional means at least as large.
+They retain the base states, multiplicative-order periods, and the
+inequality isolating the predecessor. For very large lifted exponents,
+all remainder checks use modular powers; neither the enormous dividend
+nor the enormous entry quotient needs to be materialized. Tests also
+verify isolation by exact quotient-interval endpoints and literal lifted
+divisions in smaller cases. The unrestricted statement follows from the
+cylinder and congruence construction above, rather than extrapolation of
+the saved examples.

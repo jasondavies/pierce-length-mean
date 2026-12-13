@@ -1,0 +1,505 @@
+\section{Transfer with exponential precision}
+\label{sec:exponential-law}
+
+We first bound the residue density just before using
+Proposition~\ref{prop:ap-run} for the first time to remove the
+initial information. We use only restrictions on digits. This
+point is useful because a cut on density values could create new
+Fourier conductors far above the products of the words.
+
+\subsection{Starting the comparison}
+
+In this section $\|\,\cdot\,\|$ means the $L^2$ norm on odd
+residues, or its equal Fourier norm. A word acts on an independent
+uniform input unless otherwise specified. All real word probabilities
+are as in Section~\ref{sec:windows}. The output for a word $w$
+has density $\rho_w(x)=(P_w)_o\boldsymbol1_{x\equiv C_w\bmod (P_w)_o}$
+as in Section~\ref{sec:windows}, with the convention that a
+word with no digits gives density one. We can carry any of the
+isometric marks above. Dropping positive restrictions on the
+words gives a majorant for the norm by taking the unmarked
+positive density, since the starting mark has norm one.
+
+\begin{lemma}\label{lem:ap-early}
+Let $\log R$ be between $T^{1/10}/2$ and $2T^{1/10}$.
+For any fixed $\delta>0$ we may delete a set of words in
+$[1,R)$ of real mass $O_\delta(e^{-c_\delta T})$ so that
+the output density of the remaining words has norm at most
+$e^{\delta T}$, with $c_\delta>0$.
+\end{lemma}
+\begin{proof}
+Fix a small constant $\epsilon>0$ and restrict to
+\[
+      J=|w|\le J_0=\lfloor\epsilon T/\log T\rfloor,
+       \qquad \prod_{a\in w}\tau(a)\le e^{\epsilon T}.
+\]
+The count has mean at most $1+\log R$, so the upper tail is
+bounded by $(e(1+\log R)/J_0)^{J_0}$ for large $T$. Here $e$
+in a positive real bound denotes the base of natural logarithms.
+The expectation of the divisor product is at most
+$\exp(\sum_{a<R}\tau(a)/a)\le\exp((1+\log R)^2)$. Thus the
+deletions cost $O(e^{-c_\epsilon T})$ by Markov's inequality.
+
+At a fixed output $x$ and fixed $J$ write $c_w(x)=
+p_{1,R}(w)\rho_w(x)$. On its supporting residue class,
+$c_w=R^{-1}\prod_{a\in w}2^{-v_2(a)}$. For a reverse choice at
+the current state $y$, give each binary digit range $[A,2A)$
+meeting $[1,R)$ equal weight, with $A$ a power of two.
+Within that range use relative weights $2^{-v_2(a)}$ on the
+digits whose odd parts divide $1-y$. Reverse by $(1-y)/a$
+in the odd residue rings. An impossible choice uses no weight.
+For a true transition $y=1-ax'$ the sum of the relative weights
+in the indicated range is at most
+\[
+                      2\tau(a)\tau_o(x';2A).
+\]
+Indeed each allowable odd part divides $a x'$ and splits into
+a divisor of $a$ and one of $x'$. There is at most the geometric
+sum two from powers of two. Here $\tau_o(x';Q)$ counts the odd
+positive integers up to $Q$ dividing the residue $x'$, so it
+is finite also when a coordinate is zero.
+
+Let $\pi_w(x)$ be the resulting product of reverse probabilities.
+The weights sum to at most one on the retained consistent words
+of length $J$. Write $x_i$ for the input residue immediately
+before digit $a_i$, and $A_i$ for its binary left endpoint.
+By Cauchy--Schwarz,
+\[
+ \Big(\sum_{w:\,|w|=J}c_w(x)\Big)^2
+ \le \sum_{w:\,|w|=J} c_w(x)\frac{c_w(x)}{\pi_w(x)},\qquad
+ \frac{c_w(x)}{\pi_w(x)}
+ \le e^{\epsilon T}(C(1+\log R))^J
+                          \prod_{i=1}^J\tau_o(x_i;2A_i).
+\]
+Use just consistent retained words in these sums. The integral
+of the last product against $c_w(x)$ is its true expectation
+on this word with an independent uniform input, times the word
+probability. This follows by changing variables by the affine
+word map, which is injective on the odd residue rings.
+
+Sum the latter expectations by fixing the bins
+$A_1\le\cdots\le A_J$. Drop ordering within bins and bound the
+weight by $\prod_i 1/a_i$. Expand each test using odd
+$d_i\le2A_i$. The condition $d_i\mid x_i$ for $i>1$ requires
+$a_{i-1}$ in at most one class modulo $d_i$ for any fixed earlier
+input and digits. Its harmonic cost is at most $1/d_i+1/A_{i-1}$.
+Eliminate the digits from last to first, the final digit costing
+at most one. At $i=1$ uniform input costs $1/d_1$.
+Thus after summation over divisors the cost per list of bins is
+at most
+\[
+           (C(1+\log R))^J\prod_{i>1} (A_i/A_{i-1})
+               \le (C(1+\log R))^J R .
+\]
+The empty word also satisfies the final bound. There are at
+most $(C(1+\log R))^J$ lists of bins. The square of the norm
+for each count is therefore at most
+$e^{\epsilon T}R(C(1+\log R))^{3J}$. Sum norms over $J$ and
+take $\epsilon$ sufficiently small depending on $\delta$.
+\end{proof}
+
+\begin{lemma}\label{lem:ap-start}
+For a power of two $C$ with $\log C=T$ sufficiently large, one may
+restrict the words in $[1,C)$ by digit conditions of total
+failure probability $O(e^{-c_3 T})$ for some $c_3>0$ as follows.
+Their count is at most $50T$. At the output, replacing the
+input residue by an independent uniform residue at
+the first power of two $A\ge e^{0.95 T}$, preserving the marks so far,
+changes the marked density in norm by $O(e^{-c_3 T})$.
+The same statement holds with $0.95$ replaced by a number in
+$[0.945,0.955]$. The bins defining the isometries in the large
+digit ranges may respect binary boundaries.
+\end{lemma}
+\begin{proof}
+Use the last interval $[A,C)$ for contraction. Its bins have
+the sizes of Section~\ref{sec:all-primes} at scale $T$.
+Require all its digits retained according to \eqref{eq:ap-good},
+at most one per bin, and its count between $0.018T$ and $10T$.
+Failure has probability $O(e^{-cT})$ by the harmonic estimates
+there, the sum of the squares of the bin means, and the usual
+exponential bounds for independent selections. Require also
+at most $40T$ selections below $A$, which fails with
+exponentially small probability.
+
+We bound the norm at $A$ by $\exp(10^{-4}T)$ after another
+deletion of exponentially small probability. For this use
+successive ranges going downwards from $A$, with logarithmic
+lower cutoffs $0.92$ times the logarithmic upper cutoff $s$,
+rounding integers up. Stop when the logarithmic cutoff first
+falls below $T^{1/10}$. Rounding at binary boundaries if needed
+only changes the logarithms by $O(1)$, so the remaining early
+range satisfies Lemma~\ref{lem:ap-early}. Use that lemma with
+$\delta=10^{-6}$. The displayed $s$ parameters are at least
+$T^{1/10}$ and their sum is at most $15T$ for large $T$.
+In each of their ranges use bins and digit restrictions at
+its own parameter $s$. There is no problem choosing bin
+endpoints at powers of two inside a range when all the outer
+cutoffs are also powers of two.
+
+Call a bin exceptional if it contains at least two selections or
+if it contains a selected digit failing \eqref{eq:ap-good}.
+Write $J_I$ for its number of selections. Outside a set of
+probability $O(e^{-cT})$ we can require
+\begin{equation}\label{eq:ap-exc}
+           \sum_{I\ {\rm exceptional}} s(I)J_I\le 10^{-6}T .
+\end{equation}
+Indeed the logarithm of the moment generating function of this
+sum at a sufficiently small fixed $\theta>0$ is bounded.
+At scale $s$, bins with a single bad selection contribute
+$O(e^{\theta s}e^{-c_0 s})$ in total by the harmonic estimate.
+For a mean $\mu_I=O(e^{-\gamma s})$, the contribution to the
+moment above one from at least two selections is at most
+$\sum_{j\ge2}(\mu_I e^{\theta s})^j/j!\ll \mu_I^2 e^{2\theta s}$.
+The sum of the means is $O(s)$ at this scale, so these costs
+are summable. Use independence between bins and Markov's
+inequality to deduce \eqref{eq:ap-exc}.
+
+Specify the exceptional bins and their exact selected digits.
+They cost a factor at most $\exp(\sum_I s(I)J_I/2)$ in operator
+norm by \eqref{eq:ap-b}, before their real probabilities.
+The remaining parts at each scale consist of consecutive runs
+of whole bins between the specified bins. On each run sum
+over counts up to $40T$ using \eqref{eq:ap-rough-start} with
+$s_1=1$. The norm cost is at most
+$(1+40T)\exp(10^{-6}s)$ per run. This applies since
+$40T\le s^{20}$ and the whole previous product is bounded by
+$\exp(40T^2)$ on the count restriction, so the conductor
+condition is met. On expanding counts separately keep their
+total bound before using the operator estimates. The sum of
+$s$ over runs is at most $15T+10^{-6}T$ by \eqref{eq:ap-exc}.
+Thus the factors $1+40T$ together cost $\exp(o(T))$.
+The sum over choices of exceptional bins with their
+probabilities costs at most
+$\prod_I (1+\Pr(I\ {\rm exceptional}))=\exp(o(1))$,
+since the good runs use their original probabilities, without
+conditioning. All costs combined are at most $\exp(10^{-4}T)$.
+
+Finally subtract the mass vector at $A$ times the uniform density.
+The difference has zero mass in every coordinate and norm at
+most $2\exp(10^{-4}T)$. For each allowed count in the last
+interval use \eqref{eq:ap-rough-start} at $T$ with $s_1=0.95$.
+Even after summing over counts,
+$10^{-4}+10^{-6}+0.018\log(0.95)<0$, proving the assertion.
+\end{proof}
+
+\subsection{A list of counts and valuation sums on the grid}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ap-tv}]
+Take $D$ sufficiently large and write $H=\min(D,L/D)$.
+All constants below can be chosen uniformly in the prescribed
+distances. Condition on the starting valuation $v\le T$ where
+\[
+ W=\log2\left\lfloor\frac{10^{-5}H}{40\log2}\right\rfloor,
+ \qquad T=40W,\qquad C=e^T,\qquad A=e^{38W}.
+\]
+On the odd grid take $v=0$. On the full grid the discarded
+probability is $O(2^{-T})$, including the analogous tail of the
+model. The probabilities below the cutoff agree. Start with the
+odd numerator at denominator $2^{k-v}$. We may assume $W$ is
+large, with $\log(2+D)/W$ as small as necessary, by decreasing
+$a$ in the theorem and taking $D$ sufficiently large.
+
+Use the following marks, both globally and restricted to any
+of the local segments used in the comparison.
+\begin{itemize}
+\item Keep the cumulative gain in exponent. Keep the count and
+valuation sum for each $D_i$ in \eqref{eq:fr-band}, including
+the earlier shift at the start of the segment.
+\item Keep the counts and valuation sums in the intervals of
+the list in the theorem. We may split those intervals at
+segment boundaries and combine the records by addition.
+\item Also keep counts and valuation sums separately in a
+bounded number of subintervals with endpoints at powers of two
+to check local restrictions.
+\end{itemize}
+Use one orthonormal vector per mark in the Hilbert space of
+square summable functions on the corresponding integer lattice,
+with zero initial increments. For a given binary length and
+valuation of the digit, these updates permute the basis. Indeed
+undo the change in cumulative gain first, after which one knows
+all the additions made to the other entries. The binary
+boundaries for the bins therefore suffice for the isometry
+requirement. An earlier list can be retained by conditioning on
+earlier real words.
+
+For a segment of logarithmic width $u$ tending to infinity with
+counts and valuation sums bounded by $100u$, the number of
+mark values is at most
+\begin{equation}\label{eq:ap-marks}
+ (1+u)^{O_r(1)}
+ \binom{\lceil100u\rceil+J}{J}^2,\qquad
+ J=2+\lceil u/(m_0\log2)\rceil .
+\end{equation}
+This counts nonnegative integer lists with bounded sum. Given
+any $\epsilon'>0$ this bound is at most $e^{\epsilon' u}$
+on taking $m_0$ sufficiently large and then $u$ sufficiently
+large, by $\binom{n}{j}\le(en/j)^j$.
+
+Start with the comparison at $C$ in Lemma~\ref{lem:ap-start}.
+Keep the restrictions of that lemma and require also total
+valuation at most $20T$ and \eqref{eq:win-basic} on each of
+the last two intervals of width $W$. The extra cost in real
+mass is $O(e^{-cW})$. Indeed the count bounds follow from the
+exponential moments of the independent indicators. The
+valuation bound follows by the argument of
+Lemma~\ref{lem:win-restrict}, with the same estimate for the
+whole range. These additional restrictions can be imposed
+by coordinate projection in the marked estimate, so the norm
+of the difference is still $O(e^{-cW})$.
+
+Subsequently use intervals with the same logarithmic width $W$
+until the right cutoff is at least $2^D$. Write $R$ for the
+right cutoff of any three intervals in the part starting at $A$,
+and $t'=\log R$. Then
+\[
+        T\le t'\le 2D,\qquad t'-3W\ge0.9t',\qquad
+                       W t'\le 10^{-6}L .
+\]
+On the three intervals impose \eqref{eq:win-basic} separately.
+Use the bins and restrictions \eqref{eq:ap-good} at scale $t'$,
+with at most one digit per bin, respecting binary boundaries.
+The additional restrictions fail with probability
+$O(e^{-c t'})$ by the same estimates as at the end of the
+initial range. Compare the true residue law starting from
+uniform input through the three intervals with the law using
+the first interval for its marks and starting afresh on
+uniform residues before the other two. Fix the count $j_0$
+on the first interval and the combined count $j$ on the
+last two, so $j\ge W$. Before imposing the remaining mark
+restrictions apply \eqref{eq:ap-signed}. Indeed the starting
+difference for the last two intervals is the output on the
+first interval minus its vector of masses times the uniform
+density. We have the same mark updates in both experiments.
+Project onto the allowed marks and sum over counts to get
+an error in norm
+\begin{equation}\label{eq:ap-local}
+                 (1+t')^{O(1)}(0.95)^W=O(e^{-cW}).
+\end{equation}
+The constant $c>0$ can be fixed independently of $m_0$.
+For the equality take $a$ sufficiently small as above.
+
+Here are details for transferring both comparisons. In either
+one let $n$ be the starting denominator on the segment, $R$
+its final cutoff and $n_e=n/2^e$ the final denominator for a
+mark with gain $e$. All these denominators have logarithms
+at least $L/2$ since total exponent removed including $v$ is
+$O(D)$. The initial and restarted grids are uniform odd grids
+as in Proposition~\ref{prop:win-reset}. They have exactly
+their reference cardinalities since all cutoffs and denominators
+are powers of two with the denominators much larger.
+The maximum product of any word used in the first comparison
+is at most $e^{50T^2}$, and on a triple it is at most
+$e^{6W t'}$. The number of words in either comparison is at
+most $e^{L/100}$ by counting all words of at most $50T$ or
+$6W$ digits respectively. By \eqref{eq:win-grid}, using
+positive final remainders, the real and actual word masses
+differ in sum on any of the retained sets by $O(e^{-L/4})$.
+In the restarted version sum over the earlier real word with
+its own probability. These estimates apply also without the
+temporary arithmetic restrictions, with just the count and
+valuation bounds. In particular loss by termination or other
+omissions is accounted for by the complementary mass.
+
+For each mark $\nu$ let $F_\nu$ denote the signed density in
+the comparison on odd residue rings. Exactly as in
+\eqref{eq:win-finite} the signed mass for the output odd
+numerator $b$, $0<b<n_e/R$, equals
+\[
+                       \frac{2R}{n_e}F_\nu(b/n_e).
+\]
+Thus the sum over marks of the squared norms with grid
+weights $2R/n_e$ is at most
+$\sum_\nu\|F_\nu\|^2+O(e^{-L/4})$. Indeed each product of two
+word densities is bounded by $e^{L/50}$ times an indicator
+of one class, whose discrepancy costs at most $2R/n_e$.
+The total absolute coefficients before these products are
+at most four. This estimate uses only pairs of words.
+By Cauchy--Schwarz the sum of absolute errors costs at most
+the square root of \eqref{eq:ap-marks} times the resulting
+norm. Take $u=T$ or $3W$ and fix $\epsilon'$ so small that
+the resulting error is $O(e^{-c' W})$ for some $c'>0$.
+Choose $m_0$ accordingly. The temporary restrictions can now
+be removed at this cost, leaving just the count and valuation
+bounds and positivity. On $[1,A)$ one may use the bounds
+$40T$ on count and $20T$ on gain instead of any bounds involving
+the final pair, since the real probabilities of all changes are
+exponentially small and the word estimates apply with these
+bounds too (the total count is still at most $50T$).
+
+To combine the comparisons, after the first one the law is
+that of a real word up to $A$ followed by the last two
+intervals on a fresh grid with the appropriate starting
+denominator. Append one actual interval. Conditional on the
+earlier real word, apply the triple comparison to advance
+the pair of actual intervals by one. All previously accumulated
+marks are updated by the same rule. Absolute errors do not
+increase under the subsequent transitions with deletions.
+Replace the very last two actual intervals by real words by
+the word mass count alone. Include the omitted probabilities
+in the real experiment, at cost $O(e^{-cW})$ per comparison.
+This gives a comparison of subprobabilities with the full
+model. The missing mass on the true grid is at most the
+resulting sum of absolute errors, so restoring it costs at
+most the same again. On the positive trajectories used here
+\eqref{eq:fr-band} is the exact band condition. No later digit
+can contribute to the marks requested. The total cost is
+$O_r((1+D)e^{-c' W})=O_r(e^{-cH})$ after a last decrease of
+$a$ and $c$. Averaging the starting valuation proves the theorem.
+\end{proof}
+
+\subsection{Consequences for paths and moments}
+
+\begin{corollary}\label{cor:ap-coupling}
+Under the range and notation of Theorem~\ref{thm:ap-tv} with
+a sufficiently small absolute $a$, there is a coupling of the
+whole grid trajectory and the model for which, for all $x\ge0$,
+\begin{align}
+ &\Pr\left\{\max_{0\le d\le D}
+      (|U_{k,d}-X_d|+|Z_{k,d}-Z_d|)>C\log(2+D)+x\right\}
+             \ll e^{-cH}+e^{-cx} .\label{eq:ap-couple}
+\end{align}
+The bound \eqref{eq:q-tail} holds for the full range
+$t_0\le t\le H$ here, without the restriction $t\le L^{0.22}$.
+\end{corollary}
+\begin{proof}
+Couple the starting valuations and lists of Theorem~\ref{thm:ap-tv}
+at their common mass by taking the minimum of the two probabilities
+at each value. Complete each trajectory by its conditional law.
+Off the mismatch event, the inclusion of digits at any distance
+$d$ is determined block by block except inside at most one block.
+Indeed at the start of a block of binary lengths $l,\ldots,l'$
+let $j$ be the initial valuation plus earlier accumulated gain, and
+let $V$ be the gain on the block. If $l'+j+V\le d$ all its digits
+pass the band test. If $l+j>d$ none do, and if $l'+j+V>d$
+every later block is excluded. This works also on empty blocks.
+Thus if $M$ is the largest sum of count and gain on any model
+block then the maximum on the left is at most $2M$ on agreement.
+Each block has a uniformly bounded exponential moment for that sum,
+by independence and
+\[
+ \sum_{q\ {\rm in\ block}}\frac{e^{u(1+v_2(q))}}{q+1}
+      \ll (1+m_0)\sum_{h\ge0}e^{u(1+h)}2^{-h}\ll_{m_0}1
+       \quad(0<u\le(\log 2)/2).
+\]
+Indeed the harmonic sum over multiples of $2^h$ in the interval
+is $O((1+m_0)2^{-h})$. Sum the exponential tail over the blocks
+to prove \eqref{eq:ap-couple}.
+
+Apply \eqref{eq:q-real} to the model up to logarithmic size
+$2D$ and discard initial valuations greater than $t$. The last
+band inversion in the proof of Theorem~\ref{thm:q-tail} gives
+the required bound in the model. In \eqref{eq:ap-couple} take
+$x=\sqrt{Dt}\ge t$ and absorb $\log(2+D)=O(\sqrt{Dt})$.
+\end{proof}
+
+\begin{corollary}\label{cor:ap-mean}
+On either grid, in the same range and with $D\le M\le D e^{c_4 H}$,
+for sufficiently small $a,c_4>0$, there is $c_5>0$ such that
+\[
+\begin{split}
+ \E U_{k,D}^M &= \alpha D+\kappa_V+O(e^{-c_5 H}),\\
+ \E Z_{k,D}^M &= C_0+O(e^{-c_5 H}),\\
+ \E G_{k,D} &= \alpha D+\kappa_V-C_0+O(e^{-c_5 H}).
+\end{split}
+\]
+For each fixed $p\ge1$, \eqref{eq:q-moment} holds with $T_0=H$
+after decreasing $a$ and the cap exponent depending on $p$.
+\end{corollary}
+\begin{proof}
+For the first moments argue as in Corollary~\ref{cor:fr-capped},
+using $G_{k,D}\le2D$ and the same bound on the model gain.
+The error from total variation is $O((M+D)e^{-cH})$.
+The cap changes the model mean by $O(e^{-c'D})$.
+Choose $a$ so that $\log(2+D)\le cH/4$ for large $D$,
+then take $c_4\le c/4$. For the maximal moments use the extended
+tail bound of Corollary~\ref{cor:ap-coupling} in the integration
+argument of Corollary~\ref{cor:q-moment}.
+\end{proof}
+
+\begin{theorem}\label{thm:ap-brownian}
+Suppose $D\to\infty$, $D\log(2+D)\le aL$ for sufficiently small
+absolute $a>0$. On both grids linearly interpolate the vectors
+\[
+           D^{-1/2}(U_{k,d}-\alpha d,Z_{k,d}),
+             \qquad 0\le d\le D ,
+\]
+at times $d/D$. The resulting random continuous functions converge
+in law in the uniform norm to a two-dimensional Brownian motion
+with covariance per unit time $\Sigma$ of \eqref{eq:near-empirical}.
+For continuous functionals with growth at most a fixed power
+of the uniform norm, their expectations converge too if the counts
+in both coordinates are capped as in Corollary~\ref{cor:ap-mean}
+with constants sufficiently small for the power. For the centered
+valuation-gain process alone the last assertion holds without a cap.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:ap-couple} the two interpolated paths on the coupled
+space differ by $o_{\Pr}(1)$ in uniform norm. It suffices to prove
+the claim for $X_d,Z_d$. We detail the passage to the random clock.
+
+Use $N(s),W(s)$ of \eqref{eq:marked-harmonic} and the vector process
+\[
+                    B_D(u)=D^{-1/2}(N(Du)-Du,W(Du)-Du),
+                  \qquad 0\le u\le2 .
+\]
+Its finite dimensional distributions converge to those of a
+Brownian motion $B$ of covariance per unit time
+$\left(\begin{smallmatrix}1&1\\1&3\end{smallmatrix}\right)$
+by the proof of \eqref{eq:joint-digit-clt} on disjoint increments.
+The same proof covers $u=0$ by the bounded initial term.
+For tightness subdivide $[0,2]$ into intervals of length at most
+$\delta$ and number $O(1/\delta)$. For fixed $\varepsilon,\delta>0$
+the probability that the oscillation on one interval exceeds
+$\varepsilon$ is at most $C\exp(-c\varepsilon^2/\delta)$
+for large $D$ and $\delta$ sufficiently small depending on
+$\varepsilon$. This follows from \eqref{eq:q-real} with size
+$\lceil D\delta\rceil$ and parameter a small constant times
+$\varepsilon^2/\delta$. Use both one-sided limits there.
+Summing and then letting $\delta$ decrease proves the uniform
+modulus estimate, including that the maximal jump is $o_{\Pr}(1)$.
+Consequently interpolation on the mesh $1/D$ has the same limit
+and differs by $o_{\Pr}(1)$ in the uniform norm. Here we used the
+usual tightness criterion on continuous functions, which follows
+by bounding the initial value and the moduli at a sequence of
+scales tending to zero and applying Arzel\`a--Ascoli.
+
+Write $\lambda=\log 2$, and let $v$ be the initial valuation.
+The test for passing band distance $d$ is exactly
+\[
+                  \log q+\lambda W(\log q-)<\lambda(d-v).
+\]
+For $d>v$ take $s_d$ to be the first time when
+$s+\lambda W(s)\ge\lambda(d-v)$, and for $d\le v$ set $s_d=0$.
+The included sums differ from $N(s_d),W(s_d)$ by at most one
+digit and its valuation, allowing also the digit at zero.
+These errors are $o_{\Pr}(\sqrt D)$ uniformly by the maximal
+jump estimate. The clock overshoot is bounded by $\lambda$
+times the largest valuation jump plus $\lambda v$, and
+$v=O_{\Pr}(1)$. Thus uniformly for $0\le d\le D$,
+\[
+       \frac{s_d-\alpha d}{\sqrt D}
+            =-\alpha B_{D,2}(s_d/D)+o_{\Pr}(1).
+\]
+In particular $s_d/D-\alpha d/D=o_{\Pr}(1)$ uniformly,
+so we can substitute $\alpha d/D$ for $s_d/D$ in both
+coordinates of $B_D$, by the modulus estimate. The limiting
+process at time $t$ is therefore
+\[
+        \big(B_1(\alpha t)-\alpha B_2(\alpha t),
+                          B_1(\alpha t)-B_2(\alpha t)\big).
+\]
+This gives the stated covariance and proves the limit.
+The caps change the paths with probability tending to zero
+by the maximal tail bound and $\alpha<1$. Use the maximal
+moment estimate of Corollary~\ref{cor:ap-mean} at a power
+strictly higher than the growth exponent to obtain uniform
+integrability, also for the uncapped valuation gain.
+\end{proof}
+
+The script \path{code/all_primes.py} records exact small comparisons
+of block lists. Its accompanying tests check the unit-fiber identity
+\eqref{eq:ap-frame}, the prime-power factors in Lemma~\ref{lem:ap-proj},
+both phase replacements used for \eqref{eq:ap-diag} and the ordered
+recurrence. The finite Fourier calculations use complex arithmetic
+with a tolerance. The record probabilities are rational.

@@ -1,0 +1,320 @@
+\section{Averaging over the small primes}
+\label{sec:sp}
+
+Here and in the next section we study the joint law of the actual
+count and valuation gain at prescribed initial band distances. Our
+goal will be a comparison in total variation with the independent
+model. In particular we want to remove the need to average the
+Gaussian law over distances. The smaller primes in the argument
+require mixing for very large moduli. This section gives the
+estimate used for them.
+
+Let $T$ tend to infinity, put $s=\log T$ and fix
+\[
+ z=\exp(s^{100}),\quad \mathcal S=\{p:2<p\le z,\ p\text{ prime}\}.
+\]
+The exponents of $s$ here are chosen for separation of scales.
+We work on the product of the $p$-adic integers for $p\in\mathcal S$
+with its uniform probability measure. Again one may first work on
+sufficiently divisible odd moduli. A Fourier coordinate of conductor
+$d$ is the integral against $\exp(-2\pi i a x/d)$ for
+$a\in(\mathbb Z/d\mathbb Z)^\times$, with one constant coordinate
+at $d=1$. Only $d$ supported on $\mathcal S$ are used. Write
+$\mathcal H_d$ for the space of these $\varphi(d)$ coordinates,
+with the ordinary sum of squares norm. Parseval identifies the
+orthogonal sum with $L^2$.
+
+For a random positive multiplier $b$, independent of $x$, write
+$\mathcal T$ for the pushforward on densities by $x\mapsto 1-bx$,
+averaged over $b$. The corresponding map on Fourier coordinates is
+\begin{equation}\label{eq:sp-update}
+ (\mathcal T u)(d,a)=
+ e(-a/d)\,\E_b u\left(d/g,-ab/g\bmod d/g\right),
+ \qquad g=(b,d),\quad e(y)=\exp(2\pi i y).
+\end{equation}
+For all $b$ this is obtained by substituting in the character.
+For later use, a deterministic multiplier sends a density $f$ to
+\[
+ b_s\boldsymbol1_{b_s\mid1-x}\,f((1-x)/b)
+\]
+where $b_s$ denotes its $\mathcal S$ part. Its norm as an operator on
+$L^2$ is $\sqrt{b_s}$, by changing variables. It sends frequencies of
+conductor at most $D$ to ones of conductor at most $b_s D$.
+
+\subsection{A two-step estimate at large conductors}
+
+For now the multipliers in each step may have any law supported on
+$[1,e^T]$ with point masses at most $\exp(-T+s^{400})$. We only use
+coordinates of conductor at most
+\[
+ D_{\max}=\exp(Ts^{450}).
+\]
+In operator estimates insert the orthogonal projection to this
+range at every step. Call conductors $d>e^{T/10}$ high and denote
+the associated projection within the range by $P_{\rm hi}$.
+
+\begin{lemma}\label{lem:sp-high}
+For sufficiently large $T$, any single step has norm at most
+$\exp(T^{4/5})$. For two successive steps, with possibly different
+multiplier laws,
+\[
+ \|P_{\rm hi}\mathcal T_2\mathcal T_1\|_{2\to2}
+       \le \exp(-T/s^{102}).
+\]
+\end{lemma}
+\begin{proof}
+We give details both for the nonunit multipliers and for
+the cancellation in the unit sums.
+
+First, for a fixed output conductor $d$ and a divisor $g$ of $d$,
+put $m=d/g$. The contribution of $(b,d)=g$ is a map from
+$\mathcal H_m$ to $\mathcal H_d$. Before the phase $e(-a/d)$ it
+consists of convolution by the weights of the units $-b/g$ on
+$(\mathbb Z/m\mathbb Z)^\times$, followed by pullback under reduction
+from units modulo $d$. The reduction is onto, so the latter has norm
+$\sqrt{\varphi(d)/\varphi(m)}\le\sqrt g$. The sum of the weights is at
+most $e^{s^{400}}/g$. This gives the bound
+\[
+                         e^{s^{400}}/\sqrt g
+\]
+on the norm of this block.
+
+Here is the estimate to assemble such blocks. Suppose their norms
+are bounded by $M/\sqrt g$, keeping any subset of blocks. Set
+\[
+ w(g)=\prod_{p^j\parallel g}T^{-1/2}p^{-(j-1)/2},
+ \qquad \delta=1/\log z.
+\]
+Then for all $d\le D_{\max}$,
+\begin{align}
+ \sum_{g\mid d} w(g)&\le \exp(T^{2/3}),\label{eq:sp-row}\\
+ \sum_{g=g_s} \frac{g^\delta}{g w(g)}
+     &\le \exp(T^{2/3}).\label{eq:sp-col}
+\end{align}
+Indeed the first product has local factors $1+O(T^{-1/2})$
+at at most $O(Ts^{450})$ primes. For the second, the sum at a
+prime beyond the term one is at most $O(\sqrt T/p)$, using
+$p^\delta\le e$ and the convergent geometric sum with ratio
+$p^{-1/2+\delta}$. Use~\eqref{eq:weighted-mertens} and
+$\log\log z=100\log s$. The estimates follow for sufficiently
+large $T$. Apply Cauchy--Schwarz at each $d$ with weights $w(g)$,
+then sum over $d$ and group the inputs by $m=d/g$. The squared norm
+is at most $M^2\exp(2T^{2/3})$. If only $g>e^{T/1000}$ occurs it
+is at most
+\begin{equation}\label{eq:sp-large-g}
+             M^2\exp(2T^{2/3}-\delta T/1000)
+\end{equation}
+by keeping the indicated saving in~\eqref{eq:sp-col}. This proves
+the single-step estimate and handles the terms in two steps having
+either $g$ above that threshold, even after multiplication by the
+other single-step bound.
+
+We next estimate a fixed block with $g\le e^{T/1000}$ when
+$\log m\ge0.09T$. On the unit group of modulus $m$ use the
+orthonormal basis of multiplicative characters, each divided by
+$\sqrt{\varphi(m)}$. The convolution above is diagonal there.
+Multiply its eigenvalues by $g$ and denote the resulting numbers
+by $S(\chi)$. Up to complex conjugation and a factor of absolute
+value one, they have the form
+\[
+ S(\chi)=\sum_{\substack{b'\le X\\(b',m)=1}} c_{b'}\chi(b'),
+ \qquad X=e^T/g,\qquad
+ 0\le c_{b'}\le e^{s^{400}}/X .
+\]
+In particular $|S(\chi)|\le e^{s^{400}}$. We claim that fewer than
+$m^{0.22}$ eigenvalues satisfy
+\begin{equation}\label{eq:sp-large-chi}
+                        |S(\chi)|>e^{-T/1000}.
+\end{equation}
+Take $r=\lceil0.85\log m/\log X\rceil$. It is a positive integer
+$O(s^{450}+1)$. Expanding the $2r$-th moment and using character
+orthogonality gives
+\begin{align*}
+ \sum_\chi |S(\chi)|^{2r}
+ &\le m\, e^{2rs^{400}}X^{-2r}
+      X^r(1+X^r/m)\max_{n\le X^r}\tau_r(n) \\
+ &\le m^{0.15+o(1)}+m^{o(1)} .
+\end{align*}
+Here $\tau_r(n)$ counts ordered factorizations into $r$ positive
+integers. For each first tuple the other product has one specified
+residue and lies in $[1,X^r]$. For the uniform divisor bound, primes
+$p\le T^{1/2}$ contribute at most
+$(1+\log_2(X^r))^{r T^{1/2}}=\exp(o(T))$ to $\tau_r(n)$.
+At the larger primes distribute the copies in at most $r$ ways
+apiece. Their total number is at most $2r\log X/s$, and
+$\log r=O(\log s)$. Since $r\log X=O(\log m)$ this gives
+$m^{o(1)}$ as claimed. Also $2rT/1000<0.03\log m$. Markov's
+inequality proves~\eqref{eq:sp-large-chi} with the asserted count.
+
+Consider now a pair of blocks with successive ratios $g_1,g_2$
+at most $e^{T/1000}$ and output $d>e^{T/10}$. Write
+\[
+             m=d/g_2,\qquad l=m/g_1.
+\]
+The conductor requirement in the preceding argument is met at both
+$l$ and $m$. Discard for a moment the characters satisfying
+\eqref{eq:sp-large-chi}. The part of either block on the other
+characters has norm at most $e^{-T/1000}/\sqrt{g_i}$.
+It remains to pass from the exceptional characters at $l$ to those
+at $m$. The pullback of a character at $l$ is a character at $m$,
+with the normalization factor already accounted for. In between
+the convolutions the phase in~\eqref{eq:sp-update} gives matrix
+entries of absolute value at most
+\[
+ \frac{1}{\varphi(m)}
+    \left|\sum_{a\bmod m}^{\times} e(-a/m)\chi(a)\right|
+ \le \frac{\sqrt m}{\varphi(m)}=m^{-1/2+o(1)}.
+\]
+Indeed the character here is a product of two unit characters,
+one conjugated. All the additive frequencies coprime to $m$
+have Gauss sums of the same magnitude. Additive Parseval bounds
+the sum of squares over all frequencies by $m\varphi(m)$.
+The totient estimate also follows from~\eqref{eq:weighted-mertens}.
+Thus the norm of this submatrix is at most
+$m^{-1/2+0.22+o(1)}$ by the sum of its squared entries.
+Combining the exceptional and complementary parts, the norm of
+the block product is at most
+\[
+               \frac{e^{-T/2000}}{\sqrt{g_1g_2}} .
+\]
+For instance one can bound the two terms having a complementary
+factor by $2e^{-T/1000+s^{400}}/\sqrt{g_1g_2}$, and the last
+one by $e^{2s^{400}}m^{-0.28+o(1)}/\sqrt{g_1g_2}$.
+The block estimate can be summed by applying
+\eqref{eq:sp-row}--\eqref{eq:sp-col} twice to the nonnegative
+matrix with entries $1/\sqrt{g_i}$. This costs at most
+$\exp(2T^{2/3})$. Adding back~\eqref{eq:sp-large-g} proves the
+lemma.
+\end{proof}
+
+
+\subsection{A long initial word at the small primes}
+
+Let $A$ be an integer with $T-s^{10}\le\log A\le T$. Consider
+the law $p_{1,A}$, with independent uniform starting residues.
+Throughout the next estimates, $O_B(T^{-B})$ for every fixed
+$B>0$ will mean a bound valid for each $B$ with its own threshold.
+Let $H=\lceil A e^{-s^{300}}\rceil$. Make the following restrictions
+depending only on the word.
+\begin{enumerate}
+\item In $[1,H)$ the count and exponent removed are each at most
+$20T$ and every selected digit has $\Omega$ at most $s^3$.
+\item In $[H,A)$ the count is between $s^{300}/2$ and $2s^{300}$,
+each selected digit has valuation at most $s^2$ and there is
+at most one selection in each of the bins described below.
+\end{enumerate}
+Take consecutive integer bins with relative widths between
+$e^{-s^3}$ and $3e^{-s^3}$, using the ratio of bin length to
+its left endpoint. These exist by rounding and absorbing the
+last fragment. Under $p_{1,A}$ the discarded mass is $O_B(T^{-B})$
+for every $B$. For the first part use the exponential moment bounds
+for counts and valuations, and
+\[
+ \sum_{b\le e^T}\frac{(5/4)^{\Omega(b)}}b\ll (1+T)^2
+\]
+by the Euler product. For the second use the count bound,
+the harmonic sum for multiples of $2^{\lfloor s^2\rfloor}$, and the
+sum of the squared means of the counts in the bins, which is
+$O(s^{300}e^{-s^3})$.
+
+Denote by $h$ the stationary product density on $\mathcal S$
+from the proof of Lemma~\ref{lem:q-signed}. At each prime its
+value is $p/(p+1)$ times
+$1+(1-1/p)\sum_{j\ge1}\boldsymbol1_{p^j\mid x-1}$. Thus its Fourier
+coordinates at conductor $d$ are
+\begin{equation}\label{eq:sp-stationary}
+ u_*(d,a)=e(-a/d)\,\frac1d\prod_{p\mid d}\frac p{p+1}.
+\end{equation}
+For example at $p^i$ one sums the terms with $j\ge i$ and uses
+$\sum_{j\ge i}p^{-j}=p^{-i}/(1-1/p)$. This also shows that
+$\|h\|_2^2\le\sum_{d=d_s}1/d\ll\log z$.
+
+\begin{proposition}\label{prop:sp-prefix}
+Fix an allowed word below $H$ and fix the occupied bins and the
+valuation of the selection in each on $[H,A)$. Write $r$ for the
+density at the small primes at $A$ under this conditioning. Uniformly
+in these specifications,
+\[
+                         \|r-h\|_2\le e^{-s^{250}} .
+\]
+Consequently the same bound holds for the sum of $L^2$ errors
+on replacing the output by $h$ times its mass in each class
+of any marks determined by the specifications.
+\end{proposition}
+\begin{proof}
+Write $j$ for the number of occupied bins. The multipliers in those
+bins are independent. In one bin the law is proportional to $1/b$
+on a progression of odd multiples of $2^v$, $v\le s^2$.
+The atom bound of Lemma~\ref{lem:sp-high} holds since the number
+of choices is at least $\exp(T-2s^{300})$. On every odd modulus
+$d\le e^{T/10}$ the sum of absolute errors from uniform is at most
+$e^{-4T/5}$. Indeed the progression cycles through all residues,
+and the harmonic weights are decreasing, so the sum of absolute
+errors is at most twice $d$ times the largest atom by summation
+by parts.
+
+The initial density for this string, from the specified earlier
+word, is a constant times the indicator of one class of modulus
+at most $z^{20Ts^3}$, and its norm is at most $\exp(Ts^{105})$.
+Even if each later multiplier contributes $e^T$, the conductor
+support through the string stays within $D_{\max}$. Hence there is
+no error from the intermediate projections in Lemma~\ref{lem:sp-high}.
+
+For each $d\le e^{T/10}$ also consider all coordinates at divisors
+of $d$. At each step their maximum absolute change from using an
+ideal uniform multiplier instead is at most $e^{-4T/5}$, since
+the coordinates of any probability measure have modulus at most
+one. The ideal and actual operators on these coordinates are
+contractions in the maximum norm. Thus up to step $j$ the total
+error compared with the ideal chain is at most $j e^{-4T/5}$.
+On ideal averaging the operator $P$ has the form
+\[
+ (Pu)(d,a)=\frac{e(-a/d)}d
+                     \sum_{l\mid d}\ \sum_{b\bmod l}^{\times}u(l,b).
+\]
+Indeed $-ab\bmod d$ is uniform as $b$ varies. After one step the
+coordinates are $e(-a/d)h_d$ with $|h_d|\le1$, and subsequently
+\[
+ h'_d=\frac1d\sum_{l\mid d}\mu(l)h_l
+\]
+by the primitive exponential sum. The latter sum at frequency one
+is $\mu(l)$ by inclusion-exclusion. The stationary values in
+\eqref{eq:sp-stationary} have $h_1=1$ as does the present chain.
+After two steps $|h_d|\le2^{\omega(d)}/d$, where $\omega$ counts
+distinct prime factors. For differences $\Delta_d$ from stationarity
+the maximum of $d|\Delta_d|/2^{\omega(d)}$ contracts thereafter by
+a factor at most $5/6$. In fact for $d>1$
+\[
+ 2^{-\omega(d)}\sum_{\substack{l\mid d\\ l>1}}
+                 |\mu(l)|\,2^{\omega(l)}/l
+ \le 2^{-\omega(d)}\prod_{p\mid d}(1+2/p)\le5/6 .
+\]
+We used that the primes are odd.
+
+Consequently after any $i\ge2$ steps the low part has norm
+$s^{O(1)}$, with error from stationarity there at most
+\[
+       (5/6)^{i-2}s^{O(1)}+ e^{-T/2}.
+\]
+Indeed there are at most $e^{T/5}$ low coordinates and
+$\sum_{d=d_s}4^{\omega(d)}/d\ll(\log z)^4$ by Euler products.
+The stationary high tail has squared norm bounded by
+\[
+ \sum_{\substack{d=d_s\\d>e^{T/10}}}1/d
+ \le e^{-T/(10\log z)}\sum_{d=d_s}d^{-1+1/\log z}
+ \le e^{-T/(10\log z)}s^{O(1)}
+\]
+using $p^{1/\log z}\le e$.
+
+Group the final steps in pairs from the right, leaving two or
+three steps at the beginning. The norm after these first steps is
+at most $\exp(2Ts^{105})$ by the single-step bound. At every
+subsequent pair the high norm is bounded by
+$\exp(-T/s^{102})$ times the sum of the preceding high and low
+norms by Lemma~\ref{lem:sp-high}. Since the low norms are
+$s^{O(1)}$ and there are at least $s^{300}/5$ pairs, the final
+high norm is at most $\exp(-T/(2s^{102}))$. Together the low
+and high estimates prove the result. The marked version follows
+by the triangle inequality, weighting each conditioning by its
+ordinary probability before summation.
+\end{proof}

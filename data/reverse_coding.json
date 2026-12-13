@@ -1,0 +1,119 @@
+{
+  "scope": "Finite identities and weight bounds only. See the proof for asymptotic claims.",
+  "forced_primes": [
+    {
+      "cutoff": 6,
+      "probabilities": {
+        "2": "11/90",
+        "3": "1/24",
+        "5": "0"
+      }
+    },
+    {
+      "cutoff": 10,
+      "probabilities": {
+        "2": "103/630",
+        "3": "2/35",
+        "5": "31/1680",
+        "7": "1/80"
+      }
+    },
+    {
+      "cutoff": 14,
+      "probabilities": {
+        "2": "1121/6006",
+        "3": "506833/5605600",
+        "5": "78779/2794176",
+        "7": "19/1980",
+        "11": "1/168",
+        "13": "0"
+      }
+    },
+    {
+      "cutoff": 18,
+      "probabilities": {
+        "2": "132641/656370",
+        "3": "1271/13104",
+        "5": "372477943/10461394944",
+        "7": "42622787/2668723200",
+        "11": "2887/589680",
+        "13": "1/252",
+        "17": "0"
+      }
+    }
+  ],
+  "grids": [
+    {
+      "denominator": 128,
+      "cutoff": 8,
+      "terminal_before_cutoff": 6,
+      "positive_interior": 114,
+      "positive_boundary": 8,
+      "positive_words": 48,
+      "starts_in_long_cylinders": 0,
+      "positive_endpoint_depth_pairs": 55,
+      "largest_nonempty_fibre": 12,
+      "largest_positive_depth_weight_sum": "21/64"
+    },
+    {
+      "denominator": 256,
+      "cutoff": 12,
+      "terminal_before_cutoff": 14,
+      "positive_interior": 242,
+      "positive_boundary": 0,
+      "positive_words": 128,
+      "starts_in_long_cylinders": 0,
+      "positive_endpoint_depth_pairs": 76,
+      "largest_nonempty_fibre": 18,
+      "largest_positive_depth_weight_sum": "85/256"
+    },
+    {
+      "denominator": 4096,
+      "cutoff": 8,
+      "terminal_before_cutoff": 6,
+      "positive_interior": 4082,
+      "positive_boundary": 8,
+      "positive_words": 118,
+      "starts_in_long_cylinders": 2954,
+      "positive_endpoint_depth_pairs": 1750,
+      "largest_nonempty_fibre": 15,
+      "largest_positive_depth_weight_sum": "21/64"
+    },
+    {
+      "denominator": 8192,
+      "cutoff": 16,
+      "terminal_before_cutoff": 14,
+      "positive_interior": 8078,
+      "positive_boundary": 100,
+      "positive_words": 1562,
+      "starts_in_long_cylinders": 1536,
+      "positive_endpoint_depth_pairs": 1972,
+      "largest_nonempty_fibre": 72,
+      "largest_positive_depth_weight_sum": "1585/4608"
+    },
+    {
+      "denominator": 5040,
+      "cutoff": 12,
+      "terminal_before_cutoff": 184,
+      "positive_interior": 4772,
+      "positive_boundary": 84,
+      "positive_words": 508,
+      "starts_in_long_cylinders": 1260,
+      "positive_endpoint_depth_pairs": 1456,
+      "largest_nonempty_fibre": 49,
+      "largest_positive_depth_weight_sum": "39641/103680"
+    },
+    {
+      "denominator": 5003,
+      "cutoff": 12,
+      "terminal_before_cutoff": 1,
+      "positive_interior": 5002,
+      "positive_boundary": 0,
+      "positive_words": 610,
+      "starts_in_long_cylinders": 1248,
+      "positive_endpoint_depth_pairs": 1711,
+      "largest_nonempty_fibre": 14,
+      "largest_positive_depth_weight_sum": "37/128"
+    }
+  ]
+}

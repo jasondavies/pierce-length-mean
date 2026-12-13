@@ -1,0 +1,3508 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\emergencystretch=2em
+\newtheorem{proposition}{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\title{Pierce lengths at powers of two and general denominators}
+\author{Research with OpenAI Codex}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\paragraph{Status.}
+For every sufficiently large $N$, Theorem~\ref{thm:universal}
+gives $Q(N)\gg \log N/\log\log N$, with the same order of
+lower bound outside a vanishing fraction of numerators.
+Theorem~\ref{thm:un-tv} compares the joint early count and gcd
+law to the independent digit model. On the highly divisible
+family $n_y$ of \cite{meanproject}, Theorem~\ref{thm:tuned}
+gives $Q(n_y)\ge (1-o(1))y$. Proposition~\ref{prop:factor}
+estimates the mean log gcd in the comparison range, and
+Theorem~\ref{thm:factor-model} gives a second term for the
+independent model. Theorem~\ref{thm:gains} gives a matching upper bound
+for the number of steps that change the reduced denominator on
+$n_y$. Corollary~\ref{cor:uc-mean} gives an uncapped estimate for
+the number of digits below $X$ through a constant times
+$\sqrt{\log N\log\log\log N}$ in $\log X$ on this family.
+Theorem~\ref{thm:recsize} estimates the number of starts
+sharing the same remaining numerator and the same products of
+gains in groups of consecutive positions. The threshold lies
+between pairs and triples.
+Theorem~\ref{thm:desc-tail} bounds the full length on a
+logarithmic scale. Theorem~\ref{thm:desc-chains} reduces a
+sublogarithmic mean bound on $n_y$ to contributions from long
+stretches with almost constant remainders and visit probabilities.
+For the maximum over numerators, Theorem~\ref{thm:avmax}
+gives an upper bound of $O_\varepsilon(X^{1/7+\varepsilon})$
+on average over denominators up to $X$, including a separate
+average over primes.
+These arguments are research drafts. Optimality and the full dyadic asymptotic remain open.
+For $N=2^k$, Theorem~\ref{thm:windows} gives $Q_k\gg k/\log k$.
+Theorem~\ref{thm:typical-windows} extends the same order to individual
+lengths outside a fraction $o(1)$ of the numerators.
+Theorems~\ref{thm:near-process} and~\ref{thm:near-progress} give the
+predicted rate in probability through a small constant times $k/\log k$
+initial bands, with convergence in mean for the valuation gain and
+for counts restricted to progress bounded away from zero.
+Theorem~\ref{thm:q-tail} and Corollary~\ref{cor:q-moment}
+give exponential deviation bounds and moment bounds for the
+initial counts with growing caps and for the uncapped valuation gain.
+Theorem~\ref{thm:fr-tv} gives a comparison in total variation at
+any fixed number of prescribed distances in this range.
+Corollary~\ref{cor:fr-clt} gives a joint Gaussian law and the
+constant term in the mean valuation gain.
+Theorem~\ref{thm:ap-tv} gives an error exponentially small in
+$\min(D,k/D)$ for the comparison at distance $D$, even including
+a list of counts and gains in successive blocks of fixed binary width.
+Theorem~\ref{thm:ap-brownian} gives convergence of the joint paths
+to Brownian motion in this initial range.
+Theorem~\ref{thm:st-p} extends the uncapped mean comparison through
+$1.31982\sqrt k$ bands and the drift variance through $1.05760\sqrt k$.
+Theorem~\ref{thm:st-tv} locates the transition in total variation
+for the complete stopped digit record.
+Theorem~\ref{thm:terminal-window} locates the terminal exponent away
+from both ends with high probability, and bounds the total mass
+of terminal exponents at most $h$ across all odd grids by $O(h\log h)$.
+Theorem~\ref{thm:iterate} gives a lower bound of order
+$\sqrt{k\log k/\log\log k}$ for the mean and a corresponding lower tail bound.
+Theorem~\ref{thm:reverse-lower} gives a growing additive improvement over
+$\sqrt{2\log N}$ at every sufficiently large denominator $N$.
+Other results include exact reductions, an iterated occupation limit with the predicted
+constant, uniform occupation estimates through square-root distance, and
+a Gaussian limit law for counts in an initial square-root collection of bands.
+Theorem~\ref{thm:residue-l1} proves convergence of the normalized
+visit weights in $L^{1+\eta}$ for some $\eta>0$ on uniform odd-prime
+residues, despite the divergence of their second moments.
+Theorem~\ref{thm:grid-profile} transfers the limiting profile to
+individual odd numerators in the initial range up to a small multiple
+of $k/\log k$, outside an explicit sparse set whose occupation
+is still uncontrolled.
+Theorem~\ref{thm:merger-extremes} gives a Gumbel limit for the
+logarithm of the number of starts reaching the same positive
+remainder after a deterministic digit cutoff, with centering
+depending on its valuation.
+The uniformity needed for the full mean asymptotic remains unproved.
+Computations are finite evidence. No result here has received independent
+review.
+
+\section{Problem and conventions}
+Let $\ell_n(b)$ count the positive remainders in the iteration
+$m_0=b$, $m_{i+1}=n\bmod m_i$, including the final division producing zero.
+Set $\ell_n(0)=0$ and
+\[
+ S(n)=\sum_{b=1}^n\ell_n(b),\quad Q(n)=S(n)/n,\quad Q_k=Q(2^k).
+\]
+The dyadic target is the following prediction of the arithmetic random model
+in the predecessor project \texttt{pierce-length-mean}.
+\begin{conjecture}\label{conj:main}
+As $k\to\infty$,
+\[
+ Q_k\sim\alpha k,\qquad
+ \alpha=\frac{\log2}{1+\log2}=0.4093838908503587\ldots.
+\]
+\end{conjecture}
+The first milestone is $Q_k\asymp k$. The general lower bound
+$Q(n)\ge\sqrt{2\log n}-3(\log n)^{1/4}-11$ follows from Ahn
+\cite{ahn}. Section~\ref{sec:reverse-coding} strengthens this bound.
+Both linear bounds in $k$ remain open here.
+
+\input{reverse-coding.tex}
+\input{weighted-reverse.tex}
+\input{group-count.tex}
+\input{iteration.tex}
+\input{windows.tex}
+\input{typical-windows.tex}
+
+\section{Exact reductions}
+\begin{proposition}[Reduction to odd numerators]
+For $k\ge1$, write
+$M_k=2^{1-k}\sum_{1\le b<2^k,\ b\ \mathrm{odd}}\ell_{2^k}(b)$.
+Then $Q_0=1$ and
+\[
+ Q_k=\tfrac12 Q_{k-1}+\tfrac12 M_k
+ =2^{-k}+\sum_{j=1}^k2^{j-k-1}M_j.
+\]
+For any fixed $c$, $Q_k\sim ck$ if and only if $M_k\sim ck$.
+\end{proposition}
+\begin{proof}
+Scaling both numerator and denominator by the same integer preserves every
+step of the chain. The even numerators contribute $S(2^{k-1})$, and the odd
+numerators contribute $2^{k-1}M_k$. Iteration proves the second formula.
+The reverse implication of the asymptotic follows from the geometric sum,
+by splitting at a fixed large index; the forward implication follows from
+$M_k=2Q_k-Q_{k-1}$.
+\end{proof}
+
+\begin{proposition}[Exact arithmetic budget]\label{prop:budget}
+Fix $n=2^k$ and a numerator $b$. At a nonterminal state $m_i$, put
+$g_i=2^{v_2(m_i)}$, $A_i=n/g_i$, $\mu_i=m_i/g_i$, and
+$q_i=\lfloor A_i/\mu_i\rfloor$. Then
+\[
+ v_2(m_{i+1})-v_2(m_i)=v_2(q_i),\qquad
+ \log\mu_i-\log\mu_{i+1}
+ =\log(m_i/m_{i+1})+v_2(q_i)\log2.
+\]
+The terminal state has $\mu=1$. Consequently, with sums over nonterminal steps,
+\[
+ \sum_i\left[\log(m_i/m_{i+1})+v_2(q_i)\log2\right]
+ =\log\bigl(b/2^{v_2(b)}\bigr).
+\]
+\end{proposition}
+\begin{proof}
+$\mu_i$ is odd and coprime to $A_i$. Since $\mu_i>1$ before termination,
+$q_i<A_i$ and $v_2(q_i)<\log_2 A_i$. Thus
+$v_2(A_i-q_i\mu_i)=v_2(q_i)$, proving the first identity.
+Divide the remainder by its power of two and take logarithms to prove the
+second identity. A positive odd $\mu_i$ divides $A_i$ exactly when
+$\mu_i=1$. Telescoping now proves the budget identity.
+\end{proof}
+
+For uniformly random $b\in\{1,\ldots,2^k\}$, define
+\[
+ \mathcal B_k=\E\log\bigl(b/2^{v_2(b)}\bigr),\quad
+ G_k=\E\sum_{i<\ell-1}v_2(q_i),\quad
+ R_k=\E\sum_{i<\ell-1}\log(m_i/m_{i+1}).
+\]
+The indexing here starts at zero; there are $\ell-1$ nonterminal steps.
+\begin{proposition}[A precise sufficient drift theorem]\label{prop:drift}
+Writing $n=2^k$, one has
+\[
+ \mathcal B_k=\frac{\log(n!)}n-(1-1/n)\log2
+ =k\log2-1-\log2+O(k2^{-k}),\qquad \mathcal B_k=R_k+(\log2)G_k.
+\]
+In particular, if
+\[
+ \frac{G_k}{Q_k-1}\longrightarrow1,
+ \qquad\frac{R_k}{Q_k-1}\longrightarrow1,
+\]
+then Conjecture~\ref{conj:main} holds.
+More weakly, uniform positive upper and lower bounds on
+\[
+ \frac{R_k+(\log2)G_k}{Q_k-1}
+\]
+imply $Q_k\asymp k$.
+\end{proposition}
+\begin{proof}
+$\E v_2(b)=\sum_{j=1}^k2^{-j}=1-2^{-k}$. This gives the first exact
+formula; Stirling's estimate gives the expansion. Average
+Proposition~\ref{prop:budget} and divide by $Q_k-1$.
+\end{proof}
+The hypotheses are \emph{not proved}. In particular, uniformity of $b$ at time
+zero does not imply uniformity of a remainder at a later time. The normalization
+by $Q_k-1$ is occupation-weighted: it counts all nonterminal visits across all
+starting numerators, rather than averaging a separate ratio along each chain.
+One does not need full independence to prove the two drift limits; suitable
+marginal equidistribution with control of unbounded tails would suffice.
+
+\begin{proposition}[A one-sided valuation-drift criterion]
+\label{prop:one-sided-drift}
+For a uniform odd input at denominator $2^H$, let $J_H$ be the base-two
+logarithm of the terminal quotient, and write
+\[
+ \Delta_H=\E\sum_{\text{nonterminal }i}(1-v_2(q_i)).
+\]
+Then the exact identity
+\[
+ \Delta_H=M_H-1-H+\E J_H
+\]
+holds. If $\Delta_H\le C$ for every $H\ge1$, then
+\[
+ Q_k\le k-1+C+(2-C)2^{-k}.
+\]
+In particular, any uniform upper bound on $\Delta_H$ would establish a
+linear upper bound for the full mean. Such a bound is not proved here.
+\end{proposition}
+\begin{proof}
+The full quotient-valuation budget is $H$. Its terminal term is $J_H$,
+so the nonterminal sum is $H-J_H$, proving the identity. Since $J_H\ge1$,
+one has $M_H\le H+C$. The odd-input decomposition gives
+\[
+ Q_k=2^{-k}+\sum_{H=1}^k2^{H-k-1}M_H.
+\]
+Insert the upper bound and use
+$\sum_{H=1}^k H2^{H-k-1}=k-1+2^{-k}$ and
+$\sum_{H=1}^k2^{H-k-1}=1-2^{-k}$.
+\end{proof}
+
+\begin{proposition}[A second-moment criterion for a linear upper bound]
+\label{prop:full-drift-second-moment}
+For a uniform full-grid input, let $L_k=\ell_{2^k}(b)-1$ and
+$\mathcal Z_k=\sum_{\mathrm{nonterminal}\ i}(1-v_2(q_i))$.
+If there are constants $C>0$ and $C'\ge0$ such that
+\[
+ \E\mathcal Z_k^2\le C\E L_k+C'\qquad(k\ge1),
+\]
+then $Q_k\le k+O(\sqrt k)$. The same conclusion follows if this
+second-moment hypothesis holds under the uniform odd-input law instead.
+It is also sufficient to replace $\mathcal Z_k^2$ in the hypothesis by
+$(\mathcal Z_k)_+^2$, where $x_+=\max(x,0)$.
+The hypothesis is not proved.
+\end{proposition}
+\begin{proof}
+The nonterminal valuation sum is at most $k$, so with $t=\E L_k$
+one has $t\le k+\E\mathcal Z_k\le k+\sqrt{Ct+C'}$.
+For $t>k$, solving this quadratic inequality gives
+\[
+ t\le k+\frac C2+\sqrt{Ck+C'+\frac{C^2}4}.
+\]
+The case $t\le k$ is immediate. Add one for the final division.
+The identical argument on odd inputs gives $M_k\le k+O(\sqrt k)$;
+the geometric odd-input decomposition then gives the assertion for $Q_k$.
+For the positive-part version, use
+$\E\mathcal Z_k\le\E(\mathcal Z_k)_+\le\sqrt{\E(\mathcal Z_k)_+^2}$.
+\end{proof}
+
+Exact enumeration in \path{data/full_drift_square.csv} verifies the
+candidate inequality
+\[
+ \E\mathcal Z_k^2\le2\E L_k
+\]
+for both input laws at every $1\le k\le25$. For instance, at $k=25$
+the full-grid totals are $494540755$ for squared drift and $617398182$
+for twice the nonterminal count, over $33554432$ inputs.
+The file \path{code/full_drift_square.c} computes these totals with integer
+arithmetic. Literal forward trajectories independently check the small
+cases, and all recorded first moments agree with the previous enumeration.
+This finite inequality is not asserted for unrestricted $k$.
+The stopped-martingale result in Theorem~\ref{thm:drift-variance} proves an
+analogous second-moment relation for the continuous clock and transfers it
+only to controlled initial bands, not to $\mathcal Z_k$.
+
+The candidate cannot be strengthened uniformly to initial segments of
+numerators. Already at $k=12$, the 61 odd inputs $1\le b\le121$ have
+121 nonterminal visits in total and squared-drift total 253, so the
+factor-two inequality fails on this restricted population.
+
+\begin{proposition}[No uniform second-moment bound on odd initial segments]
+There are no constants $C,C'\ge0$ such that
+$\E\mathcal Z_k^2\le C\E L_k+C'$ for every law uniform on the odd
+integers in $[1,M]$, with $M<2^k$.
+\end{proposition}
+\begin{proof}
+Fix $j\ge2$, put $n_0=2^j$, and take an odd $M\ge n_0^2$.
+Let $T$ be the least common multiple of the orders of two modulo the odd
+integers from 3 through $M$. Choose $k\equiv j\pmod T$ sufficiently
+large that $2^k>M$. Then $2^k\equiv n_0\pmod b$ for every odd $b\le M$.
+For each odd $n_0<b\le M$, the trajectory consists of $b,n_0,0$,
+and its single nonterminal quotient has valuation $j$. Thus
+$L_k=1$ and $\mathcal Z_k=1-j$ on these inputs.
+For $b\le n_0$, every remainder is smaller than its predecessor, so
+$L_k\le n_0-1$ without any further comparison theorem. Averaging gives
+\[
+ \E L_k\le1+\frac{n_0^2}{M+1}\le2,\qquad
+ \E\mathcal Z_k^2\ge
+ \left(1-\frac{n_0}{M+1}\right)(j-1)^2.
+\]
+Let $j\to\infty$. This disproves every fixed choice of $C,C'$ on such
+initial segments, while leaving the full-grid and full odd-grid
+criterion open. Modular-exponentiation checks in
+\path{code/test_clock_drift.py} verify both the small counterexample
+and finite instances of the construction without expanding enormous
+powers of two.
+\end{proof}
+
+The preceding unbounded construction has negative drift, so it does not
+exclude the positive-part criterion in
+Proposition~\ref{prop:full-drift-second-moment}. However, a factor of two
+also fails for that weaker criterion on odd initial segments: at $k=66$,
+the 23 odd inputs $b\le45$ have total nonterminal length 45 and total
+squared positive drift 93. Thus the failure is not solely a negative-tail
+phenomenon. This is a restricted input law, not a counterexample on the
+complete odd grid.
+
+\begin{proposition}[Periodicity for bounded starting numerators]
+\label{prop:prefix-period}
+Fix $M\ge1$, put $h=\lceil\log_2(M+1)\rceil$, and let
+\[
+ T_M=\operatorname{lcm}_{\substack{1\le u\le M\\u\ \mathrm{odd}}}
+          \operatorname{ord}_u(2),\qquad \operatorname{ord}_1(2)=1.
+\]
+For every $b\le M$, the nonterminal length and drift of the trajectory
+at denominator $2^k$ are periodic in $k$ with period $T_M$ once $k\ge h$.
+The same is true of their joint distribution under any fixed input law
+supported on $\{1,\ldots,M\}$.
+\end{proposition}
+\begin{proof}
+Write $b=2^vu$ with $u$ odd. For $k\ge h>v$,
+\[
+ 2^k\bmod b=2^v(2^{k-v}\bmod u),
+\]
+which is unchanged by replacing $k$ by $k+T_M$. Every later remainder
+is smaller than $b$ and hence at most $M$, so the entire remainder chain
+is unchanged. If $r=2^k\bmod b$ is nonzero and $q=\lfloor2^k/b\rfloor$,
+then $v_2(q)=v_2(r)-v_2(b)$ by the arithmetic budget identity.
+Thus every nonterminal valuation cost is unchanged as well. The terminal
+quotient is excluded from the drift; its valuation need not be periodic.
+\end{proof}
+
+The certificate in \path{data/prefix_drift_period.json}, reproduced by
+\path{code/prefix_drift_period.py}, covers all exponent classes for every
+odd numerator cap at most 45. Here $h=6$ and $T_{45}=27720$.
+It checks $6\le k<27726$ and the smaller exponents separately, for a total
+of 609866 admissible prefix checks. Together with
+Proposition~\ref{prop:prefix-period}, the exact computation proves
+\[
+ \E(\mathcal Z_k)_+^2\le\frac{157}{53}\E L_k<3\E L_k
+\]
+whenever the law is uniform on the odd numerators up to $3\le M\le45$ and
+$M<2^k$. For $M=1,2$, both moments vanish. The factor
+$157/53$ is attained at $k=1578$, $M=45$, with positive-square total 157
+and nonterminal total 53. Independent literal trajectories verify all
+reported maximizing witnesses; a separate complete-period check at
+$M=17$ compares the modular recursion with literal division.
+
+This finite numerator range does not provide a uniform bound for growing
+$M$. Indeed the factor three already fails at $M=47$, $k=46938$:
+the corresponding totals are 178 and 57. Whether some fixed larger
+constant works on all odd initial segments is not decided here.
+Neither these counterexamples nor the finite-period certificate settles
+the complete-grid positive-part criterion.
+
+The exact data through $H=27$ give $0\le\Delta_H\le19/16$, with the
+maximum at $H=7$. Paired samples at larger exponents also give small mean
+drifts: for example $-0.20184$ with estimated standard error $0.09121$ at
+$H=1024$, and $0.0898$ with estimated standard error $0.40677$ at $H=4096$.
+These are finite observations, not a proof of boundedness or convergence.
+The files \path{data/valuation_drift_exact.csv} and
+\path{data/valuation_drift_sample.csv} retain exact totals or raw integer
+sample moments. Theorem~\ref{thm:prefix-valuation-drift} below proves a
+constant drift on the controlled initial bands, but the remaining drift
+is not bounded uniformly.
+
+\begin{proposition}[Stopping above a small odd part]
+\label{prop:stopped-bulk}
+For an integer $A\ge3$, stop each trajectory when its odd part first
+becomes less than $A$. Let $T_k(A)$ be its mean number of preceding
+nonterminal steps under the full grid law, and let $\mathcal D_k(A)$ denote the
+random sum of $1-v_2(q)$ over those steps. Then
+\[
+ 0\le Q_k-1-T_k(A)\le\lfloor A/2\rfloor-1.
+\]
+On every trajectory the discarded valuation sum is at most
+$\lfloor\log_2(A-1)\rfloor$. In particular, for any $A_k=o(k)$,
+\[
+ Q_k\sim\alpha k\quad\Longleftrightarrow\quad T_k(A_k)\sim\alpha k.
+\]
+If $\limsup_k\mathbb E \mathcal D_k(A_k)/k\le0$, then
+$\limsup_k Q_k/k\le1$. The stronger condition
+$\mathbb E \mathcal D_k(A_k)^2=o(k^2)$ is sufficient for this upper bound.
+Neither drift condition is proved here.
+
+The same stopping estimates hold for the uniform odd-input law. For
+that law, writing $\mathcal D_k^{\rm odd}(A)$ for the stopped drift, the exact
+upper estimate is
+\[
+ M_k\le k+\mathbb E \mathcal D_k^{\rm odd}(A)+\lfloor A/2\rfloor-1.
+\]
+Thus sublinear one-sided odd-input drift with $A_k=o(k)$ also implies
+$\limsup Q_k/k\le1$.
+\end{proposition}
+\begin{proof}
+Odd parts strictly decrease. Once they are below $A$, at most
+$\lfloor A/2\rfloor-1$ nonterminal odd values remain. If the exit odd
+part is $\mu_*$, the remaining log budget is $\log\mu_*$; its
+nonnegative valuation contribution is at most that budget. Hence the
+remaining valuation sum is at most $\log_2\mu_*\le\log_2(A-1)$.
+This proves the stopping bounds and the equivalence.
+The stopped step count is its valuation sum plus $\mathcal D_k(A)$. Its
+valuation sum is at most $k$, giving
+$Q_k\le k+\mathbb E\mathcal D_k(A)+\lfloor A/2\rfloor$.
+Cauchy--Schwarz proves the second-moment implication. Under the odd-input
+law the stopped valuation sum is at most $k-1$, since the remaining
+reduced exponent is at least one. This gives the stated bound for $M_k$;
+the geometric odd-input decomposition of $Q_k$ proves the last assertion.
+\end{proof}
+
+The stopped statistic can be checked without any residue-average model.
+The file \path{data/stopped_drift_sample.csv}, reproduced by
+\path{code/stopped_drift.py}, retains paired integer sums and second
+moments on uniform odd inputs. For example, at $k=256$, cutoff $A=4096$,
+and 50000 samples, the stopped drift has sample mean $0.71368$ and
+estimated standard error $0.06290$. At $k=1024$, the corresponding
+20000-sample mean is $0.65455$ with estimated standard error $0.20304$.
+The data also include powers-of-two cutoffs near $\sqrt{k}$.
+These are diagnostics for an unproved drift estimate. A fixed numerical
+cutoff in this finite comparison is not an asymptotic choice of $A_k$.
+
+\begin{proposition}[Exact reverse graph]\label{prop:reverse}
+Represent a reduced dyadic state by $(K,\mu)$, with
+$1\le\mu<2^K$ odd. All nonterminal predecessor states with exponent at most
+$k$ are precisely
+\[
+ \left(K+v,\frac{2^K-\mu}{u}\right),\qquad
+ u\mid 2^K-\mu,\quad v\ge0,\quad K+v\le k,\quad
+ \frac{2^K-\mu}{u}>2^v\mu.
+\]
+The corresponding digit is $2^v u$; every divisor $u$ here is odd.
+\end{proposition}
+\begin{proof}
+For a predecessor $(K+v,\nu)$, write its digit $q=2^v u$ with $u$ odd.
+The remainder equation after removing its power of two is
+$2^K=u\nu+\mu$. The remainder must be strictly smaller than the original
+numerator, giving $2^v\mu<\nu$. Conversely these two conditions give
+$2^{K+v}=(2^v u)\nu+2^v\mu$ with remainder strictly between zero and $\nu$,
+so the division and reduction return exactly $(K,\mu)$.
+\end{proof}
+This replaces trajectories by a divisor-weighted directed graph. It is exact,
+but bounding its path counts by those of an independent branching process
+would require a separate theorem. The reverse-graph implementation is checked
+against exhaustive forward transitions through exponent nine.
+
+\section{A proved iterated occupation limit for the actual grids}
+This section concerns the actual rational algorithm, not an independent
+random replacement. For $1\le d<k$, define
+\[
+ T_{k,d}=2^{-k}\sum_{b=1}^{2^k}\sum_{i=0}^{\ell_{2^k}(b)-2}
+ \mathbf1_{\{2^{k-d}\le\mu_i<2^{k-d+1}\}},
+ \qquad \mu_i=m_i/2^{v_2(m_i)}.
+\]
+Thus $d$ measures the distance of an odd-numerator band below the initial
+denominator scale. Each nonterminal visit belongs to exactly one band, so
+\begin{equation}\label{eq:occupation-sum}
+ Q_k=1+\sum_{d=1}^{k-1}T_{k,d}.
+\end{equation}
+
+\begin{theorem}[Iterated occupation limit]\label{thm:profile}
+For every fixed $d\ge1$, the limit $f_d=\lim_{k\to\infty}T_{k,d}$ exists.
+There is a constant $0<\rho<1$ such that
+\[
+ f_d=\frac{\log2}{1+\log2}+O(\rho^d).
+\]
+In particular,
+\[
+ \lim_{d\to\infty}\lim_{k\to\infty}T_{k,d}
+ =\frac{\log2}{1+\log2}.
+\]
+The order of these limits is part of the statement.
+\end{theorem}
+We give the generating function and the analytic details of the proof.
+Write $b(q)=\lfloor\log_2q\rfloor+1$ and
+\[
+ A_q(z)=\prod_{1\le a<q}\left(1+\frac{z^{v_2(a)}}a\right),
+ \qquad A_1(z)=1.
+\]
+
+\begin{lemma}[Finite-prefix formula]\label{lem:profile-formula}
+The coefficients of
+\begin{equation}\label{eq:profile-gf}
+ F(z)=\frac1{2-z}\sum_{q\ge1}
+       \frac{z^{b(q)}A_q(z)}{q(q+1)}
+      =\sum_{d\ge1} f_d z^d
+\end{equation}
+are the fixed-distance limits in Theorem~\ref{thm:profile}. For $k>d$,
+\[
+ |T_{k,d}-f_d|\le 2^{2^d-k}.
+\]
+The series in~\eqref{eq:profile-gf} converges absolutely for $|z|<1$.
+\end{lemma}
+\begin{proof}
+First fix a possible current digit $q$ and a subset $S\subset\{1,\ldots,q-1\}$
+of preceding digits, written in increasing order. The current real remainder
+$x$ ranges over $(1/(q+1),1/q)$, and the inverse prefix map has absolute
+slope $1/\prod_{a\in S}a$. Every such increasing prefix is admissible on this
+open interval. Put $s=\sum_{a\in S}v_2(a)$.
+
+If the starting numerator has valuation $v$, the exact budget calculation
+gives $\mu_i/2^k=x/2^{v+s}$. Apart from endpoints, the whole digit interval
+therefore belongs to band $d$ precisely when
+\[
+ d=b(q)+s+v.
+\]
+For fixed $v<k$, the initial inputs of valuation $v$ are the odd grid of
+denominator $2^{k-v}$. Their number in the inverse-prefix interval equals
+\[
+ \frac{2^{k-v-1}}{q(q+1)\prod_{a\in S}a}+e,
+ \qquad |e|\le1.
+\]
+The open endpoints cause no omitted actual band visits: an endpoint makes
+the current reduced fraction the reciprocal of an integer, and on a dyadic
+grid its reduced odd numerator is one, outside all these bands.
+
+After dividing by $2^k$, the main term has weight
+$2^{-v-1}/(q(q+1)\prod_{a\in S}a)$. Summing these terms gives
+\eqref{eq:profile-gf}, since the initial valuation has generating function
+$\sum_{v\ge0}2^{-v-1}z^v=(2-z)^{-1}$ and the preceding subsets give $A_q(z)$.
+For fixed $d$, only $q<2^d$ occur, and $v=d-b(q)-s$ is uniquely determined
+by $(q,S)$ whenever it is nonnegative. The number of possible pairs is less
+than $2^{2^d}$, giving the stated discrepancy bound and hence the limit.
+
+Absolute convergence inside the unit disk follows from the product estimate
+in the next lemma: for $0<u<1$, the summand in absolute value is
+$O(q^{g(u)-2+\log_2u})$, where $g(u)=(2-u)^{-1}<1$.
+\end{proof}
+
+\begin{lemma}[Uniform product estimate]\label{lem:profile-product}
+Put $g(z)=(2-z)^{-1}$. Fix $1<R<\sqrt2$ and set
+$\delta=1-\log_2R>0$. There is a nonvanishing analytic function $C$ on
+$|z|<\sqrt2$, with $C(1)=1$, such that, uniformly for $|z|\le R$,
+\[
+ A_q(z)=C(z)q^{g(z)}\bigl(1+O_R(q^{-\delta})\bigr).
+\]
+\end{lemma}
+\begin{proof}
+The elementary identity
+$z^{v_2(a)}=1+(z-1)\sum_{h=1}^{v_2(a)}z^{h-1}$ gives
+\[
+ \sum_{a<q}\frac{z^{v_2(a)}}a
+ =H_{q-1}+(z-1)\sum_{h\ge1}\frac{z^{h-1}}{2^h}
+ H_{\lfloor(q-1)/2^h\rfloor},
+\]
+where $H_0=0$ and $\gamma$ is Euler's constant. Inserting
+$H_m=\log m+\gamma+O(1/m)$ for $m\ge1$,
+and summing the geometric tails, gives uniformly on this disk
+\[
+ \sum_{a<q}\frac{z^{v_2(a)}}a
+ =g(z)\log q+\gamma g(z)
+ -\frac{2(z-1)\log2}{(2-z)^2}+O_R(q^{-\delta}).
+\]
+For completeness, the harmonic-number errors with $2^h<q$ contribute
+$O(q^{-1}\sum_{h\le\log_2q}R^h)=O_R(q^{-\delta})$.
+The tails of the extended geometric sums have the same bound, since
+$\log q-h\log2$ is bounded by a constant times $1+h-\lfloor\log_2q\rfloor$
+there.
+
+The series
+\[
+ \sum_{a\ge1}\left[
+ \log\left(1+\frac{z^{v_2(a)}}a\right)-\frac{z^{v_2(a)}}a\right]
+\]
+converges locally uniformly on $|z|<\sqrt2$; its tail from $a\ge q$ is
+$O_R(q^{-1})$. Indeed, writing $a=2^h u$ with $u$ odd bounds the sum of
+the squared arguments by
+$O(q^{-1}\sum_{h\le\log_2q}(R^2/2)^h)+O(q^{2\log_2R-2})=O_R(q^{-1})$.
+All logarithms are analytic on this disk: for $a\ge2$ the argument added
+to one has modulus less than one, and the $a=1$ factor is the constant two.
+Combining the preceding two displays and exponentiating proves the claim.
+Finally, $A_q(1)=q$ identically, so $C(1)=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:profile}]
+Existence of the fixed-$d$ limit was proved in
+Lemma~\ref{lem:profile-formula}. To analyze its coefficients, group the
+sum in~\eqref{eq:profile-gf} into blocks $2^{h-1}\le q<2^h$. Define
+\[
+ J(z)=\frac{2^{g(z)-1}-1}{g(z)-1},\qquad J(1)=\log2.
+\]
+The quotient has a removable singularity. The product estimate, followed by
+comparison of a sum with its integral, gives
+\[
+ \sum_{q=2^{h-1}}^{2^h-1}\frac{A_q(z)}{q(q+1)}
+ =C(z)J(z)2^{(h-1)(g(z)-1)}
+ +O_R\bigl(2^{(h-1)(\Re g(z)-1-\delta)}\bigr).
+\]
+Choose $R>1$ sufficiently close to one that
+$R\,2^{g(R)-1-\delta}<1$; this is possible since its limiting value at
+$R=1$ is $1/2$. The summed error is then analytic on $|z|<R$. It follows
+that $F$ has a meromorphic continuation of the form
+\[
+ F(z)=\frac1{2-z}\left[
+ \frac{z C(z)J(z)}{1-z2^{g(z)-1}}+E(z)\right],
+ \qquad E\text{ analytic on }|z|<R.
+\]
+For $|z|\le1$, one has $|z2^{g(z)-1}|<1$ except at $z=1$:
+$\Re g(z)\le1$, with equality on the unit circle only at one.
+The denominator thus has only the simple zero $z=1$ in the closed unit
+disk, with derivative $-(1+\log2)$. Its numerator there is $\log2$.
+By compactness and isolation of this zero, for some $R_1>1$ the function
+\[
+ F(z)-\frac{\log2}{(1+\log2)(1-z)}
+\]
+is analytic on $|z|<R_1$. Cauchy's coefficient estimate on any intermediate
+circle of radius greater than one proves the exponential error term.
+\end{proof}
+
+The first limiting values are
+\[
+ f_1=\tfrac14,\qquad f_2=\tfrac38,\qquad
+ f_3=\tfrac{293}{720},\qquad
+ f_4=\tfrac{64233157}{151351200}.
+\]
+The recurrence for the coefficients of $A_q(z)/q$ computes the profile
+without enumerating all preceding subsets; see
+\texttt{code/occupation\_limit.py}. The numerical value at distance twenty
+is $f_{20}=0.410206763440\ldots$, already close to $\alpha$.
+
+\subsection{Uniformity through square-root distance}
+The doubly exponential discrepancy bound in
+Lemma~\ref{lem:profile-formula} is not the limit of the prefix method.
+Truncating by the product of the selected digits gives the following
+unconditional estimate on a growing collection of bands.
+This adapts the product-truncation method used in the predecessor work and
+in Ahn~\cite{ahn} to the dyadic valuation-band observable; the product
+method itself is not claimed as new.
+
+\begin{theorem}[Uniform initial occupation profile]\label{thm:uniform-profile}
+Fix $\lambda>0$, $s>1$, and $0<\beta<1/s$. There is a constant
+$C_{s,\lambda}$ such that, for integers $1\le D<k$,
+\begin{align*}
+ \sum_{d=1}^D|T_{k,d}-f_d|
+ \le C_{s,\lambda}\left[
+ D\,2^{D-(1-\beta s)k}
+ +\exp\left\{-\frac{\lambda\beta k}{D}
+       +\frac{e^\lambda-1}{\lambda}D\log2\right\}\right].
+\end{align*}
+Define
+\[
+ c_* = \sup_{\lambda>0}
+ \frac{\lambda}{\sqrt{(e^\lambda-1)\log2}}
+ =0.9665940609\ldots.
+\]
+For every fixed $0<c<c_*$, there is $\eta_c>0$ such that, with
+$D=\lfloor c\sqrt{k}\rfloor$,
+\[
+ \sum_{d=1}^D|T_{k,d}-f_d|=O_c(e^{-\eta_c\sqrt{k}}).
+\]
+In particular, if $\kappa=\sum_{d\ge1}(f_d-\alpha)$, an absolutely
+convergent series, then
+\[
+ \sum_{d=1}^{\lfloor c\sqrt{k}\rfloor} T_{k,d}
+ =\alpha\lfloor c\sqrt{k}\rfloor+\kappa
+   +O_c(e^{-\eta'_c\sqrt{k}})
+\]
+for some $\eta'_c>0$.
+\end{theorem}
+This is a theorem about the actual dyadic grids. It controls only a
+sublinear number of bands, and its consequence for the full mean is weaker
+than the previously known lower bound quoted above.
+
+\begin{proof}
+Put $Q=2^D$, and record the set $S\subset\{1,\ldots,Q\}$ of all
+digits at most $Q$. Write $P(S)=\prod_{a\in S}a$, with the empty product
+equal to one. Under Lebesgue measure, the event that the recorded set is
+$S$ is an interval, up to its endpoints, of length
+\[
+ \frac{1}{(Q+1)P(S)}.
+\]
+Indeed, after the selected digits the current remainder is in
+$(0,1/(Q+1))$, and the inverse prefix map has slope of absolute value
+$1/P(S)$. Every selected increasing prefix is admissible on this interval.
+The intervals have disjoint interiors; their endpoint assignments do not
+affect their lengths. Equivalently, the membership indicators $I_a$ are
+independent with $\Pr(I_a=1)=1/(a+1)$, as can also be seen from
+\[
+ \frac{1}{(Q+1)P(S)}
+ =\prod_{a\in S}\frac{1}{a+1}
+  \prod_{\substack{a\le Q\\a\notin S}}\frac{a}{a+1}.
+\]
+
+Independently choose $V$ with $\Pr(V=v)=2^{-v-1}$. The limiting
+occupation vector in bands $1,\ldots,D$ is the expectation of the
+nonnegative vector $h(V,S)$ which records one visit in coordinate
+\[
+ b(q)+V+\sum_{\substack{a\in S\\a<q}}v_2(a)
+\]
+for each $q\in S$, provided that coordinate is at most $D$. Its
+$\ell^1$ norm is at most $Q$, and it is zero when $V\ge D$.
+Digits greater than $Q$ cannot contribute to this vector.
+
+For the finite grid, take $V=v_2(b)$ and the actual selected digit set of
+$b/2^k$. For $v<D$, this is the odd grid of denominator $2^{k-v}$.
+Its joint mass at $(v,S)$ differs from
+$2^{-v-1}/((Q+1)P(S))$ by at most $2^{1-k}$, by counting odd integers
+in the interval above. The bound allows either assignment of each endpoint.
+The total mass of $V\ge D$ is exactly $2^{-D}$ in both models.
+The same vector $h$ gives the actual nonterminal occupation counts: any
+terminal digit has coordinate $k+1>D$, by the valuation identity.
+
+Set $B=2^{\beta k}$, and call a selected set good if $P(S)\le B$.
+The number $M$ of good sets satisfies
+\[
+ M\le B^s\prod_{a\le Q}(1+a^{-s})
+ \le e^{\zeta(s)}B^s.
+\]
+Here the digit one causes no problem: its two possible membership choices
+are included in the factor $1+1^{-s}=2$.
+Summing the joint-mass discrepancies over good sets and $v<D$ gives
+at most $2DM/2^k$. The discrepancy in the total bad mass is at most
+the same quantity, because the two models have equal total mass in
+$V<D$. The triangle inequality for the occupation vectors therefore gives
+\begin{equation}\label{eq:product-split}
+ \sum_{d=1}^D|T_{k,d}-f_d|
+ \le 2Q\left(\frac{2DM}{2^k}+\Pr(P(S)>B)\right),
+\end{equation}
+where the probability on the right is in the independent-indicator model.
+This comparison does not assume independence on the finite grid.
+
+It remains to bound this last probability. Write $L=\log Q=D\log2$
+and $t=\lambda/L$. Independence gives
+\[
+ \log\E P(S)^t
+ \le\sum_{a\le Q}\frac{a^t-1}{a+1}
+ \le \left(\frac{e^\lambda-1}{\lambda}-1\right)L+O_\lambda(1).
+\]
+For the last estimate, replace $a+1$ by $a$ and compare with
+$\int_1^Q(x^t-1)\,dx/x=(e^\lambda-1)/t-\log Q$.
+The function $(x^t-1)/x$ is nonnegative and unimodal on this interval,
+with supremum at most $e^\lambda-1$, so the sum--integral error is
+bounded independently of $D$.
+Markov's inequality now yields
+\[
+ Q\Pr(P(S)>B)
+ \ll_\lambda
+ \exp\left\{-\frac{\lambda\beta k}{D}
+       +\frac{e^\lambda-1}{\lambda}D\log2\right\}.
+\]
+Insert this and the estimate for $M$ into~\eqref{eq:product-split}.
+This proves the quantitative bound.
+
+If $c<c_*$, choose $\lambda$ and then $\beta<1$ sufficiently close
+to one that $c^2<\lambda^2\beta/((e^\lambda-1)\log2)$.
+Choose $s>1$ sufficiently close to one that $\beta s<1$.
+Both terms in the bound decay exponentially in $\sqrt{k}$ when
+$D=\lfloor c\sqrt{k}\rfloor$.
+The supremum defining $c_*$ is attained at the positive solution
+$\lambda=1.5936242600\ldots$ of $e^\lambda(2-\lambda)=2$.
+Finally, sum Theorem~\ref{thm:profile} to obtain the assertion involving
+$\kappa$, reducing the exponential rate if necessary.
+\end{proof}
+
+\begin{theorem}[Valuation drift on the controlled initial bands]
+\label{thm:prefix-valuation-drift}
+Let $Z_{k,D}$ be the sum of $1-v_2(q_i)$ over nonterminal visits in
+bands $1,\ldots,D$. For every fixed $0<c<c_*$ and
+$D=\lfloor c\sqrt{k}\rfloor$, under either the full-grid law or the
+uniform odd-input law,
+\[
+ \E Z_{k,D}=C_0+O_c(e^{-\eta_c\sqrt{k}})
+\]
+for some $\eta_c>0$. Here, writing $s_2(n)$ for the number of binary ones,
+\begin{align*}
+ C_0&=\sum_{q\ge1}\frac{1-v_2(q)}{q+1}
+     =\sum_{q\ge1}\frac{s_2(q)}{(q+1)(q+2)}\\
+    &=\sum_{j\ge0}\int_0^1\frac{x^{2^j}}{1+x^{2^j}}\,dx,
+ \qquad 0.812426711415<C_0<0.812426711416.
+\end{align*}
+The first series is conditionally convergent. This is a limit of
+expectations, not a claim that the random drift converges. The result does not bound
+the drift in bands $D+1,\ldots,k-1$.
+\end{theorem}
+\begin{proof}
+In the continuous model, mark each selected digit $q$ with cost
+$c(q)=1-v_2(q)$. The generating function of expected band costs is
+\[
+ \Psi(z)=\frac1{2-z}\sum_{q\ge1}
+             \frac{c(q)z^{b(q)}A_q(z)}{q(q+1)}.
+\]
+For odd initial inputs, where the initial valuation is zero, the
+corresponding function is $\Psi_{\rm odd}(z)=(2-z)\Psi(z)$.
+These formulas follow from the same finite-prefix enumeration as
+\eqref{eq:profile-gf}; no new independence assumption is used.
+
+The binary identity $c(q)=s_2(q)-s_2(q-1)$ supplies cancellation.
+On each block $2^{m-1}\le q<2^m$, partial sums of $c(q)$ have absolute
+value at most $m$. Put $a_q(z)=A_q(z)/(q(q+1))$. The product recurrence
+gives the exact difference
+\[
+ a_{q+1}(z)-a_q(z)
+       =\frac{A_q(z)(z^{v_2(q)}-2)}{q(q+1)(q+2)}.
+\]
+For $|z|\le R$ with $1<R<\sqrt2$, the product estimate therefore gives
+$|a_q(z)|\ll_R q^{g(R)-2}$ and
+$|a_{q+1}(z)-a_q(z)|\ll_R q^{g(R)+\log_2R-3}$.
+Summation by parts on each dyadic block bounds its contribution to
+$\Psi_{\rm odd}(z)$ by
+\[
+ O_R\!\left(m\bigl[R^2 2^{g(R)-2}\bigr]^m\right).
+\]
+The base tends to $1/2$ as $R\downarrow1$. Choosing $R>1$ sufficiently
+close to one shows that both drift generating functions are analytic
+on a disk larger than the unit disk. Their coefficients consequently
+decay exponentially. Their values at one agree, and $A_q(1)=q$ gives
+the first series for $C_0$. Summation by parts using $s_2(q)=O(\log q)$
+gives its positive second expression.
+
+To obtain the integral expression, use
+\[
+ \sum_{q\ge0}s_2(q)x^q
+ =\frac1{1-x}\sum_{j\ge0}\frac{x^{2^j}}{1+x^{2^j}},\qquad 0<x<1,
+\]
+which follows by summing the contribution of each binary digit.
+Multiply by $1-x$ and integrate; all terms are nonnegative.
+For the displayed rational enclosure, expand
+\[
+ \int_0^1\frac{x^n}{1+x^n}\,dx
+ =\sum_{l\ge0}\frac1{2^{l+1}}
+          \frac{l!n^l}{\prod_{a=1}^{l+1}(an+1)}.
+\]
+This follows by the positive geometric expansion in $(1-x^n)/2$.
+Keeping $0\le j\le J$ and $0\le l<L$ gives a rational lower bound
+with remaining error at most $2^{-J}+2^{1-L}$. Exact rational evaluation
+at $J=L=48$ gives the enclosure recorded in
+\path{data/valuation_drift_constant.json}.
+
+Finally apply the good-product/bad-product comparison from
+Theorem~\ref{thm:uniform-profile}. On the recorded digits $q\le2^D$,
+$|c(q)|\le D$, so the marked occupation vector has norm at most $D2^D$.
+This only multiplies the previous error bound by $D$, which is absorbed
+by decreasing the positive exponential rate. For the odd-input law,
+set the initial valuation to zero and use the same odd-grid cylinder
+count; the number of good cells is smaller, and the same range $c<c_*$
+applies. Summing the exponentially decaying limiting band costs proves
+the claim for both laws.
+\end{proof}
+
+\paragraph{An existing barrier to full-record coupling.}
+The predecessor draft \cite{daviestransition} already proves a stronger,
+finite Gaussian approximation for the total variation distance between the
+complete digit record through cutoff $Q$ on an integer grid of denominator
+$N$ and its continuous counterpart. In particular, at
+$Q=\lfloor\exp(a\sqrt{\log N})\rfloor$, this distance tends to zero,
+$1/2$, or one according as $a<\sqrt2$, $a=\sqrt2$, or $a>\sqrt2$.
+This is an existing result from that project, not a new result of this notebook.
+It concerns the full record and does not preclude agreement of a coarse
+statistic such as occupation or length beyond this threshold.
+
+\paragraph{The unresolved interchange of limits.}
+Equation~\eqref{eq:occupation-sum} sums a number of bands growing with $k$.
+Theorem~\ref{thm:profile} alone does not permit replacing those values by
+$f_d$. For example, the still-unproved estimate
+\[
+ \sum_{d=1}^{k-1}|T_{k,d}-f_d|=o(k)
+\]
+would establish the desired mean asymptotic immediately. A uniform bound
+on all $T_{k,d}$, together with convergence to $f_d$ uniformly when
+$\varepsilon k\le d\le(1-\varepsilon)k$ for each fixed $\varepsilon>0$,
+would also suffice. Neither assertion is proved here.
+Theorem~\ref{thm:uniform-profile} improves the available uniformity to
+square-root distance, but does not reach those central bands. Its displayed
+bound becomes ineffective when $D$ is proportional to $k$.
+The existing full-record transition also rules out a strong approximation
+of the entire digit record at the required scales. Extending the occupation
+estimate must retain less information than that record or exploit additional
+arithmetic cancellation; full-record independence cannot be transferred there.
+
+\subsection{A comparison that would give the sharp upper coefficient}
+Let $X_D$ be the total number of visits in bands $1,\ldots,D$ in the
+continuous valuation-clock law used above. Explicitly, choose independent
+$V$ and $I_q$ with $\Pr(V=v)=2^{-v-1}$ and
+$\Pr(I_q=1)=1/(q+1)$, and set
+\[
+ X_D=\sum_{q\ge1} I_q\,
+ \mathbf1_{\{b(q)+V+\sum_{a<q}v_2(a)I_a\le D\}}.
+\]
+Only $q<2^D$ can contribute, $X_0=0$, and
+$\E X_D=\sum_{d=1}^D f_d$. This is the continuous Pierce digit law with
+its actual digit valuations, not the separate independent-increment renewal
+model in the next section. Write $Y_k=\ell_{2^k}(B)-1$ for uniform $B$.
+
+\begin{proposition}[The first cap agrees exactly]
+For every $k\ge1$,
+\[
+ \Pr(Y_k=0)=\Pr(X_{k-1}=0)=\frac{k+1}{2^k}.
+\]
+Consequently $\E\min(Y_k,1)=\E\min(X_{k-1},1)$.
+\end{proposition}
+\begin{proof}
+The $k+1$ powers of two are exactly the inputs whose first remainder is zero.
+For the continuous clock, $V\ge D$ already forces $X_D=0$.
+Conditional on $V=v<D$, zero visits means no selected digit less than
+$2^{D-v}$, an event of probability
+\[
+ \prod_{q=1}^{2^{D-v}-1}\frac q{q+1}=2^{-(D-v)}.
+\]
+Thus $\Pr(X_D=0)=2^{-D}+D2^{-D-1}$. Set $D=k-1$; the same formula
+includes $D=0$.
+\end{proof}
+
+\begin{conjecture}[Comparison of capped means with the metric clock]
+\label{conj:metric-cap}
+For every $k,t\ge1$,
+\[
+ \E\min(Y_k,t)\le\E\min(X_{k-1},t).
+\]
+\end{conjecture}
+If true, letting $t$ increase gives
+\[
+ Q_k\le1+\sum_{d=1}^{k-1}f_d
+ =\alpha k+1-\alpha+\kappa+O(\rho^k).
+\]
+In particular this would prove $\limsup Q_k/k\le\alpha$ and the
+logarithmic upper bound. It would not prove the corresponding lower bound.
+The first cap holds for every $k$. The argument below proves each fixed cap
+for all sufficiently large $k$, with a threshold depending on the cap.
+No bound uniform in caps of order $k$ is known.
+The grid histograms have been exhaustively enumerated through $k=25$, and
+floating-point evaluation of the metric clock supports every cap in that
+range. Those numerical signs are evidence, not a proof of the conjecture.
+
+\paragraph{A stronger stochastic comparison is false.}
+One cannot prove this conjecture by asserting $Y_k\le_{\rm st}X_{k-1}$.
+At $k=7$, exact rational computation gives
+\[
+ \Pr(Y_7\le5)=\frac{127}{128}
+ <\frac{397}{400}<\Pr(X_6\le5).
+\]
+The sole grid input with length seven is $93$, with positive remainders
+$93,35,23,13,11,7,2$. Thus the inequality between these two distribution
+functions has the opposite sign from stochastic domination. This does not
+contradict a comparison of capped means.
+
+Nor can the unconditional capped comparison be established by asserting the
+same inequality separately on the odd starting numerators. At $k=7$,
+another exact rational calculation gives
+\[
+ \E[\min(Y_7,2)\mid B\text{ odd}]
+ =\frac{59}{32}>\frac{18431}{10000}
+ >\E[\min(X_6,2)\mid V=0].
+\]
+The final expectation is exactly
+$2\E\min(X_6,2)-\E\min(X_5,2)$, by the geometric decomposition of $V$.
+This reverses even the second cap after conditioning, while leaving the
+unconditional conjecture open. It rules out a componentwise comparison
+on initial valuation classes as a proof of that conjecture.
+
+The exact rational certificate is in
+\path{data/metric_clock_counterexample.json}. It can be reproduced by
+\path{code/metric_clock.py}: at a digit $q$, retain probability $q/(q+1)$
+at the current state $(s,j)$, and send probability $1/(q+1)$ to
+$(s+v_2(q),j+1)$. A state is absorbed with count $j$ once $b(q)+s>D$;
+this cost cannot decrease at later digits. Initially $(s,j)=(v,0)$ has
+mass $2^{-v-1}$ for $v<D$, and count zero already has absorbed mass
+$2^{-D}$. Processing the finitely many $q<2^D$ gives the entire law
+using rational arithmetic.
+
+The larger comparison in \path{code/clock_comparison.c} uses exact integer
+grid histograms and double-precision metric probabilities. Counts at least
+64 are collected in one bucket; this preserves every capped expectation
+reported, since all grid maxima in the experiment are below 64. Once the
+cap reaches the grid maximum, larger caps cannot reverse a successful
+comparison. The data are in \path{data/clock_comparison.csv}.
+
+\begin{proposition}[Many very short dyadic trajectories]\label{prop:superpoly-short}
+Let $O_2(k)$ count odd numerators of length two at denominator $2^k$.
+For every fixed odd integer $m>1$ and every $k\ge3m$,
+\[
+ O_2(k)\ge\frac18\left(\frac{k}{3m}\right)^{\tau(m)}.
+\]
+Consequently, for every fixed $A>0$, $O_2(k)/k^A\to\infty$.
+\end{proposition}
+\begin{proof}
+We use the Bang--Zsigmondy theorem: for every integer $d>1$ other than
+$d=6$, $2^d-1$ has a prime divisor whose multiplicative order for two is
+exactly $d$; see, for example, \cite[p.~123]{glasby}.
+Thus $2^h-1$ has at least $\tau(h)-2$ distinct prime divisors, one for each
+divisor $d\mid h$ other than the possible exceptions one and six.
+These primes are distinct because their orders differ.
+
+Choose $t\ge0$ so that $a=m2^t\le k/3<2a$, and put
+$h=a\lfloor k/a\rfloor$. Then $2k/3<h\le k$ and
+$\tau(h)\ge\tau(a)=(t+1)\tau(m)$. The number of divisors of $2^h-1$
+is at least $2^{\tau(h)-2}$. At least half of them exceed
+$\sqrt{2^h-1}$: the number $2^h-1$ is not a square for $h\ge2$,
+and its divisors pair across its square root.
+Each such divisor $\mu$ exceeds $2^{k-h}$, since
+$2(k-h)\le h-1$. It is odd and satisfies
+\[
+ 2^k\bmod\mu=2^{k-h},
+\]
+so its Pierce length is exactly two. Hence
+\[
+ O_2(k)\ge 2^{(t+1)\tau(m)-3}
+ \ge\frac18\left(\frac{k}{3m}\right)^{\tau(m)}.
+\]
+Finally, odd integers have arbitrarily large divisor counts. Choose an odd
+$m$ with $\tau(m)>A$ and let $k$ tend to infinity.
+\end{proof}
+This count gives no positive-proportion assertion for the whole grid; no
+bound of logarithmic order for the full mean follows from it.
+
+\begin{lemma}[Fixed-count tails of the metric clock]\label{lem:clock-small-tail}
+For every fixed nonnegative integer $r$,
+\[
+ \Pr(X_D\le r)=O_r((D+1)^{2r+1}2^{-D}).
+\]
+\end{lemma}
+\begin{proof}
+Let $h_{r,d}$ be the probability that the $(r+1)$st selected digit has
+clock coordinate $d$. The finite-prefix formula gives, with
+$s(S)=\sum_{a\in S}v_2(a)$,
+\[
+ h_{r,d}=2^{-d-1}\sum_{q<2^d}\frac{2^{b(q)}}{q(q+1)}
+ \sum_{\substack{S\subset\{1,\ldots,q-1\},\ |S|=r\\
+                  s(S)\le d-b(q)}}\prod_{a\in S}\frac{2^{v_2(a)}}a.
+\]
+Drop the last restriction and bound the elementary symmetric sum by
+$W_q^r/r!$, where $W_q=\sum_{a<q}2^{v_2(a)}/a$.
+Writing $a=2^j u$ with $u$ odd shows, for $q<2^d$,
+\[
+ W_q\le\sum_{j=0}^{d-1}(1+(d-j)\log2)\le(d+1)^2.
+\]
+Also $2^{b(q)}\le2q$, so
+$\sum_{q<2^d}2^{b(q)}/(q(q+1))\le2d$.
+Therefore
+\[
+ h_{r,d}\le\frac{(d+1)^{2r+1}}{r!}\,2^{-d}.
+\]
+There are almost surely infinitely many selected digits, and their clock
+coordinates are nondecreasing. Thus $X_D\le r$ exactly when the
+$(r+1)$st coordinate exceeds $D$. Sum the last bound over $d>D$;
+the resulting geometric tail has the asserted polynomial factor.
+\end{proof}
+
+\begin{theorem}[Every fixed cap eventually agrees]\label{thm:fixed-caps}
+For each fixed integer $t\ge2$, there is $k_t$ such that
+\[
+ \E\min(Y_k,t)<\E\min(X_{k-1},t)\qquad(k\ge k_t).
+\]
+\end{theorem}
+\begin{proof}
+At least $O_2(k)$ starting numerators have $Y_k=1$, so
+\[
+ \E(t-Y_k)_+\ge (t-1)O_2(k)2^{-k}.
+\]
+On the other hand, Lemma~\ref{lem:clock-small-tail} gives
+\[
+ \E(t-X_{k-1})_+
+ \le t\Pr(X_{k-1}\le t-1)=O_t(k^{2t-1}2^{-k}).
+\]
+Proposition~\ref{prop:superpoly-short} makes the first expression strictly
+larger for sufficiently large $k$. Subtract both deficits from $t$.
+\end{proof}
+The threshold $k_t$ depends on $t$. The following quantitative version permits
+some growing caps, but still does not reach caps comparable to $k$.
+
+\begin{proposition}[A uniform growing-cap criterion]\label{prop:growing-caps}
+Let $m>1$ be odd, put $u=\tau(m)$, and suppose $u\ge16$ and $k\ge9m^2$.
+Then the strict comparison in Theorem~\ref{thm:fixed-caps} holds
+simultaneously for all integers $2\le t\le u/8$.
+Consequently, for every fixed $A>0$, it holds simultaneously for
+\[
+ 2\le t\le(\log k)^A
+\]
+for all sufficiently large $k$.
+\end{proposition}
+\begin{proof}
+The coefficient bound in Lemma~\ref{lem:clock-small-tail} is explicit
+in $r$, even though that lemma's tail conclusion was stated for fixed $r$.
+For $r=t-1$, set
+$a_d=(d+1)^{2t-1}2^{-d}/(t-1)!$.
+Since $t\le u/8\le m/8\le k/8$, for every $d\ge k$,
+\[
+ \frac{a_{d+1}}{a_d}
+ =\frac12\left(1+\frac1{d+1}\right)^{2t-1}
+ \le\frac12e^{1/4}<\frac23.
+\]
+Hence, uniformly in the stated range,
+\[
+ 2^k\E(t-X_{k-1})_+
+ \le\frac{3t(k+1)^{2t-1}}{(t-1)!}
+ \le3t(2k)^{u/4}.
+\]
+The hypothesis $k\ge9m^2$ implies $k/(3m)\ge\sqrt{k}$.
+Proposition~\ref{prop:superpoly-short} therefore gives
+\[
+ 2^k\E(t-Y_k)_+\ge\frac{t-1}{8}k^{u/2}.
+\]
+The ratio of this lower bound to the preceding upper bound is at least
+\[
+ \frac{t-1}{24t}(k/2)^{u/4}
+ \ge\frac1{48}(k/2)^4>1,
+\]
+since $t\ge2$, $u\ge16$, and $k\ge9m^2\ge81$. This proves the criterion.
+
+For its consequence, fix an integer $s>A$ and a product $M$ of $s$
+distinct odd primes. For sufficiently large $k$, let
+\[
+ b=\left\lfloor\frac{\log k}{4\log M}\right\rfloor,
+ \qquad m=M^b.
+\]
+Then $m\le k^{1/4}$, so $k\ge9m^2$ eventually, and
+\[
+ \tau(m)=(b+1)^s
+ \ge\left(\frac{\log k}{4\log M}\right)^s.
+\]
+Thus $\tau(m)/8\ge(\log k)^A$ eventually. Apply the criterion separately
+at each $k$ with this choice of $m$.
+\end{proof}
+These caps are still $o(k)$. Success in this range does not establish
+Conjecture~\ref{conj:metric-cap} or the desired mean asymptotic. The proof
+uses rare, short trajectories rather than control of the typical length.
+
+\subsection{A larger cap range and an obstruction to shifted lower comparisons}
+
+The choice of the odd parameter in Proposition~\ref{prop:superpoly-short}
+can be improved using primorials. Throughout this subsection logarithms are
+natural, and for fixed $0<c<\log2$ put
+\[
+ R_c(k)=\left\lfloor\exp\left(\frac{c\log k}{\log\log k}\right)\right\rfloor
+ \qquad(k>e).
+\]
+This grows faster than every fixed power of $\log k$, while remaining
+$k^{o(1)}$.
+
+\begin{proposition}[A stronger uniform short-trajectory count]
+\label{prop:primorial-short}
+For every fixed $0<c<\log2$ and $A>0$, one has
+\[
+ O_2(k)\ge k^{A R_c(k)}
+\]
+for all sufficiently large $k$. In particular,
+\[
+ \liminf_{k\to\infty}
+ \frac{\log\log O_2(k)\,\log\log k}{\log k}\ge\log2.
+\]
+\end{proposition}
+\begin{proof}
+Choose $\eta\in(0,1/2)$ such that $c<(1-2\eta)\log2$, and put
+$y=(1-2\eta)\log k$ and $m=\prod_{3\le p\le y}p$, the product over odd
+primes. The prime number theorem, in the forms
+$\vartheta(y)\sim y$ and $\pi(y)\sim y/\log y$ (see, for example,
+\cite{pnt}), gives
+\[
+ \log m=(1-2\eta+o(1))\log k,\qquad
+ \log\tau(m)=((1-2\eta)\log2+o(1))
+                 \frac{\log k}{\log\log k}.
+\]
+Thus $m\le k^{1-\eta}$ eventually, $k\ge3m$, and
+$\tau(m)/R_c(k)\to\infty$. Applying the explicit bound of
+Proposition~\ref{prop:superpoly-short}, which holds for every admissible
+pair $(k,m)$, yields
+\[
+ \log O_2(k)
+ \ge \tau(m)\log\frac{k}{3m}-\log8
+ \ge \frac\eta2\tau(m)\log k-\log8
+ \ge A R_c(k)\log k
+\]
+eventually. Taking two logarithms and then letting $c\uparrow\log2$
+proves the final assertion.
+\end{proof}
+
+\begin{theorem}[Shifted capped comparisons in a larger range]
+\label{thm:shifted-caps}
+For every fixed $0<c<\log2$, all sufficiently large $k$ satisfy,
+simultaneously for integers $2\le t\le R_c(k)$ and $0\le s\le R_c(k)$,
+\[
+ \E\min(Y_k,t)<\E\min(X_{k-1-s},t).
+\]
+In particular the original metric-clock comparison holds through cap
+$R_c(k)$ by taking $s=0$.
+\end{theorem}
+\begin{proof}
+Put $R=R_c(k)$ and $D=k-1-s$. Since $R=k^{o(1)}$, eventually
+$D\ge8R$ throughout the indicated range. The explicit coefficient bound
+in Lemma~\ref{lem:clock-small-tail}, with $r=t-1$, is
+\[
+ h_{t-1,d}\le a_d:=\frac{(d+1)^{2t-1}}{(t-1)!}\,2^{-d}.
+\]
+For $d\ge D+1$ its consecutive ratios are at most $2/3$, because
+\[
+ \frac{a_{d+1}}{a_d}
+ =\frac12\left(1+\frac1{d+1}\right)^{2t-1}
+ \le\frac12\exp\left(\frac{2t-1}{d+1}\right)<\frac23.
+\]
+Consequently
+\[
+ 2^k\E(t-X_D)_+
+ \le\frac{3t\,2^s(D+2)^{2t-1}}{(t-1)!}
+ \le3R\,2^R(k+1)^{2R-1}
+ \le k^{3R}
+\]
+for sufficiently large $k$, uniformly in $s,t$. On the other hand,
+Proposition~\ref{prop:primorial-short} with $A=4$ gives
+\[
+ 2^k\E(t-Y_k)_+\ge(t-1)O_2(k)\ge k^{4R}.
+\]
+Subtracting the two deficits from $t$ proves the result.
+\end{proof}
+
+This also identifies a limitation of a possible lower-bound strategy.
+Even reducing the clock horizon by as much as $R_c(k)$ cannot make
+\emph{all} its capped means lie below those of $Y_k$: cap two has the
+opposite sign for every such shift once $k$ is sufficiently large.
+In particular a fixed, logarithmic, or fixed-power-of-logarithm shift
+cannot repair that lower comparison. This does not rule out a bound on
+the uncapped mean with a bounded or sublinear error.
+
+The theorem excludes cap one deliberately. When $s\ge1$, the exact
+zero-count formula gives
+\[
+ \Pr(X_{k-1-s}=0)=\frac{k+1-s}{2^{k-s}}
+ >\frac{k+1}{2^k}=\Pr(Y_k=0),
+\]
+so the capped inequality at one goes in the reverse direction. Thus the
+shifted conclusion is not an increasing-concave-order assertion.
+
+A finite version needs no asymptotic prime estimates. If $m>1$ is odd,
+$u=\tau(m)$, $k\ge3m$, $T\ge2$, $S\ge0$, $k-1-S\ge8T$, and
+\begin{equation}\label{eq:shifted-certificate}
+ k^u>24T\,2^S(k+1)^{2T-1}(3m)^u,
+\end{equation}
+then the same comparison holds for every $2\le t\le T$, $0\le s\le S$.
+Indeed the arithmetic deficit, multiplied by $2^k$, is at least
+$\tfrac18(k/(3m))^u$, while the metric deficit is at most
+$3T2^S(k+1)^{2T-1}$. The integer inequality compares these two bounds.
+\texttt{code/shifted\_caps.py} verifies this sufficient criterion, including
+\[
+ (k,m,T,S)=(10^6,945,3,10),\qquad
+ (10^{12},255255,8,512).
+\]
+The exact ratios are saved in \path{data/shifted_cap_certificates.json}.
+These are certificates for analytic bounds, not enumeration of grids of
+size $2^k$. The growing cap range is still $o(k)$ and does not establish
+the comparison at linear caps or the target mean asymptotic.
+
+\begin{proposition}[Bounded-length witnesses cannot reach linear caps]
+\label{prop:short-barrier}
+Fix $\theta>0$, put $t_k=\lfloor\theta k\rfloor$, and let $r_k$ be
+positive integers with $r_k=o(\log k)$. Then
+\[
+ \frac{\E\bigl[(t_k-Y_k)_+
+       \mathbf1_{\{\ell_{2^k}(B)\le r_k\}}\bigr]}
+      {\E(t_k-X_{k-1})_+}\longrightarrow0
+\]
+exponentially in $k$. Thus, at caps proportional to $k$, trajectories of
+length at most $r_k$ cannot by themselves supply the deficit required by
+Conjecture~\ref{conj:metric-cap}.
+\end{proposition}
+\begin{proof}
+Put $\Delta(N)=\max_{1\le m\le N}\tau(m)$. The elementary bound
+\[
+ \Delta(N)\le\exp\{O(\log N/\log\log N)\}
+\]
+can be obtained without a prime-number theorem. Prime powers with
+$p\le\sqrt{\log N}$ contribute at most
+$O(\sqrt{\log N}\log\log N)$ to $\log\tau(m)$: there are at most
+$\sqrt{\log N}$ such primes and each exponent is at most
+$\log N/\log2$. For larger primes, use $e+1\le2^e$ and
+$\sum e\le2\log N/\log\log N$.
+
+For fixed denominator $N$, a positive predecessor $b$ of a remainder
+$0<a<N$ is a divisor of $N-a$. There are at most $\Delta(N)$ choices;
+the state $N$ has no predecessor.
+At $N=2^k$ there are $k+1$ terminal positive states. Reversing at most
+$r-1$ edges therefore bounds the number of numerators of length at most
+$r$ by
+\[
+ r(k+1)\Delta(2^k)^{r-1}.
+\]
+For $r=r_k=o(\log k)$ this is $\exp(o(k))$. The numerator in the
+claimed ratio is consequently at most $\exp(-k\log2+o(k))$.
+
+In contrast, fix $0<a<\min\{\theta/\alpha,1\}$ and put
+$d=\lfloor ak\rfloor$. Conditional on $V\ge k-1-d$, the geometric
+memoryless property gives exactly the law $X_d$ for $X_{k-1}$.
+Therefore
+\[
+ \E(t_k-X_{k-1})_+
+ \ge 2^{-(k-1-d)}\E(t_k-X_d)_+
+ \ge 2^{-(k-1-d)}(t_k-\E X_d).
+\]
+The last factor is $(\theta-\alpha a)k+O(1)>0$ by
+Theorem~\ref{thm:profile}. The ratio is at most
+$\exp(-ak\log2+o(k))$, proving the assertion.
+This only bounds the contribution of the specified short trajectories;
+it neither bounds the full grid deficit from above nor refutes the
+capped-mean conjecture.
+\end{proof}
+
+\subsection{Gaussian fluctuations of the initial occupation count}
+The same clock also gives a limit law for an observable of the actual
+rational trajectories. This observable counts visits in a growing initial
+collection of bands; it is not the full length. The small-digit count
+central limit theorem in the predecessor draft \cite{daviestransition}
+uses a deterministic digit cutoff. The statistic below instead stops at a
+cutoff that depends on the accumulated digit valuations.
+
+Put $L=\log2$ and define
+\[
+ \sigma^2=\frac{L(1+2L^2)}{(1+L)^3}
+ =\alpha(1-2\alpha+3\alpha^2)>0.
+\]
+For uniform $B\in\{1,\ldots,2^k\}$, let $U_{k,D}$ be the number of
+nonterminal visits whose band distance is at most $D$. Thus
+$\E U_{k,D}=\sum_{d=1}^D T_{k,d}$.
+
+\begin{theorem}[Gaussian initial occupation counts]\label{thm:band-clt}
+As $D\to\infty$, the continuous valuation clock satisfies
+\[
+ \frac{X_D-\alpha D}{\sigma\sqrt D}
+ \ \xrightarrow{\mathrm{law}}\ \mathcal N(0,1).
+\]
+For every fixed $0<c<\sqrt{2/\log2}$, put
+$D=\lfloor c\sqrt{k}\rfloor$. There is $\eta_c>0$ such that
+\[
+ d_{\mathrm{TV}}\bigl(\mathcal L(U_{k,D}),\mathcal L(X_D)\bigr)
+ =O_c(e^{-\eta_c\sqrt{k}}).
+\]
+Consequently the actual dyadic trajectories satisfy
+\[
+ \frac{U_{k,D}-\alpha D}{\sigma\sqrt D}
+ \ \xrightarrow{\mathrm{law}}\ \mathcal N(0,1)
+ \qquad(k\to\infty).
+\]
+\end{theorem}
+The wider constant $\sqrt{2/\log2}=1.6986436005\ldots$ here applies to
+convergence of laws. It does not extend the mean estimate in
+Theorem~\ref{thm:uniform-profile}, since total variation does not control
+an unbounded statistic without a tail estimate. Neither the theorem nor
+its variance parameter asserts a variance asymptotic for $U_{k,D}$.
+
+\begin{proof}
+First work with the independent continuous digit indicators. For $t\ge0$,
+write
+\[
+ N(t)=\sum_{q\le e^t}I_q,\qquad
+ W(t)=\sum_{q\le e^t}v_2(q)I_q.
+\]
+For $j=0,1,2,3$, direct harmonic summation gives
+\begin{equation}\label{eq:marked-harmonic}
+ \sum_{q\le x}\frac{v_2(q)^j}{q+1}=c_j\log x+O_j(1),
+ \qquad(c_0,c_1,c_2,c_3)=(1,1,3,13),
+\end{equation}
+where the weight for $j=0$ is identically one. To verify this for $j>0$,
+use
+$v^j=\sum_{h=1}^v(h^j-(h-1)^j)$ and
+\[
+ \sum_{\substack{q\le x\\2^h\mid q}}\frac1{q+1}
+ =2^{-h}H_{\lfloor x/2^h\rfloor}+O(4^{-h}).
+\]
+Insert the harmonic-number asymptotic for $2^h\le x$. The coefficient
+of $\log x$ is
+$\sum_{h\ge1}(h^j-(h-1)^j)2^{-h}
+ =\sum_{v\ge0}v^j2^{-v-1}=c_j$.
+The constant terms, truncation tails, and errors are bounded in total.
+Also $\sum_q(1+v_2(q)^j)/(q+1)^2<\infty$. Hence
+\[
+ \E N(t)=t+O(1),\quad \E W(t)=t+O(1),\qquad
+ \operatorname{Cov}\begin{pmatrix}N(t)\\W(t)\end{pmatrix}
+ =t\begin{pmatrix}1&1\\1&3\end{pmatrix}+O(1).
+\]
+For every fixed linear combination of these two centered sums, the sum
+of third absolute moments of its independent summands is $O(t)$ by
+\eqref{eq:marked-harmonic}. The Lyapunov central limit theorem and
+Cramer--Wold therefore give
+\begin{equation}\label{eq:joint-digit-clt}
+ \frac1{\sqrt t}\begin{pmatrix}N(t)-t\\W(t)-t\end{pmatrix}
+ \xrightarrow{\mathrm{law}}
+ \mathcal N\left(0,\begin{pmatrix}1&1\\1&3\end{pmatrix}\right).
+\end{equation}
+In particular, the covariance between counts and valuation gains must
+be retained; treating them as independent would give the wrong constant.
+
+Here are the details needed to pass to a random cutoff. For each fixed
+$A>0$, Kolmogorov's maximal inequality, applied separately on either side
+of $t$, implies, uniformly for $|s-t|\le A\sqrt t$,
+\begin{equation}\label{eq:local-increments}
+ N(s)-N(t)=s-t+o_{\Pr}(\sqrt t),\qquad
+ W(s)-W(t)=s-t+o_{\Pr}(\sqrt t).
+\end{equation}
+Indeed, the variances of the centered increments across either half of
+this window are $O_A(\sqrt t)$, by the preceding covariance estimates.
+Their expectations differ from $s-t$ by $O(1)$ uniformly.
+
+Let $C(s)=s+LW(s)$ and
+$T_y=\inf\{s\ge0:C(s)>y\}$, and put $t=y/(1+L)$.
+Monotonicity of $C$, \eqref{eq:joint-digit-clt}, and
+\eqref{eq:local-increments} first show $T_y-t=O_{\Pr}(\sqrt t)$:
+evaluate $C$ at $t\pm A\sqrt t$ and then let $A$ increase.
+On that window, $C(s)$ differs uniformly by $o_{\Pr}(\sqrt t)$ from
+$(1+L)s+L(W(t)-t)$. Inverting this increasing affine approximation gives
+\[
+ T_y-t=-\alpha(W(t)-t)+o_{\Pr}(\sqrt t),
+\]
+including possible jumps of $C$. A second use of
+\eqref{eq:local-increments} yields
+\[
+ N(T_y)-t=(N(t)-t)-\alpha(W(t)-t)+o_{\Pr}(\sqrt t).
+\]
+Set $y=LD$, so $t=\alpha D$. Equation~\eqref{eq:joint-digit-clt}
+gives a centered Gaussian limit with variance
+$\alpha(1-2\alpha+3\alpha^2)D$ for this stopped count.
+
+To relate it to $X_D$, define the count with the unrounded pre-jump clock
+\[
+ J(y)=\sum_q I_q\,
+ \mathbf1_{\{\log q+L\sum_{a<q}v_2(a)I_a\le y\}}.
+\]
+The counts $J(y)$ and $N(T_y)$ differ by at most one, since any boundary
+ambiguity is confined to the crossing digit. Because
+$0<Lb(q)-\log q\le L$, conditional on $V=v$ one has
+\[
+ J(L(D-v-1))\le X_D\le J(L(D-v)).
+\]
+For each fixed $M$, on the event $V\le M$ this sandwiches $X_D$
+between the counts at $L(D-M-1)$ and $LD$. Both have the Gaussian limit
+just proved, with the same centering at scale $\sqrt D$.
+Finally let $M\to\infty$, using $\Pr(V>M)=2^{-M-1}$.
+This proves the clock limit without substituting an independent-increment
+renewal model for the actual digit law.
+
+For the finite-grid transfer, use the joint record $(V,S)$, its good sets,
+and the notation in the proof of Theorem~\ref{thm:uniform-profile}.
+Collapse all outcomes with $V\ge D$ to a single symbol. That symbol has
+the same mass $2^{-D}$ in both laws. On the good outcomes with $V<D$,
+the sum of absolute mass discrepancies is at most $2DM/2^k$.
+The grid's bad mass is at most the continuous bad mass plus this amount.
+It follows, after applying the count observable, that
+\[
+ d_{\mathrm{TV}}\bigl(\mathcal L(U_{k,D}),\mathcal L(X_D)\bigr)
+ \le\frac{2DM}{2^k}+\Pr(P(S)>2^{\beta k}).
+\]
+Unlike the estimate for means, no factor $Q=2^D$ is needed here.
+The same product moment therefore gives, for $s>1$ and $0<\beta<1/s$,
+\[
+ d_{\mathrm{TV}}
+ \ll_{s,\lambda} D2^{-(1-\beta s)k}
+ +\exp\left\{-\frac{\lambda\beta k}{D}
+ +\left(\frac{e^\lambda-1}{\lambda}-1\right)D\log2\right\}.
+\]
+Since $\lambda/((e^\lambda-1)/\lambda-1)\to2$ as
+$\lambda\downarrow0$, any $c<\sqrt{2/\log2}$ permits a small fixed
+$\lambda>0$, then $\beta<1$ close to one, and $s>1$ close to one,
+for which both terms decay exponentially in $\sqrt k$ at
+$D=\lfloor c\sqrt k\rfloor$. Total variation transfers the clock's
+Gaussian limit to $U_{k,D}$.
+\end{proof}
+
+\subsection{A stopped martingale for valuation drift}
+The continuous digit law has a useful cancellation that is stronger than a
+bounded mean. It gives a second-moment estimate, and a transfer to the actual
+grid in a smaller initial range. None of the following estimates controls the
+remaining bands of a full rational trajectory.
+
+Write $c(q)=1-v_2(q)$ and $p_q=1/(q+1)$. Let $I_q$ be the independent
+continuous digit indicators and let $V$ be the independent initial valuation,
+with $\Pr(V=v)=2^{-v-1}$ for the full-grid model, or $V=0$ for the odd model.
+Set
+\[
+ H_{q,D}=\mathbf1_{\{V+b(q)+\sum_{a<q}v_2(a)I_a\le D\}},\qquad
+ Z_D=\sum_q c(q)I_qH_{q,D},\qquad X_D=\sum_q I_qH_{q,D}.
+\]
+The notation $X_D$ agrees with the earlier continuous clock; for the odd
+model use the same definition with $V=0$. The indicators $H_{q,D}$ form a
+prefix in $q$ and are measurable before $I_q$ is revealed.
+
+\begin{theorem}[Second moments of the initial valuation drift]
+\label{thm:drift-variance}
+The ordered series
+\[
+ C_2=\sum_{q\ge1}\left(\frac{q(1-v_2(q))^2}{(q+1)^2}
+                         -\frac2{q+1}\right)
+\]
+converges. For either continuous clock, as $D\to\infty$,
+\[
+ \operatorname{Var}(Z_D)
+ =2\E X_D+C_2+O\left(\frac{\log D}{\sqrt D}\right).
+\]
+In particular, put $\kappa_V=\kappa$ for the full-grid model and
+$\kappa_V=\kappa+\alpha$ for the odd model. Then
+\[
+ \operatorname{Var}(Z_D)
+ =2\alpha D+2\kappa_V+C_2
+       +O\left(\frac{\log D}{\sqrt D}\right).
+\]
+For actual dyadic trajectories, let $Z_{k,D}$ be the initial-band drift
+from Theorem~\ref{thm:prefix-valuation-drift}. For every fixed
+\[
+ 0<c<c_{\mathrm{var}}:=\frac2{\sqrt{(e^2+1)\log2}}
+ =0.8293936688\ldots,\qquad D=\lfloor c\sqrt k\rfloor,
+\]
+the same variance asymptotic holds with $Z_D$ replaced by $Z_{k,D}$,
+under the corresponding full-grid or odd-input law.
+\end{theorem}
+\begin{proof}
+For fixed $D$, write the exact decomposition
+\[
+ Z_D=\mathcal M_D+\mathcal A_D,\qquad
+ \mathcal M_D=\sum_q H_{q,D}c(q)(I_q-p_q),\qquad
+ \mathcal A_D=\sum_q H_{q,D}c(q)p_q.
+\]
+All sums are finite, since $H_{q,D}=0$ for $q\ge2^D$.
+Predictability and independence give
+\begin{equation}\label{eq:drift-martingale-bracket}
+ \E\mathcal M_D=0,\qquad
+ \E\mathcal M_D^2
+ =\E\sum_q H_{q,D}c(q)^2p_q(1-p_q).
+\end{equation}
+This is a stopped martingale in the digit index, not an assertion of
+independent steps for the rational algorithm.
+
+Let $R_D$ be the final index with $H_{q,D}=1$, or zero if there is none.
+The binary summation identity used for $C_0$ gives, uniformly for $R\ge0$,
+\[
+ \sum_{q\le R}c(q)p_q
+ =C_0+O\left(\frac{\log(R+2)}{R+1}\right).
+\]
+Also
+\[
+ \sum_{q\le R}v_2(q)=R-s_2(R),\qquad
+ \sum_{q\le R}v_2(q)^2=3R+O(\log^2(R+2)).
+\]
+Consequently $a(q)=v_2(q)^2-2v_2(q)-1$ has partial sums
+$O(\log^2(R+2))$. Since
+\[
+ c(q)^2p_q(1-p_q)-2p_q
+ =\frac{a(q)}{q+1}-\frac{c(q)^2}{(q+1)^2},
+\]
+summation by parts proves convergence of $C_2$, with tail
+$O(\log^2(R+2)/(R+1))$.
+
+For $D\ge16$, on $V\le D/2$ one has $R_D\ge\lfloor D/4\rfloor$.
+Indeed $b(q)+\sum_{a<q}v_2(a)\le b(q)+q-1\le D/2$ for all
+$q\le\lfloor D/4\rfloor$. The complementary event has probability
+$O(2^{-D/2})$, and is absent in the odd model. The preceding tail bounds give
+\[
+ \|\mathcal A_D-C_0\|_2=O(\log D/D),\qquad
+ \E\mathcal M_D^2=2\E X_D+C_2+O(\log^2D/D).
+\]
+Here $\E\sum_q H_{q,D}p_q=\E X_D$ again uses predictability.
+The established clock mean is $\E X_D=\alpha D+\kappa_V+O(\rho^D)$,
+for some $\rho<1$. For the odd model this follows by multiplying the
+profile generating function by $2-z$, which changes the constant by
+$\alpha$. Cauchy--Schwarz now bounds
+$\E[\mathcal M_D(\mathcal A_D-C_0)]$ by $O(\log D/\sqrt D)$.
+Taking variances proves the two continuous statements.
+
+For the finite-grid comparison, use the joint-record good-product estimate
+in the proof of Theorem~\ref{thm:band-clt}. The recorded drift has absolute
+value at most $D2^D$. Multiplying the total variation estimate by its
+squared bound gives, for $s>1$, $0<\beta<1/s$, and $\lambda>0$,
+\begin{align*}
+ |\E Z_{k,D}^2-\E Z_D^2|
+ &\ll_{s,\lambda}D^3 4^D2^{-(1-\beta s)k}\\
+ &\quad+D^2\exp\left\{-\frac{\lambda\beta k}{D}
+ +\left(\frac{e^\lambda-1}{\lambda}+1\right)D\log2\right\}.
+\end{align*}
+The odd-grid cylinder comparison changes only absolute factors.
+Take $\lambda=2$. For $c<c_{\mathrm{var}}$, choose $\beta<1$
+sufficiently close to one and then $s>1$ with $\beta s<1$. Both errors
+are $O_c(e^{-\eta_c\sqrt k})$ at $D=\lfloor c\sqrt k\rfloor$.
+The first moments already agree to this accuracy by
+Theorem~\ref{thm:prefix-valuation-drift}, since $c_{\mathrm{var}}<c_*$.
+This proves the variance transfer.
+\end{proof}
+
+\begin{corollary}[An upper tail for the initial drift]
+There is an absolute constant $C>0$ such that, for either continuous clock,
+all $D\ge1$ and $x>0$,
+\[
+ \Pr(Z_D\ge2+x)
+ \le\exp\left\{-\frac{x^2}{4D\log2+2C+2x/3}\right\}.
+\]
+For actual dyadic inputs with $D=\lfloor c\sqrt k\rfloor$ and fixed
+$0<c<\sqrt{2/\log2}$, the same upper bound holds with an additional
+$O_c(e^{-\eta_c\sqrt k})$ term, uniformly in $x>0$.
+\end{corollary}
+\begin{proof}
+Binary summation by parts gives
+\[
+ 0\le\sum_{q\le R}\frac{c(q)}{q+1}
+ =\sum_{q\le R}\frac{s_2(q)}{(q+1)(q+2)}
+       +\frac{s_2(R)}{R+2}<C_0+1<2.
+\]
+Thus $0\le\mathcal A_D<2$. Also the predictable quadratic variation
+in~\eqref{eq:drift-martingale-bracket} is at most
+\[
+ 2\sum_{q\le R_D}p_q+C\le2\log(R_D+1)+C\le2D\log2+C,
+\]
+by convergence of the defining series for $C_2$.
+Every martingale increment $H_{q,D}c(q)(I_q-p_q)$ is at most one.
+For $0<\theta<3$ and any $u\le1$,
+\[
+ e^{\theta u}-1-\theta u
+ \le u^2(e^\theta-1-\theta)
+ \le\frac{\theta^2u^2}{2(1-\theta/3)}.
+\]
+The first inequality follows from the integral Taylor remainder, and the
+second from $j!\ge2\,3^{j-2}$ for $j\ge2$.
+Conditional expectation and the exponential supermartingale therefore give
+\[
+ \E e^{\theta\mathcal M_D}
+ \le\exp\left\{\frac{\theta^2(2D\log2+C)}{2(1-\theta/3)}\right\}.
+\]
+Markov's inequality with $\theta=x/(2D\log2+C+x/3)$ proves the tail
+bound. Transfer of this event uses the joint-record total variation bound,
+without a factor for the size of the statistic. The odd-input version
+also follows by conditioning on $V=0$, an event of probability $1/2$ in
+both joint laws.
+\end{proof}
+
+\begin{corollary}[Joint initial fluctuations of counts and drift]
+\label{cor:joint-drift-clt}
+Let $U_{k,D}$ denote the actual initial-band count. Under either the
+full-grid or uniform odd-input law, for every fixed
+$0<c<\sqrt{2/\log2}$ and $D=\lfloor c\sqrt k\rfloor$,
+\[
+ \frac1{\sqrt D}
+ \begin{pmatrix}U_{k,D}-\alpha D\\ Z_{k,D}\end{pmatrix}
+ \xrightarrow{\mathrm{law}}
+ \mathcal N\left(0,
+ \begin{pmatrix}\sigma^2&2\alpha^2\\2\alpha^2&2\alpha\end{pmatrix}\right).
+\]
+In this larger range the assertion is convergence in law; it does not
+assert convergence of second moments.
+\end{corollary}
+\begin{proof}
+Use $N(t),W(t),T_y$ and the local-increment estimates from the proof of
+Theorem~\ref{thm:band-clt}. At $y=D\log2$ and $t=\alpha D$, those estimates
+give simultaneously
+\[
+ N(T_y)-t=(N(t)-t)-\alpha(W(t)-t)+o_{\Pr}(\sqrt t),\qquad
+ N(T_y)-W(T_y)=N(t)-W(t)+o_{\Pr}(\sqrt t).
+\]
+The rounded pre-jump clock gives the same two statistics to
+$o_{\Pr}(\sqrt t)$. To check the signed statistic, first restrict to
+$V\le M$, and use the two bounding cutoffs
+$y-(M+1)\log2$ and $y$. The increments of both $N$ and $W$ between
+these cutoffs are $o_{\Pr}(\sqrt t)$ by the same local-increment
+estimates. A crossing digit causes no additional difficulty: for $h\ge1$,
+\[
+ \Pr\bigl(\exists q\le e^y:I_q=1,\ v_2(q)\ge h\bigr)
+ \le(1+y)2^{-h},
+\]
+so its valuation is $O_{\Pr}(\log(t+2))$. Finally let $M\to\infty$.
+Apply the joint digit limit~\eqref{eq:joint-digit-clt}. The covariance of
+$N-\alpha W$ and $N-W$, per unit $t$, is $2\alpha$, and the variance of
+$N-W$ is $2$. Since $t=\alpha D$, this gives the displayed matrix.
+The joint-record total variation estimate used in
+Theorem~\ref{thm:band-clt} transfers both observables together to the
+actual grid; conditioning the initial valuation to zero gives the same
+range for odd inputs.
+\end{proof}
+
+The script \path{code/clock_drift.py} computes continuous first and second
+moments by marking prefix products. Exact small cases are independently
+checked by literal continuous cylinder intervals, including
+\eqref{eq:drift-martingale-bracket}. Separate samples use integer dyadic
+trajectories; the data retain raw sums and cross moments in
+\path{data/clock_drift_sample.csv}. The continuous moment data are in
+\path{data/clock_drift_moments.csv}. These checks support the finite
+identities, not an extension from $D\asymp\sqrt k$ to $D\asymp k$.
+
+\input{initial-process.tex}
+\input{quantitative.tex}
+\input{spectral.tex}
+\input{full-reset.tex}
+\input{all-primes.tex}
+\input{exponential-law.tex}
+\input{universal.tex}
+\input{tuned.tex}
+\input{factorization.tex}
+\input{gains.tex}
+\input{uncapped.tex}
+\input{remaining.tex}
+\input{spacing.tex}
+\input{multiples.tex}
+\input{ancestry.tex}
+\input{reciprocals.tex}
+\input{dual.tex}
+\input{records.tex}
+\input{descent.tex}
+\input{average.tex}
+\input{sparse.tex}
+\input{stopped-record.tex}
+
+\section{The random model can be solved, but is not the rational algorithm}
+The prediction of the coefficient can be justified within the proposed model
+without any assumption about its agreement with the arithmetic trajectories.
+Put $c=\log2$. Let $E_i$ be independent exponential variables of mean one,
+and let $Z_i$ be independent geometric variables with
+$\Pr(Z_i=j)=2^{-j-1}$ for $j=0,1,\ldots$, independent of the $E_i$.
+\begin{proposition}[Model hitting time]
+The power-of-two model described in the predecessor manuscript has exactly
+the same stopping time as
+\[
+ T_k=\min\{r\ge1:\sum_{i=1}^r(E_i+cZ_i)\ge kc\}.
+\]
+Consequently
+\[
+ \frac{kc}{1+c}\le\E T_k\le\frac{kc+1+2c}{1+c},
+ \qquad \E T_k=\alpha k+O(1).
+\]
+\end{proposition}
+\begin{proof}
+The initial numerator term $-\log U$ is exponential of mean one. Together
+with the first geometric gain it forms the first increment; each later step
+supplies one further independent exponential and geometric increment.
+Capping the accumulated geometric gain at $k$ does not change the stopping
+time: the first draw that would exhaust the remaining exponent already makes
+the total cost at least $kc$, even with the cap.
+
+Let $X=E+cZ$, so $\E X=1+c$. Its mean excess over any threshold $y\ge0$,
+conditional on $X>y$, is at most $1+2c$. To see this, condition on whether
+$cZ\le y$. In that case the exponential memoryless property gives excess
+mean one. In the other case, if $r=\lfloor y/c\rfloor+1$, the conditional
+mean of $Z$ given $Z\ge r$ is $r+1$. Thus the mean excess is at most $1+2c$.
+Conditioning on the history immediately before crossing transfers this bound
+to the renewal overshoot. The stopping time is integrable because $X_i\ge E_i$,
+so it is bounded by the number of exponential arrivals needed to cross $kc$,
+whose expectation is $kc+1$. Wald's identity then gives the two bounds.
+\end{proof}
+The gap between this proposition and Conjecture~\ref{conj:main} is the entire
+arithmetic dependence problem. Neither the geometric valuation law nor the
+exponential shrink law is asserted for the actual trajectory. In particular,
+this proposition is not a solution of the power-of-two problem.
+
+\section{An exact finite-state formulation of a logarithmic upper bound}
+Here a \emph{level} is the remaining denominator exponent $K$ in the
+reduced state $(K,\mu)$, not the odd-numerator band distance $d$ used above.
+A nonterminal odd quotient preserves $K$; an even quotient strictly decreases
+it. Thus every trajectory visits a given level in at most one consecutive
+block. Let $E_{k,K}$ count the inputs on the full grid of denominator $2^k$
+that make a nonterminal visit at level $K$, and let $C_{k,K}$ count all their
+nonterminal visits there. Both counts are zero for $K>k$.
+
+\begin{proposition}[A block criterion for a logarithmic upper bound]
+\label{prop:block-criterion}
+One has
+\[
+ Q_k=1+2^{-k}\sum_{K=2}^k C_{k,K},\qquad
+ \sum_{K=2}^k E_{k,K}\le(k-1)2^k.
+\]
+Consequently, a constant $A$ such that $C_{k,K}\le A E_{k,K}$ for every
+$k\ge K\ge2$ would imply $Q_k\le1+A(k-1)$.
+\end{proposition}
+\begin{proof}
+Each nonterminal visit has exactly one remaining exponent $K\ge2$.
+Each input enters a given such level at most once, because the exponent
+cannot increase. Summing these two facts proves the identities and bound.
+\end{proof}
+For example, the inequality $C_{k,K}\le3E_{k,K}$ would suffice. It is
+\emph{not proved for all levels}. Unlike an independent restart assumption,
+this criterion uses the actual distribution at entry into each level.
+A bound for a uniformly chosen odd numerator alone would not suffice.
+
+For odd $1<\mu<2^K$, let $J_K(\mu)$ be the number of nonterminal visits
+before leaving level $K$, starting from $(K,\mu)$. It includes the exiting
+even-quotient division if there is one, but excludes the final division
+at an odd numerator of one. With $J_K(1)=0$, its exact recursion is
+\[
+ J_K(\mu)=
+ \begin{cases}
+ 1+J_K(2^K\bmod\mu),&\lfloor2^K/\mu\rfloor\text{ odd},\\
+ 1,&\lfloor2^K/\mu\rfloor\text{ even}.
+ \end{cases}
+\]
+
+\begin{proposition}[Finite ancestry at a fixed reduced state]
+\label{prop:finite-ancestry}
+Fix $(K,\mu)$ with $\mu>1$ odd, and put $q=\lfloor2^K/\mu\rfloor$.
+Every reduced dyadic ancestor $(H,\nu)$ of this state satisfies
+\[
+ H\le K+v_2((q-1)!)=K+q-1-s_2(q-1),
+\]
+where $s_2$ counts binary ones, including $s_2(0)=0$.
+In particular, for each fixed $K$, the integer counts $E_{k,K}$ and
+$C_{k,K}$ eventually become constant as $k$ increases. One valid
+stabilization threshold is
+\[
+ K+v_2\bigl((\lfloor2^K/3\rfloor-1)!\bigr).
+\]
+\end{proposition}
+\begin{proof}
+All preceding quotients are distinct positive integers smaller than $q$.
+Their valuation sum is exactly $H-K$, by Proposition~\ref{prop:budget},
+and is at most the valuation of $(q-1)!$. The binary-digit formula for
+this factorial valuation follows by summing $\sum_{h\ge1}\lfloor(q-1)/2^h\rfloor$.
+For fixed $K$, all possible nonterminal targets have $\mu\ge3$.
+There are therefore only finitely many possible reduced ancestors, with
+the stated bound on their exponents. An ancestor $(H,\nu)$ occurs on the
+full grid exactly once whenever $k\ge H$, as numerator $2^{k-H}\nu$.
+After every such ancestor is included, increasing $k$ merely doubles these
+numerators and changes neither count.
+\end{proof}
+This proves that fixed small remaining exponents contribute only
+$O_K(2^{-k})$ to the mean. It does not control a range of $K$ growing with
+$k$, which is what Proposition~\ref{prop:block-criterion} requires.
+
+The finite ancestors can be counted without constructing all their
+numerators. Write $M_q$ for the odd part of $(q-1)!$, with $M_1=1$.
+For a dyadic rational $x$, reduction modulo the odd integer $M_q$ is
+well-defined, since two is invertible modulo $M_q$.
+
+\begin{proposition}[Exact ancestor polynomials]\label{prop:ancestor-polynomial}
+There are polynomials $F_q(r;z)$, for residues $r$ modulo $M_q$, with
+nonnegative integer coefficients such that the ancestors of a nonterminal
+state with current quotient $q$ and value $x=\mu/2^K$ are counted by
+$F_q(x\bmod M_q;z)$: the coefficient of $z^j$ counts ancestors of exponent
+$K+j$, including the state itself. They obey the finite recursion
+\[
+ F_q(r;z)=1+
+ \sum_{\substack{1\le a<q\\r\equiv1\pmod{u}}}
+ z^v F_a\left(2^{-v}\frac{1-r}{u}\bmod M_a;z\right),
+ \qquad a=2^v u,\quad u\text{ odd}.
+\]
+In particular $F_1=1$. Division by $u$ in this expression is performed
+on an integer representative satisfying the congruence, before reduction
+modulo $M_a$.
+\end{proposition}
+\begin{proof}
+The inverse branch with preceding digit $a<q$ is $x'=(1-x)/a$.
+It is admissible because $x<1/q\le1/(a+1)$; equality in the first
+inequality cannot occur for a nonterminal reduced dyadic state.
+It is dyadic exactly when $u\mid2^K-\mu$, equivalently $r\equiv1\pmod u$.
+Its reduced exponent is $K+v$, since $2^K-\mu$ is odd. Moreover
+$uM_a\mid M_q$, so the displayed child residue is independent of the
+chosen representative of $r$.
+
+The current quotient strictly decreases on every inverse step, so the
+recursion terminates. Different inverse prefixes give different ancestors:
+the forward trajectory is unique and cannot revisit the same reduced state.
+Summing the disjoint branches and the empty prefix proves the formula.
+\end{proof}
+
+For an entry at $(K,\mu)$ from a larger exponent, the immediately preceding
+quotient must be even. Therefore its entry-ancestor polynomial is
+\[
+ A_{K,\mu}(z)=1+
+ \sum_{\substack{2\le a<q,\ a\text{ even}\\r\equiv1\pmod u}}
+ z^v F_a\left(2^{-v}\frac{1-r}{u}\bmod M_a;z\right),
+ \quad q=\lfloor2^K/\mu\rfloor,\ r=\mu2^{-K}\bmod M_q.
+\]
+Define
+\[
+ \mathcal E_K(z)=\sum_{\substack{1<\mu<2^K\\\mu\text{ odd}}}A_{K,\mu}(z),
+ \qquad
+ \mathcal C_K(z)=\sum_{\substack{1<\mu<2^K\\\mu\text{ odd}}}
+ J_K(\mu)A_{K,\mu}(z).
+\]
+Then the exact full-grid counts are
+\[
+ E_{k,K}=\sum_{j=0}^{k-K}[z^j]\mathcal E_K(z),\qquad
+ C_{k,K}=\sum_{j=0}^{k-K}[z^j]\mathcal C_K(z).
+\]
+Only the first reverse edge is restricted to be even; all earlier quotients
+are allowed. Every ancestor at a higher exponent has a unique crossing
+into level $K$, so different entry targets give disjoint sets of inputs.
+This counts each entry once rather than once for every visit within its block.
+In particular, for each fixed $K$, the proposed bound of three is equivalent
+to nonnegativity of every coefficient of
+\[
+ \frac{3\mathcal E_K(z)-\mathcal C_K(z)}{1-z}.
+\]
+Only finitely many coefficients need checking, since they become constant
+after the numerator polynomial ends. This equivalence is not a proof of
+the required sign uniformly in $K$.
+
+\paragraph{Exact verification for every $k$ at levels $K\le12$.}
+The standard-library implementation \texttt{code/level\_blocks.py} computes
+these polynomials using integer residues and a bounded memoization cache.
+Cache eviction changes runtime, not the calculation. The resulting
+\path{data/level_blocks.csv} checks every cumulative coefficient sum and
+gives
+\[
+ C_{k,K}\le\frac{4430}{2047}E_{k,K}<3E_{k,K}
+ \qquad(k\ge K,\ 2\le K\le12).
+\]
+The maximum is attained at $k=K=12$. Restricting to $K\le11$ gives the
+sharper bound $134/63$, attained at $k=K=7$. The last initial exponent with
+a nonzero new coefficient, for successive $K=2,\ldots,12$, is
+\[
+ 2,\ 3,\ 7,\ 11,\ 19,\ 29,\ 41,\ 55,\ 82,\ 101,\ 141.
+\]
+All larger original exponents are covered by the stabilization proof,
+not by extrapolation. The computation also verifies, in this finite range
+of levels, stochastic domination of the entry block length by its law at
+$k=K$; neither that stronger comparison nor the mean bound is asserted
+for unrestricted $K$.
+
+Checks compare the residue recursion with direct integer inverse trees,
+and compare the entrance laws with exhaustive forward trajectories on small
+grids. At $K=11$, a separate complete inverse-tree enumeration of
+79138083 ancestors agrees exactly with the residue calculation's entry
+and visit counts. At $K=12$, the residue computation counts 3127993703
+entry ancestors in total. Direct integer enumeration independently checks
+all 4468431 of them whose initial exponent is at most 30, agreeing in every
+block-length class and with every cumulative row through that exponent.
+The full $K=12$ result relies on the proved residue recursion rather than a
+separate enumeration of all three billion inputs.
+These are exact finite computations supporting a proof
+of the stated finite-level result, not a proof of the missing uniform
+block inequality. That uniform inequality would give a logarithmic upper
+bound, while a lower bound and the predicted coefficient would still need
+additional arguments.
+
+\input{dyadic-hankel.tex}
+
+\subsection{A monotonicity route and a failed conditional shortcut}
+For fixed $K$, write $e_j=[z^j]\mathcal E_K$ and
+$c_j=[z^j]\mathcal C_K$. The conditional entry mean on the full grid is
+\[
+ R_{K+j,K}=\frac{\sum_{i=0}^j c_i}{\sum_{i=0}^j e_i}.
+\]
+An increase from $j$ to $j+1$ is excluded exactly when
+\[
+ c_{j+1}\sum_{i=0}^j e_i\le e_{j+1}\sum_{i=0}^j c_i.
+\]
+These inequalities hold in the complete calculations for $K\le12$.
+If they held for every $K$, then the proposed bound of three would reduce
+to bounding the initial odd-grid block mean $R_{K,K}$ by three.
+Neither unrestricted assertion is proved.
+
+The ratio $c_j/e_j$, when $e_j>0$, has a different meaning: it is the
+entry mean conditioned on an \emph{odd} starting numerator at exponent
+$K+j$. Requiring these ratios to be nonincreasing would be a sufficient
+but stronger monotonicity argument. That argument is false.
+
+\begin{proposition}[Odd-input entry means need not decrease]
+At remaining level $K=8$, condition on an odd starting numerator whose
+trajectory reaches that level nonterminally. The mean block length is
+$266/193$ at original exponent 12 and $347/251$ at original exponent 13.
+In particular it increases by $205/48443>0$.
+\end{proposition}
+\begin{proof}
+Exact forward enumeration gives the following entry histograms; the column
+$j$ counts inputs whose block has exactly $j$ nonterminal visits:
+\[
+\begin{array}{c|rrr|rr}
+\text{original exponent}&j=1&j=2&j=3&\text{entries}&\text{visits}\\\hline
+12&242&142&2&386&532\\
+13&312&188&2&502&694
+\end{array}
+\]
+Divide visits by entries and subtract. These integer counts are also the
+corresponding coefficients of the ancestor polynomials, giving an independent
+inverse calculation. Both checks are implemented in
+\texttt{code/test\_level\_blocks.py}; the certificate is in
+\path{data/level_block_counterexamples.json}.
+\end{proof}
+This does not refute the unconditioned monotonicity assertion. In the same
+example its two full-grid means are $1718/1147$ and $2412/1649$, in decreasing
+order. The distinction is necessary because adding the odd inputs at a new
+exponent compares their mean to the \emph{entire previous mixture}, not only
+to the previous odd-input class.
+
+The conditional stochastic version also fails: at $K=7$, the conditional
+probability of a block of length at most two falls from $29/31$ at original
+exponent 9 to $49/53$ at exponent 10. The entry histograms are respectively
+$(34,24,2,2)$ and $(66,32,6,2)$ for block lengths one through four.
+The same certificate and independent checks include this second example.
+
+\input{block-tails.tex}
+\input{block-margin-certificates.tex}
+\input{entry-quotient-obstruction.tex}
+\input{block-charge-certificates.tex}
+
+\subsection{Residue averages and a pointwise obstruction}
+
+For any residue $r$ modulo $M_q$, write $A_q(r;z)$ for the recursion
+in Proposition~\ref{prop:ancestor-polynomial} with only the first reverse
+edge restricted to an even digit, together with its constant term one.
+Thus $A_{K,\mu}(z)=A_q(\mu2^{-K}\bmod M_q;z)$.
+There is also the identity
+\[
+ \mathcal C_K(z)=\sum_{\substack{1<\mu<2^K\\\mu\text{ odd}}}
+ F_{\lfloor2^K/\mu\rfloor}(\mu2^{-K};z).
+\]
+Indeed each ancestor counted on the right contributes once for every
+nonterminal visit in its level-$K$ block. On the left the same ancestor
+is counted at its unique entry, with weight equal to that block length.
+
+\begin{proposition}[Uniform residue average]\label{prop:ancestor-average}
+With a bar denoting the uniform average over $r\bmod M_q$, one has
+\[
+ \overline F_q(z)=\prod_{1\le a<q}
+ \left(1+\frac{z^{v_2(a)}}{\operatorname{oddpart}(a)}\right).
+\]
+Consequently
+\[
+ \overline F_q(1/2)=q,\qquad
+ \overline A_q(1/2)=1+\left\lfloor\frac{q-1}{2}\right\rfloor.
+\]
+These are averages over all residues; they do not assert uniformity of
+residues selected by actual dyadic states.
+\end{proposition}
+\begin{proof}
+For $a=2^vu$, the condition $r\equiv1\pmod u$ has probability $1/u$.
+On this class, $2^{-v}(1-r)/u$ is uniform modulo $M_a$, because
+$uM_a\mid M_q$. Averaging the recursion therefore gives
+\[
+ \overline F_q(z)=1+\sum_{a<q}\frac{z^{v_2(a)}}{\operatorname{oddpart}(a)}
+ \overline F_a(z).
+\]
+Subtract the same equation with $q$ replaced by $q-1$ to obtain the
+product. At $z=1/2$ its factors are $1+1/a$, giving $q$.
+Each averaged branch then contributes $\overline F_a(1/2)/a=1$;
+restricting the first edge to even $a$ proves the second formula.
+\end{proof}
+
+\begin{proposition}[Unbounded excess over the residue average]
+Put $g(q)=F_q(0;1/2)$. For $q\ge2$ and $h=\lfloor\log_2(q-1)\rfloor$,
+\[
+ h+2\le g(q)\le 2^h+1.
+\]
+Furthermore
+\[
+ F_q(1;1/2)\ge\frac23 q\log_2q-O(q).
+\]
+In particular no absolute constant $C$ satisfies $F_q(r;1/2)\le Cq$
+for every $q,r$. The residues giving this obstruction occur at actual
+nonterminal dyadic states.
+\end{proposition}
+\begin{proof}
+At residue zero the allowed first reverse digits are precisely powers
+of two. For $j\ge1$, let $T_j(z)$ count the canonical ancestors of the
+terminal state $1/2^j$ by their exponent gain. Its preceding digit must
+be at most $2^j-2$: the digit $2^j-1$ would return to the same state and
+is inadmissible in the canonical expansion. Hence, with dyadic arguments
+understood modulo the appropriate odd factorial,
+\[
+ T_j(z)=F_{2^j-1}(2^{-j};z),\qquad
+ F_{2^j}(2^{-j};z)=2T_j(z).
+\]
+The second identity includes the additional formal branch $a=2^j-1$,
+whose child has value $2^{-j}$ and cutoff $2^j-1$. The root at zero and
+the branch $a=1$ each contribute one, so
+\[
+ g(q)=2+2\sum_{\substack{j\ge1\\2^j<q}}2^{-j}T_j(1/2).
+\]
+In particular $g$ is constant on each interval $2^h<q\le2^{h+1}$.
+
+The sum $\sum_{j=1}^h2^{-j}T_j(1/2)$ is the total weight $2^{-H}$
+of reduced dyadic fractions with denominator $2^H$ whose last digit is
+at most $2^h$. All odd fractions of exponents $1\le H\le h$ qualify;
+at each exponent their total weight is $2^{H-1}2^{-H}=1/2$.
+Conversely such a fraction has all its distinct digits at most $2^h$.
+Its full valuation budget, including the terminal digit, gives
+$H\le v_2((2^h)!)=2^h-1$. The total available weight over these exponents
+is at most $(2^h-1)/2$. These two bounds prove the estimates for $g$,
+including $h=0$ by the empty sum.
+
+At residue one every first branch is allowed and its child residue is
+zero, whence
+\[
+ F_q(1;1/2)=1+\sum_{a<q}2^{-v_2(a)}g(a).
+\]
+The lower bound just proved gives $g(a)\ge\log_2a-O(1)$. Also
+\[
+ \sum_{a\le x}2^{-v_2(a)}
+ =\sum_{v\ge0}2^{-v}
+ \left(\left\lfloor\frac{x}{2^v}\right\rfloor-
+       \left\lfloor\frac{x}{2^{v+1}}\right\rfloor\right)
+ =\frac23x+O(1).
+\]
+Partial summation now gives the claimed lower bound for $F_q(1;1/2)$.
+For each fixed $q\ge2$, choose $K$ so large that
+$(2^K/(q+1),2^K/q)$ has length greater than $2M_q$.
+It contains an odd $\mu\equiv2^K\pmod{M_q}$, which realizes residue one
+at an actual nonterminal state of current quotient $q$.
+\end{proof}
+
+\begin{theorem}[Terminal mass across all dyadic grids]
+\label{thm:terminal-mass}
+For an odd input of denominator $2^H$, let $J_H$ be the base-two logarithm
+of its terminal quotient. Put $p_H(h)=\Pr(J_H\le h)$ under the uniform
+law on odd inputs and $G_h=g(2^h+1)$. Then
+\[
+ G_h=2+\sum_{H\ge1}p_H(h).
+\]
+For every $s>1$ and $0<\beta<1/s$,
+\begin{align*}
+ G_h&\le2+\frac1\beta\sum_{a\le2^h}\frac{\log_2a}{a+1}
+       +\frac{4e^{\zeta(s)}}{2^{1-\beta s}-1}\\
+ &\le2+\frac{\log^2(2^h+1)}{2\beta\log2}
+       +\frac{4e^{\zeta(s)}}{2^{1-\beta s}-1}.
+\end{align*}
+In particular
+\[
+ \limsup_{h\to\infty}\frac{G_h}{h^2}\le\frac{\log2}{2},
+ \qquad g(q)=O((\log q)^2).
+\]
+Also, for every fixed $0<c<\sqrt{2/\log2}$, there is $\eta_c>0$ such that
+\[
+ p_H(\lfloor c\sqrt H\rfloor)=O_c(e^{-\eta_c\sqrt H}).
+\]
+The sum defining $G_h$ ranges over all original exponents, rather than
+bounding the mean length on a single grid. Neither conclusion gives a
+linear bound for $Q_k$.
+\end{theorem}
+\begin{proof}
+The identity for $G_h$ follows from the terminal-ancestor identity just
+proved: multiplying the weight $2^{-H}$ of each odd fraction by two gives
+its probability under the uniform odd-input law at exponent $H$.
+In particular the sum is finite, since the full valuation budget forces
+$H\le2^h-1$ when every digit is at most $2^h$.
+
+Set $Q=2^h$, and record the selected digits $S\subset\{1,\ldots,Q\}$.
+For the continuous cylinder law their probabilities are
+$1/((Q+1)P(S))$, where $P(S)=\prod_{a\in S}a$. Call a set good when
+$P(S)\le2^{\beta H}$. On the odd grid of denominator $2^H$, the mass
+of each cylinder differs from this law by at most $4\cdot2^{-H}$,
+including either endpoint convention. As in the proof of
+Theorem~\ref{thm:uniform-profile}, the number of good sets is at most
+$e^{\zeta(s)}2^{\beta sH}$. Comparing their total mass and taking
+complements therefore gives
+\begin{equation}\label{eq:terminal-tail-product}
+ p_H(h)\le\Pr\bigl(\log_2P(S)>\beta H\bigr)
+          +4e^{\zeta(s)}2^{-(1-\beta s)H}.
+\end{equation}
+Indeed, if the actual terminal quotient is at most $Q$, then $S$ contains
+the entire finite expansion. Its digit product is divisible by $2^H$
+(in fact its valuation is exactly $H$), so the selected set cannot be good.
+The probability on the right is in the continuous independent-digit law;
+no independence is asserted for the grid.
+
+For any nonnegative random variable $Y$,
+$\sum_{H\ge1}\Pr(Y>\beta H)\le\E Y/\beta$. Apply this with
+$Y=\log_2P(S)$ and use
+\[
+ \E\log_2P(S)=\sum_{a\le Q}\frac{\log_2a}{a+1}.
+\]
+Summing \eqref{eq:terminal-tail-product} proves the first bound.
+Since $\log a/(a+1)\le\int_a^{a+1}\log x\,dx/x$, the second follows
+by summing these integrals. Given any $\beta<1$ we may choose
+$1<s<1/\beta$, so the constant term is independent of $h$.
+Letting $\beta\uparrow1$ after taking the upper limit in $h$
+proves the quadratic asymptotic bound. The piecewise constancy of $g(q)$
+then gives its logarithmic-square bound.
+
+For the final assertion, use the same product moment estimate as in
+Theorem~\ref{thm:uniform-profile}, now without the factor $Q$ needed to
+control an occupation count. For any fixed $\lambda>0$,
+\[
+ \Pr(\log_2P(S)>\beta H)
+ \ll_\lambda\exp\left\{-\frac{\lambda\beta H}{h}
+       +\left(\frac{e^\lambda-1}{\lambda}-1\right)h\log2\right\}.
+\]
+When $h\le c\sqrt H$, this decays exponentially in $\sqrt H$ provided
+\[
+ c^2<\frac{\lambda^2\beta}{(e^\lambda-1-\lambda)\log2}.
+\]
+The fraction tends to $2\beta/\log2$ as $\lambda\downarrow0$.
+Choose $\beta<1$ close enough to one, then small $\lambda>0$, and finally
+$1<s<1/\beta$. The error term in \eqref{eq:terminal-tail-product}
+decays exponentially in $H$, proving the claim.
+\end{proof}
+
+The exact values of $G_h$ through $h=9$ are in
+\path{data/terminal_mass.csv}. They are computed by the discounted inverse
+recursion in \path{code/terminal_mass.py}. At $h=9$, $G_h\approx15.56076$;
+these small values do not determine its asymptotic order.
+The independent forward calculation
+\path{code/terminal_distribution.c} records the full distribution of $J_H$
+through $H=27$. For cutoffs $h\le4$ this includes every possible original
+exponent, and its total terminal mass agrees exactly with the inverse
+calculation. The bound also gives
+$F_q(1;1/2)=O(q(\log q)^2)$ by the preceding residue-one identity.
+
+\input{terminal-window.tex}
+
+Even a pointwise comparison between the discounted visit and entry
+polynomials cannot use the conjectured summed bound of three.
+
+\begin{proposition}[Pointwise visit-to-entry obstruction]
+For $q_h=2^h+1$,
+\[
+ \frac{F_{q_h}(1;1/2)}{A_{q_h}(1;1/2)}=4+O(2^{-h}).
+\]
+A pointwise bound of four is false as well: at the actual state
+$(K,\mu)=(9,77)$, the discounted ratio is $45/11>4$.
+\end{proposition}
+\begin{proof}
+Write $g_j=g(2^{j-1}+1)$. For $j\ge2$, $g$ is constant on the digit
+block $2^{j-1}<a\le2^j$. The total weights $2^{-v_2(a)}$ of its odd and
+even digits are, respectively,
+\[
+ 2^{j-2},\qquad \frac{2^{j-2}-2^{-j}}3.
+\]
+The odd weight exceeds three times the even weight by $2^{-j}$.
+Treating the digits one and two separately gives the exact identity
+\[
+ F_{q_h}(1;1/2)-4A_{q_h}(1;1/2)
+ =-5+\sum_{j=2}^h2^{-j}g_j.
+\]
+Here $g_j\le1+2^{j-1}$ bounds the sum by $O(h)$, whereas $g_h\ge h+1$
+and the last block's even weight is at least $2^{h-4}$ for $h\ge2$.
+Thus $A_{q_h}(1;1/2)\ge(h+1)2^{h-4}$, proving the ratio limit with
+its stated error.
+
+For the small counterexample, $q=\lfloor512/77\rfloor=6$ and
+$77\cdot512^{-1}\equiv1\pmod{15}$. The exact polynomials are
+\[
+ F_6(1;z)=6+6z+6z^2+6z^3,\qquad
+ A_6(1;z)=1+2z+2z^2+2z^3.
+\]
+Evaluation at $1/2$ gives $45/4$ and $11/4$.
+\end{proof}
+
+The tests in \texttt{code/test\_ancestor\_averages.py} enumerate all
+residues through $q=10$ to check the average identities, check the endpoint
+and ratio identities through $q=65$, check terminal weights by forward
+enumeration through denominator $2^{15}$, and independently enumerate integer
+ancestors of $(9,77)$. Exact certificates and examples are recorded in
+\path{data/ancestor_counterexample.json} and
+\path{data/ancestor_averages.csv}. These pointwise obstructions do
+\emph{not} disprove $C_{k,K}\le3E_{k,K}$: that inequality sums different
+current states and takes cumulative coefficients, rather than comparing
+individual polynomials at $z=1/2$.
+
+\begin{theorem}[No uniform discounted visit-to-entry comparison]
+\label{thm:entry-ratio-unbounded}
+Along the powers $q=2^h$,
+\[
+ \max_{r\bmod M_q}\frac{F_q(r;1/2)}{A_q(r;1/2)}
+       \gg\frac{q}{(\log q)^3}.
+\]
+Every residue in this statement is realizable at a nonterminal dyadic
+state of current quotient $q$. Thus no fixed constant can bound these
+pointwise discounted ratios, even on actual dyadic states. This does not
+disprove the summed comparison in Proposition~\ref{prop:block-criterion}.
+\end{theorem}
+\begin{proof}
+Take $h\ge3$, set $q=2^h$, and put
+\[
+ M=M_{q/2},\quad
+ \mathcal P=\{p\text{ prime}:q/2<p<q\},\quad
+ B=\prod_{p\in\mathcal P}p,\quad
+ \delta=\frac{\varphi(M)}M.
+\]
+For each unit $u\bmod M$, choose $R$ such that
+$R\equiv u\pmod M$ and $R\equiv0\pmod B$, and take the root residue
+$r=1-R\pmod{M_q}$. These congruences are compatible since $(B,M)=1$.
+The only odd divisors of $R$ below $q$ are one and the primes in
+$\mathcal P$: every other odd integer below $q$ has a prime factor
+less than $q/2$, whereas $R$ is coprime to all such primes. It follows
+that the eligible even first digits are exactly $2,4,\ldots,2^{h-1}$,
+and hence
+\begin{equation}\label{eq:crt-entry}
+ A_q(1-R;1/2)=1+\sum_{v=1}^{h-1}2^{-v}
+                    F_{2^v}(2^{-v}R;1/2).
+\end{equation}
+The odd first digit one contributes one more ancestor. Each prime in
+$\mathcal P$ contributes $F_p(R/p;1/2)$ to $F_q-A_q$.
+All prefixes consisting only of powers of two are admissible at every
+residue, because their odd parts are one. For $q/2<p<q$, their combined
+discounted weight is
+\[
+ L_h=2\prod_{v=1}^{h-1}(1+2^{-v})\ge2.
+\]
+Thus every root in the construction satisfies
+\begin{equation}\label{eq:crt-ratio}
+ \frac{F_q(1-R;1/2)}{A_q(1-R;1/2)}
+ \ge1+\frac{1+|\mathcal P|L_h}{A_q(1-R;1/2)}.
+\end{equation}
+
+Now average over all units $u\bmod M$. For each $v<h$, the function
+$F_{2^v}(2^{-v}u;1/2)$ is nonnegative and has full residue average
+$2^v$ modulo $M$, by Proposition~\ref{prop:ancestor-average} and
+$M_{2^v}\mid M$. Restriction to the unit classes increases its average
+by at most $1/\delta$. Averaging \eqref{eq:crt-entry} gives
+\[
+ \operatorname{avg}_{u\in(\mathbb Z/M\mathbb Z)^\times}
+       A_q(1-R;1/2)\le1+\frac{h-1}{\delta}.
+\]
+Some unit therefore gives an entry weight at most this bound, and
+\eqref{eq:crt-ratio} proves the explicit estimate
+\[
+ \max_r\frac{F_q(r;1/2)}{A_q(r;1/2)}
+ \ge1+\frac{1+|\mathcal P|L_h}{1+(h-1)/\delta}.
+\]
+
+For completeness, $\delta^{-1}=O(\log q)$ follows from a standard short
+Euler-product bound. Put $x=q/2$ and $\sigma=1+1/\log x$. The prime
+number theorem gives $\vartheta(t)=\sum_{p\le t}\log p=O(t)$, so partial
+summation gives $\sum_{p\le x}\log p/(p-1)=O(\log x)$. Consequently
+\[
+ \log\prod_{p\le x}\frac{1-p^{-\sigma}}{1-p^{-1}}
+ \le(\sigma-1)\sum_{p\le x}\frac{\log p}{p-1}=O(1),
+\]
+by expanding the logarithms and using $1-e^{-y}\le y$.
+The product with factors $(1-p^{-\sigma})^{-1}$ is at most
+$\zeta(\sigma)\le1+1/(\sigma-1)$. This proves the required unit-density
+bound. Also the prime number theorem \cite{pnt} gives
+$|\mathcal P|\sim q/(2\log q)$. Substitution yields the claimed growth.
+
+Finally, for any fixed $q,r$ choose $K$ so large that the interval
+$(2^K/(q+1),2^K/q)$ has length greater than $2M_q$. It contains an odd
+$\mu\equiv2^K r\pmod{M_q}$. This realizes the required residue and
+current quotient at the nonterminal state $(K,\mu)$.
+\end{proof}
+
+The finite examples in \path{data/entry_ratio_obstruction.json} use the
+unit $u=1$ in this construction. At $q=128$ the exact discounted ratio is
+\[
+ \frac{22756188481781037}{151319315218432}=150.3852198\ldots.
+\]
+The certificate supplies a realizing state at exponent $606$, the
+ancestor and entry polynomials, and their exact rational evaluations.
+The unit $u=1$ in fact gives an explicit family with the same divergent
+order. In this case \eqref{eq:crt-entry} and the formula for $g(q)$ give
+$A_q(1-R;1/2)=g(q)-1=O((\log q)^2)$ by
+Theorem~\ref{thm:terminal-mass}. Substituting this in
+\eqref{eq:crt-ratio} gives the lower bound $\gg q/(\log q)^3$ directly,
+without selecting a unit by averaging.
+The tests independently enumerate all actual dyadic ancestors through
+the $q=64$ example (40,584 ancestors there), without modular reductions,
+and check the unit-averaging inequality by complete enumeration for
+$q=8,16$. No uniform bound on the full mean follows from this obstruction.
+
+\subsection{Combining all states with the same odd numerator}
+
+A pointwise bound on the probability of visiting a given odd part would
+also imply a logarithmic upper bound. It must combine all possible
+remaining denominator exponents. The resulting quantity differs from the
+discounted polynomial $F_q(r;1/2)$ considered above.
+
+Put $P_q=\prod_{1\le a<q,\ a\text{ odd}}a$, with empty product one, and define
+\[
+ \Omega_q(r)=\sum_{v=0}^{\lfloor\log_2q\rfloor}
+       \sum_{j=0}^v[z^j]
+       F_{\lfloor q/2^v\rfloor}(2^v r;z).
+\]
+An integer representative of $r$ is used in this formula. Each argument
+of $F$ is reduced modulo its own odd factorial modulus.
+
+\begin{proposition}[Exact odd-part visit weights]\label{prop:odd-visit}
+The integer $\Omega_q(r)$ is well-defined for $r\bmod P_q$.
+For $N=2^k$ and odd $3\le\mu<N$, put
+$q=\lfloor N/\mu\rfloor$ and $r=\mu N^{-1}\bmod P_q$.
+Then exactly $\Omega_q(r)$ starting numerators in $\{1,\ldots,N\}$
+visit the odd part $\mu$. Thus
+\[
+ \Pr(\text{visit odd part }\mu)=\frac{\Omega_q(r)}N,
+ \qquad
+ Q_k=1+\frac1N\sum_{\substack{3\le\mu<N\\\mu\text{ odd}}}
+                  \Omega_{\lfloor N/\mu\rfloor}(\mu N^{-1}).
+\]
+Also $\Omega_{2h+1}(r)=\Omega_{2h}(r)$ for $h\ge1$.
+\end{proposition}
+\begin{proof}
+At physical state $2^v\mu$, the reduced exponent is $k-v$ and the
+current quotient is $\lfloor q/2^v\rfloor$. Its ancestors on the original
+grid are counted by the coefficients of its ancestor polynomial through
+exponent gain $v$. The possible physical states have
+$0\le v\le\lfloor\log_2q\rfloor$. The odd part strictly decreases on
+each nonterminal step, so no input visits two of these states. Summing
+these disjoint ancestor sets proves the count and the mean identity.
+
+For periodicity, the constant coefficient $[z^0]F_q(r;z)$ uses only odd
+reverse digits; its recursion is periodic modulo $P_q$. For all other
+terms, set $a=\lfloor q/2^v\rfloor\le\lfloor q/2\rfloor$. One has
+$M_a\mid P_q$: for every odd prime $p$, term by term in the prime-power
+valuation sum,
+\[
+ \left\lfloor\frac{q-1}{p^i}\right\rfloor-
+ \left\lfloor\frac{q-1}{2p^i}\right\rfloor
+ \ge\left\lfloor\frac{a-1}{p^i}\right\rfloor.
+\]
+Hence every displayed cumulative coefficient is unchanged when $r$ is
+increased by $P_q$. Finally the constant coefficients for cutoffs $2h$
+and $2h+1$ coincide, since their extra reverse digit is even, and all
+quotients $\lfloor q/2^v\rfloor$ with $v\ge1$ agree at these two cutoffs.
+\end{proof}
+
+\begin{proposition}[A sufficient harmonic bound and its exact criterion]
+There is an absolute constant $C$ such that
+\[
+ \Pr(\text{visit odd part }\mu)\le\frac C\mu
+ \quad\text{for every }k\text{ and odd }3\le\mu<2^k
+\]
+if and only if $\Omega_q(r)\le Cq$ for every $q$ and every residue
+$r\bmod P_q$. Either statement would give
+\[
+ Q_k\le\frac{C\log2}{2}\,k+O_C(1).
+\]
+The next theorem shows that neither statement holds for any finite $C$.
+\end{proposition}
+\begin{proof}
+The residue bound implies the probability bound because $q\mu\le N$. Conversely, fix $q,r$, let $N=2^k\to\infty$, and
+choose the largest odd $\mu<N/q$ with $\mu\equiv rN\pmod{P_q}$.
+For sufficiently large $k$ it lies in $(N/(q+1),N/q)$ and satisfies
+$N/q-\mu\le2P_q$. It therefore realizes the specified quotient and
+residue, with $\mu/N\to1/q$. Applying the probability bound and passing
+to this limit gives $\Omega_q(r)/q\le C$. Finally sum $C/\mu$ over
+odd $3\le\mu<N$; this reciprocal sum is $\tfrac12\log N+O(1)$.
+\end{proof}
+
+\input{prime-amplification.tex}
+
+The residue average is explicit, although replacing actual residues by
+this average remains unjustified. Proposition~\ref{prop:ancestor-average}
+and the divisibility just proved give
+\[
+ \overline\Omega_q=
+ \sum_{v=0}^{\lfloor\log_2q\rfloor}\sum_{j=0}^v[z^j]
+ \prod_{a<\lfloor q/2^v\rfloor}
+       \left(1+\frac{z^{v_2(a)}}{\operatorname{oddpart}(a)}\right).
+\]
+In the $v=0$ term only odd factors survive; in the other terms multiplication
+by $2^v$ preserves uniform residues. In particular the previously proved
+occupation profile has the alternative exact formula
+\[
+ f_d=\sum_{q=2^{d-1}}^{2^d-1}
+           \frac{\overline\Omega_q}{2q(q+1)}.
+\]
+To see this, group odd $\mu$ in the band by $q=\lfloor N/\mu\rfloor$.
+For fixed $q$, each residue class contains
+$N/(2P_q q(q+1))+O(1)$ such odd numerators. Apply the exact visit formula
+and let $k$ tend to infinity with $d$ fixed.
+
+\begin{theorem}[Asymptotic residue average]\label{thm:visit-average}
+Write $W_0=0$ and $W_q=\overline\Omega_q$ for $q\ge1$. Then $W_q$ is
+nondecreasing and
+\[
+ W_q\sim cq,\qquad c=\frac{2}{1+\log2}.
+\]
+This concerns uniform residues, not the actual dyadic residues in
+Proposition~\ref{prop:odd-visit}.
+\end{theorem}
+\begin{proof}
+Put $B_q(z)=A_q(2z)$. The average formula above reads
+\[
+ W_q=\sum_{v\ge0}\sum_{j=0}^v[z^j]B_{\lfloor q/2^v\rfloor}(z),
+\]
+where terms with $q<2^v$ are zero. The coefficients of $B_q$ are
+nonnegative and nondecreasing in $q$, proving monotonicity. Let
+$b_q=W_q-W_{q-1}\ge0$. For $\Re s>1$, unfolding the Mellin integral gives
+\begin{align*}
+ H(s):=\sum_{q\ge1}\frac{b_q}{q^s}
+ &=s\int_1^\infty W_{\lfloor x\rfloor}x^{-s-1}\,dx\\
+ &=\frac{1}{1-2^{-s}}\sum_{q\ge1}
+ A_q(2^{1-s})\bigl(q^{-s}-(q+1)^{-s}\bigr).
+\end{align*}
+Indeed, substitute $x=2^v u$ in each summand of the integral and use
+$\sum_{v\ge j}2^{-vs}=2^{-js}/(1-2^{-s})$. For real $s>1$, Tonelli's
+theorem applies, and Lemma~\ref{lem:profile-product} makes the resulting
+series finite: $g(2^{1-s})<1<s$. This also proves absolute convergence
+throughout the stated half-plane and justifies the complex identity.
+
+Set $w=2^{1-s}$. The product estimate and
+$q^{-s}-(q+1)^{-s}=s q^{-s-1}+O_s(q^{-\Re s-2})$ give
+\[
+ H(s)=\frac{sC(w)}{1-2^{-s}}\zeta(s+1-g(w))+R(s).
+\]
+The remainder $R$ is holomorphic in a neighborhood of every point of
+$\Re s=1$. To check this directly, fix $1<R_0<\sqrt2$ and use the product
+estimate on $|w|\le R_0$. The two remainder series are locally dominated by
+$q^{\Re g(w)-\Re s-1-\delta}$ and
+$q^{\Re g(w)-\Re s-2}$, with $\delta=1-\log_2R_0>0$.
+On the boundary $|w|=1$ one has $\Re g(w)\le1$, so both converge locally
+across it.
+
+The only pole of the displayed main term on this boundary is at $s=1$.
+In fact $s=g(w)$ there requires $\Re g(w)=1$, hence $w=1$ and $g(w)=1$,
+and then $s=1$. The derivative of $s-g(2^{1-s})$ at one is $1+\log2$.
+Since $C(1)=1$, the residue is $2/(1+\log2)=c$. Thus
+$H(s)-c/(s-1)$ has an analytic extension across every point of
+$\Re s=1$. The Wiener--Ikehara theorem for nonnegative Dirichlet
+coefficients (for example, \cite[Theorem~1.1]{korevaar}) yields
+$\sum_{q\le x}b_q\sim cx$, as required.
+\end{proof}
+
+\begin{proposition}[Averaged baseline and the remaining discrepancy]
+\label{cor:visit-discrepancy}
+Let $N=2^k$, and define
+\begin{align*}
+ B_k&=1+\frac1N\sum_{\substack{3\le\mu<N\\\mu\ \mathrm{odd}}}
+                         W_{\lfloor N/\mu\rfloor},\\
+ E_k&=\frac1N\sum_{\substack{3\le\mu<N\\\mu\ \mathrm{odd}}}
+ \left[\Omega_{\lfloor N/\mu\rfloor}(\mu N^{-1})
+                         -W_{\lfloor N/\mu\rfloor}\right].
+\end{align*}
+Then $Q_k=B_k+E_k$ exactly, and
+\[
+ B_k=\alpha k+\beta+o(1),\qquad
+ \beta=\kappa+1+\frac{\gamma+\log2-2}{1+\log2},
+ \qquad \kappa=\sum_{d\ge1}(f_d-\alpha),
+\]
+where $\gamma$ is Euler's constant. Consequently the target
+$Q_k\sim\alpha k$ is equivalent to $E_k=o(k)$.
+\end{proposition}
+\begin{proof}
+The exact identity follows from the odd-part visit formula. Put
+$h_N(t)=W_{\lfloor N/t\rfloor}/N$ for $1\le t\le N$ and zero for $t>N$.
+This function is nonincreasing, and Theorem~\ref{thm:visit-average} gives
+$h_N(t)\to c/t$ for fixed $t$, as well as a uniform bound
+$h_N(t)\le C_0/t$. By the preceding formula for $f_d$,
+\[
+ M_k:=\sum_{d=1}^k f_d
+ =\sum_{q=1}^{N-1}\frac{W_q}{2q(q+1)}
+ =\frac12\int_1^\infty h_N(t)\,dt.
+\]
+The endpoint $t=1$ has no effect on this integral. Subtracting it from
+$B_k-1=\sum_{j\ge1}h_N(2j+1)$ and partitioning $[2,\infty)$ into
+the intervals $[2j,2j+2]$, we obtain
+\[
+ B_k-1-M_k=-\frac12\int_1^2h_N(t)\,dt
+ +\sum_{j\ge1}\left[h_N(2j+1)
+                 -\frac12\int_{2j}^{2j+2}h_N(t)\,dt\right].
+\]
+By monotonicity the sum of the absolute values of the bracketed terms
+with $j>J$ is at most
+$\sum_{j>J}(h_N(2j)-h_N(2j+2))=h_N(2J+2)\le C_0/(2J+2)$.
+Hence the limit can be passed through this series. The limit divided by
+$c$ is
+\[
+ \lim_{J\to\infty}\left[
+ \sum_{j=1}^J\frac1{2j+1}-\frac12\log(2J+2)\right]
+ =\frac{\gamma+\log2}{2}-1.
+\]
+Finally Theorem~\ref{thm:profile} gives
+$M_k=\alpha k+\kappa+O(\rho^k)$ for some $\rho<1$.
+\end{proof}
+
+The signed error $E_k$ has not been bounded by $o(k)$ here.
+Nor does the uniform-residue asymptotic control its absolute version:
+Theorem~\ref{thm:no-harmonic} rules out every uniform pointwise bound
+$\Omega_q(r)\le Cq$, although $W_q/q\to c$. The computation
+\path{code/visit_average.py} evaluates $W_q$ through $q=2^{20}$ using
+truncated Bernoulli products. It gives $W_{2^{20}}/2^{20}\approx1.18217355$,
+compared with $c\approx1.18123222$. The saved
+\path{data/visit_average.csv} also compares $B_k$ with exact finite-grid
+means through $k=20$. Floating-point agreement is a diagnostic only;
+the theorem above is analytic. The tests independently compare the product
+algorithm with exact rational products, the continuum identity with the
+occupation-profile calculation, and $E_k$ with direct forward trajectories.
+
+\begin{lemma}[Ancestor averages conditioned modulo three]
+\label{lem:mod-three-product}
+Let $X_q(w)$ be the three-component column vector whose component $r$ is
+the uniform average of $F_q(t;w/2)$ conditional on $t\equiv r\pmod3$.
+The average is over a common multiple of $3$ and the period of $F_q$.
+Put $h=(3/4,3/2,3/4)^{\mathsf T}$. Uniformly for $|w|\le2^{1/8}$,
+\[
+ X_q(w)=h C(w)q^{g(w)}+O(q^{\Re g(w)-1/8}),
+ \qquad g(w)=(2-w)^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+For each integer $a\ge1$, define the matrix
+\[
+ (T_a x)_r=\sum_{\substack{0\le t<3\\1-at\equiv r\ (3)}}x_t.
+\]
+Every column of $T_a$ sums to one. Averaging the inverse-branch recursion,
+including branches whose odd part is divisible by three, gives exactly
+\[
+ X_1(w)=\begin{pmatrix}1\\1\\1\end{pmatrix},\qquad
+ X_{a+1}(w)=(I+B_a(w))X_a(w),\qquad
+ B_a(w)=\frac{w^{v_2(a)}}a T_a.
+\]
+For clarity, if $a=2^v u$, a possible child class $t$ satisfies
+$2^vut\equiv1-r\pmod3$. Each such class contributes $1/u$ times
+its conditional child average before multiplying by $(w/2)^v$;
+there may be three such classes or none when $3\mid u$.
+This proves the recurrence in that case as well. Column sums also give
+\begin{equation}\label{eq:mod-three-sum}
+ \boldsymbol{1}^{\mathsf T}X_q(w)=3A_q(w).
+\end{equation}
+
+The average of $T_a$ over $a\bmod3$ is
+\[
+ T=\begin{pmatrix}0&1/3&1/3\\1&1/3&1/3\\0&1/3&1/3\end{pmatrix}.
+\]
+It is diagonalizable, with eigenvalues $1,0,-1/3$; the eigenvector
+for one normalized to component sum three is $h$.
+Write $G(w)=g(w)T$ and $\delta=7/8$. We first establish
+\begin{equation}\label{eq:matrix-tail}
+ Z_q(w):=\sum_{a\ge q}\left(B_a(w)-\frac{G(w)}a\right)
+       =O(q^{-\delta})
+\end{equation}
+uniformly on the stated disk. In each class $v_2(a)=v$, write
+$a=2^v u$ with $u$ odd. The matrices $T_{2^v u}-T$ have zero mean
+over three successive odd $u$ and bounded partial sums. Summation by
+parts bounds their harmonic tail from $u\ge q/2^v$ by
+$O(\min(1,2^v/q))$. Multiplying by $(w/2)^v$ and summing over $v$
+gives $O(q^{-\delta})$. The remaining scalar tail is
+$T\sum_{a\ge q}(w^{v_2(a)}-g(w))/a=O(q^{-\delta})$ by the harmonic
+sum estimate in the proof of Lemma~\ref{lem:profile-product}.
+The convergences and bounds are locally uniform in $w$, so $Z_q$ is analytic.
+
+For all sufficiently large $q$, set $Y_q=(I+Z_q)X_q$.
+Using $Z_q-Z_{q+1}=B_q-G/q$, $B_q=O(q^{-\delta})$, and
+\eqref{eq:matrix-tail}, we obtain
+\[
+ Y_{q+1}=(I+G/q+R_q)Y_q,\qquad R_q=O(q^{-2\delta})=O(q^{-7/4}).
+\]
+Use the fixed basis diagonalizing $T$. Since
+$\Re g(w)\ge1/(2+2^{1/8})>1/4$, the largest real part of an eigenvalue
+of $G$ is $\Re g(w)$. The maximum norm in this basis gives
+\[
+ \|I+G/q+R_q\|\le1+\frac{\Re g(w)}q+O(q^{-7/4}),
+ \qquad \|Y_q\|=O(q^{\Re g(w)}),
+\]
+uniformly on the disk. The projection $J$ onto the other two eigenspaces
+has unperturbed eigenvalues $0,-g(w)/3$. Products of the corresponding
+$I+G/q$ factors are uniformly bounded, since their eigenvalues have
+nonpositive real part and the quadratic errors are summable.
+Variation of constants therefore yields
+\[
+ \|JY_q\|\ll1+\sum_{a<q}a^{\Re g(w)-7/4}
+       \ll q^{\Re g(w)-1/8}.
+\]
+The last bound is uniform: $\Re g(w)>1/4$, and the logarithm at
+$\Re g(w)=3/4$ is absorbed by the indicated exponent. Returning to $X_q$
+costs $O(q^{\Re g(w)-7/8})$. Its principal projection is exactly
+$h A_q(w)$ by \eqref{eq:mod-three-sum}. Applying the scalar product
+estimate completes the proof.
+\end{proof}
+
+\begin{theorem}[Persistent residue bias]
+\label{thm:mod-three-visits}
+Let $V_q(r)$ be the average of $\Omega_q(t)$ conditional on
+$t\equiv r\pmod3$, and put $c=2/(1+\log2)$. Then
+\[
+ \frac{V_q(0)}q\longrightarrow\frac{3c}4,\qquad
+ \frac{V_q(1)}q,\ \frac{V_q(2)}q\longrightarrow\frac{9c}8.
+\]
+In particular, writing
+$L_q=\operatorname{avg}_{t\bmod P_q}|\Omega_q(t)-W_q|$, one has
+\[
+ \liminf_{q\to\infty}\frac{L_q}q\ge\frac c6,
+ \qquad
+ \liminf_{q\to\infty}
+ \frac{\operatorname{avg}_{t\bmod P_q}(\Omega_q(t)-W_q)^2}{q^2}
+ \ge\frac{c^2}{32}.
+\]
+\end{theorem}
+\begin{proof}
+Let $P$ act on three-component vectors by $(Px)_r=x_{2r\bmod3}$,
+and let $P_\pm=(I\pm P)/2$. Apply the Mellin unfolding used for $W_q$
+to the conditional vector $V_q$. Since $P^2=I$, its Dirichlet transform is
+\[
+ \sum_{q\ge1}\frac{V_q-V_{q-1}}{q^s}
+ =\sum_{\epsilon\in\{1,-1\}}
+ \frac{P_\epsilon}{1-\epsilon2^{-s}}
+ \sum_{q\ge1}X_q(\epsilon2^{1-s})
+                      \bigl(q^{-s}-(q+1)^{-s}\bigr).
+\]
+Here $V_0=0$, and $P_1=P_+$, $P_{-1}=P_-$. Absolute convergence
+for $\Re s>1$ follows from nonnegative coefficients and
+\eqref{eq:mod-three-sum}. The extra factor $P^v$ is essential:
+the $v$th term in $\Omega_q$ evaluates the root at $2^v r$.
+Summing $\sum_{v\ge j}(2^{-s}P)^v$ gives the displayed formula.
+
+Lemma~\ref{lem:mod-three-product} continues this transform across
+$\Re s=1$. For each sign its main term is
+\[
+ \frac{s C(w)}{1-\epsilon2^{-s}}P_\epsilon h\,
+                   \zeta(s+1-g(w)),\qquad w=\epsilon2^{1-s},
+\]
+with a holomorphic remainder locally across that line. As before,
+$s=g(w)$ on the line requires $s=1$ and $w=1$. Thus only the positive
+sign has a pole, and its residue is
+$cP_+h=c(3/4,9/8,9/8)^{\mathsf T}$. Each component of $V_q$ is
+nondecreasing, so the Wiener--Ikehara theorem applies componentwise.
+Jensen's inequality within the three residue classes, together with
+$W_q/q\to c$, gives both bounds on the unconditioned absolute and
+quadratic deviations.
+
+\end{proof}
+
+\begin{lemma}[An elementary uniform bound for the averaged visit weight]
+\label{lem:averaged-visit-upper}
+For every integer $q\ge1$, one has $W_q\le2q-1$.
+\end{lemma}
+\begin{proof}
+On one probability space take independent $I_a$ with
+$\Pr(I_a=1)=1/(a+1)$ and set $S_t=\sum_{a<t}v_2(a)I_a$. The product
+identity gives $\mathbb E w^{S_t}=A_t(w)/t$. Averaging the definition of
+$\Omega_q$ and putting $H=\lfloor\log_2q\rfloor$ therefore gives
+\[
+ W_q=\sum_{v=0}^H\left\lfloor\frac q{2^v}\right\rfloor
+     \mathbb E\left[2^{S_{\lfloor q/2^v\rfloor}}
+                \boldsymbol1_{S_{\lfloor q/2^v\rfloor}\le v}\right].
+\]
+For a fixed outcome, $s_v=S_{\lfloor q/2^v\rfloor}$ is nonincreasing
+in $v$, and $s_H=0$. Let $v_0$ be the first $v$ with $s_v\le v$.
+For $v\ge v_0$ the terms $2^{s_v-v}$ decrease by at least a factor
+of two at each step, and the first is at most one. Hence
+\[
+ \sum_{v=0}^H2^{s_v-v}\boldsymbol1_{s_v\le v}
+ \le 2-2^{-(H-v_0)}\le2-2^{-H}.
+\]
+Since $\lfloor q/2^v\rfloor\le q/2^v$, the preceding two displays imply
+$W_q\le q(2-2^{-H})\le2q-1$. This coupling concerns the independent
+model used to average residues; it is not an independence assumption on
+actual dyadic trajectories.
+\end{proof}
+
+\begin{lemma}[Uniform bound for congruence-conditioned baselines]
+\label{lem:conditional-baseline-bound}
+For an odd integer $m\ge1$, let $V_q^{(m)}(r)$ be the average of
+$\Omega_q(t)$ conditional on $t\equiv r\pmod m$, taken over a common
+multiple of $m$ and the period of $\Omega_q$. Put
+\[
+ B_k^{(m)}=1+2^{-k}\sum_{\substack{3\le\mu<2^k\\\mu\ \mathrm{odd}}}
+ V_{\lfloor2^k/\mu\rfloor}^{(m)}(\mu2^{-k}\bmod m),\qquad
+ C_W=\sup_{q\ge1}W_q/q\le2.
+\]
+For every odd $A\ge3$ and $N=2^k$,
+\begin{align}
+ &\left|\frac1N\sum_{\substack{A\le\mu<N\\\mu\ \mathrm{odd}}}
+ \left[V_{\lfloor N/\mu\rfloor}^{(m)}(\mu N^{-1})
+                     -W_{\lfloor N/\mu\rfloor}\right]\right|
+ \le \frac{(m-1)C_W}{A}.\label{eq:conditional-baseline-tail}
+\end{align}
+Consequently $|B_k^{(m)}-B_k|\le(m-1)C_W/3$ for all $k,m$.
+For fixed $m$ this gives $B_k^{(m)}=\alpha k+O_m(1)$; more generally,
+$B_k^{(m_k)}/k\to\alpha$ for any sequence of odd moduli $m_k=o(k)$.
+These statements concern the conditional averages, not the actual visit
+weights.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:averaged-visit-upper} bounds $C_W$. Conditional averages
+are nonnegative and nondecreasing in $q$, and
+$\sum_{r=0}^{m-1}V_q^{(m)}(r)=mW_q$. Rewrite the sum in
+\eqref{eq:conditional-baseline-tail} as
+\[
+ \sum_{r=0}^{m-1}\sum_{\substack{A\le\mu<N\\\mu\ \mathrm{odd}}}
+ \left(\boldsymbol1_{\mu N^{-1}\equiv r\ (m)}-\frac1m\right)
+ \frac{V_{\lfloor N/\mu\rfloor}^{(m)}(r)}N.
+\]
+Along successive odd integers the coefficient in parentheses has period
+$m$, zero mean, and partial sums of absolute value at most $(m-1)/m$,
+regardless of the starting point and of $k$. The remaining factor is
+nonnegative and nonincreasing in $\mu$. Summation by parts bounds the
+absolute value by
+\[
+ \frac{m-1}{mN}\sum_{r=0}^{m-1}V_{\lfloor N/A\rfloor}^{(m)}(r)
+ =\frac{m-1}{N}W_{\lfloor N/A\rfloor}
+ \le\frac{(m-1)C_W}{A}
+\]
+when $A<N$; the sum is empty otherwise. Take $A=3$ and use the
+asymptotic for $B_k$ to obtain the remaining assertions.
+\end{proof}
+
+\begin{corollary}[A bulk reduction with growing congruence moduli]
+\label{cor:bulk-moduli}
+Let $3\le A_k<2^k$ be integers with $A_k=o(k)$, and let $m_k$ be odd
+positive integers with $m_k=o(kA_k)$. Define
+\[
+ \widetilde B_k=2^{-k}\sum_{\substack{A_k\le\mu<2^k\\\mu\ \mathrm{odd}}}
+ V_{\lfloor2^k/\mu\rfloor}^{(m_k)}(\mu2^{-k}\bmod m_k).
+\]
+Then $\widetilde B_k=\alpha k+o(k)$, and the main conjecture is equivalent to
+\[
+ T_k(A_k)-\widetilde B_k=o(k).
+\]
+For example $A_k=\max(3,\lfloor\sqrt{k}\rfloor)$ permits any sequence of
+odd moduli $m_k=o(k^{3/2})$. This does not prove the displayed discrepancy
+estimate; it removes the small-odd-part boundary without assuming a
+pointwise residue limit there.
+\end{corollary}
+\begin{proof}
+The unconditioned baseline restricted to $\mu\ge A_k$ differs from
+$B_k-1$ by at most
+\[
+ C_W\sum_{\substack{3\le\mu<A_k\\\mu\ \mathrm{odd}}}\frac1\mu
+ =O(1+\log A_k).
+\]
+Lemma~\ref{lem:conditional-baseline-bound} bounds the further change by
+$C_W(m_k-1)/A_k=o(k)$. For an even cutoff, start at the next odd integer;
+this only improves that bound. The asymptotic for $B_k$ gives the first
+claim. Proposition~\ref{prop:stopped-bulk} then proves the equivalence.
+\end{proof}
+
+\begin{proposition}[The modulo-three baseline changes only the constant]
+\label{prop:mod-three-baseline-constant}
+Define the conditional baseline
+\[
+ B_k^{(3)}=1+2^{-k}\sum_{\substack{3\le\mu<2^k\\\mu\ \mathrm{odd}}}
+ V_{\lfloor2^k/\mu\rfloor}(\mu2^{-k}\bmod3).
+\]
+Then
+\[
+ B_k^{(3)}-B_k\longrightarrow
+ \delta_3:=\frac{c}{8}\left(\frac{\log3}{2}-1\right)
+          =-0.06654676286\ldots,
+ \qquad c=\frac2{1+\log2}.
+\]
+In particular $B_k^{(3)}=\alpha k+\beta+\delta_3+o(1)$.
+The residual $Q_k-B_k^{(3)}$ is $o(k)$ if and only if $E_k=o(k)$;
+neither assertion is established by this proposition.
+\end{proposition}
+\begin{proof}
+Put $N=2^k$. Lemma~\ref{lem:conditional-baseline-bound} with $m=3$
+gives a uniform $2C_W/A$ bound for the part of $B_k^{(3)}-B_k$
+with odd $\mu\ge A$.
+
+For each fixed odd $\mu\ge3$, Theorem~\ref{thm:mod-three-visits} gives
+\[
+ \frac{V_{\lfloor N/\mu\rfloor}(\mu N^{-1})
+                     -W_{\lfloor N/\mu\rfloor}}N
+ \longrightarrow\frac{c}{8\mu}
+                       (1-3\boldsymbol1_{3\mid\mu}).
+\]
+Although $N^{-1}\bmod3$ alternates with $k$, the two nonzero residue
+classes have the same limit, so this convergence holds without selecting
+a subsequence. First take $k\to\infty$ in the finite sum $\mu<A$ and
+then $A\to\infty$, using \eqref{eq:conditional-baseline-tail}. This proves
+\[
+ \lim_{k\to\infty}(B_k^{(3)}-B_k)
+ =\frac c8\sum_{\substack{\mu\ge3\\\mu\ \mathrm{odd}}}
+                  \frac{1-3\boldsymbol1_{3\mid\mu}}\mu.
+\]
+The series is taken in increasing order of $\mu$. With
+$H_{\mathrm{odd}}(x)=\sum_{1\le m\le x,\ m\ \mathrm{odd}}1/m$, its
+partial sum before removing $\mu=1$ is
+$H_{\mathrm{odd}}(x)-H_{\mathrm{odd}}(x/3)$, which tends to
+$(\log3)/2$. Removing that term gives the claimed constant.
+The baseline asymptotic and the assertion about the residual follow.
+\end{proof}
+
+\input{residue-limit.tex}
+\input{visit-second-moment.tex}
+\input{residue-l1.tex}
+\input{grid-profile.tex}
+\input{merger-extremes.tex}
+
+\begin{theorem}[Arithmetic occupation and cancellation on initial bands]
+\label{thm:marked-profile}
+Let $T^{(3)}_{k,d}$ be the mean number of visits in band $d$ whose odd
+part is divisible by three. There is a sequence $f^{(3)}_d$ such that
+\[
+ f^{(3)}_d=\frac\alpha4+O(\rho^d),\qquad
+ \kappa_3:=\sum_{d\ge1}(f^{(3)}_d-\alpha/4)
+\]
+converges absolutely, for some $\rho<1$. For every fixed $0<c<c_*$,
+where $c_*$ is as in Theorem~\ref{thm:uniform-profile}, put
+$D=\lfloor c\sqrt{k}\rfloor$. Then for some $\eta_c>0$,
+\[
+ \sum_{d=1}^D|T^{(3)}_{k,d}-f^{(3)}_d|
+       =O_c(e^{-\eta_c\sqrt{k}}).
+\]
+Let $\mathcal I_{k,D}$ be the odd integers in $[2^{k-D},2^k)$ and define
+\begin{align*}
+ E^{(3)}_{k,D}
+ &=2^{-k}\sum_{\substack{\mu\in\mathcal I_{k,D}\\3\mid\mu}}
+ \left[\Omega_{\lfloor2^k/\mu\rfloor}(\mu2^{-k})
+                  -W_{\lfloor2^k/\mu\rfloor}\right],\\
+ E^{(\neg3)}_{k,D}
+ &=2^{-k}\sum_{\substack{\mu\in\mathcal I_{k,D}\\3\nmid\mu}}
+ \left[\Omega_{\lfloor2^k/\mu\rfloor}(\mu2^{-k})
+                  -W_{\lfloor2^k/\mu\rfloor}\right].
+\end{align*}
+Then, reducing $\eta_c$ if needed,
+\begin{align*}
+ E^{(3)}_{k,D}&=-\frac\alpha{12}D+\kappa_3-\frac\kappa3
+                          +O_c(e^{-\eta_c\sqrt{k}}),\\
+ E^{(\neg3)}_{k,D}&=\frac\alpha{12}D-\kappa_3+\frac\kappa3
+                          +O_c(e^{-\eta_c\sqrt{k}}).
+\end{align*}
+In particular their sum is exponentially small, although their individual
+magnitudes grow on the square-root scale. The full absolute discrepancy
+\[
+ D_k=2^{-k}\sum_{\substack{3\le\mu<2^k\\\mu\ \mathrm{odd}}}
+ \left|\Omega_{\lfloor2^k/\mu\rfloor}(\mu2^{-k})
+             -W_{\lfloor2^k/\mu\rfloor}\right|
+\]
+satisfies
+\[
+ \liminf_{k\to\infty}\frac{D_k}{\sqrt{k}}
+       \ge\frac{\alpha c_*}{6}=0.0659513395\ldots.
+\]
+This does not control the signed discrepancy in the remaining bands.
+\end{theorem}
+\begin{proof}
+Augment the independent-digit model by an initial residue $R$ uniform
+modulo three, independently of $V$ and the selected digit set. When a
+digit $a$ is selected, update $R\leftarrow1-aR\pmod3$. The residue
+just before a selected digit records whether the corresponding state is
+divisible by three. In fact the same recursion holds exactly on the
+rational grid for the normalized remainder $m2^{-k}\bmod3$.
+Dividing $m$ by a power of two does not change its divisibility by three.
+
+Before digit $q$, the joint generating function for the accumulated
+valuation and the current residue is $X_q(z)/(3q)$: selection of $a$
+has probability $1/(a+1)$ and applies $z^{v_2(a)}T_a$, whereas omission
+has probability $a/(a+1)$. Thus, writing $[X_q(z)]_0$ for component zero,
+the marked limiting profile has generating function
+\[
+ F_3(z):=\sum_{d\ge1}f^{(3)}_d z^d
+ =\frac1{3(2-z)}\sum_{q\ge1}
+       \frac{z^{b(q)}[X_q(z)]_0}{q(q+1)}.
+\]
+Lemma~\ref{lem:mod-three-product} implies that
+$[X_q(z)]_0-(3/4)A_q(z)=O(q^{\Re g(z)-1/8})$ on a disk larger than
+the unit disk. Consequently $F_3(z)-F(z)/4$ is analytic on a disk
+$|z|<R_1$ for some $R_1>1$: choose $R_1$ sufficiently close to one that
+$\log_2R_1+g(R_1)-1<1/8$. Theorem~\ref{thm:profile} and Cauchy's
+coefficient estimate prove the stated exponential profile limit.
+
+For the grid transfer, repeat the proof of
+Theorem~\ref{thm:uniform-profile}, now recording $(V,S,R)$ with
+$R=b2^{-k}\bmod3$ initially. For fixed $v<D$, the odd reduced numerator
+$b/2^v$ lies in a cylinder interval. Specifying $R$ restricts it to one
+odd residue class modulo six. Its joint mass therefore differs from
+\[
+ \frac{2^{-v-1}}{3(Q+1)P(S)}
+\]
+by at most $2^{1-k}$, just as the unmarked count did. There are three
+choices of $R$, so the number of good cells is at most $3DM$ rather
+than $DM$. The marked occupation vector has norm at most $Q$ and vanishes
+for $V\ge D$. The good-product/bad-product comparison and the product
+moment bound are otherwise unchanged. They give the same quantitative
+bound as Theorem~\ref{thm:uniform-profile}, with a different constant,
+and hence the same range $c<c_*$.
+
+To evaluate the averaged baseline on these bands, put $N=2^k$ and
+$Q=2^D$. Each quotient $q<Q$ has
+$N/(2q(q+1))+O(1)$ odd numerators in its group, and
+$N/(6q(q+1))+O(1)$ that are also divisible by three. Since $W_q=O(q)$,
+\begin{align*}
+ N^{-1}\sum_{\mu\in\mathcal I_{k,D}}W_{\lfloor N/\mu\rfloor}
+ &=\sum_{d=1}^D f_d+O(Q^2/N),\\
+ N^{-1}\sum_{\substack{\mu\in\mathcal I_{k,D}\\3\mid\mu}}
+                  W_{\lfloor N/\mu\rfloor}
+ &=\frac13\sum_{d=1}^D f_d+O(Q^2/N).
+\end{align*}
+The exact visit identity identifies the corresponding actual sums with
+$\sum_{d\le D}T_{k,d}$ and $\sum_{d\le D}T^{(3)}_{k,d}$. Subtract
+these baselines, apply the two uniform profile estimates, and sum the
+exponentially convergent profiles. This proves both signed formulas.
+Finally, the triangle inequality separately on the two classes gives
+$D_k\ge|E^{(3)}_{k,D}|+|E^{(\neg3)}_{k,D}|\ge\alpha D/6-O_c(1)$.
+Let $c$ increase to $c_*$ after taking the lower limit in $k$.
+\end{proof}
+
+The conditional product calculation is reproduced in
+\path{code/visit_mod_three.py}, with data through $q=2^{18}$ in
+\path{data/visit_mod_three.csv}. Its small cases are independently checked
+by complete enumeration of residue classes. The divergence of $D_k$ rules
+out a uniformly bounded absolute error in the visit-average replacement.
+The marked occupation profile is computed in
+\path{code/occupation_mod_three.py}; the data in
+\path{data/occupation_mod_three_limit.csv} cover distances through 18.
+The optional \texttt{--mod-three} flag in \path{code/occupation.c} counts
+the actual divisible-by-three visits, with exhaustive data through $k=27$
+in \path{data/occupation_mod_three.csv}. Literal digit-subset and residue
+enumeration checks the profile, and forward trajectories independently
+check the marked cost and the integer counts on small grids.
+The separate baseline experiment
+\path{data/visit_mod_three_baseline.csv} replaces each $W_q$ by
+$V_q(\mu2^{-k}\bmod3)$. At $k=18$ this lowers the baseline by about
+$0.06618$, leaving signed discrepancy about $-0.53493$. Thus the finite
+comparison improves after retaining the residue.
+Proposition~\ref{prop:mod-three-baseline-constant} proves that this correction
+converges to $\delta_3$, but does not settle the size of the remaining discrepancy.
+These results do not rule out $D_k=o(k)$ or cancellation giving $E_k=o(k)$, and
+neither estimate is proved here. Separately,
+\path{code/visit_discrepancy.py} computes all actual odd-part visit counts
+by integer flow through the remainder tree. At $k=20$ it gives
+$D_{20}\approx2.42633$ and $E_{20}\approx-0.563373$; the residue averages
+in these differences use floating-point arithmetic. These finite values
+do not determine an asymptotic growth rate. Direct forward trajectories
+independently check the tree-flow calculation on small grids.
+
+\paragraph{An exact obstruction to small harmonic constants.}
+The constant eight does not work. At $k=211$, take
+\[
+ \mu=41048913290514820475510094389084725575729811493236683223574527.
+\]
+Here $q=80$. The numbers of ancestors of the physical states $2^v\mu$,
+for $v=0,\ldots,6$, are respectively
+\[
+ (534,82,20,60,8,2,1).
+\]
+Their sum is 707, and therefore
+\[
+ \mu\Pr(\text{visit odd part }\mu)=\frac{707\mu}{2^{211}}
+ =8.818444642790\ldots>8.
+\]
+The integer comparison $707\mu>8\cdot2^{211}$ certifies the strict sign.
+
+The program \texttt{code/odd\_visit\_weights.py} computes the counts by
+truncating the ancestor recursion at the relevant exponent budget, then
+independently enumerates the physical inverse trees. At a node $m$, this
+second calculation tests all $a<\lfloor N/m\rfloor$ for divisibility of
+$N-m$ and uses parent $(N-m)/a$; every recovered starting numerator is
+also checked by forward iteration. The small number of ancestors makes
+this feasible despite the large denominator. The certificates in
+\path{data/odd_visit_witnesses.json} are witnesses found by residue search,
+not claims of maximality. Theorem~\ref{thm:no-harmonic}, rather than this finite example, proves
+that the normalized supremum is unbounded. Bounds summed over a complete
+odd-numerator band remain open.
+
+\subsection{A metric stochastic bound fails already at the first tail}
+
+A possible replacement for the preceding pointwise comparisons would be
+stochastic domination of the actual entry block length by the position $T$
+of the first even digit of a Lebesgue-uniform real input. Since
+$\E T=1+\pi^2/8$, this would give a uniform entry-mean bound.
+It is false even at the initial level, where no entrance bias from earlier
+levels is involved. The obstruction can be counted without constructing
+any ancestor polynomials.
+
+\begin{proposition}[Exact first-tail formula]\label{prop:block-first-tail}
+Let $N=2^K$, $K\ge2$, and let $J$ be the nonterminal block length under
+the entry law at $k=K$. Put
+\[
+ D(x)=\sum_{1\le m\le x}\left\lfloor\frac{x}{m}\right\rfloor,
+ \qquad \tau(n)=\#\{d>0:d\mid n\}.
+\]
+Then
+\[
+ \Pr(J>1)=
+ \frac{D(N)-3D(N/2)+2D(N/4)-\tau(N-1)+1}{N/2-1}.
+\]
+In particular, at $K=28$,
+\[
+ \Pr(J>1)=\frac{93032786}{134217727}
+          =\frac{13290398}{19173961}
+          >\log2+10^{-6}=\Pr(T>1)+10^{-6}.
+\]
+This first-tail witness refutes stochastic domination by $T$. The separate
+mean counterexample is in Proposition~\ref{prop:block-tail-obstructions};
+the proposed uniform bound of three remains open.
+\end{proposition}
+\begin{proof}
+The entries at $k=K$ are precisely the odd states $3\le\mu<N$.
+Their blocks last longer than one nonterminal visit exactly when the first
+quotient $q=\lfloor N/\mu\rfloor$ is odd and $N\bmod\mu>1$.
+Let $B(N)$ count odd $\mu\le N$ with odd first quotient. The identity
+$\mathbf1_{a\text{ odd}}=a-2\lfloor a/2\rfloor$ gives the count for all
+$\mu$ as $D(N)-2D(N/2)$. Subtracting the same count over even $\mu$ gives
+\[
+ B(N)=D(N)-3D(N/2)+2D(N/4).
+\]
+An odd quotient cannot give zero remainder, since an odd divisor of a
+power of two is one and its quotient is even. Remainder one occurs
+precisely at divisors $\mu>1$ of $N-1$; their quotients are odd. There
+are $\tau(N-1)-1$ such states, proving the formula.
+
+At $N=2^{28}$ the three divisor sums are
+\[
+ D(N)=5251282902,\quad D(N/2)=2532608855,\quad D(N/4)=1219788256.
+\]
+Also $N-1=3\cdot5\cdot29\cdot43\cdot113\cdot127$, so $\tau(N-1)=64$.
+The sums can be computed exactly using
+\[
+ D(x)=2\sum_{m=1}^{\lfloor\sqrt{x}\rfloor}\lfloor x/m\rfloor
+      -\lfloor\sqrt{x}\rfloor^2.
+\]
+For the real input, the first digit is odd with probability
+$\sum_{q\text{ odd}}1/(q(q+1))=\log2$. Finally the positive series
+\[
+ \log2=2\sum_{j\ge0}\frac{1}{(2j+1)3^{2j+1}}
+\]
+truncated before $j=s$ has error at most
+$9/(4(2s+1)3^{2s+1})$. With $s=12$, rational arithmetic verifies
+that the displayed first-tail probability exceeds this upper bound by
+more than $10^{-6}$.
+\end{proof}
+
+The same formula separates the first-tail discrepancy into familiar
+arithmetic terms. Define
+$\Delta(x)=D(x)-x\log x-(2\gamma-1)x$, where $\gamma$ is Euler's constant.
+Then exactly
+\[
+ \Pr(J>1)-\log2=
+ \frac{\Delta(N)-3\Delta(N/2)+2\Delta(N/4)-\tau(N-1)+1+\log2}{N/2-1}.
+\]
+The elementary hyperbola estimate $\Delta(x)=O(\sqrt{x})$, together with
+$\tau(N-1)\le2\sqrt{N-1}$, gives
+$\Pr(J>1)=\log2+O(2^{-K/2})$. Thus this first tail converges to the
+metric value, but does not stay below it. This fixed-threshold estimate
+does not control the sum of all tails needed for an entry-mean bound.
+
+The certificate is in \path{data/block_metric_counterexample.json}.
+\texttt{code/block\_first\_tail.py} computes the divisor sums, independently
+counts odd first quotients by grouping quotient intervals, and provides
+rational bounds on $\log2$. The separate C program
+\texttt{code/verify\_block\_first\_tail.c} enumerates all $134217728$ odd
+numerators at exponent 28 and confirms both integer counts directly.
+
+\section{A possible route through doubling}
+\begin{proposition}[Reflection and the doubling gap]\label{prop:double}
+For every $n\ge1$, let $H(n)=\sum_{m=1}^n\ell_{2n}(m)$. Then
+\[
+ S(2n)=2H(n)+n-1,
+ \qquad Q(2n)-Q(n)=\frac12-\frac1{2n}+\frac{H(n)-S(n)}n.
+\]
+Thus $H(n)\le S(n)$ for all powers of two would imply
+\[
+ Q_k\le k/2+2^{-k}\quad(k\ge0).
+\]
+\end{proposition}
+\begin{proof}
+For $1\le m<n$, the numerator $2n-m$ has first digit one and remainder
+$m$, so $\ell_{2n}(2n-m)=1+\ell_{2n}(m)$. Both $n$ and $2n$ have length
+one. Pairing proves the identity. Apply it to $n=2^j$ and sum from
+$j=0$ to $k-1$; $Q_0=1$ and the geometric correction sum is $1-2^{-k}$.
+\end{proof}
+
+\begin{conjecture}[Candidate doubling inequality]\label{conj:double}
+$H(n)\le S(n)$ for every positive integer $n$.
+\end{conjecture}
+This stronger conjecture is suggested by the experiments below, not established
+by them. Its restriction to powers of two is already sufficient for a useful
+upper bound. A further lower bound $H(2^k)-S(2^k)\ge-c2^k$ with a fixed
+$c<1/2$ for all sufficiently large $k$ would give the matching lower order.
+
+Here is an exact description of the obstacle. Put
+$d_n(m)=\ell_{2n}(m)-\ell_n(m)$ and $r=n\bmod m$.
+If $r<m/2$, then $2n\bmod m=2r$, and scaling gives $d_n(m)=0$.
+If $r\ge m/2$, put $s=2r-m$. Then
+\[
+ d_n(m)=d_n(s)+\ell_n(s)-\ell_n(r).
+\]
+Here $s=0$ is allowed, with both length functions zero at zero. In particular,
+the correction has no termwise sign. Summing it with the multiplicities
+generated by these recursive paths is the remaining problem in this route.
+
+\subsection{A stronger comparison and its first three caps}
+For an integer $t\ge1$, define
+\[
+ H_t(n)=\sum_{m=1}^n\min\{\ell_{2n}(m),t\},\qquad
+ S_t(n)=\sum_{m=1}^n\min\{\ell_n(m),t\}.
+\]
+\begin{conjecture}[Capped-mean comparison]\label{conj:capped}
+For every $n,t\ge1$, one has $H_t(n)\le S_t(n)$.
+\end{conjecture}
+Taking $t$ above both maximal lengths would imply
+Conjecture~\ref{conj:double}. This comparison is weaker than stochastic
+domination: it permits crossing tail probabilities. It is stronger than the
+uncapped mean comparison. Exhaustive checks through $n=100000$ support it,
+including every relevant cap, but do not prove it.
+
+\begin{proposition}[First three caps on the dyadic grid]\label{prop:threecaps}
+For $n=2^k$, the capped-mean comparison holds for $t=1,2,3$.
+For $t=1,2$ it is an equality.
+\end{proposition}
+\begin{proof}
+Let $C_2(k)$ count all numerators of length two at denominator $2^k$,
+and let $O_2(k+1)$ count the odd numerators of length two at denominator
+$2^{k+1}$. Scaling the even numerators gives
+$C_2(k+1)=C_2(k)+O_2(k+1)$.
+
+There are $k+1$ length-one numerators in each of the two lists
+$\{\ell_n(m):1\le m\le n\}$ and
+$\{\ell_{2n}(m):1\le m\le n\}$. Reflection maps each length-one
+numerator $m<n$ in the second list to a length-two numerator $2n-m>n$.
+There are exactly $k$ such numerators. Consequently, the number of length-two
+entries in the second list minus the number in the first is
+$O_2(k+1)-k$.
+
+For every $2\le a\le k+1$, the odd numerator $2^a-1$ has length two at
+denominator $2^{k+1}$: its first remainder is $2^{(k+1)\bmod a}$,
+which is smaller than $2^a-1$ and divides the denominator. These $k$ distinct
+numerators show $O_2(k+1)\ge k$.
+Finally, a list of $n$ positive lengths with $c_1$ entries equal to one and
+$c_2$ entries equal to two has capped sums $n$, $2n-c_1$, and
+$3n-2c_1-c_2$ at caps one, two, and three respectively. Substitution proves
+the result, including the trivial case $k=0$.
+\end{proof}
+A different tempting shortcut also fails: the odd-input length at
+$2^{k+1}$ is not stochastically dominated by the full-grid length at
+$2^k$ plus one. At $k=6$, there are 14 odd inputs at denominator 128
+whose lengths exceed four, whereas only 13 inputs at denominator 64
+have lengths exceeding three; both populations have size 64.
+The certificate in \path{data/shifted_grid_counterexample.json} is
+recomputed by \path{code/stopped_drift.py --counterexample} and checked
+independently by literal forward trajectories. This does not refute the
+capped-mean or uncapped doubling comparisons.
+
+The next cap is not proved. In particular, there is no established induction
+from this proposition to all caps, and a fixed cap cannot bound $Q_k$ above.
+
+\begin{proposition}[A larger explicit family of short trajectories]
+Let $K\ge2$ and let $\tau$ denote the divisor-counting function. There are at
+least $R(K)$ odd numerators of length two at denominator $2^K$, where
+\[
+ R(K)=\sum_{a=1}^{\lfloor K/2\rfloor}
+ \left(\left\lfloor\frac Ka\right\rfloor-1
+ -\mathbf1_{a\nmid K}\left[\tau\left(\left\lfloor\frac Ka\right\rfloor+1\right)-2\right]\right).
+\]
+In particular, $R(K)\ge K\log K-6K$.
+\end{proposition}
+\begin{proof}
+For $a\ge1$ and $r\ge2$ with $ar\le K$, form the binary repunit
+\[
+ m_{a,r}=1+2^a+\cdots+2^{(r-1)a}=
+ \frac{2^{ar}-1}{2^a-1}.
+\]
+It is odd, smaller than $2^K$, and divides $2^{ar}-1$.
+If $j=K\bmod(ar)\le(r-1)a$, then $2^j<m_{a,r}$, so its first remainder
+is the power of two $2^j$ and its length is two. The binary positions of the
+ones determine $(a,r)$ uniquely, so this counts distinct numerators.
+
+For fixed $a$, write $K=au+h$ with $0\le h<a$. If $h=0$, every
+$2\le r\le u$ satisfies the required condition. If $h>0$, the excluded
+values of $r$ are exactly the proper divisors $r\ge2$ of $u+1$; their number
+is $\tau(u+1)-2$. This proves the count.
+
+The sum of $u-1$ over $a\le K/2$ is
+$\sum_{a=1}^K\lfloor K/a\rfloor-K\ge K\log K-2K$.
+For $u\ge2$, the elementary bound $\tau(u+1)\le2\sqrt{u+1}\le\sqrt{6u}$
+shows that the total subtracted correction is at most
+\[
+ \sqrt{6K}\sum_{a\le K/2}a^{-1/2}\le2\sqrt3 K.
+\]
+The stated, slightly weaker constant follows.
+\end{proof}
+Scaling consequently gives at least
+$\tfrac12 k^2\log k-O(k^2)$ length-two numerators on the full grid of
+denominator $2^k$. This is a constructive lower bound for a very small
+part of that grid. It neither bounds the mean above nor improves its known
+lower order; the uncapped comparison remains the essential issue.
+
+For exact checking, put
+$c_j=\#\{m\le n:\ell_{2n}(m)=j\}-\#\{m\le n:\ell_n(m)=j\}$.
+Then
+\[
+ H_t(n)-S_t(n)=-\sum_{j=1}^{t-1}\sum_{i=1}^j c_i.
+\]
+This permits checking every cap from the two length histograms.
+The equivalent generating-polynomial identity is
+\[
+ F_{2n}(z)=(1+z)\sum_{m=1}^n z^{\ell_{2n}(m)}+z-z^2,
+ \qquad F_n(z)=\sum_{m=1}^n z^{\ell_n(m)}.
+\]
+It follows by the same reflection argument; it does not by itself establish
+the sign of the capped differences.
+
+\subsection{Exact short-length counts beyond enumerable grids}
+Write $V_r(K)=\{1\le\mu<2^K:\mu\text{ odd},\ \ell_{2^K}(\mu)=r\}$,
+$O_r(K)=|V_r(K)|$, and let $C_r(K)$ count all numerators of length $r$ at
+denominator $2^K$. Scaling gives $C_r(K)=C_r(K-1)+O_r(K)$ for $K\ge1$.
+
+\begin{proposition}[Length two and multiplicative order]
+For odd $1<\mu<2^K$, put $a=\lfloor\log_2\mu\rfloor$ and let
+$h=\operatorname{ord}_{\mu}(2)$. Then
+\[
+ \mu\in V_2(K)\quad\Longleftrightarrow\quad K\bmod h\le a.
+\]
+\end{proposition}
+\begin{proof}
+Length two means that the first remainder is a power $2^s<\mu$, so
+$0\le s\le a$ and $2^K\equiv2^s\pmod\mu$. Also $2^h-1\ge\mu$,
+which implies $h\ge a+1$. Thus $K\equiv s\pmod h$ is equivalent to
+$K\bmod h=s\le a$. Conversely that condition makes the first remainder
+$2^s$, which divides $2^K$ and gives a second, terminal division.
+\end{proof}
+This characterization makes the dependence on the exponent explicit.
+It does not give preservation of short trajectories under doubling: for
+example, $\ell_{64}(5)=2$ but $\ell_{128}(5)=3$.
+
+\begin{proposition}[Sparse counts and the fourth cap]\label{prop:sparse}
+For $K\ge1$,
+\[
+ O_3(K)=\sum_{h=1}^K\ \sum_{\mu\in V_2(h)}
+ \#\{d\mid 2^h-\mu:\ d>2^{K-h}\mu\}.
+\]
+With $n=2^{K-1}$, the exact fourth-cap difference is
+\[
+ H_4(n)-S_4(n)
+ =-\left[O_2(K)+O_3(K)-\sum_{h=1}^{K-1}O_2(h)-(K-1)\right].
+\]
+\end{proposition}
+\begin{proof}
+The reverse graph in Proposition~\ref{prop:reverse} gives exactly the first
+formula, writing the predecessor numerator as the complementary divisor
+$d=(2^h-\mu)/u$. Different targets cannot generate the same parent, since
+each state has a unique forward successor. No independence or average
+divisor estimate is used.
+
+For the second formula, let $h_j$ count length-$j$ entries among
+$\ell_{2n}(m)$ for $m\le n$. Reflection gives
+$h_1=K$, $h_2=C_2(K)-(K-1)$, and $h_3=C_3(K)-h_2$.
+The corresponding counts at denominator $n$ are $C_j(K-1)$.
+Subtract the capped sums $4n-3h_1-2h_2-h_3$ and
+$4n-3C_1(K-1)-2C_2(K-1)-C_3(K-1)$, and use scaling.
+\end{proof}
+
+\texttt{code/short\_counts.py} implements these formulas. It generates
+$V_2$ by reversing terminal states $(h,1)$, then counts the parents of
+$V_2$ without storing all of $V_3$. Small complementary divisors are checked
+directly; the remaining factorizations are obtained with SymPy, checked by
+multiplication and primality testing. All factored integers are below $2^{64}$,
+within the installed primality routine's deterministic range. Independent
+forward enumeration checks the resulting counts through exponent 18.
+
+The exact computation verifies the fourth cap for $n=2^{K-1}$ throughout
+$1\le K\le64$. At $K=64$, it gives
+\[
+ O_2(64)=6551,\quad O_3(64)=422500,\quad C_2(63)=65256,
+ \quad H_4(2^{63})-S_4(2^{63})=-363732.
+\]
+These are finite exact counts, not sampled estimates, and not a proof for
+arbitrary $K$. They also illustrate the limitation of fixed caps: this gap
+is tiny relative to the $2^{63}$ starting numerators. Controlling any fixed
+collection of short lengths does not control the bulk of the length
+distribution required for the mean.
+
+\section{Counterexamples to tempting shortcuts}
+\begin{itemize}
+\item The pointwise bound $\ell_{2^k}(b)\le k$ is false:
+$k=29$, $b=390601287$ gives length $31$. The complete trajectory is
+recorded in \texttt{data/counterexamples.json}.
+\item The stronger local bound $\ell_{2^k}(m)\le\lceil\log_2m\rceil$ is
+already false at $k=16$, $m=29$: the chain is
+$29,25,11,9,7,2,0$, of length six.
+\item Pointwise domination $\ell_{2n}(m)\le\ell_n(m)$ for $m\le n$ is
+false: $n=17$, $m=9$ gives lengths five and three.
+\item Domination of all truncated prefix sums is false: at $n=40$,
+$\sum_{m=1}^7(\ell_{80}(m)-\ell_{40}(m))=1$.
+\item Stochastic domination of length under uniform $1\le m\le n$ is
+false: at $n=64$, three inputs have $\ell_{128}(m)\ge5$, whereas only
+two have $\ell_{64}(m)\ge5$.
+\item Replacing the multiplier two by an arbitrary power of two also fails:
+$\sum_{m=1}^{16}\ell_{65536}(m)=32>31=\sum_{m=1}^{16}\ell_{16}(m)$.
+Thus an argument asserting domination on every fixed initial range under
+repeated denominator doubling would be false.
+\end{itemize}
+These failures do not disprove the mean doubling conjecture. They rule out
+several short coupling and induction arguments for it.
+
+\section{An auxiliary real-input computation}
+For Lebesgue-uniform real input, let $T$ be the position of the first even
+Pierce digit. Shallit's independence law \cite{shallit} implies
+\[
+ \E(T-1)=\sum_{r=0}^{\infty}\frac1{2r+2}
+       \prod_{j=1}^r\frac{2j}{2j+1}=\frac{\pi^2}{8}.
+\]
+Indeed, $\prod_{j=1}^r2j/(2j+1)=\frac12\int_0^1t^r(1-t)^{-1/2}\,dt$.
+Summing the nonnegative integrands and substituting $u=\sqrt{1-t}$ gives
+$\int_0^1[-\log u]/(1-u^2)\,du=\sum_{j\ge0}(2j+1)^{-2}$.
+Thus $\E T=1+\pi^2/8$.
+This is a consequence of the known real-input independence law, not a new
+independence assertion for rational trajectories. In particular, it does not
+prove bounded expected waiting time for an even digit after an arbitrary
+rational stopping time, nor justify restarting with a uniform law.
+
+\section{Computational evidence and next proof tasks}
+\texttt{code/exact.c} computes every length for $1\le k\le31$ by the exact
+integer recurrence $\ell_n(b)=1+\ell_n(n\bmod b)$. It records exact totals,
+odd-numerator totals, and a maximizing numerator. The largest run uses all
+$2147483648$ numerators. In particular $Q_{31}=12.468324429821\ldots$.
+The independent source-weight graph sweep gives the same total length at
+every recorded exponent, including the two new grids at exponents 30 and 31.
+
+\texttt{code/dyadic.py} samples numerators inclusively and uniformly with a
+fixed seed. With 2000 independent numerators for each row it gives:
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$k$ & mean length & standard error & mean$/k$\\\midrule
+64 &25.6600&0.0898&0.400938\\
+256&103.9185&0.1851&0.405932\\
+1024&417.9040&0.3755&0.408109\\
+4096&1674.9410&0.7539&0.408921\\\bottomrule
+\end{tabular}
+\end{center}
+The two occupation-weighted drift estimates at $k=4096$ are $1.00027$ for
+$v_2(q)$ and $1.00171$ for the logarithmic shrink. These are sampled estimates,
+not bounds. The exact budget identity is checked numerically as a diagnostic.
+
+For the Gaussian band-count theorem, \texttt{code/clock\_moments.py}
+computes the first three moments by differentiating the prefix products.
+It agrees in exact rational arithmetic with the separate full-distribution
+recursion through distance six. \texttt{code/band\_sample.py} samples the
+actual integer trajectories, stopping once their band distance exceeds
+$D=\lfloor1.5\sqrt k\rfloor$. With 20000 uniform numerators each at
+$k=256,1024,4096,16384$, the empirical CDF discrepancies from the stated
+Gaussian limit are approximately $0.1117,0.0728,0.0603,0.0401$.
+These are finite sampled diagnostics, not error bounds. In particular,
+observed sample variances do not add a proved variance asymptotic to
+Theorem~\ref{thm:band-clt}.
+
+The mean doubling conjecture survived exact checks for every $n\le50000$
+and 1000 pseudorandom $n\le10^7$. These finite checks are separate from the
+sampled large-denominator experiment: each selected $n$ in the doubling test
+is exhaustively enumerated.
+
+Further exact checks cover all 1109 denominators $n=a2^j$ with odd
+$a\le255$ and $50000<n\le20000000$. The closest gap to zero in this family
+is at $n=13500416=103\cdot2^{17}$:
+\[
+ H(n)-S(n)=-198591,\qquad (H(n)-S(n))/n=-0.014709991159\ldots.
+\]
+This is substantially closer to equality than the dyadic examples of similar
+size. Separately, \texttt{code/capped\_doubling.c} verifies all capped
+comparisons for every $n\le100000$.
+
+A further 55 denominators were selected using paired sampling and then
+fully enumerated by \texttt{code/selected\_doubling.c}. All capped
+comparisons passed. The closest gap among these cases is
+\[
+ n=15417344=941\cdot2^{14},\qquad H(n)-S(n)=-105267,
+\]
+whose normalized value is $-0.006827829748\ldots$.
+The exact results are in \path{data/selected_doubling.csv}; selecting
+candidates by noisy estimates does not affect the subsequent exhaustive
+integer checks, but these remain finite evidence for an unproved conjecture.
+
+\texttt{code/paired\_doubling.c} uses one million uniformly sampled
+numerators for each $n=2^k$, $29\le k\le62$. It estimates the signed gap by
+averaging $\ell_{2n}(m)-\ell_n(m)$ on the same numerator. Via
+Proposition~\ref{prop:double}, the estimated increments $Q_{k+1}-Q_k$
+range from $0.378505$ at $k=29$ to $0.417889$ at $k=40$, with respective
+standard errors $0.002085$ and $0.002549$. The full data are in
+\texttt{data/paired\_doubling.csv}. These fluctuations caution against assuming
+that the consecutive increments have already stabilized. They do not refute
+the asymptotic for $Q_k/k$, which concerns their long-run average.
+
+A larger sampling run in \texttt{code/mean\_residuals.py} measures the
+additive discrepancy $Q_k-\alpha k$ more accurately. The recorded sums and
+squared sums of the integer lengths are in \path{data/mean_residuals.csv}.
+The estimated residuals and their estimated standard errors are
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$k$ & samples & mean minus $\alpha k$ & standard error\\\midrule
+64&500000&$-0.507229$&0.005775\\
+128&500000&$-0.585112$&0.008340\\
+256&500000&$-0.616648$&0.011908\\
+512&500000&$-0.754176$&0.016853\\
+1024&200000&$-0.748604$&0.037906\\
+2048&50000&$-0.748908$&0.107288\\
+4096&20000&$-0.914967$&0.240157\\\bottomrule
+\end{tabular}
+\end{center}
+The larger samples do not support inferring a substantial downward drift
+from the earlier 2000-sample rows. They also do not distinguish a bounded
+additive correction from a sufficiently slow unbounded one. Standard errors
+are sampling diagnostics, not rigorous error bounds or evidence of a proved
+variance asymptotic. None of these estimates proves the leading coefficient.
+
+The immediate proof tasks are (i) prove a uniform block bound in
+Proposition~\ref{prop:block-criterion}, (ii) control the signed doubling
+correction in Proposition~\ref{prop:double}, and (iii) derive
+occupation-weighted drift estimates without substituting a uniform state
+distribution. None is resolved. Either (i) or (ii) would give a logarithmic
+upper bound; the lower bound and the asymptotic constant would still need
+additional work. The capped doubling comparison offers a more detailed
+formulation of (ii), with only its first three dyadic caps currently proved.
+
+\begin{thebibliography}{99}
+\bibitem{ahn} M.~W.~Ahn, Uniform lower bounds for the average length of finite
+Pierce expansions (2026), \url{https://arxiv.org/abs/2610.26594}.
+\bibitem{davieshankel} J.~Davies, Hankel determinants and the length of finite
+Pierce expansions, Hexagon preprint 2610.00588v1 (2026),
+\url{https://hexagonmath.org/pdf/2610.00588v1}.
+\bibitem{es} P.~Erd\H{o}s and J.~O.~Shallit, New bounds on the length of finite
+Pierce and Engel series (1991), \url{https://doi.org/10.5802/jtnb.41}.
+\bibitem{shallit} J.~O.~Shallit, Metric theory of Pierce expansions (1986),
+\url{https://www.mathstat.dal.ca/FQ/Scanned/24-1/shallit.pdf}.
+\bibitem{daviestransition} J.~Davies, A sharp transition in the joint law of
+small Pierce digits, research draft, October 22, 2026. Predecessor project,
+\path{pierce-length-mean/paper/digit-law-transition.tex}.
+\bibitem{glasby} S.~P.~Glasby, F.~L\"ubeck, A.~C.~Niemeyer and C.~E.~Praeger,
+Primitive prime divisors and the $n$th cyclotomic polynomial,
+\emph{J. Aust. Math. Soc.} \textbf{102} (2017), 122--135,
+\url{https://doi.org/10.1017/S1446788715000269}.
+\bibitem{pnt} M.~Eberl and L.~C.~Paulson, The Prime Number Theorem,
+\emph{Archive of Formal Proofs}, September 19, 2018,
+\url{https://isa-afp.org/entries/Prime_Number_Theorem.html}.
+\bibitem{korevaar} J.~Korevaar, Ikehara-type theorem involving boundedness
+(2008), \url{https://arxiv.org/abs/0807.0537}.
+\bibitem{erdosromanoff} P.~Erd\H{o}s, On the sum $\sum_{d\mid2^n-1}d^{-1}$,
+\emph{Israel J. Math.} \textbf{9} (1971), 43--48,
+\url{https://www.renyi.hu/~p_erdos/1971-14.pdf}.
+\bibitem{meanproject} J.~Davies, A uniform lower bound for the
+mean length of finite Pierce expansions, research draft,
+October 22, 2026, \path{pierce-length-mean/paper/pierce-length-mean.tex}.
+\bibitem{robbins} H.~Robbins, A remark on Stirling's formula,
+\emph{Amer. Math. Monthly} \textbf{62} (1955), 26--29,
+\url{https://doi.org/10.2307/2308012}.
+\bibitem{quarter} J.~Davies, A quarter-power bound for finite
+Pierce expansions, December 13, 2026,
+\url{https://github.com/jasondavies/pierce-quarter-power}.
+\bibitem{pinsky} R.~G.~Pinsky, Probabilistic proofs of some
+generalized Mertens' formulas via generalized Dickman distributions
+(2018), \url{https://arxiv.org/abs/1809.04888}.
+\bibitem{bm} V.~Blomer and S.~H.~Man, Bounds for Kloosterman
+sums on $\mathrm{GL}(n)$, \emph{Math. Ann.}
+\textbf{390} (2024), 1171--1200,
+\url{https://doi.org/10.1007/s00208-023-02777-6}.
+\bibitem{hb} D.~R.~Heath-Brown, A new $k$-th derivative estimate
+for exponential sums via Vinogradov's mean value (2016),
+\url{https://arxiv.org/abs/1601.04493}.
+\bibitem{fkm} \'E.~Fouvry, E.~Kowalski and Ph.~Michel,
+A study in sums of products (2014),
+\url{https://arxiv.org/abs/1405.2293}.
+\end{thebibliography}
+\end{document}

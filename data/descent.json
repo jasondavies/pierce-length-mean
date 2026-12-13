@@ -1,0 +1,224 @@
+[
+  {
+    "d": 1,
+    "head_visits": 171,
+    "n": 72,
+    "paths": {
+      "1": 72
+    },
+    "retained_visits": 0,
+    "successors": 1,
+    "sum_head_times_size": 171,
+    "sum_length": 171,
+    "sum_levels": 171,
+    "visits_by_path_size": {
+      "1": 171
+    }
+  },
+  {
+    "d": 1,
+    "head_visits": 385,
+    "n": 144,
+    "paths": {
+      "1": 144
+    },
+    "retained_visits": 4,
+    "successors": 1,
+    "sum_head_times_size": 385,
+    "sum_length": 385,
+    "sum_levels": 385,
+    "visits_by_path_size": {
+      "1": 385
+    }
+  },
+  {
+    "d": 1,
+    "head_visits": 5029,
+    "n": 1440,
+    "paths": {
+      "1": 1440
+    },
+    "retained_visits": 30,
+    "successors": 1,
+    "sum_head_times_size": 5029,
+    "sum_length": 5029,
+    "sum_levels": 5029,
+    "visits_by_path_size": {
+      "1": 5029
+    }
+  },
+  {
+    "d": 1,
+    "head_visits": 207347,
+    "n": 43200,
+    "paths": {
+      "1": 43168,
+      "2": 16
+    },
+    "retained_visits": 3670,
+    "successors": 1,
+    "sum_head_times_size": 207713,
+    "sum_length": 207841,
+    "sum_levels": 207475,
+    "visits_by_path_size": {
+      "1": 206981,
+      "2": 860
+    }
+  },
+  {
+    "d": 1,
+    "head_visits": 10764459,
+    "n": 1814400,
+    "paths": {
+      "1": 1813270,
+      "2": 562,
+      "3": 2
+    },
+    "retained_visits": 287688,
+    "successors": 1,
+    "sum_head_times_size": 10811291,
+    "sum_length": 10824335,
+    "sum_levels": 10777491,
+    "visits_by_path_size": {
+      "1": 10717701,
+      "2": 106376,
+      "3": 258
+    }
+  },
+  {
+    "d": 2,
+    "head_visits": 207815,
+    "n": 43200,
+    "paths": {
+      "1": 43198,
+      "2": 1
+    },
+    "retained_visits": 0,
+    "successors": 2,
+    "sum_head_times_size": 207837,
+    "sum_length": 207841,
+    "sum_levels": 207819,
+    "visits_by_path_size": {
+      "1": 207793,
+      "2": 48
+    }
+  },
+  {
+    "d": 1,
+    "head_visits": 416561,
+    "n": 65536,
+    "paths": {
+      "1": 65334,
+      "2": 101
+    },
+    "retained_visits": 1012,
+    "successors": 2,
+    "sum_head_times_size": 420593,
+    "sum_length": 421493,
+    "sum_levels": 417461,
+    "visits_by_path_size": {
+      "1": 412529,
+      "2": 8964
+    }
+  },
+  {
+    "d": 1,
+    "head_visits": 649179,
+    "n": 65537,
+    "paths": {
+      "1": 64813,
+      "2": 356,
+      "3": 4
+    },
+    "retained_visits": 12882,
+    "successors": 2,
+    "sum_head_times_size": 687499,
+    "sum_length": 692769,
+    "sum_levels": 654423,
+    "visits_by_path_size": {
+      "1": 612599,
+      "2": 74702,
+      "3": 5468
+    }
+  },
+  {
+    "d": 1,
+    "head_visits": 2133064,
+    "n": 232791,
+    "paths": {
+      "1": 231273,
+      "2": 753,
+      "3": 4
+    },
+    "retained_visits": 368,
+    "successors": 3,
+    "sum_head_times_size": 2229698,
+    "sum_length": 2249068,
+    "sum_levels": 2152370,
+    "visits_by_path_size": {
+      "1": 2036654,
+      "2": 211602,
+      "3": 812
+    }
+  },
+  {
+    "d": 1,
+    "head_visits": 9071336,
+    "n": 720719,
+    "paths": {
+      "1": 702817,
+      "2": 8904,
+      "3": 30,
+      "4": 1
+    },
+    "retained_visits": 3194848,
+    "successors": 2,
+    "sum_head_times_size": 12383060,
+    "sum_length": 12487258,
+    "sum_levels": 9174566,
+    "visits_by_path_size": {
+      "1": 7074138,
+      "2": 2271818,
+      "3": 1465578,
+      "4": 1675724
+    }
+  },
+  {
+    "d": 1,
+    "head_visits": 4222877,
+    "n": 720720,
+    "paths": {
+      "1": 720450,
+      "2": 135
+    },
+    "retained_visits": 1998,
+    "successors": 2,
+    "sum_head_times_size": 4234091,
+    "sum_length": 4238223,
+    "sum_levels": 4227009,
+    "visits_by_path_size": {
+      "1": 4211663,
+      "2": 26560
+    }
+  },
+  {
+    "d": 1,
+    "head_visits": 7003009,
+    "n": 720721,
+    "paths": {
+      "1": 702576,
+      "2": 9038,
+      "3": 23
+    },
+    "retained_visits": 198648,
+    "successors": 2,
+    "sum_head_times_size": 7467751,
+    "sum_length": 7537071,
+    "sum_levels": 7071605,
+    "visits_by_path_size": {
+      "1": 6544753,
+      "2": 970302,
+      "3": 22016
+    }
+  }
+]

@@ -1,0 +1,362 @@
+\section{A stronger estimate for powers of two}
+\label{sec:weighted}
+
+We now use the restriction $N=2^k$. We can charge less for distinguishing
+divisors of $N-r$ by using information about the preceding state. This
+gives a second improvement.
+\begin{theorem}\label{thm:weighted-reverse}
+For some absolute $c>0$ and all sufficiently large $k$,
+\[
+ Q_k\ \ge\ \sqrt{2k\log 2}+c\sqrt{k/\log k}.
+\]
+The bound holds also for the mean over odd starts. For each fixed
+$\varepsilon>0$ a bound of the same form, with $c=c_\varepsilon>0$,
+holds for individual lengths outside a fraction at most $\varepsilon$
+of the grid, for all sufficiently large $k$.
+\end{theorem}
+
+As before, put $L=\log N$, $\tfrac12\sqrt L\le\log R\le2\sqrt L$,
+$1\le X\le N/R^3$, and
+$\mathcal G=\{P_W\le X,\ m_J>0\}$. We will construct reverse edge
+weights whose products at each fixed endpoint and depth sum to at most
+one. If $B^*_J$ denotes the negative log of the product on the true path,
+our aim is
+\begin{equation}\label{eq:weighted-goal}
+ \E[\boldsymbol1_{\mathcal G} B^*_J]\ll \sqrt{L\log L}.
+\end{equation}
+
+\subsection{A residue estimate}
+
+The following elementary version of the period-averaging argument suffices.
+A related, marked Fourier estimate appears in Lemma~\ref{lem:visit-marked-fourier}.
+Write $X_a$ for the result, modulo an odd integer $M$, of starting with a
+uniform residue and applying $x\mapsto1-jx$ successively at the selected
+digits $j<a$ of an independent real word, with selection probabilities
+$1/(j+1)$. The starting residue is independent of the word.
+
+\begin{lemma}\label{lem:weighted-mix}
+Suppose $M$ divides the square of a squarefree odd integer.
+The law of $X_a$ differs in total variation by
+$O((1+\log M)(M/a)^{1/3})$ from an independent product over $p^e\parallel M$.
+In that product, the probabilities modulo $p$ are $2/(p+1)$ at $1$
+and $1/(p+1)$ at every other residue. When $e=2$, the lifts of a
+nonunit modulo $p$ are equiprobable.
+\end{lemma}
+\begin{proof}
+Let $T_j$ denote the transition $x\mapsto1-jx$ and
+$T=M^{-1}\sum_{j=1}^M T_j$. By the Chinese remainder theorem, $T$ uses
+independent uniform multipliers in the prime power coordinates.
+In each coordinate a unit input has uniform output. A nonunit input
+gives a unit output congruent to one modulo $p$. Thus in stationarity
+the nonunit probability $s$ satisfies $s=(1-s)/p$, giving the stated
+marginals, including the uniform lift of zero. A stationary law exists
+on each finite coordinate. For any two inputs, couple the two chains in
+a coordinate to agree after one more step whenever both inputs are
+units, and keep them together thereafter. When both are nonunits they
+become units. From a pair with one unit, the probability that exactly
+one remains a unit is $1/p$. Thus the probability of disagreement after
+$n\ge1$ steps is at most $p^{1-n}$. A union bound gives a total variation
+error $O((1+\log M)3^{-n})$ from the stationary product, also for $n=0$.
+
+For completeness, consider full blocks $iM\le j<(i+1)M$ with $i\ge1$.
+The true block transition differs from $(1-1/i)I+T/i$ by
+$O(i^{-2})$ in total variation uniformly in the input. Indeed, the
+probability of at least two selections is $O(i^{-2})$, and the probability
+of selecting just $j$ is $1/(iM)+O(1/(Mi^2))$. Use only blocks
+$\lceil\sqrt D\rceil\le i<D$, where $D=\lfloor a/M\rfloor$.
+We may assume $D\ge4$. Replacing the blocks costs $O(D^{-1/2})$
+in all by contraction. The partial final block has probability $O(1/D)$
+of any selection. For the replaced blocks the number $Z$ of applications
+of $T$ is a sum of independent Bernoulli variables of means $1/i$, so
+\[
+ \E 3^{-Z}=\prod_{\lceil\sqrt D\rceil\le i<D}(1-2/(3i))\ll D^{-1/3}.
+\]
+Applying the previous estimate from an arbitrary distribution at the
+beginning of the blocks proves the claim.
+\end{proof}
+
+Use dyadic ranges $A\le a<2A$, $A$ a power of two, $A<R$. Assume $A$
+is above a sufficiently large absolute threshold and put
+\[
+ \lambda=\log\log A,\qquad z=A^{1/\lambda^3},\qquad
+ K=\lceil100\lambda\rceil,\qquad
+ \mathcal P=\{p: p\text{ odd prime},\ p\le z\}.
+\]
+Let $\omega_z(n)=\#\{p\in\mathcal P:p\mid n\}$, also defined at zero.
+On an actual selected edge write $m$ for its input, $r=N-am$ for its
+output and $x=m/N$ when taking odd residues. Define
+\[
+ Y_0=\omega_z(N-m)=\#\{p\in\mathcal P:x=1\bmod p\},\quad
+ Y_1=\omega_z(N-r)=\#\{p\in\mathcal P:ax=0\bmod p\}.
+\]
+In a comparison law, denoted by $\E_*$, take $x$ with the stationary
+product law of Lemma~\ref{lem:weighted-mix} modulo the squares of all
+$p\in\mathcal P$. Independently, take $a$ with independent uniform
+residues modulo these squares.
+
+\begin{lemma}[Transfer for small moduli]\label{lem:weighted-transfer}
+Let $F(a,x)\ge0$ on all pairs of residues modulo the squares of
+the primes in $\mathcal P$. Suppose $F$ is a linear combination of
+indicator functions of conditions on $(a,x)$ modulo divisors $M$
+of that product of squares, where each $M\le A^{o(1)}$ and the sum
+of the absolute coefficients is at most $A^{o(1)}$. Then
+\begin{equation}\label{eq:weighted-transfer}
+ \E\left[\boldsymbol1_{\mathcal G}
+      \sum_{i\le J:\ A\le q_i<2A} F(q_i,m_{i-1}/N)\right]
+ \le 2\E_* F+O(A^{-1/4}).
+\end{equation}
+All the $o(1)$ assumptions are uniform as $A\to\infty$.
+\end{lemma}
+\begin{proof}
+For each whole word on $\mathcal G$ the starts are consecutive integers
+of count at least $R^2-2$. Conditional on the word, we can replace $b/N$
+by uniform residues for each summand of the expansion of $F$ at a
+total error $O(A^{o(1)}/R^2)$ per selected edge. This uses invertibility
+of $N$ and the affine formula~\eqref{eq:reverse-affine}. These uniform
+residues are projections of a single uniform residue on the full product.
+In particular the resulting conditional expectation is nonnegative.
+We can now remove the restriction to good words, majorizing their masses
+by twice the real-law masses. The expected number of selections in this
+range under the real law is at most one. We may extend the range to
+all $a<2A$ with $a\ge A$ even when $R<2A$, since the earlier word
+law conditional on selection of $a$ is unchanged. Bounding each
+selection probability by $1/A$ leaves at most
+\[
+ \frac2A\sum_{a=A}^{2A-1}\E F(a,X_a)+O(A^{-2+o(1)}).
+\]
+Apply Lemma~\ref{lem:weighted-mix} term by term in the expansion.
+The total error is $O(A^{-1/3+o(1)})$. Uniform integers in the range
+then give uniform residues for $a$ at a further cost $O(A^{-1+o(1)})$.
+This proves~\eqref{eq:weighted-transfer}. The nonnegativity was used
+before expanding away the dependence on the earlier digits.
+\end{proof}
+
+\subsection{Weighting different possible predecessors}
+
+For $y\ge0$ an integer put
+\[
+ U(y)=\sum_{j=0}^{K}\binom yj,\qquad
+ V(y)=\sum_{j=0}^{10K}(-1/2)^j\binom yj.
+\]
+Then $2^{\min(y,K)}\le U(y)\le 2^y$ and
+\begin{equation}\label{eq:weighted-bonf}
+ 2^{-y}\le V(y)\le 2^{-y}+2^{-10K-1}\binom y{10K+1}.
+\end{equation}
+The latter follows from the two successive Bonferroni bounds for the
+probability of no successes in $y$ independent fair trials.
+
+Let $\mathcal D$ consist of the squarefree numbers with prime factors in
+$\mathcal P$ and at most $K$ such factors, including one. For $u,v\in
+\mathcal D$ coprime, distinct and with $1/2<v/u<2$, impose the event
+$E_{uv}=\{u\mid a,\ v\mid x\}$. The second condition means $x\equiv0$
+at every prime dividing $v$. On this event put
+\[
+ Y_{uv}=\#\{p\in\mathcal P:ux/v\equiv1\pmod p\}.
+\]
+For $p\mid v$ this uses $x\bmod p^2$ and division of $x$ and $v$
+by $p$ before inverting $v/p$. In particular, when $x=m/N$, $v\mid m$
+and $m'=um/v$, this tests $p\mid N-m'$. Set the contribution equal
+to zero off $E_{uv}$. Define the nonnegative function
+\[
+ Z=\sum_{u,v}\boldsymbol1_{E_{uv}} V(Y_1)U(Y_{uv}),
+\]
+where the restrictions just specified on $u,v$ apply throughout the sum.
+
+\begin{lemma}\label{lem:weighted-off}
+For an absolute $C$ we have $\E_* Z\ll(1+\lambda)^C$.
+Moreover~\eqref{eq:weighted-transfer} applies to $Z$ and to
+$(Y_j-2\lambda)^2$ for $j=0,1$, and
+$\E_*(Y_j-2\lambda)^2\ll\lambda$.
+\end{lemma}
+\begin{proof}
+For the transfer, each term $\binom yj$ is a sum over subsets of $j$
+primes, and each such subset has product at most $z^j$. Expanding $Z$
+thus gives total absolute coefficient sum at most
+$z^{13K}=A^{o(1)}$, from the four choices $u,v$ and the two subsets.
+All corresponding moduli are at most $z^{26K}=A^{o(1)}$. The other
+two functions have the same required bounds. We use
+\begin{equation}\label{eq:weighted-mertens}
+ \sum_{p\le t}1/p=\log\log t+O(1)\quad(t\ge3).
+\end{equation}
+For instance $\sum_{p\le t}\log p/p\ll1+\log t$ by the factorial
+estimate in Lemma~\ref{lem:reverse-mean}. Replacing $1/p$ by
+$p^{-1-1/\log t}$ therefore costs $O(1)$ up to $t$, and the Euler
+product for $\zeta(1+1/\log t)$ gives the upper bound. The product of
+$(1-1/p)^{-1}$ over $p\le t$ contains all reciprocals up to $t$,
+yielding the lower bound on taking logarithms. Under $\E_*$ each
+$Y_j$ is a sum of independent indicators with probability $2/(p+1)$.
+For $Y_1$ this is $1/(p+1)+(p/(p+1))/p$. Their common mean is
+$2\lambda-6\log\lambda+O(1)$ and their variances are $O(\lambda)$,
+proving the second moment estimates.
+
+Fix an allowed pair $(u,v)$. The probability of $E_{uv}$ is
+$u^{-1}\prod_{p\mid v}(p+1)^{-1}\le1/(uv)$. Conditional on it,
+the primes remain independent. At a prime $p$, let $I$ and $I'$ denote
+the indicators contributing to $Y_1$ and $Y_{uv}$ respectively.
+For $p\mid u$, $(I,I')=(1,0)$. For $p\mid v$, $I=1$ and $I'$ has
+probability $1/p$ by the uniform lift of zero. At $p\nmid uv$ we have
+\[
+ \Pr(I=1)=\frac2{p+1},\qquad
+ \Pr(I'=1)=\frac{1+\boldsymbol1_{p\mid u-v}}{p+1}.
+\]
+The conditional mean of $2^{I'-I}=(1+I')(1-I/2)$ is therefore at most
+one for $p\nmid uv(u-v)$ and at most $1+1/p$ for the primes dividing
+$u-v$. This gives
+\begin{equation}\label{eq:weighted-main}
+ \E_*[2^{Y_{uv}-Y_1}\mid E_{uv}]
+ \le 2^{-\omega(u)-\omega(v)}
+       \prod_{p\mid v(u-v)}(1+1/p)
+ \ll (1+\lambda)2^{-\omega(u)-\omega(v)}.
+\end{equation}
+Indeed $0<|v(u-v)|\le A$ for large $A$, so the primes up to $\log A$
+cost $O(1+\lambda)$ in the product by~\eqref{eq:weighted-mertens},
+and larger prime divisors have bounded reciprocal sum.
+
+The error from replacing $2^{-Y_1}$ by $V(Y_1)$ in the upper estimate
+for $\E_*[V(Y_1)U(Y_{uv})\mid E_{uv}]$ is at most
+\[
+ 2^{-10K-1}\E_*[2^{Y_1+Y_{uv}}\mid E_{uv}]
+ \le 2^{-10K-1}4^{2K}\prod_{p\in\mathcal P}(1+8/p)
+ \le e^{-100\lambda}
+\]
+for large $A$. Here the primes dividing $uv$ cost at most $4$ each,
+and elsewhere $(1+I)(1+I')\le1+2I+2I'$. Since
+$\sum_{u\in\mathcal D}1/u\le\prod_{p\le z}(1+1/p)\ll\log z$,
+the errors after multiplication by the event probabilities have
+bounded sum.
+
+It remains to sum the right hand side of~\eqref{eq:weighted-main}
+with weights $1/(uv)$. Write $f(n)=2^{-\omega(n)}$ on squarefree
+integers and zero otherwise. The elementary estimate
+\[
+ \sum_{B\le n<2B}\frac{f(n)}n\ll(1+\log B)^{-1/2}
+ \qquad (B\ge1)
+\]
+follows from
+\[
+ \sum_{n\le y} f(n)\log n
+ \le\tfrac12\sum_{m\le y} f(m)\sum_{p\le y/m}\log p
+ \ll y\prod_{p\le y}(1+1/(2p))\ll y\sqrt{1+\log y}.
+\]
+Here $\sum_{p\le t}\log p\ll t$ follows by bounding the primes
+$n<p\le2n$ with $\binom{2n}n\le4^n$ and summing dyadically.
+Since $u,v$ are in the same or adjacent dyadic ranges and at most $A$,
+\[
+ \sum_{u,v}\frac{f(u)f(v)}{uv}\ll
+ \sum_{0\le j\le\log_2 A}(1+j)^{-1}\ll1+\lambda.
+\]
+This proves the claimed bound, in fact with $C=2$.
+\end{proof}
+
+\subsection{The reverse weights and their total cost}
+
+At each reverse step the current positive state $r$ and an upper bound for
+the preceding digit are known. Use $R$ initially and thereafter the last
+reconstructed digit. If the upper bound lies in dyadic range $2^h$
+and the desired digit in range $2^j=A$, assign the range weight
+$2^{-(h-j+1)}$. These sum to at most one, and the sum of their negative
+logs along a path is at most $(J+\log_2 R)\log 2$ by telescoping.
+
+Within a range, reserve weight $1/2$ to choose any of its $A$ digits
+uniformly. Use this option for the bounded initial ranges and for
+$\omega_z(a)>K$. For all other digits, distribute the other half of the
+weight as follows.
+\begin{enumerate}
+\item Choose $s(a)$ and $t(a)$ as in~\eqref{eq:reverse-price}, giving
+each integer $j\ge1$ weight $1/(2j^2)$ in each choice. In the dyadic
+case $s(a)$ is a power of two.
+\item Of the odd primes $z<p<2A$ dividing $N-r$, choose the subset
+that divides $a$, all subsets receiving equal weights.
+\item Among the valid digits $a'$ with these data, in the given range
+and with $\omega_z(a')\le K$, give relative weight
+$U(\omega_z(N-m'))$ to the digit with $m'=(N-r)/a'$. Normalize by the
+sum over these candidates when the set is nonempty.
+\end{enumerate}
+Unused weight may be discarded. For each digit use the weight assigned
+by its specified option. Thus the sum of the weights is at most one,
+and the same holds for the path weights at fixed endpoint and depth
+by the induction of Section~\ref{sec:reverse-coding}. It is harmless
+that the upper bound for the digit changes along the path.
+
+For the true digit $a$, every other candidate in the last choice has
+$a'=av/u$, with $(u,v)$ a distinct coprime pair of members of
+$\mathcal D$ as in Lemma~\ref{lem:weighted-off}. Indeed the powers of
+two, the repeated factors and the squarefree parts above $z$ are the
+same. Cancelling common factors in the two remaining squarefree parts
+gives $u\mid a$, and $v\mid m$ since $m'=um/v$ is integral.
+Consequently, the negative log of the normalized weight in the last
+choice is at most
+\begin{align}
+ \log\left(1+\frac{2^{Y_1}Z}{U(Y_0)}\right)
+ &\le \log(1+Z)+(\log2)\big(Y_1-\min(Y_0,K)\big)_+
+ \nonumber\\
+ &\le \log(1+Z)+(\log2)\big(|Y_1-2\lambda|+|Y_0-2\lambda|\big).
+ \label{eq:weighted-edge}
+\end{align}
+We used~\eqref{eq:weighted-bonf} and $K\ge2\lambda$. The true candidate
+has been separated from this sum, which is essential when $u=v$.
+
+On $\mathcal G$, the expected sum of~\eqref{eq:weighted-edge} over
+the selected digits in the range is $O(\sqrt\lambda)$. Indeed this
+defines a measure on selected edges of mass at most two by the word
+majorization. Its integral of $Z$ is $O((1+\lambda)^2)$ by
+Lemmas~\ref{lem:weighted-transfer} and~\ref{lem:weighted-off}. Hence its
+integral of $\log(1+Z)$ is $O(\log(2+\lambda))$, by adding mass at zero
+up to total mass two and using Jensen's inequality. For the other terms
+use the squared deviation bounds and Cauchy--Schwarz.
+
+The cost of the remaining choices has the required bound as well.
+The uniform option for large ranges costs $O(1+\log A)$ when
+$\omega_z(a)>K$. Such digits have total expected count on
+$\mathcal G$ at most
+\[
+ \frac2A\sum_{A\le a<2A}2^{\omega(a)-K}
+ \ll 2^{-K}(1+\log A),
+\]
+since $2^{\omega(a)}$ counts the squarefree divisors, so their
+expected cost in the range is bounded. The expected costs for $s$ and
+$t$ over the entire path are $O(1+\log R)$ by the prime-power estimates
+in Lemma~\ref{lem:reverse-mean}, since $2$ is the only prime dividing $N$.
+The expected cost for the large-prime subset in a range is
+\[
+ \ll 1+\sum_{z<p<2A}1/p\ll 1+\log\lambda.
+\]
+To see the first bound, repeat the estimate for $A_R$ in
+Lemma~\ref{lem:reverse-mean}, now just with $A\le a<2A$, $a<R$,
+and $z<p<2A$. The sum of selection probabilities is at most one and
+the contribution from digits divisible by $p$ is at most $2/p$.
+The progression errors sum to $O(A/(R^2-2))$. The second bound follows
+from~\eqref{eq:weighted-mertens}. Summing over the $O(1+\log R)$ ranges
+proves~\eqref{eq:weighted-goal}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:weighted-reverse}]
+Use the same $H,\delta,R,X$ as in the proof of
+Theorem~\ref{thm:reverse-lower}. By~\eqref{eq:weighted-goal}, outside
+a fraction at most $\eta>0$ of all starts, the cost on $\mathcal G$
+is at most $B=C_\eta\sqrt{L\log L}$ for a fixed $C_\eta\ge1$.
+Set $d=\lfloor L/(16B)\rfloor$. As before,
+Lemma~\ref{lem:reverse-short} with cutoff $N^{1/2}$ gives at most
+$N\exp(-3B)$ possible positive endpoints of length at most $d$ for
+large $N$, since $L/(4d)\ge4B$ and $d+\log(d+1)=o(B)$.
+The fraction of starts on $\mathcal G$ of cost at most $B$ with this
+short continuation is at most $R\exp(-2B)=o(1)$. By
+\eqref{eq:reverse-good}, outside a fraction $\eta+o(1)$, the length
+is therefore at least $(1-2\delta)H+d$. This gives the individual
+claim with $\eta<\varepsilon$. For the mean use
+$\eta=1/8$, count the initial part separately as in
+\eqref{eq:reverse-good}, and add $d/2$ for continuations. The loss
+in the initial part is $o(d)$ even after restricting to odd starts.
+This proves the theorem upon putting $L=k\log2$.
+\end{proof}
+
+\paragraph{Reproducible checks.}
+The finite parameters in \path{code/weighted_reverse.py} are chosen
+to exercise the inequalities. They are independent of the asymptotic
+choices of $z,K$. For $N=2^{17}$, upper bound $128$, $z=23$ and
+$K=3$, the check finds $2010$ edges in groups of two candidates and
+$66$ in groups of three. The largest total weight at a positive
+endpoint is $52637/589824$. Exact rational local moments are in
+\path{data/weighted_reverse.json}. The tests compare the groups with
+direct forward division, verify stationarity modulo prime squares and
+check the truncated inequalities, including cases of strict inequality.
+The proofs above use no numerical evidence.

@@ -1,0 +1,329 @@
+{
+  "counts": [
+    {
+      "levels": [
+        {
+          "chains": 2,
+          "starts": 2
+        },
+        {
+          "chains": 1,
+          "starts": 29
+        },
+        {
+          "chains": 1,
+          "starts": 73
+        },
+        {
+          "chains": 1,
+          "starts": 141
+        },
+        {
+          "chains": 1,
+          "starts": 189
+        },
+        {
+          "chains": 1,
+          "starts": 175
+        },
+        {
+          "chains": 1,
+          "starts": 149
+        },
+        {
+          "chains": 1,
+          "starts": 104
+        },
+        {
+          "chains": 1,
+          "starts": 65
+        },
+        {
+          "chains": 1,
+          "starts": 43
+        },
+        {
+          "chains": 1,
+          "starts": 25
+        },
+        {
+          "chains": 1,
+          "starts": 12
+        },
+        {
+          "chains": 1,
+          "starts": 2
+        }
+      ],
+      "n": 1009
+    },
+    {
+      "levels": [
+        {
+          "chains": 11,
+          "starts": 11
+        },
+        {
+          "chains": 29,
+          "starts": 75
+        },
+        {
+          "chains": 55,
+          "starts": 195
+        },
+        {
+          "chains": 76,
+          "starts": 284
+        },
+        {
+          "chains": 86,
+          "starts": 258
+        },
+        {
+          "chains": 66,
+          "starts": 141
+        },
+        {
+          "chains": 35,
+          "starts": 48
+        },
+        {
+          "chains": 10,
+          "starts": 11
+        },
+        {
+          "chains": 1,
+          "starts": 1
+        }
+      ],
+      "n": 1024
+    },
+    {
+      "levels": [
+        {
+          "chains": 48,
+          "starts": 48
+        },
+        {
+          "chains": 278,
+          "starts": 388
+        },
+        {
+          "chains": 745,
+          "starts": 1103
+        },
+        {
+          "chains": 1012,
+          "starts": 1434
+        },
+        {
+          "chains": 725,
+          "starts": 943
+        },
+        {
+          "chains": 262,
+          "starts": 330
+        },
+        {
+          "chains": 53,
+          "starts": 67
+        },
+        {
+          "chains": 7,
+          "starts": 7
+        }
+      ],
+      "n": 4320
+    },
+    {
+      "levels": [
+        {
+          "chains": 80,
+          "starts": 80
+        },
+        {
+          "chains": 575,
+          "starts": 842
+        },
+        {
+          "chains": 1918,
+          "starts": 2974
+        },
+        {
+          "chains": 3269,
+          "starts": 4798
+        },
+        {
+          "chains": 2951,
+          "starts": 4008
+        },
+        {
+          "chains": 1415,
+          "starts": 1840
+        },
+        {
+          "chains": 406,
+          "starts": 493
+        },
+        {
+          "chains": 69,
+          "starts": 79
+        },
+        {
+          "chains": 6,
+          "starts": 6
+        }
+      ],
+      "n": 15120
+    },
+    {
+      "levels": [
+        {
+          "chains": 64,
+          "starts": 64
+        },
+        {
+          "chains": 288,
+          "starts": 703
+        },
+        {
+          "chains": 852,
+          "starts": 2758
+        },
+        {
+          "chains": 1436,
+          "starts": 5580
+        },
+        {
+          "chains": 1761,
+          "starts": 7016
+        },
+        {
+          "chains": 1584,
+          "starts": 6189
+        },
+        {
+          "chains": 1193,
+          "starts": 4189
+        },
+        {
+          "chains": 776,
+          "starts": 2230
+        },
+        {
+          "chains": 420,
+          "starts": 905
+        },
+        {
+          "chains": 178,
+          "starts": 295
+        },
+        {
+          "chains": 55,
+          "starts": 82
+        },
+        {
+          "chains": 14,
+          "starts": 17
+        },
+        {
+          "chains": 2,
+          "starts": 2
+        }
+      ],
+      "n": 30030
+    }
+  ],
+  "packing": [
+    {
+      "a": 30061,
+      "b": 1,
+      "bound": "128/3",
+      "divisors": 64,
+      "eligible": 6,
+      "encodings": [
+        13,
+        13
+      ],
+      "h": 1,
+      "high": 18,
+      "k": 1,
+      "low": 17,
+      "m": 30030,
+      "p": 13,
+      "shared_prime": 0
+    },
+    {
+      "a": 30047,
+      "b": 2,
+      "bound": "5120",
+      "divisors": 64,
+      "eligible": 7,
+      "encodings": [
+        10,
+        27
+      ],
+      "h": 2,
+      "high": 61,
+      "k": 1,
+      "low": 5,
+      "m": 30030,
+      "p": 13,
+      "shared_prime": 28
+    },
+    {
+      "a": 510581,
+      "b": 2,
+      "bound": "128/3",
+      "divisors": 128,
+      "eligible": 2,
+      "encodings": [
+        10,
+        6
+      ],
+      "h": 2,
+      "high": 23,
+      "k": 2,
+      "low": 19,
+      "m": 510510,
+      "p": 17,
+      "shared_prime": 0
+    },
+    {
+      "a": 200003,
+      "b": 2,
+      "bound": "10080",
+      "divisors": 144,
+      "eligible": 10,
+      "encodings": [
+        39,
+        19
+      ],
+      "h": 2,
+      "high": 67,
+      "k": 1,
+      "low": 11,
+      "m": 180180,
+      "p": 13,
+      "shared_prime": 11
+    },
+    {
+      "a": 15017,
+      "b": 2,
+      "bound": "5120",
+      "divisors": 64,
+      "eligible": 7,
+      "encodings": [
+        18,
+        29
+      ],
+      "h": 2,
+      "high": 67,
+      "k": 1,
+      "low": 7,
+      "m": 30030,
+      "p": 13,
+      "shared_prime": 28
+    }
+  ]
+}

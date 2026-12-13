@@ -1,0 +1,124 @@
+\subsection{Sharp dyadic divisibility of the Hankel invariants}
+The positive integer invariants in Davies' work on maximum Pierce length
+\cite{davieshankel} suggest another possible way to control long blocks.
+Here the powers of two give an additional divisor, but that divisor is
+sharp at every rank. In particular, parity alone does not supply a larger
+divisibility gain as the block becomes longer.
+
+We recall only the moment notation needed for the argument. Write the
+positive trajectory as $b_0,\ldots,b_{\ell-1}$ at dividend $N$, with
+quotients $q_i$ and increments $\eta_i=q_{i+1}-q_i$. The integer probability
+moments $P_i(s)$ have terminal values $P_{\ell-1}(0)=1$,
+$P_{\ell-1}(s)=0$ for $s>0$, and satisfy
+\[
+ P_i(0)=1,\qquad
+ P_i(s+1)=\sum_{t=0}^s\binom st\eta_i^{s-t}P_{i+1}(t).
+\]
+Put $P(s)=P_0(s)$, $h_0=b_0/N$, and
+$h_{s+1}=P(s)-q_0h_s$. The rank-$r$ invariant is
+\[
+ I_r=N\det(h_{i+j})_{0\le i,j<r}.
+\]
+The positive tail-measure representation and integrality are given in
+\cite[Section~6]{davieshankel}. In the index ranges used below,
+$I_2$ is the first remainder drop, $I_3$ the curvature, and $I_4$ the
+six-term invariant. We use no maximum-length bound from that paper.
+
+\begin{theorem}[Sharp divisibility within a constant-valuation block]
+\label{thm:dyadic-hankel}
+Let $r\ge2$, $N=2^k$, and suppose the first $2r-2$ positive remainders
+all have the same two-adic valuation $v$. Then
+\[
+ 2^{v+r-1}\mid I_r.
+\]
+For every $r\ge2$ and $v\ge0$, equality in valuation is attained by an
+actual dyadic trajectory. Moreover, the initial constant-valuation block
+in such examples can be made arbitrarily long.
+\end{theorem}
+\begin{proof}
+Scaling the dividend and every remainder by $2^v$ leaves all quotients
+and normalized moments unchanged, and multiplies $I_r$ by $2^v$.
+It therefore suffices to take $v=0$. The quotients
+$q_0,\ldots,q_{2r-4}$ are then odd, so the increments
+$\eta_0,\ldots,\eta_{2r-5}$ are even. The moment recurrence gives
+\[
+ P(s)\equiv1\pmod2\qquad(0\le s\le2r-3).
+\]
+For this range the recurrence never uses a positive moment at the terminal
+state; the $2r-2$ positive remainders in the hypothesis suffice.
+
+In the Hankel matrix, simultaneously replace row $i$ by row $i$ plus
+$q_0$ times row $i-1$ for each $i\ge1$, using the original rows.
+This unit triangular operation does not change the determinant. Multiply
+row zero by $N$. The resulting integer matrix has entries
+\[
+ A_{0j}=B_j:=Nh_j,\qquad A_{ij}=P(i+j-1)\quad(i\ge1).
+\]
+Its determinant is $I_r$. The recursion gives
+$B_j\equiv(-q_0)^jb_0\pmod N$, so all entries of $A$ are odd.
+Subtracting row zero from every other row exhibits the factor $2^{r-1}$.
+
+We next construct sharp examples; this also checks that increasing the
+rank or the length of the odd block does not force a further factor.
+Take $q_0=1$ and $N$ divisible by four. For even increments, induction
+in the moment recurrence gives
+\[
+ P(s)\equiv1+\sum_{j=0}^{s-2}(s-1-j)\eta_j\pmod4
+ \qquad(1\le s\le2r-3),
+\]
+with an empty sum when $s=1$. Define binary values
+\[
+ z_t=1+\sum_{j<t}\frac{\eta_j}{2}\pmod2,
+ \qquad 0\le t\le2r-4.
+\]
+After the row subtractions above and division of the lower $r-1$ rows
+by two, subtract column $j-1$ from column $j$, in descending order
+$j=r-1,\ldots,1$. Modulo two, row zero becomes $(1,0,\ldots,0)$.
+Indeed $B_j\equiv(-1)^jb_0\pmod4$, and hence
+$(B_j-B_{j-1})/2\equiv1\pmod2$. The lower-right matrix has entries
+\[
+ \frac{P(i+j-1)-P(i+j-2)-(B_j-B_{j-1})}{2}
+ \equiv z_{i+j-2}\pmod2\qquad(1\le i,j<r).
+\]
+Consequently
+\begin{equation}\label{eq:hankel-parity-certificate}
+ \frac{I_r}{2^{r-1}}
+ \equiv\det(z_{i+j})_{0\le i,j<r-1}\pmod2.
+\end{equation}
+
+Put $n=r-1$. Choose $z_t=1$ at $t=0$ and $t=n-1$, and zero at all
+other indices $0\le t\le2n-2$. For $n=1$, the Hankel matrix is $(1)$.
+For $n\ge2$, it is the anti-identity matrix with an additional one in
+its top-left entry, and is invertible over $\mathbb F_2$.
+Realize this binary sequence by taking
+\[
+ \eta_j=\begin{cases}2,&z_{j+1}\ne z_j,\\4,&z_{j+1}=z_j,\end{cases}
+ \qquad q_0=1.
+\]
+This specifies $2r-3$ strictly increasing odd quotients. They define a
+nonempty open Pierce cylinder: choose a tail value in
+$(0,1/(q_{2r-4}+1))$ and apply the inverse branches $(1-x)/q_j$.
+That interval contains a dyadic fraction with odd numerator and
+denominator divisible by four. Its first $2r-2$ positive remainders
+are odd, and~\eqref{eq:hankel-parity-certificate} proves
+$v_2(I_r)=r-1$. Any further strictly increasing odd quotients may be
+appended before selecting the dyadic point. They leave the parity
+calculation unchanged and make the odd block as long as desired.
+Scaling proves sharpness for every $v$.
+\end{proof}
+
+The construction in \path{code/dyadic_hankel.py} selects explicit odd
+dyadic points in these cylinders. The saved certificates cover ranks
+2 through 10, with denominator exponents from 2 through 80. For example,
+$N=64$, $b=53$ gives $I_3=76$ and $v_2(I_3)=2$; $N=512$, $b=371$
+gives $I_4=3080$ and $v_2(I_4)=3$.
+Independent tests build the full positive tail measure and evaluate its
+rational Hankel determinant, instead of using the local integer matrix.
+They also check the low-rank drop and curvature formulas, scaling, and
+longer odd-prefix extensions. The all-rank sharpness statement rests on
+the binary construction above, not on extrapolation from these checks.
+
+This improves the divisibility information available for a block, but
+supplies no estimate of how often a long block is reached by a uniform
+initial numerator. The logarithmic mean bound and its conjectured
+coefficient remain open.

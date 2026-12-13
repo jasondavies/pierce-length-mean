@@ -1,0 +1,148 @@
+"""Check and package the standalone fixed-denominator manuscript locally."""
+
+import argparse
+from gzip import GzipFile
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+EPOCH = 1797120000
+NAME = "uniform-mean"
+SOURCE = ROOT / "paper" / (NAME + ".tex")
+SUPPLEMENT = (
+    "verification/README.md", "verification/lean-toolchain",
+    "verification/lakefile.toml", "verification/lake-manifest.json",
+    "verification/PierceResidues.lean", "verification/PierceGrid.lean",
+    "verification/PierceSampling.lean", "verification/PierceEnding.lean",
+    "verification/PierceDigits.lean", "verification/PierceLow.lean",
+    "verification/PierceInitial.lean",
+    "verification/PierceTransfer.lean",
+    "verification/PierceLifts.lean",
+    "verification/Axioms.lean",
+    "code/uniform_mean.py", "code/test_uniform_mean.py",
+    "code/test_uniform_phases.py", "code/test_uniform_initial.py",
+    "data/uniform_mean.json",
+)
+USUAL_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def run(args, cwd, env=None):
+    result = subprocess.run(args, cwd=cwd, env=env, stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True)
+    if result.returncode:
+        sys.stderr.write(result.stdout)
+        raise SystemExit(f"command failed in {cwd}: {args}")
+    return result.stdout
+
+
+def manuscript(tmp):
+    """Rebuild from the single source in isolation and reject layout warnings."""
+    shutil.copyfile(SOURCE, tmp / SOURCE.name)
+    env = dict(os.environ, SOURCE_DATE_EPOCH=str(EPOCH), FORCE_SOURCE_DATE="1")
+    for _ in range(3):
+        run(["pdflatex", "-no-shell-escape", "-halt-on-error",
+             "-interaction=nonstopmode", SOURCE.name], tmp, env)
+    log = (tmp / (NAME + ".log")).read_text(errors="replace")
+    issues = [line for line in log.splitlines()
+              if re.search(r"Warning|Overfull|Underfull|Missing character|undefined", line)]
+    if issues:
+        raise SystemExit("\n".join(issues))
+    pdf = tmp / (NAME + ".pdf")
+    print(next(line for line in log.splitlines() if "Output written" in line))
+    return pdf
+
+
+def lean_checks():
+    work = ROOT / "verification"
+    log = run(["lake", "build"], work)
+    if re.search(r"warning:.*uses .sorry.", log):
+        raise SystemExit(log)
+    audit = work / "Axioms.lean"
+    targets = re.findall(r"^#print axioms (\S+)$", audit.read_text(), re.MULTILINE)
+    result = run(["lake", "env", "lean", audit.name], work)
+    for name in targets:
+        entry = re.search(r"'(?:PierceResidues\.)?" + re.escape(name)
+                          + r"' depends on axioms:\s*\[([^\]]*)\]", result)
+        if not entry:
+            if re.search(r"'(?:PierceResidues\.)?" + re.escape(name)
+                         + r"' does not depend on any axioms", result):
+                continue
+            raise SystemExit(f"missing axiom report for {name}\n{result}")
+        axioms = {item.strip() for item in entry[1].split(",")}
+        if not axioms <= USUAL_AXIOMS:
+            raise SystemExit(f"unexpected axioms for {name}: {axioms}")
+    if not targets:
+        raise SystemExit("empty list of audited declarations")
+    print(f"Lean built successfully. Checked {len(targets)} axiom reports.")
+
+
+def archive(path, members):
+    """Write fixed timestamps, modes, ownership and member order."""
+    with path.open("wb") as out, GzipFile(filename="", mode="wb", fileobj=out,
+                                           mtime=0) as gz:
+        with tarfile.open(mode="w", fileobj=gz, format=tarfile.USTAR_FORMAT) as tar:
+            for name, source in sorted(members.items()):
+                data = source.read_bytes()
+                info = tarfile.TarInfo(name)
+                info.size = len(data)
+                info.mtime = EPOCH
+                info.mode = 0o644
+                tar.addfile(info, BytesIO(data))
+    with tarfile.open(path) as tar:
+        if tar.getnames() != sorted(members):
+            raise SystemExit(f"wrong file list in {path}")
+        for name, source in members.items():
+            if tar.extractfile(name).read() != source.read_bytes():
+                raise SystemExit(f"mismatch for {name} in {path}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--lean", action="store_true",
+                        help="also build the pinned Lean project and audit axioms")
+    parser.add_argument("--verify-pdf", action="store_true",
+                        help="require an exact match to the checked-in PDF on this TeX installation")
+    parser.add_argument("--out", type=Path, default=ROOT / "build" / NAME)
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix="pierce-check-") as temp:
+        tmp = Path(temp)
+        pdf = manuscript(tmp)
+        if args.verify_pdf and pdf.read_bytes() != SOURCE.with_suffix(".pdf").read_bytes():
+            raise SystemExit("The isolated PDF differs from the checked-in PDF.")
+        supplement = {s: ROOT / s for s in SUPPLEMENT}
+        for name, source in supplement.items():
+            (tmp / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, tmp / name)
+        print(run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "code",
+                   "-p", "test_uniform*.py"], tmp), end="")
+        computed = run([sys.executable, "-B", "code/uniform_mean.py"], tmp)
+        if computed.encode() != (tmp / "data/uniform_mean.json").read_bytes():
+            raise SystemExit("Recomputed data disagree.")
+        if args.lean:
+            lean_checks()
+        else:
+            print("Lean checks skipped. Use --lean to run them.")
+        dest = args.out
+        dest.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(pdf, dest / pdf.name)
+        archive(dest / (NAME + "-source.tar.gz"), {SOURCE.name: SOURCE})
+        archive(dest / (NAME + "-supplement.tar.gz"), supplement)
+        names = [pdf.name, NAME + "-source.tar.gz", NAME + "-supplement.tar.gz"]
+        sums = "".join(f"{sha256((dest / name).read_bytes()).hexdigest()}  {name}\n"
+                       for name in names)
+        (dest / "SHA256SUMS").write_text(sums)
+        print("Wrote", dest)
+        print(sums, end="")
+
+
+if __name__ == "__main__":
+    main()

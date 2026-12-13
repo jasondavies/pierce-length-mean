@@ -1,0 +1,565 @@
+\section{Iterating the multiplicity argument}
+\label{sec:iteration}
+
+We give a quantitative version of the group comparison. We need a bound
+with a small exceptional set at each restart. The essential extra step
+is to estimate products of the counts for many groups simultaneously.
+A pairwise exclusion of shared large primes allows the remaining small
+moduli to be handled by two intervening digits, uniformly in all earlier
+information used in the count.
+
+\begin{theorem}\label{thm:iterate}
+There is a constant $c>0$ such that, with $N=2^k$,
+\[
+ \frac1N\#\left\{1\le b\le N:\ell_N(b)<
+ c\sqrt{\frac{k\log k}{\log\log k}}\right\}\longrightarrow0.
+\]
+In particular $Q_k\gg\sqrt{k\log k/\log\log k}$, and the same lower
+bound holds on every subset of starting numerators of fixed positive
+lower density.
+\end{theorem}
+
+\subsection{Parameters and the single stage assertion}
+
+Use $M=\sqrt{\log N}$, $s=\log M$, and assume $M$ sufficiently large.
+All auxiliary denominators $n$ are powers of two with
+$M^2/2\le\log n\le M^2$. A stage goes from an integer cutoff $A$
+to an integer cutoff $C>A$. Write
+\[
+ W=\log(C/A),\qquad T=\log C,\qquad
+ M/s^2\le W,\quad T\le Ms,\quad WT\le M^2/10^4.
+\]
+Starts are integers $1\le x\le n/A$, with denominator $n$. We use
+the uniform probability on this set. The digits less than $C$ form a
+word in $[A,C)$, denoted $w$ with $J=|w|$, $e=v_2(P_w)$.
+The stage endpoint is $r$, the remainder after $w$.
+
+Use the following two sets of parameters. $D$ controls the exceptional
+probability, $Y$ is the initial cutoff for grouping, $B$ is the
+logarithmic width of a group, $z$ separates small and large primes, and
+$F$ bounds the small-prime part of an admissible group product.
+\[
+\begin{array}{c|cc}
+ &\text{first stage}&\text{later stage}\\\hline
+ A&1& \log A\ge M/3000\\
+ D&M^{2/5}&M^{17/20}\le D\le M^{19/20}\\
+ Y&\lceil\exp(M^{7/10})\rceil&A\\
+ B&M^{1/5}&M/(D s^4)\\
+ \log z&M^{9/20}&D s^2\\
+ \log F&M^{7/10}/100&M/10^6
+\end{array}
+\]
+Set $K=\lceil B s^3\rceil$. Both sets satisfy
+\begin{equation}\label{eq:iter-scale}
+ s^2=o(B),\quad B=o(D),\quad D s+K s=o(\log z),\quad
+ B\log z=o(\log F),\quad F^{10}\le Y,\quad D s^2=o(W).
+\end{equation}
+All constants and limiting estimates in this section are uniform for the
+given ranges. Put
+\[
+ H_0=D+B+\log(Y/A)+1,\qquad
+ E_0=(H_0+W/B+1)s.
+\]
+In both cases $H_0s=o(W)$. We use $n$, $A$ and $C$ known to a reverse
+reconstruction, and natural logarithms for all costs.
+
+\begin{proposition}\label{prop:iter-stage}
+Except on a fraction at most $\exp(-3D)$ of the uniform stage starts,
+\[
+ r>0,\qquad |J-W|\le W/s,\qquad e\le 10W.
+\]
+On the same restricted set the number of starts at each specified
+endpoint $r$ and exponent $e$ is at most
+\begin{equation}\label{eq:iter-bound}
+ \exp\big(W+e\log 2+O(E_0)\big).
+\end{equation}
+\end{proposition}
+
+We first collect the elementary estimates for proving this proposition.
+The real comparison law on $[A,C)$ selects the digits independently
+with probabilities $1/(a+1)$. In particular
+\[
+ \Pr_{\rm re}(w)=\frac{A}{CP_w}.
+\]
+This is the law obtained from a uniform real start on $(0,1/A)$ by the
+inversion of~\eqref{eq:reverse-law}. The real mean of $J$ is $W+O(1)$.
+The centered log moment generating function of $J$ is $O(\theta^2 W)$
+for $|\theta|\le1$, as in the proof of Theorem~\ref{thm:group-count}.
+The valuation estimate of Lemma~\ref{lem:group-bad}, applied on this
+whole interval with fixed small $\theta>0$, bounds the log moment
+generating function of $e$ by $(1+W)(\theta+O(\theta^2))$.
+It follows that the real probability of $|J-W|>W/s$ or $e>10W$
+is $O(\exp(-c W/s^2))$ for an absolute $c>0$.
+
+For $J\le 2W$, $P_w\le C^{2W}$. Counting the open intervals with these
+words and summing the rounding errors of at most two per word shows
+that the stated length and valuation conditions and $r>0$ hold with
+failure probability $O(\exp(-c W/s^2))$ on the grid as well.
+Indeed the number of such words is at most $(2W+1)C^{2W}$, negligible
+compared with $n/A$ at this precision. Call this grid event $\mathcal L$.
+At a fixed whole word on $\mathcal L$, there are at least
+\[
+ n/(CP_w)-2\ge \exp(M^2/3)
+\]
+consecutive possible starts. Thus the word mass is at most twice its
+real mass, and conditional on the word any nonnegative test of $x/n$
+modulo an odd integer $Q\le\exp(M^2/4)$ can be estimated by twice
+the average over uniform residues. We will use this latter comparison
+once per simultaneous test, including when $Q$ depends on the words
+under consideration. It follows by reducing the consecutive integers
+modulo $Q$ and using the invertibility of $n$. No uniformity on the
+product of all possible moduli is needed.
+
+\subsection{Groups and removal of exceptional digits}
+
+Partition $[Y,C)$ into intervals $I$ as in Section~\ref{sec:group-count},
+of successive logarithmic widths $B$, possibly shortening the final one.
+The number $g$ of groups is at most $1+W/B$. An admissible word for $I$
+now has at most $10B$ digits, satisfies
+$\Omega(P)\le K$ and $P_s\le F$, and satisfies the two large prime
+conditions of that section. Here $P_s$ is supported on primes
+$p\le z$. We no longer impose a valuation cutoff on the group.
+We also require the two large prime conditions on the whole true word.
+Their failure probability is $O((1+T)^2/z)$ by the proof of
+Lemma~\ref{lem:group-bad}. For a real word starting at $A$ instead of
+one this proof still applies. In the proof of the forced-prime estimate,
+a possible last digit after an earlier multiple of $p$ is at least
+$\max(A,p)$, and the sum of $1/P$ for the earlier word below $2T'$
+is at most $2T'/A$, cancelling the extra numerator $A$ in the word
+law. Equivalently one can sum directly over the last digit, as in
+Lemma~\ref{lem:reverse-phase}, starting the dyadic ranges at
+$\max(A,p)$. These failure probabilities on $\mathcal L$ are
+$o(\exp(-10D))$.
+
+Call a group ordinary if it has at least two and at most $10B$ digits,
+$\Omega(P)\le K$ and $P_s\le F$. These three tests depend only on its
+own selected digits. For a full group the real failure probability is at
+most $\exp(-c_0 B)$ for some absolute $c_0>0$. The count bounds follow
+from the independent Bernoulli estimates. For $\Omega$ use the
+nonnegative expansion
+\[
+ t^{\Omega(m)}=\sum_{d\mid m}f_t(d),\qquad
+ f_t(p^j)=t^j-t^{j-1}\quad(j\ge1)
+\]
+with $f_t$ multiplicative and $t=1+1/s$. Then
+\[
+ \log\E_{\rm re}t^{\Omega(P)}
+ \le\sum_{a\in I}\frac{t^{\Omega(a)}-1}{a+1}
+ \le(1+B)\left(\prod_{p\le C}\left(1+\frac{t-1}{p-t}\right)-1\right).
+\]
+The product is $O(1)$ by
+\eqref{eq:weighted-mertens} and $\log T=O(s)$.
+Thus the log moment is $O(B)$ and $K\log t\gg Bs^2$.
+For $P_s$ use the same divisor expansion for $m_s^{1/\log z}$, replacing
+$t$ by $p^{1/\log z}$ at $p\le z$ and by $1$ elsewhere. Its product
+is $O(1)$ because $p^{1/\log z}-1\ll(\log p)/\log z$ for $p\le z$
+and $\sum_{p\le z}(\log p)/p\ll 1+\log z$. Markov's inequality and
+\eqref{eq:iter-scale} give the asserted tail.
+
+Use a group for the simultaneous counting argument only when it and
+the group immediately before it are ordinary. Call these groups active.
+Count all other digits, including those below $Y$, individually. Outside
+a probability $o(\exp(-10D))$ on $\mathcal L$, the number of digits
+counted individually is at most $C_0 H_0$ for an absolute $C_0$.
+Here are details. For a sufficiently small fixed $t_0>0$ the expectation
+of
+$\exp(t_0(J_I+10B)\boldsymbol1_{I\text{ fails}})$ in any full group
+is at most $1+\exp(-c_0B/4)$ by Cauchy--Schwarz, the preceding failure
+bound and
+$\E_{\rm re}\exp(2t_0 J_I)\le\exp((1+B)(e^{2t_0}-1))$.
+These variables are independent between groups. A failed group can
+disable at most the next ordinary group of at most $10B$ digits.
+The first and possibly shortened final groups may be paid for in full,
+as may the portion below $Y$. Their counts have log moments
+$O(B+1+\log(Y/A))$ at fixed $t_0$. Applying Markov's inequality
+separately to these counts and to the sum over failed full groups gives
+the claim, since $g\exp(-c_0B/4)=o(1)$. The real estimates transfer
+by word majorization.
+
+\subsection{Individual reconstruction on sparse sets}
+
+For a positive integer $m$ write
+$\tau_o(m;H)=\#\{d\le H:d\mid m,\ d\text{ odd}\}$.
+When $a$ is the true digit at input $m$ with output $r$, put
+$A_a=2^{\lfloor\log_2 a\rfloor}$. At $r$ describe the bin $[A_a,2A_a)$
+by choosing uniformly among all bins meeting $[1,C)$. Give the valuation
+$v=v_2(a)$ weight $2^{-v-1}$. Choose among the valid digits with these
+data uniformly. Their number is at most
+\begin{equation}\label{eq:iter-divisors}
+ \tau(a)\tau_o(m;2A_a),
+\end{equation}
+since each has an odd part dividing $n-r=a m$ and less than $2A_a$.
+Splitting this part into its gcd with $a$ and the remaining divisor of
+$m$ proves the bound.
+
+\begin{lemma}\label{lem:iter-sparse}
+Let $H=\lceil C_0 H_0\rceil$. Except for a probability
+$o(\exp(-10D))$ on $\mathcal L$, every set of at most $H$ selected
+digits has sum of the log of~\eqref{eq:iter-divisors} at most $O(Hs)$,
+using the actual input at each digit.
+\end{lemma}
+\begin{proof}
+For the factors $\tau(a)$ this follows by summing the products over all
+such subsets. The real expected sum is at most
+$\sum_{h=0}^H(\sum_{a<C}\tau(a)/(a+1))^h\le\exp(O(Hs))$,
+since the inner sum is $O((1+T)^2)$. Apply Markov's inequality with a
+sufficiently large constant in the log threshold.
+
+We will use that for any choice of at most $H$ digits, the sum over
+those having an immediate predecessor digit $b$ of $\log(A_a/A_b)$ is
+$O(Hs)$ outside a probability $o(\exp(-10D))$. Here $b$ immediately
+precedes $a$ among all the digits in the stage. Indeed between their
+dyadic bins all strictly intermediate bins are empty. These sets of
+empty bins are disjoint for different adjacent pairs of increasing
+digits. The number of choices of at most $H$ pairs of bins is
+$\exp(O(Hs))$, and the real probability of emptiness of $m$ specified
+complete bins is exactly $2^{-m}$ by the product law. The difference
+between the sum of log ratios and this empty-bin count times $\log 2$
+is at most $H\log 2$. Taking the constant large gives the assertion.
+
+It remains to estimate the product of the truncated divisor counts of
+the inputs $m$. Sum it over all choices of at most $H$ selected digits
+with the preceding bin-gap bound. Mark the selected digits under
+consideration and their immediate predecessors, at most $2H$ marked
+digits in total. For the first selected digit in the stage, if included,
+no predecessor is marked for it. Fix the roles, order, bins and positions
+of the marks among the other digits. There are $\exp(O(Hs))$ choices:
+the word has at most $2W$ positions on $\mathcal L$, and there are
+$O(1+T)$ bins. Repeated marks at a single position are identified.
+For each chosen input expand $\tau_o$ as a sum over odd $d_a\le 2A_a$.
+For each resulting term use uniform initial residues, as justified
+above, since the product of these divisors is at most
+$(2C)^H\le\exp(M^2/4)$. Retain the factor of at most two and use
+the real word law to sum the rest. In these sums a marked digit $b$
+costs a harmonic weight $1/b$, and summing over the unmarked words
+costs at most
+\[
+ (A/C)\prod_{A\le j<C}(1+1/j)=1.
+\]
+This last summation is performed after a bound uniform in the unmarked
+word. Dropping inequalities between digit values increases the bound
+once their positions are fixed.
+
+Fix the unmarked word and the initial residue. At a marked predecessor
+$b$ the divisibility of the next input by $d_a$ requires
+$1-b y\equiv0\pmod{d_a}$, where $y$ is the state divided by $n$
+just before $b$. For given earlier digits this allows at most one
+residue class of $b$ modulo $d_a$. Thus summing $1/b$ over its bin
+costs at most $1/d_a+1/A_b$. Eliminate the marked digits from last
+to first. Each digit can have at most one such constraint assigned
+to it, and a marked digit with no constraint costs at most one.
+The possible condition at the very first input remains a test on the
+initial residue and costs $1/d_a$ on averaging. No coprimality between
+the $d_a$ is needed. Now summing each divisor costs at most
+$O(1+T+A_a/A_b)$, or $O(1+T)$ for the very first input. The product
+is $\exp(O(Hs))$ by the bin-gap bound. This also bounds the full
+expected sum after including the choices of marks and absorbing all
+constant factors. Markov's inequality as before proves the lemma.
+\end{proof}
+
+\subsection{Large primes in one or two competing words}
+
+For an active group $I$ at its true endpoint and length let
+\[
+ Z_I=\sum_{w'\text{ admissible, consistent}}2^{-v_2(P_{w'})}.
+\]
+As before consistency requires valid reverse steps of the specified
+length from that endpoint. The true word contributes at most one.
+For any other word use the notation of Section~\ref{sec:group-count}
+at the first differing step, now with $\alpha$ the true word from
+$A$ up to but excluding $a$. Write $P=P_\alpha$, $D'=(P_\beta)_o$,
+$u=a/(a,b)$, $v=b/(a,b)$ and $h=(u,D')$. The candidate weight is at
+most $2^{-v_2(bP_\beta)}$, ignoring the common suffix. We retain the
+two large prime conditions for the whole true word and use
+\[
+ G=(aP,(bP_\beta)_o),\qquad L_*=(bP_\beta)_o/G.
+\]
+Here $L_*$ is the modulus of the constraint on the original stage start,
+provided the congruence is solvable. The modulus on the input to $a$
+is $M_*=v_oD'/h$, and $L_*=M_*/(P,M_*)$. These are different when
+the earlier product shares factors with $M_*$.
+
+\begin{lemma}\label{lem:iter-large}
+On $\mathcal L$, with the large prime conditions on the true word,
+outside an event of probability $o(\exp(-10D))$, all the following
+hold simultaneously.
+\begin{enumerate}
+\item For every competitor in an active group, no large prime divides
+both $P$ and $P_\beta$. In particular $(M_{*,r},P)=1$ and
+$M_{*,r}=L_{*,r}$, where the subscript $r$ denotes the part supported
+on primes greater than $z$.
+\item For any two nonadjacent active groups and any such competitors
+in them, their two $L_*$ have no large prime factor in common.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We bound the number of competitors in the unwanted events without
+their weights. For the first claim the argument
+of~\eqref{eq:group-pair-sum}--\eqref{eq:group-saving} applies
+directly. The lost power of two is now at most $F$ if estimated by
+the smooth cutoff, so we use instead the sharper $2^K$ from
+$\Omega(bP_\beta)\le K$. The normalization of the earlier word is
+$A/a$ in place of $1/a$, and the sum over its unmarked digits is at
+most $a/A$. The harmonic sums for marked digits are at most $1+T$.
+Thus the probability for any one group is bounded by
+\begin{equation}\label{eq:iter-rough}
+ z^{-1}\exp(O(Ks+B+s)).
+\end{equation}
+This permits summing over all groups by~\eqref{eq:iter-scale}.
+The cross exclusions $p\nmid(a,P_\beta)$ and $p\nmid(b,P)$ for
+large $p$ hold for the same reason as before. In particular every
+large prime of $G$ divides both $a$ and $b$.
+
+For the second claim retain the first conclusion for each of the two
+competitors. Index by $i=1,2$ in order along the true path, and put
+$L_i=L_{*,i}$, $H'=(L_1,L_2)$. For fixed digits both congruences
+on the initial numerator, when compatible, cost at most
+\[
+ 2\frac{H'}{L_1L_2}
+ =2\frac{G_1G_2 H'}{(b_1P_{\beta_1})_o(b_2P_{\beta_2})_o}
+\]
+by the interval estimate. The product of the two moduli is at most
+$C^{20B}<\exp(M^2/4)$. A large prime $p\mid H'$ divides neither
+$a_2P_2$ nor $a_1P_1$, because it occurs just once on each competing
+side and survives division by $G_i$. Modulo $p$, the true state after
+$a_i$, divided by $n$, must equal $1-b_i C_{\beta_i}$ for both $i$.
+
+The group just before the second active group contains at least two
+digits, strictly between $a_1$ and $a_2$. Among two consecutive such
+digits at least one, say $t$, has nonzero input modulo $p$, since
+$x\mapsto1-tx$ sends zero to one. Keeping the other digits fixed,
+the required congruence from the state after $a_1$ to the state after
+$a_2$ specifies at most one residue for $t$ modulo $p$. Indeed all
+multipliers after $t$ up to and including $a_2$ are units modulo $p$,
+and the input to $t$ is fixed by the required first state and the fixed
+intermediate digits. We may sum over the possible positions of $t$
+in the word, at a factor at most $2W$.
+
+We detail the sum so that common factors of the two moduli are accounted
+for. Put $Q=[G_1,G_2]$, the least common multiple. Assign the prime
+factors of $Q$ with multiplicities to the true digits through $a_2$,
+including $a_1,a_2$ as marked digits. This is possible since
+$a_1P_1\mid a_2P_2$. Assign those of $G_iH'$ to the competing digits
+in $(\beta_i,b_i)$, possible since $H'\mid L_i$. Mark all receiving
+digits, the three types of distinguished digits $a_i,b_i,t$, and
+designate $p$ among the factors of $H'$. The total number of marks is
+$O(K+1)$, allowing at most $\exp(O(Ks+s))$ assignments of positions,
+roles and factor copies, since lengths are at most $2W$ on the true
+side and $10B$ on either competing side. For a large prime of $Q$
+one may prescribe its assignment at $a_1$ or $a_2$, since all large
+primes of $G_i$ divide $a_i$. The assigned divisor $f$ at $t$ thus
+divides the smooth part of $Q$, which is at most $F^2$.
+
+For each fixed choice of all the other variables, summing the harmonic
+weight of $t$ over its prescribed residue modulo $p$ and its multiples
+of $f$, with $Y\le t<C$, gives at most
+\[
+ 1/Y+(1+T)/(pf)\ll (1+T)/(zf).
+\]
+Here $(f,p)=1$ and $z F^2<Y$. Order and position constraints determine
+which digits are earlier, so the prescribed class is fixed for the
+entire inner sum. Each other marked digit with assigned divisor $d$
+costs at most $(1+T)/d$. Summing the unmarked true word costs at most
+one with its normalization $A/C$, and each competing side costs at
+most $e^{B+1}$. The replacement of the two odd products by full
+products costs at most $2^{2K}$. The assigned divisor products are
+$Q,G_1H',G_2H'$, leaving the factor $1/(QH')$ after multiplication by
+the numerator $G_1G_2H'$. Summing this factor costs $\exp(O(s))$,
+since the sum of $1/H'$ over integers supported on primes up to $C$
+is $O(1+T)$ and the sum of $1/[G_1,G_2]$ has Euler factors
+\[
+ \sum_{j\ge0}(2j+1)p^{-j}=1+3/p+O(p^{-2}).
+\]
+This proves the bound~\eqref{eq:iter-rough} for the pair as well.
+Summing over pairs completes the proof.
+\end{proof}
+
+\subsection{Simultaneous comparison}
+
+Let $\mathcal H$ denote $\mathcal L$ with the two whole-word restrictions
+and the conclusions of Lemma~\ref{lem:iter-large} imposed. For an
+inactive group set $Z_I=1$. We claim that for every fixed collection
+$\mathcal I$ of pairwise nonadjacent groups,
+\begin{equation}\label{eq:iter-product}
+ \E\left[\boldsymbol1_{\mathcal H}\prod_{I\in\mathcal I} Z_I\right]
+ \le 4\exp\big(|\mathcal I|(B+O(s))\big).
+\end{equation}
+
+For each group keep a term one for an inactive group or the identical
+word. Expand the remaining terms over a subset of groups with a
+differing digit, each specified by $a,b,\beta$ as before. We only
+include a differing term for an active group. For each fixed true
+word and tuple of choices, the constraints are congruences on the
+inputs to the selected $a$'s, modulo $M_*=v_oD'/h$ for each.
+They are necessary tests, and are the only tests of the initial
+residue we keep. The two conclusions of Lemma~\ref{lem:iter-large} for
+this tuple are restrictions on the digit words themselves. Hence one
+can keep them when dropping the other restrictions that define
+$\mathcal H$. The product of the moduli is bounded by
+$C^{10Bg}\le C^{20W}\le\exp(M^2/4)$.
+
+Replace the start by a uniform residue and the whole word by the real
+word law at a total factor at most four. By the Chinese remainder theorem
+the parts $M_{*,r}$ are pairwise coprime, coprime to all the small-prime
+moduli, and each is coprime to its own earlier true digit product.
+Consequently their contribution is exactly $\prod 1/M_{*,r}$.
+This is the step at which we need the exclusion of common large primes
+between different competing words. The remaining tests on the small
+parts need not be independent. At this point all their uniform initial
+residues may be realized as projections of one random residue modulo the
+least common multiple of all possible small parts in this stage, independent
+of the real digit word. This preserves each tuple's joint distribution.
+The common modulus can be large. The finite-grid comparison has already
+been applied separately to each tuple, using only its own product bound.
+Condition on this one initial residue and drop the large-prime restrictions on the true
+word, keeping the factors $1/M_{*,r}$ already extracted. All retained
+conditions on $b,\beta,h,M_*$ in the single comparison can be
+kept when they depend only on $a,b,\beta$. In particular we keep
+$h\le F$, $M_{*,s}\le F$, $h\mid C_\beta$. The resulting upper
+bound can be averaged from the last selected group backwards.
+
+Here are details of the conditional estimate. Take a group with a
+differing term together with the immediately preceding group, whose
+start cutoff as an integer is $A'$. Fix all digits before $A'$ and
+the input residue there. Conditional on selection of $a$ in the
+current group, there must be at least two selected digits in $[A',a)$.
+Write the word in that interval as $(\gamma,j_1,j_2)$. It has real
+probability $A'/(aP_\gamma j_1 j_2)$. In an upper bound let $\gamma$
+range over all earlier words in $[A',a)$, giving
+$\sum_\gamma A'/(aP_\gamma)=1$. For each fixed $\gamma$, sum $j_1,j_2$
+independently in $[A',a)$ without their order and distinctness
+conditions, applying their transitions in that order. With
+$m=M_{*,s}\le F$, the harmonic weight per residue for either digit
+is at most $(2+2B)/m$, by summing a progression with first term at
+least $Y$ and upper to lower ratio at most $e^{2B}$.
+The resulting conditional estimate is at most $(2+2B)^2$ times the
+probability after two independent uniform multipliers modulo $m$.
+
+For every initial residue, two such multipliers give at any residue
+$x_0\bmod m$ a probability bounded by
+\begin{equation}\label{eq:iter-two}
+ \frac1m\sum_{\substack{d\mid m\\d\mid x_0-1}}1.
+\end{equation}
+Indeed, at $p^j\parallel m$, a nonunit input becomes a unit and then
+has uniform output. A unit input first gives a uniform state. Its
+valuation $i$ capped at $j$ has probability at most $p^{-i}$,
+and the final output is then uniform within $1\pmod{p^i}$.
+Multiplying the local bounds proves the formula, also when $m=1$.
+This argument is uniform in the input after $\gamma$.
+
+Combining~\eqref{eq:iter-two} with $1/M_{*,r}$ gives precisely
+\eqref{eq:group-density} up to $(2+2B)^2$. The competitor weight
+$2^{-v_2(bP_\beta)}$ now gives
+\[
+ \frac{2^{-v_2(bP_\beta)}}{v_o D'}\le \frac1{v P_\beta}.
+\]
+The rest of the summation of~\eqref{eq:group-density} applies without
+the factor $2^U$. Namely, summing the last digit of $\beta$ against the
+congruence modulo $hd$ costs at most
+$(1+B)(d,|u-v|)/(hd)$ as $hd\le F^2<Y$.
+The other digits of $\beta$ cost at most $e^{B+1}$. The $h,d$ sums
+and the remaining $a,b$ sums are bounded by the same divisor estimates,
+with $\log(1+T)=O(s)$ and $\log(1+B)=O(s)$. Thus the full conditional
+sum, including selection of $a$ at probability $1/(a+1)$, is at most
+$\exp(B+O(s))$, independently of everything before the preceding
+group. The pairs consisting of a group and its preceding group are
+disjoint for the groups under consideration. Repeating the estimate
+in reverse order and summing over subsets gives~\eqref{eq:iter-product}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:iter-stage}]
+Apply~\eqref{eq:iter-product} separately to the odd and even group
+indices. Markov's inequality gives, outside a probability
+$o(\exp(-10D))$ on $\mathcal H$,
+\[
+ \sum_{I\text{ active}}\log Z_I
+ \le gB+O(gs+D)\le W+O(B+gs+D).
+\]
+Use two reconstruction options of weights $1/2$ at every group.
+For an active group use the admissible-word option, giving its length
+uniform weight among $0,\ldots,\lfloor10B\rfloor$, then choosing
+the word with weights $2^{-v_2(P_{w'})}/Z_I$ over the consistent list.
+For each inactive group and for the initial part below $Y$ give its
+length $j$ weight $2^{-j-1}$ and use the individual method of
+\eqref{eq:iter-divisors}. All option, bin and length costs total
+$O((H_0+g)s)$ outside the exceptions already listed. By
+Lemma~\ref{lem:iter-sparse}, the individual costs other than valuation
+and these overheads are $O(H_0s)$. The valuations in the two methods
+together cost $e\log2$. Hence total cost is bounded by
+$W+e\log2+O(E_0)$. These distributions have mass at most one at every
+choice in the reverse reconstruction, with unused choices discarded.
+As in Section~\ref{sec:group-count}, the count of starts at fixed
+endpoint and exponent satisfies~\eqref{eq:iter-bound}.
+All failure probabilities together are at most $\exp(-3D)$ for large
+$M$, by~\eqref{eq:iter-scale}. This proves the proposition.
+\end{proof}
+
+\subsection{Concatenating the stages}
+
+\begin{proof}[Proof of Theorem~\ref{thm:iterate}]
+Take $m=\lfloor s/(200\log s)\rfloor$ and
+\[
+ R_0=1,\qquad R_j=\left\lceil\exp(M\sqrt j/2000)\right\rceil
+ \quad(1\le j\le m).
+\]
+Stage $j$ goes from $R_{j-1}$ to $R_j$. The inequalities on $W,T$
+hold uniformly for large $M$: the differences of the square roots
+are at least $1/(2\sqrt m)$, and
+$\sqrt j(\sqrt j-\sqrt{j-1})\le1$. Use first-stage parameters for
+$j=1$ and for $j\ge2$ put
+\[
+ D_j=M^{17/20}s^{10(j-2)}.
+\]
+Then $D_j\le M^{19/20}$. Write $D_1=M^{2/5}$.
+The quantity $E_0$ at stage one is $O(M^{4/5}s)$, and at each later
+stage it is $O(D_j s^6)$, directly from the parameter table and $W\le Ms$.
+Thus at every $j\ge2$ the sum of all earlier $E_0$ is $o(D_j)$,
+uniformly in $j$.
+
+Retain starts satisfying Proposition~\ref{prop:iter-stage} at every
+stage reached so far. At the end of a stage with exponent $e$,
+divide both its denominator and its positive endpoint by $2^e$.
+This is exact since $P_w\le C^{2W}< n$, $2^e\mid n$ and the affine
+formula gives $2^e\mid r$. Scaling preserves all subsequent digits,
+and the new input is at most the new denominator divided by the next
+starting cutoff. The cumulative exponent $f$ is at most
+$10\sum_j W_j=10\log R_m=o(M^2)$ so the denominator condition holds
+throughout.
+
+For each fixed list of earlier exponents, the number of original
+numerators at any specified reduced input to stage $j$ is at most
+\[
+ \exp\left(\log R_{j-1}+f\log2+
+             O\left(\sum_{i<j} E_{0,i}\right)\right)
+\]
+by multiplying~\eqref{eq:iter-bound}, since the unreduced endpoint is
+specified once the reduced input and the last exponent are given.
+There are at most $(1+10Ms)^m=\exp(O(s^2))$ such exponent lists.
+For each one, the number of failing inputs at the next stage is at most
+\[
+ \frac{N}{2^fR_{j-1}}\exp(-3D_j).
+\]
+The factors cancel, and the fraction of original numerators first
+failing at $j$ is at most $\exp(-2D_j)$ for large $M$, also at $j=1$.
+Summing gives $o(1)$. All other numerators have at least
+\[
+ \sum_{j=1}^m(1-1/s)W_j=(1-1/s)\log R_m
+ \gg M\sqrt{s/\log s}
+\]
+divisions. Substituting $M=\sqrt{k\log2}$ proves the result.
+\end{proof}
+
+\paragraph{Exact finite checks.}
+The files \path{code/iteration.py} and \path{data/iteration.json}
+give explicit simultaneous competitors for which the two moduli $L_i$
+have gcd one, a shared small prime or a shared large prime. In the
+last example, with $z=3$, the input $3132613629547482$ at $2^{54}$
+has digits $(5,7,11,19,23,26,43,47)$ below $100$.
+The pairs $(13,17)$ and $(34,37)$ can be reconstructed from the
+endpoints at positions four and eight, respectively. The two moduli are
+$221$ and $629$, with common factor $17$. Holding the remaining true
+digits fixed, the intervening fifth digit must be $6\pmod{17}$, as
+is the case for $23$. A separate check of all $8192$ starts at $2^{13}$
+compares repeated reduction at cutoffs $5,14,30,60$ with direct iteration.
+The test suite also checks~\eqref{eq:iter-two} for every input modulo
+several prime powers and composite moduli. The finite checks concern
+the arithmetic of the proof, without its asymptotic choices of scales.

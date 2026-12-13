@@ -1,0 +1,160 @@
+\subsection{Amortizing blocks by incoming exponent drops}
+\label{sec:block-charge}
+
+A uniform mean bound per entry is stronger than is necessary for a
+linear upper bound. A block entered by an even quotient $a$ reduces the
+denominator exponent by $v_2(a)$; that reduction can pay for a longer
+block. This gives a weaker sufficient condition with a different
+one-sided certificate. The condition remains unproved at unrestricted
+remaining levels.
+
+For a trajectory with at least one nonterminal visit, let
+$K_0>K_1>\cdots>K_s\ge2$ be its successive block levels. Give the first
+block charge one, and give each later block charge $K_{i-1}-K_i$.
+The latter equals the valuation of its incoming even quotient. The
+total charge is exactly
+\[
+ 1+\sum_{i=1}^s(K_{i-1}-K_i)=1+K_0-K_s\le k-1
+\]
+on the full grid of original exponent $k$. Give charge zero to a
+trajectory having only its terminal division.
+Let $W_{k,K}$ be the average charge allocated to level $K$ on that grid,
+using the same normalization as $C_{k,K}$ and $E_{k,K}$.
+
+\begin{proposition}[An incoming-charge criterion]
+\label{prop:block-charge}
+If a constant $B$ satisfies $C_{k,K}\le B W_{k,K}$ for every
+$k\ge K\ge2$, then
+\[
+ Q_k\le1+B(k-1)\qquad(k\ge1).
+\]
+The existing criterion $C_{k,K}\le B E_{k,K}$ implies this one.
+\end{proposition}
+\begin{proof}
+Every entry has charge at least one, so $W_{k,K}\ge E_{k,K}$.
+Every nonterminal visit belongs to exactly one block, and every input
+has exactly one terminal division. Therefore
+\[
+ Q_k-1=\sum_{K=2}^k C_{k,K}
+       \le B\sum_{K=2}^k W_{k,K}\le B(k-1).
+\]
+The case $k=1$ has no nonterminal visits.
+\end{proof}
+
+Here is an exact polynomial formulation. For each odd
+$3\le\mu<2^K$, put $q=\lfloor2^K/\mu\rfloor$ and
+$r=\mu2^{-K}\bmod M_q$. For an allowed even inverse digit
+$a=2^v u<q$, where $u$ is odd and $u\mid1-r$, write
+\[
+ r_a=2^{-v}(1-r)/u\pmod {M_a}.
+\]
+The charge polynomial is
+\[
+ \mathcal W_K(z)=\sum_{\substack{3\le\mu<2^K\\\mu\ {\rm odd}}}
+ \left(1+\sum_{\substack{a<q,\ a\ {\rm even}\\u\mid1-r}}
+                v z^v F_a(r_a;z)\right).
+\]
+The coefficient of $z^h$ counts charge on odd starting inputs at
+exponent $K+h$; the cumulative sum through $h$ counts charge on the
+full grid at that exponent. These are raw counts, to be divided by
+the appropriate grid size for averages. Thus nonnegative cumulative
+coefficients of $B\mathcal W_K-\mathcal C_K$ at every $K$ suffice
+for Proposition~\ref{prop:block-charge}.
+
+\begin{proposition}[A cutoff on incoming quotients]
+\label{prop:charge-cutoff}
+Let $R$ be an even nonnegative integer at least as large as every
+allowed even entry quotient $a$ for which
+$Bv_2(a)<J_K(\mu)$, over all odd $3\le\mu<2^K$.
+The maximum of an empty set is zero. Define
+\[
+ D_{K,B,R}(z)=\sum_\mu(B-J_K(\mu))+
+ \sum_\mu\sum_{\substack{a<q,\ a\ {\rm even},\ a\le R\\u\mid1-r}}
+ (Bv-J_K(\mu))z^v F_a(r_a;z).
+\]
+Then $B\mathcal W_K-\mathcal C_K-D_{K,B,R}$ has nonnegative
+coefficients. Nonnegative cumulative coefficients of $D$ prove
+$C_{k,K}\le BW_{k,K}$ for every original exponent $k\ge K$.
+Nonnegative individual coefficients additionally prove the charge
+inequality separately on odd starting inputs at every exponent.
+\end{proposition}
+\begin{proof}
+Each omitted branch has scalar cost $Bv-J_K(\mu)\ge0$, and its
+ancestor polynomial has nonnegative coefficients. Every root constant
+is retained, including those that are negative. Subtraction leaves
+precisely the sum of the omitted nonnegative branch polynomials.
+The coefficient and cumulative interpretations then give the claims,
+including exponents beyond the degree of the retained polynomial.
+\end{proof}
+
+The cutoff can be found without ancestor enumeration: the branch is
+allowed exactly when $u\mid 2^K-\mu$. It suffices to scan states
+with $J_K(\mu)>B$, since every even digit has valuation at least one.
+The initial block lengths themselves have the ascending-state recursion
+\[
+ J_K(\mu)=1+
+ \begin{cases}
+ J_K(2^K\bmod\mu),&2^K\bmod\mu\text{ is odd},\\
+ 0,&2^K\bmod\mu\text{ is even},
+ \end{cases}
+ \qquad J_K(1)=0.
+\]
+Although the actual root quotient can exceed $R+1$, all retained
+ancestors can be evaluated with the common root modulus $M_{R+1}$:
+for $a\le R$, one has $uM_a=M_{a+1}\mid M_{R+1}$. Therefore the
+division by $u$ and the subsequent reduction modulo $M_a$ lose no
+information. This is an exact reduction, not a truncation of the
+retained ancestor trees.
+
+\begin{corollary}[Finite-level charge bounds for all original exponents]
+For every $k\ge K$, the charge inequality holds with $B=3$ at
+$2\le K\le15$, with $B=4$ at $K=16$, and with $B=6$ at
+$K=17,18$. Each assertion also holds on odd starting inputs separately.
+\end{corollary}
+\begin{proof}
+For $K\le6$ the initial block lengths are at most three.
+For the other levels the following exact retained polynomials have
+nonnegative individual coefficients:
+\[
+\begin{array}{c|r|r|r|r|r}
+ K&B&R&\deg D&\min_h[z^h]D&D(1)\\\hline
+ 7&3&2&1&40&95\\
+ 8&3&2&1&110&243\\
+ 9&3&2&1&214&475\\
+ 10&3&18&14&40&48067\\
+ 11&3&6&4&204&7083\\
+ 12&3&56&31&30&1698583\\
+ 13&3&30&21&8&626827\\
+ 14&3&62&32&88&7635887\\
+ 15&3&106&49&88&97699055\\
+ 16&4&174&66&152&1578287530\\
+ 17&6&158&63&46&3805384044\\
+ 18&6&38&29&22&133807636
+\end{array}
+\]
+Apply Proposition~\ref{prop:charge-cutoff}. Every cutoff is the largest
+negative entry quotient except the displayed $K=12$ cutoff. At that
+level the minimal cutoff is $R=50$; its degree-29 polynomial has final
+coefficient $-2$ but all cumulative coefficients are positive (the
+minimum is 1711). It already certifies the full-grid inequality.
+Retaining positive branches through $R=56$ also certifies odd inputs.
+\end{proof}
+
+The full coefficient arrays are in
+\path{data/block_charge_certificates.json}, generated by
+\path{code/block_charge_certificate.py}. Tests verify the charge identity
+on literal trajectories, compare complete small-level polynomials with
+independent rational inverse trees, and verify coefficientwise domination
+and the full-grid/odd-input distinction. They also reproduce every saved
+certificate. The bound of three at $K=15$ concerns \emph{charge}, not
+the number of entries; it does not extend the earlier unweighted block
+mean theorem beyond $K=14$.
+
+This reformulation removes some unnecessary constraints, but it does not
+settle the main problem. Already its constant coefficient requires a
+uniform bound on the initial odd-grid block mean, which remains open
+here. The exact-entry-quotient obstruction also still applies: its
+unbounded examples have incoming valuation one, so charging by that
+valuation does not repair a proof conditioned on each exact quotient.
+Aggregation across entry quotients is essential. Neither a linear lower
+bound nor a uniform charge inequality has been obtained.

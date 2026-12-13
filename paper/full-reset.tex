@@ -1,0 +1,961 @@
+\section{Removing the initial bias in the count and valuation laws}
+\label{sec:full-reset}
+
+Let $N=2^k$, $L=k\log2$. As before $U_{k,D}$ is the count in
+the first $D$ bands, $G_{k,D}$ the corresponding valuation gain,
+and $Z_{k,D}=U_{k,D}-G_{k,D}$. Set all three to zero at $D=0$.
+Use the same definitions for $X_D,X_D-Z_D,Z_D$ in the independent
+model, taking initial valuation zero on odd starts and geometric
+with probabilities $2^{-v-1}$ on the full grid. In particular the
+model marks a selected digit by its \emph{actual} valuation.
+
+\begin{theorem}\label{thm:fr-tv}
+Fix an integer $r\ge1$ and $B>0$. There is an $a_{r,B}>0$ such that
+for $1\le D_1\le\cdots\le D_r=D$ with
+\[
+                       D\log(2+D)\le a_{r,B} L
+\]
+the sum of absolute differences of probabilities between the laws
+of the two vectors
+\[
+ \big((U_{k,D_i},G_{k,D_i})\big)_{i=1}^r,\qquad
+ \big((X_{D_i},X_{D_i}-Z_{D_i})\big)_{i=1}^r
+\]
+is $O_{r,B}(D^{-B})$, under either initial convention.
+\end{theorem}
+
+The comparison is for finitely many prescribed distances, uniformly
+in their locations. The count is uncapped in this comparison of
+probabilities. Its expectation needs separate attention since it
+can be very large on a small exceptional set.
+
+We give the proof in stages. First we establish estimates for short
+words on odd residue classes. For a long initial word we will compare
+its density with the density after projecting away all the primes
+above $z$ at an earlier cutoff. The main issue will be pairs of
+histories sharing such a prime. We bound the effect of a shared
+prime shortly after it occurs, then propagate a conditional second
+moment bound. Finally we transfer the result to the grid and use
+the overlapping comparisons.
+
+\subsection{Short words with several copies}
+
+Use $T=\log C$, $s=\log T$, $z$ and $\mathcal S$ as in
+Section~\ref{sec:sp}, and put
+\[
+                  W=s^3,\qquad K=\lceil s^6\rceil,\qquad
+                  F=\exp(s^{120}).
+\]
+We will use intervals of logarithmic widths in $[W,2W]$, possibly
+much earlier than $C$, with logarithmic digit sizes in
+$[s^{90},T]$ when only the large primes are being tested. For the
+short-word estimates below the logarithmic sizes must in addition
+be in $[T-s^{10},T]$. Use $o,s,r$ as subscripts in the sense of
+Section~\ref{sec:windows}. For words on one or two intervals call a
+word admissible if it passes the conditions of that section, using
+the present $W,K,z$. Bins have lengths between $C^{3/4}$ and
+$2C^{4/5}$. The failure probability under the independent law is
+$O_B(T^{-B})$ for every fixed $B$. This follows from
+Lemma~\ref{lem:win-restrict}, with bin errors still exponentially
+small in $T$. Each admissible word has at most $8W$ digits,
+$\Omega(P_w)\le8WK$ and $(P_w)_s\le F$. In any powers of $F$
+used below the exponent is fixed.
+
+Here is a general moment bound useful for making an exceptional-set
+estimate. The proof allows more than three copies at a common endpoint.
+We take all copies with uniform input in the odd residues.
+\begin{lemma}\label{lem:fr-powers}
+Let $[J,R)$ be one or two of the indicated intervals, and write
+\[
+                 f(x)=\sum_{w\ {\rm admissible}}p_{J,R}(w)\rho_w(x).
+\]
+For every fixed positive integer $b$ we have
+$\int f(x)^b\,dx\le T^{O_b(1)}$.
+\end{lemma}
+\begin{proof}
+First replace the large prime factors in the kernel with
+$R^\circ$ of~\eqref{eq:typ-kernel}, counting repetitions of suffix
+labels among the $b$ words. The absolute error after summing is at
+most $z^{-1/2}$. We explain the uniformity in any fixed number of
+words. For the product of their normalized class indicators the
+upper factor at a prime is $p^{\sum e_i-\max e_i}$ for exponents
+$e_i$ on the words. Assign the copies to the digits, at a cost
+$\exp(O_b(WK s))$ for positions, exponents, patterns, lengths and
+harmonic sums apart from the divisors. After the divisors one sums
+reciprocals of products with exponents $\max e_i$, at cost $O(1+T)$.
+If a large prime has two different labels the replacement loses
+a factor at least $z$. For the original kernel choose a pair with
+different labels and apply the varying-prime argument of
+Lemma~\ref{lem:typ-rough}. It uses only the two phases of that pair.
+The varying prime $l$ occurs at most once on each word, so varying
+it in all its occurrences leaves $1/l$ with the same restricted
+sum $O((1+T)/z)$. Other phases may be dropped in this upper bound.
+This proves the replacement since $WK s=o(\log z)$.
+
+We record two elementary estimates for this proof. For each fixed
+integer $h_0\ge1$,
+\[
+ \sum_{n\le C^{O(1)}}\frac{\tau(n)^{h_0}}n\le T^{O_{h_0}(1)}
+\]
+by Euler products. Also for any $m\le F^{O(1)}$ and $(c,m)=1$,
+\begin{equation}\label{eq:fr-ap}
+ \sum_{\substack{C^{1/2}\le n\le C\\n\equiv c\bmod m}}
+                 \frac{\tau(n)^{h_0}}n\le \frac{T^{O_{h_0}(1)}}m .
+\end{equation}
+To see this, any $n\le C$ has a divisor $d\le C^{1/4}$ with
+$\tau(n)\le 2^4\tau(d)^{10}$. Indeed set aside the at most four
+prime copies exceeding $C^{1/4}$. Place the remaining prime copies,
+in order, into groups of product at most $C^{1/4}$, starting a
+new group only when necessary. Each two successive groups have
+combined product exceeding $C^{1/4}$, hence there are at most ten
+groups. Use submultiplicativity and choose the group with largest
+divisor count, or $d=1$ for no groups. Sum over $d\le C^{1/4}$.
+It must be coprime to $m$, and counting in a progression of step
+$md$ costs $O((1+T)/(md))$ for the harmonic sum on this range.
+This proves~\eqref{eq:fr-ap}.
+
+For $j,h_0\ge1$ fixed write
+\[
+ D_{j,h_0}(x)=
+ \sum_{\substack{d=d_s\le F^j\\d\mid x-1}}\tau(d)^{h_0}.
+\]
+It has integral $T^{O_{j,h_0}(1)}$, as do all its fixed powers.
+For instance in the $a$-th power group the divisors by their
+least common multiple $l\le F^{ja}$, giving coefficient at most
+$\tau(l)^{a(h_0+1)}$.
+
+Consider the small density at $x$ given by the average product
+of the $b$ small densities times $R^\circ$, using the recursive
+definition of that factor. We claim that in projection on every
+small class of modulus at most $F^j$ it is bounded by
+$T^{O_{b,j}(1)}$ times the projection of some $D_{j',h_0}$ with
+$j',h_0$ depending only on $b,j$. We also allow any smaller
+upper cutoff and the same lower cutoff, and just the hereditary
+restrictions of length at most $8W$, per-digit $\Omega$ bound,
+and the two large-prime tests. These broader restrictions suffice
+for upper bounds throughout the induction. All digits are still
+at least $C^{0.95}$ for large $T$.
+
+We prove the claim by induction on $b$. For one word, the empty
+word contributes at most one. When there is one digit, the
+projection is bounded by summing its reciprocal weight against
+uniform input, using the point estimate~\eqref{eq:win-point}.
+For length at least two, expose the last two digits. Drop their
+order restrictions after designating them. The earlier word summed
+with the original normalization costs at most one. Each of the
+two exposed multipliers in a class modulo $m\le F^j$ costs at most
+$O((1+T)/m)$ by harmonic summation. Thus the class $y\bmod m$
+costs at most
+\begin{equation}\label{eq:fr-class}
+             \frac{T^{O(1)}}m\sum_{\substack{d\mid m\\d\mid y-1}}1
+\end{equation}
+by~\eqref{eq:win-point}, also covering the one-digit case. This is
+bounded by the asserted projection with $j'\ge j$.
+
+For $b\ge2$ first consider a split at the last digits, meaning the
+words do not all have the same last digit. Empty words can be
+removed at cost at most one, giving a smaller case if any are
+empty. Group the others by equality of the last digit. Denote the
+distinct digits by $a_1,\ldots,a_h$ and their multiplicities by
+$b_i$. The group of size $b_i<b$ has a variable prior below $a_i$.
+It carries its own recursive factor and the probability law
+$p_{J,a_i}$ on each earlier word. Each last-digit probability is
+at most $1/a_i$. At that split the rough factor is
+$\prod_i a_{i,r}^{b_i}/[a_{1,r},\ldots,a_{h,r}]$. The small
+factors include
+\[
+ \prod_i a_{i,s}^{b_i}\boldsymbol1_{a_{i,s}\mid1-x}
+\]
+and the grouped priors at $(1-x)/a_i$.
+
+Substitute the induction estimate for each grouped prior, in turn.
+This is legitimate for the following reason. Conditional on the
+other words, their small restrictions are classes of moduli at
+most $F$ per word, with constant weights. Every already substituted
+$D_{j',h_0}$ is a positive sum of classes with moduli at most $F^{j'}$.
+Pushing through a last digit adds at most a factor $F$ to such
+a modulus. Taking the intersection with the given output class
+and pulling it back to the variable of the group thus gives a class
+of modulus bounded by a fixed power of $F$, or the empty condition.
+The Jacobian factor for the change of variable is the same on
+both sides of a substitution. The required exponents can increase
+by induction, but there are at most $b$ groups, each strictly
+smaller, and all estimates are available for every fixed exponent.
+The dependence of the upper cutoff of a prior on $a_i$ is allowed
+by the uniformity in that cutoff. Enlarge the constants to use
+a common $D=D_{j',h_0}$ in the resulting bound.
+
+It remains to sum, pointwise at $x$, the expression
+\begin{equation}\label{eq:fr-split}
+  \frac{\prod_i 2^{-b_i v_2(a_i)}}{[a_{1,r},\ldots,a_{h,r}]}
+       \prod_i \boldsymbol1_{a_{i,s}\mid1-x}D((1-x)/a_i).
+\end{equation}
+Fix $v_2(a_i)$ and $a_{i,s}$. Every $n_i=a_{i,r}$ is between
+$C^{1/2}$ and $C$, since $2^{v_2(a_i)}a_{i,s}\le 2^Kz^K$.
+For fixed $n_i$, the sum of $1/[n_1,\ldots,n_h]$ over the other
+variables is at most
+\[
+           T^{O_b(1)}\,\tau(n_i)^h/n_i .
+\]
+Indeed the least common multiple is $n_i d\le C^h$ and the number
+of choices is at most $\tau(n_i d)^h$. Use Hölder with this
+least-common-multiple weight. In the individual sum with the
+$h$-th power of $D$ expand that power by least common multiples
+as above. Every divisor $l$ used requires one class of $n_i$
+modulo $l$, since
+\[
+       n_i\equiv (1-x)/(2^{v_2(a_i)}a_{i,s})\pmod l .
+\]
+The class must be a unit or there is no admissible $n_i$.
+By~\eqref{eq:fr-ap} the sum thus costs $T^{O(1)}$ uniformly in
+$x$, summing the divisor weights with $1/l$. All factors involving
+the $n_i$ have now been summed. The powers of two sum geometrically.
+The remaining small factors divide $1-x$, and the count of tuples
+of them is at most $D_{h,h}(x)$, by grouping by least common
+multiple. This proves the projection bound in the split case.
+
+If the words first have a nonempty common suffix $\sigma$, remove
+the entire common suffix before applying the preceding split
+bound, allowing all branches to end together. With $R'=\min\sigma$
+the factor after stripping is
+\[
+ \left(\frac{R'}{R P_\sigma}\right)^b(P_\sigma)_o^{b-1}
+            \le (R'/R)^b/P_\sigma ,
+\]
+and the earlier density must be pushed forward once through the
+suffix. This follows as in~\eqref{eq:typ-suffix}, keeping one image
+density for the output projection. The test class pulls back to
+one of no larger modulus. For suffix length at least two, sum the
+largest two digits using the point bound as in~\eqref{eq:fr-class}.
+Their harmonic weights cost $T^{O(1)}$ there and the integral
+of the earlier bound is $T^{O(1)}$. For length two discard
+$(R'/R)^b$. Otherwise keep it with the remaining suffix, whose
+reciprocal sum with this factor is $O(1)$ by~\eqref{eq:typ-suffix}.
+For length one use that a density $D_{j',h_0}$ gives mass
+$\le T^{O(1)}/d$ to $0\bmod d$ for every small $d$, since its
+divisors must be coprime to $d$ on that class. The single uniform
+multiplier argument of~\eqref{eq:win-point} again gives
+\eqref{eq:fr-class} up to a polynomial. The estimate also holds
+for the density one when all branches end. This proves the
+induction. The projection at modulus one and the replacement
+estimate give the lemma.
+\end{proof}
+
+
+\subsection{Attaching a recent word to the projected law}
+
+In this subsection let $[A,C)$ be two consecutive intervals of
+the stated widths. Take all three cutoffs to be powers of two
+and use bins respecting the boundaries at all powers of two.
+This is possible since every full binary range has length
+at least $C^{0.95}$. As marks we can keep counts, the sum of
+valuations and other functions of the binary lengths and
+valuations of the selected digits. The tuple of marks for the
+whole path will always include the total valuation removed.
+We permit a polynomial in $T$ number of values, with a fixed
+exponent. Use bins also respecting binary boundaries in the
+second part $[H,A)$ of Proposition~\ref{prop:sp-prefix}, making
+$H$ a power of two by rounding up. This changes the width
+by $O(1)$, with no effect on its proof.
+
+Let $r_\nu$ be the real output density at $C$ for mark $\nu$ in
+the following experiment. Use the initial restriction of
+Proposition~\ref{prop:sp-prefix} up to $A$, retain the residue
+at the small primes, and take fresh independent uniform coordinates
+for $p>z$ at $A$. Then take the real law on $[A,C)$ with the
+admissibility restriction. All words are independent of the
+starting residues. A discarded word retains zero weight throughout.
+Let $f_\nu$ be the same output law starting with fresh uniform
+coordinates at \emph{all} odd primes at $A$. Both laws keep the
+whole word for the marks, including its part before $A$.
+
+\begin{lemma}\label{lem:fr-smooth}
+For every fixed $B>0$,
+\[
+                  \sum_\nu\|r_\nu-f_\nu\|_2=O_B(T^{-B}).
+\]
+Also $\|\sum_\nu r_\nu\|_2+\|\sum_\nu f_\nu\|_4\le T^{O(1)}$.
+\end{lemma}
+\begin{proof}
+At $A$ first replace the small density by $h$ times the probability
+of each conditioning in Proposition~\ref{prop:sp-prefix}. We also
+truncate $h$ by expanding its positive divisor sum and retaining
+$d\le F$, obtaining $h_0$. The discarded density has norm
+$O(\exp(-s^{20}/2)s^{O(1)})$, by squaring and grouping the two
+divisors according to their least common multiple $l>F$. Indeed
+\[
+        \sum_{\substack{l=l_s\\l>F}}\frac{\tau(l)^2}l
+        \le F^{-1/\log z}\sum_{l=l_s}
+                 \frac{\tau(l)^2}{l^{1-1/\log z}}
+        \le e^{-s^{20}}s^{O(1)}
+\]
+by the same product bound as before. These replacements cost
+$O_B(T^{-B})$ after the two recent intervals as well. To see this,
+for a signed small input error $u$ of norm $\epsilon$ and two
+recent words with products $P,Q$, the integrals of the products of
+the pushed errors are bounded in absolute value by
+\[
+          ((P)_r,(Q)_r)\sqrt{(P)_s(Q)_s}\,\epsilon^2
+\]
+using the deterministic small norm and the rough kernel.
+The factor with the square root could be as large as $F$.
+Thus for the first replacement, with
+$\epsilon\le\exp(-s^{250})$, it suffices to average the rough gcd
+by the crude assignments of Lemma~\ref{lem:fr-powers}, at cost
+$\exp(O(WK s))$.
+
+For truncating $h$ we give a sharper estimate. For a class of
+small modulus $m$ with $\Omega(m)\le 16WK$, normalizing the
+measure on the class to one, the conditional second moment of
+$h-h_0$ is at most
+\[
+       \exp(-s^{20}+O(WK+\log s)).
+\]
+Indeed a divisibility $l\mid x-1$ now costs at most $(l,m)/l$.
+In the preceding sum use $(l,m)\le\sum_{d\mid l,\ d\mid m}d$
+and submultiplicativity, incurring the extra factor
+$\sum_{d\mid m}d^{1/\log z}\tau(d)^2\le\exp(O(WK))$.
+The same estimate without $-s^{20}$ bounds the conditional
+second moment of $h$. If two pushed small image classes intersect,
+the common output is uniform in one class modulo
+$[(P)_s,(Q)_s]$, so both preimages are uniform in classes of
+moduli dividing this number. By Cauchy--Schwarz the absolute
+kernel of the two discarded inputs therefore costs at most
+\[
+       ((P)_o,(Q)_o)\exp(-s^{20}+O(WK+\log s)).
+\]
+Use the same assignment bound, now for the whole odd gcd.
+This proves the claimed cost of truncating $h$, since $WK s=O(s^{10})$.
+For both replacements one may fix the earlier specification
+and any mark value before applying these bounds, then average
+the specifications. A polynomial number of mark values is harmless.
+
+It remains to compare $h_0$ with one at $A$. We may normalize
+$h_0$ to mass one by the same estimates. Call the result $h_1$.
+Fix any earlier specification and any mark. Expand the squared norm
+of the output difference. The factor at primes above $z$ can be
+replaced by $R^\circ$ in every positive term at cost $O(z^{-1/2})$.
+Indeed for $h_1$ the conditional estimate just proved costs only
+$\exp(O(WK+\log s))$ relative to the small gcd, so the same
+varying-prime proof works. This argument also works for a single
+one of the two intervals.
+
+For clarity we detail the cancellation with these starting laws.
+Use $\theta=1.001$ and the divisors $D_Z$ of
+Section~\ref{sec:typical-windows}. For an arbitrary fixed suffix
+including a selected digit $a$ in the second interval, average the
+two earlier densities on small classes $y\bmod m$ with $m\le F^j$,
+$j$ fixed, retaining the admissibility and mark constraints.
+Their difference in class probability has absolute value at most
+\begin{equation}\label{eq:fr-sign}
+             e^{-cW}\frac1m
+          \sum_{\substack{d\mid m\\d\mid y-1}}\tau(d)\theta^{\Omega(d)}
+\end{equation}
+for an absolute $c>0$. For the corresponding unsigned projection
+at any selected digit a fixed constant can replace $e^{-cW}$.
+Indeed the bin approximation of~\eqref{eq:win-bin} holds through
+these powers of $F$ and also after a factor $2^{\lceil200W\rceil}$.
+Fix occupations with no ties, so all binary lengths are fixed.
+For the signed estimate omit the arithmetic tests temporarily.
+The mark and valuation conditions use the independent powers of
+two, and there are at least $W/2$ common independent multipliers
+from the first interval. Use~\eqref{eq:win-mix}. In the unsigned
+bound, from the input one or $h_1\le2h$, one can use stationary
+or uniform input in~\eqref{eq:win-point}, also when the prior
+is empty. Restoring the arithmetic tests in the signed estimate
+uses Lemma~\ref{lem:win-restrict} with $\theta=1.001$ and the
+proof of~\eqref{eq:win-tilt}, dropping the valuation conditions
+in the error. The choice of the smallest $\lfloor K/8\rfloor$
+prime copies there gives $\exp(-c'K)$ also for this $\theta$.
+All progression errors involving the bin lengths are
+$O(C^{-1/10})$ times polynomial factors, and all errors for the
+large-prime tests are $O(T^{O(1)}/z)$ in addition. The estimate
+with a tilt in one multiplier uses only the last two uniform
+multipliers and is uniform in the input law. Since $K\ge s^6$
+these errors are absorbed in~\eqref{eq:fr-sign}. An inconsistent
+fixed suffix gives zero for both signs.
+
+For two different words strip their common suffix. At the differing
+final digits one can do the signed substitution first on the side
+with the larger digit if this is in the second interval, then use
+the unsigned one on the other side. To justify changing the order
+of averaging, the other prior from $h_1$ or one gives a positive
+sum of classes with moduli at most $F^2$ after the image map,
+because of the truncation at $F$. The first substitution uses
+$D_{F^3}$ and the second may use $D_{F^8}$ as in the proof of
+\eqref{eq:typ-distinct}. The signed estimate is made before relaxing
+any restrictions on the signed side. Both words still have digits
+from the first interval when they first differ in the second.
+By~\eqref{eq:typ-distinct} for two words, including
+\eqref{eq:typ-lcm} and~\eqref{eq:typ-suffix}, the total costs at most
+$e^{-cW}T^{O(1)}$. The same argument with unsigned estimates alone
+bounds the replaced energy on one interval by $T^{O(1)}$.
+If one branch ends after removing the common suffix, its input
+density is bounded by twice $D_F$. For a last digit $a$ on the
+other branch use $x=1-aY$ and the unsigned projection on its
+prior. The integral of $D_F(1-aY)D_{F^8}(Y)$ costs at most
+$T^{O(1)}(\tau(a)\theta^{\Omega(a)})^4$
+by~\eqref{eq:typ-euler} and Cauchy--Schwarz. Sum with $1/a$ by
+the same Euler bound. If both end one integrates two divisor
+sums directly. If the last interval agrees, its equal
+suffix instead gives a factor at most $e^{-W}$ times this
+one-interval bound by the calculation of
+Lemma~\ref{lem:win-energy}. This proves the first assertion after
+summing the polynomially many marks. The final norm claim now
+follows from Lemma~\ref{lem:fr-powers} with $b=4$.
+\end{proof}
+
+
+\subsection{A density bound at intermediate cutoffs}
+
+We work directly on the odd grid of a power of two $n$, with
+$T^2=o(\log n)$ and $T\to\infty$. The logarithm $T$ can be
+arbitrarily small relative to $\log n$ under these conditions.
+For integer cutoff $R\le C$, after all digits below $R$, write
+the state as $(j,u)$ where the reduced numerator is $u$ and the
+reduced denominator is $n_j=n/2^j$. Use weights
+\[
+               \lambda_R(j,u)=2R/n_j,\qquad
+                  0<u<n_j/R,\quad u\ {\rm odd}.
+\]
+In our calculations $0\le j\le 50T$, so the mass of every layer
+is $1+O(e^{-\log n/2})$. A grid density is a mass function divided
+by these weights. At a final cutoff $R=C$ we allow a larger mark
+$\nu$ specifying $j$ and use the same weights for each $\nu$.
+We write $\|\cdot\|_{2,R}$ for the corresponding norm, summing
+over all the marks included.
+
+We will freely use two grid comparisons, stated here to track
+the cost of large moduli. With total length and exponent bounded
+by $50T$ and a positive endpoint, the grid density for a family
+of whole words is exactly its real output density from uniform
+residues at $x=u/n_j$, by~\eqref{eq:win-grid} and
+\eqref{eq:win-finite}. At cutoff one the initial density is one.
+For an interval starting later, the same statement holds for
+initial mass $\lambda_R$ within a layer. For averages of products
+of a fixed number of such densities the grid integral differs
+from the odd residue integral by $O(e^{-\log n/2})$. This holds
+also upon restricting tuples of words, and with any polynomial
+number of marks or initial layers. In fact a tuple contributes
+a constant at most $\exp(O(T^2))$ times a class on odd residues,
+or zero. The weighted progression count differs from its uniform
+value by at most $2R/n_j$. There are at most $\exp(O(T^2))$
+tuples. The same bounds apply to the lifts of any marked short
+densities from the real law evaluated at $u/n_j$. No such
+identification with a real law is made for a restriction involving
+the \emph{size of a density} along the path. For those restrictions
+we use positive majorants on whole words. For probability estimates
+the discarded long lengths, exponents and terminations are also
+harmless, by summing over all positive words with the bounds
+and using their complement as in Lemma~\ref{lem:typ-grid}.
+
+\begin{lemma}\label{lem:fr-cap}
+Given $B_0>0$, at any specified polynomial number (in particular
+at most $2T$) of cutoffs $R$ with
+$s^{90}\le\log R\le T$, one can discard
+$O_{B_0}(T^{-B_0})$ of the initial grid probability so that
+simultaneously the unmarked state densities on the surviving
+trajectories are at most $M=T^{O_{B_0}(1)}$. The unmarked state
+includes $j$ but no other marks. For more than $2T$ cutoffs the
+constants may also depend on the fixed degree in the number
+of cutoffs.
+\end{lemma}
+\begin{proof}
+It suffices to prove the estimate at a single cutoff with any
+required power of $T$. Apply Proposition~\ref{prop:q-in} with
+$t=c_0 s$, $L=\log n$ and $c_0$ sufficiently large for this
+power, taking $D$ in its parameter assumptions to be, for
+example, $\lfloor T\rfloor$. Its output restriction has mass
+$1-O(T^{-c_4c_0})$, and in each layer its density is at most
+$T^{C_4 c_0}$ in the present weights. The cutoff of that proposition
+has logarithmic size $(c_0s)^{2.2}+o(1)$.
+
+Starting with this upper bound times a uniform grid, use the
+overlapping comparisons~\eqref{eq:q-reset} up to $R$. Here the
+width parameter can be taken to be
+$w(h)=A_0(c_0s+\log(2+h))$, at logarithmic size $h$.
+To end at $R$, use the widths $1.5w(h)$ except for the last
+three to six widths, which may be adjusted to be in $[1.1w,1.9w]$.
+For example when the remaining width first falls below $8w(h)$
+it is at least $6w(h)$ for large $T$, and four or five equal
+widths work before rounding. The variation of $w$ across any
+bounded number of intervals is $o(w)$, so the same local bounds
+hold. By choosing $A_0$ sufficiently large, the absolute comparison
+errors and discarded mass are smaller than any prescribed inverse
+power of $T$, even summing over all the intervals and multiplying
+by the initial polynomial factor and number of initial layers.
+The finite conditions hold since $T^2=o(\log n)$.
+
+In the last comparison keep the output state of the final two
+actual intervals, with all earlier intervals real, for the
+uniform-grid upper bound. The uniform starts here may use
+$\lambda_R$ at their respective cutoffs in place of probability,
+with exponentially small errors. The resulting density has squared
+integral at most $T^{O_{B_0}(1)}$ after discarding the arithmetic
+failures in the last two intervals. Indeed at this logarithmic
+size one has $\log R\ge s^{90}>t^6$, so the last two use the
+first regime of~\eqref{eq:q-reset}. Use~\eqref{eq:win-energy}
+with those parameters and the grid comparison above, then the
+triangle inequality for the mixtures over the earlier exponents.
+The arithmetic and count failures can be made smaller than the
+required power by the same choice of $A_0$. The powers in the
+density estimate need only be finite.
+
+More explicitly the restricted actual state mass is dominated by
+a nonnegative mass of polynomial squared integral plus an error
+of the required small total mass. This follows by starting with
+the domination, applying positive transitions, and retaining the
+positive parts of the absolute comparison errors. Remove the
+excess above this majorant, then remove the part of the majorant
+above a sufficiently large power of $T$ using its squared integral.
+One can implement such removals by fractional weights on individual
+trajectories. Taking the minimum of the retained weights at all
+the prescribed cutoffs gives the simultaneous assertion by the
+union bound.
+\end{proof}
+
+\subsection{A prime seen in an earlier interval}
+
+Partition the portion before $A$ into intervals of widths
+$[W,2W]$ starting at a cutoff $R_0$ with
+$\log R_0=s^{90}+O(1)$. Use powers of two as endpoints and
+include the two recent intervals after $A$. The partition exists
+by rounding equal widths as in Section~\ref{sec:quantitative}.
+In particular $R_0<z$. At each interval require the count
+and valuation bounds~\eqref{eq:win-basic}. Also require
+$\Omega(a)\le K$ for each digit in the partition and the
+two large-prime tests on the whole word. The combined cost,
+including positivity, the restriction to total length and
+exponent at most $50T$, and the requirements for the true
+word before and after $A$ in the definition of $r_\nu$,
+is $O_B(T^{-B})$ for every fixed $B$. The claim follows by
+the grid comparison of probabilities and the same real estimates
+as in Lemma~\ref{lem:win-restrict}. For the large-prime tests
+on the whole word use Lemma~\ref{lem:group-bad} with $z$ as here.
+
+For clarity we first prove a two-interval bound from uniform
+residues. Let $[J,R)$ be any two successive intervals of the
+partition, not necessarily the recent ones. Let $F_p$ be the
+unmarked output density from uniform input on the odd residues,
+using both intervals, requiring a multiple of $p>z$ in the first.
+Keep the count, valuation, $\Omega$ and large-prime tests on
+those intervals. Then for an absolute $c>0$,
+\begin{equation}\label{eq:fr-pair}
+                       \sum_{p>z}\int F_p^2\ll e^{-cW}.
+\end{equation}
+If $R<z$ there are no such occurrences. Otherwise
+$\log J\ge\log z-4W$ and the per-digit bound $K$ alone need
+not ensure that a digit has a prime above $z$. We address this
+by using the auxiliary threshold and product bound
+\[
+                   z_0=\exp(s^{20}),\qquad F_0=\exp(s^{40})
+\]
+on these two intervals. Require the two large-prime tests also
+above $z_0$ within each such pair, for all pairs in the partition,
+at total cost $O_B(T^{-B})$ by the same estimates. Include
+them in $F_p$. Use bins of lengths between $R^{3/4}$ and
+$2R^{4/5}$ in each such pair and require single occupancies,
+also at this negligible cost. We use~\eqref{eq:fr-pair} with these
+extra restrictions. They are local to the current pair.
+Then $z_0^K<J$, $z_0^{8WK}\le F_0$ and $F_0^j=J^{o(1)}$
+for every fixed $j$.
+
+To prove~\eqref{eq:fr-pair}, expand the integral in pairs of
+words. The number of primes counted in any one pair is at most
+$8WK$. For pairs with different suffix labels at a shared prime
+above $z_0$, the sum of the original kernels is at most
+$z_0^{-1/2}$ before this extra factor. This is the exceptional-pair
+part of Lemma~\ref{lem:fr-powers} with two copies, using $z_0$
+since $WK s=o(\log z_0)$. In the other pairs a counted prime
+has equal suffix labels. Both words have a multiple of that prime
+in the first interval. Thus their whole second intervals coincide,
+giving a factor at most $e^{-W}$ by the identical-suffix sum
+of Lemma~\ref{lem:win-energy}. The positive two-word bound on
+the first interval is $T^{O(1)}$ by~\eqref{eq:win-energy}.
+To check its parameters, the proof uses the rough replacement
+with $O(WK)$ assignments and the projections with
+$F_0^j=J^{o(1)}$ just verified. Equivalently the positive proof
+of Lemma~\ref{lem:fr-powers} applies at this earlier logarithmic
+size with $F_0,z_0$ and right endpoint $R$. Its harmonic sums
+are bounded by powers of $1+\log R\le1+T$. This proves
+\eqref{eq:fr-pair}.
+
+
+Apply Lemma~\ref{lem:fr-cap} at all the endpoints in the partition
+with a fixed, sufficiently large $B_0$. Include all preceding
+restrictions on the true grid path, giving a fixed retained measure
+of mass $1-O_{B_0}(T^{-B_0})$. Denote its unmarked densities by
+$g_R$ and its marked one at $C$ by $g_\nu$.
+Let $g_{C,p}^{\rm old}$ denote the part of $g_C$ where $p$ divides
+the product before $A$, and $g_{C,p}^{\rm all}$ the part where $p$
+divides the whole product. All these densities are unmarked.
+For every fixed $B>0$ we have
+\begin{equation}\label{eq:fr-old}
+       \sum_{p>z}\|g_{C,p}^{\rm old}\|_{2,C}^2=O_{B,B_0}(T^{-B}).
+\end{equation}
+
+To see this, fix a first interval of a pair $[J,R)$ before $A$,
+meaning that the first interval ends at or before $A$. Write
+$g_{R,p}$ for the density of the retained paths with a multiple
+of $p$ in that first interval. Since $g_J\le M$, the portion
+from each starting layer is bounded by $M$ times the two-interval
+density from uniform initial weights with the local restrictions.
+The grid comparison then gives
+\[
+            \sum_{p>z}\|g_{R,p}\|_{2,R}^2
+                      \le T^{O_{B_0}(1)}e^{-cW}.
+\]
+Indeed summing over starting layers costs only polynomial factors,
+and one may dominate each ending layer's marked density by the
+unmarked two-interval majorant $F_p$ on its own grid. The grid
+error remains negligible, even allowing $C$ primes. Interpret
+ratios as zero at zero density. We get
+\begin{equation}\label{eq:fr-jensen}
+ \sum_{p>z}\sum_{j,u}\lambda_R(j,u)
+             \frac{g_{R,p}(j,u)^2}{g_R(j,u)}
+            \le T^{O_{B_0}(1)} e^{-cW/2}.
+\end{equation}
+On $g_R\ge e^{-cW/2}$ use the squared bound. On the other
+states use $\sum_p g_{R,p}^2\le8WK g_R^2$, since at most $8WK$
+primes can have been recorded on any path, and the reference
+mass of the layers sums to $O(1+T)$.
+
+The left side cannot increase on passing to the unmarked endpoint
+at $C$ with the same path labels. In fact on this fixed retained
+measure the endpoint there is a deterministic function of $(j,u)$
+at $R$. Each ratio is a conditional probability and the new ratio
+is its conditional average. Apply Jensen's inequality for the
+square. Equivalently this is the inequality
+$(\sum_i a_i)^2/\sum_i b_i\le\sum_i a_i^2/b_i$ in each fiber.
+Using $g_C\le M$ recovers the squared norm with one more polynomial
+factor. Sum over the $O(T)$ pairs by Cauchy--Schwarz. Since
+$R_0<z$, every old occurrence was included, which proves
+\eqref{eq:fr-old}. In contrast the crude bound
+\[
+         \sum_{p>z}\|g_{C,p}^{\rm all}\|_{2,C}^2\le 50T^2 M
+\]
+suffices, since each total log product is at most $50T^2$
+and $p>z>e$.
+
+\subsection{Comparison on the whole initial grid}
+
+We keep the earlier and recent restrictions defining $r_\nu,f_\nu$.
+In particular the mark can use the binary lengths and valuations of
+all digits and their positions in the word. The number of its
+possible values on the restrictions is at most $T^{O(1)}$.
+Let $\widetilde f_\nu$ denote the lift of $f_\nu$ to the final
+grid, namely $f_\nu(u/n_j)$ on the layer determined by the mark.
+
+\begin{proposition}\label{prop:fr-start}
+Let $T=\log C\to\infty$ with $T^2=o(\log n)$, and use the powers
+of two and two last intervals $[A,C)$ above. Start on the uniform
+odd grid of denominator $n$. Compare its marked output at $C$ with
+the following experiment. Draw all the digits below $A$ from the
+independent word law. If their total exponent removed is $l$,
+start afresh on the uniform odd grid below $n_l/A$ at denominator
+$n_l$, and follow both last intervals on the grid. Include the
+earlier digits in computing all marks. The sum of absolute
+differences of the joint masses of the marks and reduced numerator
+is $O_B(T^{-B})$ for every fixed $B>0$, also charging terminations
+and discarded paths to the error.
+\end{proposition}
+\begin{proof}
+It suffices to compare $g_\nu$ with $\widetilde f_\nu$,
+choosing $B_0$ large enough. Indeed, the grid counts before
+Lemma~\ref{lem:fr-cap} identify the latter with the restricted
+second experiment up to exponentially small normalization errors.
+The discarded mass in this experiment is $O_B(T^{-B})$ for
+each $B$, by the same grid counts or the real probabilities of
+the restrictions. We show how to make the squared norm of the
+difference smaller than any fixed inverse power of $T$.
+
+For a word $w$, write $w=w_0w_1$ for its parts before and after
+$A$. Projection at $A$ keeps the output class modulo $(P_w)_s$
+unchanged at the final endpoint, and at primes above $z$ keeps
+only the class from $w_1$, modulo $(P_{w_1})_r$. Thus if neither
+word of a pair has a prime above $z$ in its earlier part occurring
+anywhere on the other word, the integral of the two output
+densities from uniform initial residues is unchanged by projection
+on both sides. This follows prime by prime, since an unshared
+class has integral one and each shared large prime sees just
+the two recent words.
+
+Expand $\sum_\nu\|g_\nu\|_{2,C}^2$ in pairs of actual histories,
+with the retained weights. For pairs outside the preceding
+condition, discard mark agreement beyond the common layer and use
+\[
+        2\sum_{p>z}
+          \langle g_{C,p}^{\rm old},g_{C,p}^{\rm all}\rangle_C
+                      = O_{B,B_0}(T^{-B})
+\]
+by~\eqref{eq:fr-old}. On the other pairs increase each weight
+to its value with only the word restrictions of the experiment
+defining $r_\nu$. Transfer the positive pair sum to uniform
+residues and use the unchanged integral, then enlarge to all
+pairs in the projected law. We have proved
+\begin{equation}\label{eq:fr-upper}
+              \sum_\nu\|g_\nu\|_{2,C}^2
+          \le \sum_\nu\|r_\nu\|_2^2+O_{B,B_0}(T^{-B}).
+\end{equation}
+
+For the mixed inner product with $\widetilde f_\nu$, a test word
+means a recent word $v$ from $f_\nu$. Its own earlier specification
+affects only the probabilities and mark. For a true word $w$,
+keep only test terms having
+\begin{equation}\label{eq:fr-clean}
+                         ((P_{w_0})_r,(P_v)_r)=1.
+\end{equation}
+These terms give a lower estimate by positivity. First evaluate
+this smaller test with the full grid mass on the word restrictions
+of $r_\nu$, before the further removals giving $g_\nu$. At each
+fixed tuple, after transfer, the value equals its projected value
+for the same reason as for~\eqref{eq:fr-upper}. This also holds
+for the square of the smaller test at each true word, since both
+of its test factors obey~\eqref{eq:fr-clean}.
+
+The resulting projected mixed integral with the restriction
+\eqref{eq:fr-clean} removed differs from that with the restriction
+by at most $z^{-1/2}$. Here are details. The upper factor in
+the projected mixed kernel is
+\[
+              ((P_w)_s,(P_v)_s)\,((P_{w_1})_r,(P_v)_r).
+\]
+Assign its prime powers to positions on the two sides, using
+only $w_1$ for the assignments of large primes on the true
+side. Since $\Omega(P_v)\le8WK$, the crude sum costs at most
+$\exp(O(WK s))$, as in Lemma~\ref{lem:typ-rough}, including
+indices among the $O(T)$ true digits. If an offending prime $p$
+is already assigned in the rough gcd, require its extra copy in
+$w_0$, saving $1/p$. Otherwise require it once in $w_0$ and
+once in $v$ and sum $1/p^2$ over $p>z$. The reciprocal-weight
+bound at each marked position is at most $1+T$ divided by
+its required divisor. Unmarked positions sum to at most one
+with their normalization. The earlier test marks may be summed
+out with probability one and there are at most a polynomial
+number of extra position choices. This proves the stated error.
+
+The second moment of the smaller test before the further removals
+is at most
+\[
+       \sum_\nu\int r_\nu f_\nu^2+O(e^{-\log n/2})
+        \le \left\|\sum_\nu r_\nu\right\|_2
+             \left\|\sum_\nu f_\nu\right\|_4^2+O(e^{-\log n/2})
+        \le T^{O(1)}
+\]
+by the square observation, positivity after projection, and
+Lemma~\ref{lem:fr-smooth}. Thus Cauchy--Schwarz on the true grid
+paths shows that the further removals decrease the smaller
+test integral by at most $O_{B_0}(T^{-B_0/2+O(1)})$. The
+exponent in the $O(1)$ does not depend on $B_0$. Consequently
+\begin{equation}\label{eq:fr-lower}
+ \sum_\nu\langle g_\nu,\widetilde f_\nu\rangle_C
+       \ge \sum_\nu\langle r_\nu,f_\nu\rangle
+                     -O_{B,B_0}(T^{-B})
+\end{equation}
+on taking $B_0$ sufficiently large for $B$.
+
+Finally $\sum_\nu\|\widetilde f_\nu\|_{2,C}^2$ equals
+$\sum_\nu\|f_\nu\|_2^2$ up to the grid error.
+Combine~\eqref{eq:fr-upper} and~\eqref{eq:fr-lower}. The squared
+norm of the desired difference is bounded by
+$\sum_\nu\|r_\nu-f_\nu\|_2^2+O_{B,B_0}(T^{-B})$.
+Lemma~\ref{lem:fr-smooth} proves the claim about the squared norm.
+The sum of the reference masses over marks is polynomial in $T$,
+so Cauchy--Schwarz, starting with a larger power of saving, proves
+the proposition.
+\end{proof}
+
+
+\subsection{Prescribed distances and their consequences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fr-tv}]
+We may take $D$ sufficiently large. On the full grid first condition
+on starting valuation $v$ up to $\lceil(\log D)^2\rceil$. The
+remaining classes have total probability smaller than every fixed
+negative power of $D$, and the probabilities on the retained
+classes are exactly $2^{-v-1}$. For the odd grid take $v=0$.
+In either case start with the uniform odd numerator at denominator
+$n=2^{k-v}$.
+
+Choose a power of two $C$ with $T=\log C=D^{1/4}+O(1)$, and
+two intervals ending there of logarithmic width $1.5W+O(1)$ each,
+rounded to have endpoints at powers of two. Thus $T^2=o(\log n)$.
+Apply Proposition~\ref{prop:fr-start}, keeping the exponent,
+the count, and for each $D_i$ the count and valuation sum on
+selected digits $q$ which pass the test
+\begin{equation}\label{eq:fr-band}
+       v+ b(q)+\sum_{a<q,\ a\ {\rm selected}}v_2(a)\le D_i ,
+       \qquad b(q)=1+\lfloor\log_2 q\rfloor .
+\end{equation}
+These are allowed marks, with only $T^{O_r(1)}$ possibilities
+on the restrictions. Initial segments of arbitrary length use the
+test in the same way. It depends only on the binary lengths and
+valuations in their given order. The error is $O_{B,r}(D^{-B-2})$
+on taking a sufficiently high power at $T$. For a positive
+trajectory on this segment the test is exactly the band
+condition, by the valuation identity. The full and model clocks
+thus use the same rule.
+
+We now slide the pair of actual intervals through the remaining
+digit range. To specify the widths, start from the common width
+$w_0$ of the last two intervals. Take subsequent widths
+\[
+               \max((9/10)^i w_0,\ A_1\log(2+D)),\qquad i=1,2,\ldots ,
+\]
+rounded up to multiples of $\log2$, with $A_1$ a sufficiently
+large constant depending on $B,r$. Stop at the first cutoff at
+least $2^D$. On every triple the widths are between $w$ and $2w$
+with $w$ their minimum. Each logarithmic digit size $t'$ there
+lies between $T/2$ and $2D$ for sufficiently large $D$. In the
+part where $w$ has not settled at the minimum width, $t'=O(T)$
+since the decreasing terms have sum $O(w_0)$ and the rounding
+errors through this part are $O(1+\log w_0)$. Consequently
+$10^4 wt'\le L/2$ throughout by taking $a_{r,B}$ sufficiently
+small. On the retained paths the removed exponent including
+$v$ is $O(D)$, so all the remaining logarithms of denominators
+are at least $L/2$.
+
+For each triple use the proof of the local comparison in
+Theorem~\ref{thm:near-process}. We describe why the same power
+saving works for the present marks. Conditional on any earlier
+real history the initial shift in~\eqref{eq:fr-band} is fixed.
+Keep the count, exponent, and additions to all $2r$ coordinates
+on the triple. There are $O_r((1+w)^{2r+2})$ choices by
+\eqref{eq:win-basic}. Use $K=\lceil w^{1.1}\rceil$,
+$\log z=w^{2.3}$, $\log F=w^{4.5}$ just for this comparison.
+We have $\log F=o(T)$ and $\log(2+t')\le 2w/A_1$ for large $D$.
+Take the bins to respect all binary boundaries, possible as at
+the initial pair. Conditional on occupied bins with no ties,
+the marks depend only on powers of two. Under the count and
+valuation caps they can be decided using the residues modulo
+$2^{\lceil200w\rceil}$. Hence in the signed projection before
+the larger differing digit the mark condition can be retained
+in both versions. At that substitution the word for testing marks
+is the same even when the initial part is omitted from the
+density. The proof of Lemma~\ref{lem:win-energy} now gives the
+same exponential saving as in Theorem~\ref{thm:near-process}.
+The polynomial number of marks in Cauchy--Schwarz costs at most
+a decrease of its exponent, independent of $D$. In particular
+the error in the sum of absolute masses, including discarded
+probability, is $O_r(e^{-c w})$ with some $c>0$ provided
+$A_1$ is sufficiently large. For each local comparison the only
+persistent restrictions needed are~\eqref{eq:win-basic} and
+positivity. Other conditions can be imposed and then removed
+at the expense of the local error, including for the initial pair.
+
+As in Proposition~\ref{prop:win-reset}, advancing the pair by
+one interval compares three actual intervals with a real first
+interval and a fresh odd grid followed by two actual intervals.
+All previous marks can be carried since further updates use just
+their current totals, the current exponent and the new digits.
+In particular the right side of Proposition~\ref{prop:fr-start}
+has the appropriate starting form after conditioning on the
+earlier real words. Absolute errors contract under each later
+transition. The last pair can be replaced by real words alone
+by the grid count~\eqref{eq:win-grid}. The total error after
+summing $O(D)$ comparisons and the model's discarded probabilities
+is $O_{r,B}(D^{-B})$ on increasing $A_1$ first, then decreasing
+$a_{r,B}$. Digits beyond the final cutoff cannot pass
+\eqref{eq:fr-band}. Summing over the initial $v$ proves the
+theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:fr-clt}
+There exists $a_*>0$ such that for every $D\to\infty$ with
+$D\log(2+D)\le a_*L$, on both grids,
+\[
+                   \frac{(U_{k,D}-\alpha D,Z_{k,D})}{\sqrt D}
+                  \ \xrightarrow{\rm law}\ \mathcal N(0,\Sigma)
+\]
+with the covariance matrix in~\eqref{eq:near-empirical}.
+The actual valuation gain satisfies
+\begin{align}
+        \E G_{k,D} &=\alpha D+\kappa_V-C_0+O(D^{-2}),\label{eq:fr-gmean}\\
+        \operatorname{Var}(G_{k,D}) &=
+          (\sigma^2+2\alpha-4\alpha^2)D+o(D).\label{eq:fr-gvar}
+\end{align}
+Here $C_0$ and $\kappa_V$ are the constants of
+Theorems~\ref{thm:prefix-valuation-drift} and~\ref{thm:drift-variance}.
+In particular neither of these two estimates involves a cap.
+\end{corollary}
+
+\begin{corollary}\label{cor:fr-capped}
+For each fixed $A\ge1$ and $B>0$, for a sufficiently small
+$a_{A,B}>0$, in the same setting with
+$D\log(2+D)\le a_{A,B} L$ we have, uniformly for $D\le M\le D^A$,
+\begin{align*}
+ \E U_{k,D}^M &=\alpha D+\kappa_V+O_{A,B}(D^{-B}),\\
+ \E Z_{k,D}^M &= C_0+O_{A,B}(D^{-B}),\\
+ \operatorname{Var}(Z_{k,D}^M)
+         &= 2\alpha D+2\kappa_V+C_2+O(\log D/\sqrt D).
+\end{align*}
+The constants use the corresponding full or odd convention.
+The exponent $2$ in~\eqref{eq:fr-gmean} may likewise be replaced
+by any $B$ on decreasing the range constant.
+\end{corollary}
+
+\begin{proof}[Proof of both corollaries]
+The distributional result follows from Theorem~\ref{thm:fr-tv}
+with $r=1$ and the independent model limit in the proof of
+Corollary~\ref{cor:joint-drift-clt}. The gains on both grids
+and in the model are bounded by $2D$, so the same theorem
+compares both their first and second moments to any fixed
+inverse power accuracy by taking a sufficiently large exponent.
+The model count $X_D$ is bounded by the sum of the independent
+digit indicators below $2^D$, of mean $D\log2+O(1)$. The moment
+generating function of this upper bound at $u\ge0$ is at most
+$\exp((D\log2+O(1))(e^u-1))$. Since $\log2<1$, the contribution
+to any fixed moment from $X_D>D$ is exponentially small, using
+a sufficiently small fixed positive $u$. Thus a polynomial cap
+at or above $D$ in the model changes these moments by exponentially
+little. The comparison for the capped variables follows by
+applying the probability estimate at an exponent greater than
+$B+2A+4$, to cover second moments and squares of means.
+
+Now use the independent model estimates
+$\E X_D=\alpha D+\kappa_V+O(\rho^D)$ and
+$\E Z_D=C_0+O(\rho^D)$ for some $0<\rho<1$, and the variance
+formula in Theorem~\ref{thm:drift-variance}. They give the stated
+means and capped drift variance. For the gain variance, the centered
+and scaled gain converges to the difference of the two Gaussian
+coordinates. Its fourth absolute moment is uniformly bounded by
+Corollary~\ref{cor:q-moment} with $p=4$, taking $a_*$ small enough.
+This gives convergence of second moments by uniform integrability.
+The variance of the limiting difference is
+$\sigma^2+2\alpha-4\alpha^2$, proving~\eqref{eq:fr-gvar}.
+\end{proof}
+
+The use of total variation here does not control
+$\E(U_{k,D}-M)_+$, even for $M=D^A$. The range restriction
+on $D$ still comes from the grid comparison on three consecutive
+intervals.
+
+
+\subsection{Finite checks}
+
+The exact calculations in \path{code/full_reset.py} use rational
+masses. For the small example $[4,11)$ with cutoff $7$ and $z=3$,
+the two projected integrals agree with the unprojected ones on
+all $8192$ pairs covered by the disjointness condition in the
+proof of Proposition~\ref{prop:fr-start}. They differ on $2992$
+other pairs. For the mixed square they agree on all $20480$
+tuples covered by~\eqref{eq:fr-clean}, and differ on $1936$
+other tuples. For the $15668$ odd starts at exponent $15$ with a
+positive endpoint through cutoff $128$, labeling the primes
+above three in the digits below ten, the conditional second
+moment sum in~\eqref{eq:fr-jensen}, normalized on this population,
+decreases from about $0.13440$ at cutoff ten to about $0.05045$
+at cutoff $128$.
+
+The independent-model joint probabilities are computed by
+recursion on the next digit and compared with counts using the
+literal odd-part thresholds. At distances $(2,4,5)$ the total
+variation distance (half the sum of absolute differences) on
+the full grid is approximately $0.11979$, $0.02055$ and $0.00354$
+at $k=9,13,16$ respectively. The rational values, the odd-grid
+comparisons and a small-prime calculation at modulus $45$ are in
+\path{data/full_reset.json}. The tests also compare with explicit
+word enumeration and a separate moment recursion, and check
+the Fourier update on nonunits by numerical evaluation of
+characters. These small checks concern the identities used in
+the proof. They do not give estimates at the asymptotic parameters.

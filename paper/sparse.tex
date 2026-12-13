@@ -1,0 +1,330 @@
+\section{Short intervals and large prescribed factors}
+\label{sec:avshortinterval}
+
+The average over $n\le X$ gives little information about a short
+interval or the multiples of a large integer. In both settings
+we can still improve the exponent $1/4$. Here $X\le n<2X$.
+We continue to use $A\le x<2A$, $R=X/A$, $T=X^t$, $H=A/T$
+and the notation $\lesssim$ of Section~\ref{sec:avmax}.
+
+\begin{theorem}\label{thm:avshortinterval}
+Let $\mathcal S\subset[X,2X)$ consist of integers in an interval
+of length $D$. In this theorem $\lesssim$ costs at most a factor
+$\exp(O((\log\log X)^2))$, uniform in $\delta,\kappa$.
+For $0<\delta\le1/36$,
+\begin{equation}\label{eq:avshortinterval}
+   \sum_{n\in\mathcal S}P(n)\ \lesssim\
+      |\mathcal S|X^{1/4-\delta}
+       +X^{1/4+\sqrt\delta+\delta}
+       +D X^{1/8+2\delta}.
+\end{equation}
+In particular for an interval of length $X^\kappa$ in
+$[X,2X)$, $0<\kappa\le1$, the average over its integers is
+$\lesssim X^{1/4-\delta}$ with
+\[
+      \delta=\min\left(\frac1{36},
+                 \left(\frac{\sqrt{1+8\kappa}-1}{4}\right)^2\right).
+\]
+\end{theorem}
+
+Thus if $\sqrt{\log X}\log\log X=o(r)$ and $r=o(\log X)$,
+the average on an interval of length $e^r$ is at most
+\[
+                X^{1/4}\exp\left(-(1-o(1))r^2/\log X\right).
+\]
+Indeed put $\kappa=r/\log X$ and use $\delta\sim\kappa^2$.
+For example this applies to an interval starting at $n_y$
+and of length $e^y$, where
+$n_y=\prod_{p\le y}p^{\lfloor y/(p-1)\rceil}$ with nearest
+integer rounding. Here $\log n_y\sim y\log y$ by Mertens'
+theorem and the Chebyshev bound.
+
+\begin{theorem}\label{thm:avmultiple}
+Fix $0<\eta\le1/10$ and a positive integer
+$E\le X^{3/4-\eta}$. Uniformly in $E$,
+\[
+        \frac{E}{X}\sum_{\substack{X\le n<2X\\ E\mid n}}P(n)
+                  \ll_\eta X^{1/4-10^{-15}\eta^6}.
+\]
+In particular one may prescribe a factor $n_y$ with
+$\log n_y\sim\theta\log X$ for any fixed $0<\theta<3/4$.
+\end{theorem}
+
+All these upper bounds apply to $Q$ as well. They concern
+averages and do not control the mean at an individual $n_y$.
+
+We use the following local consequence of Davies
+\cite[Proposition~5.3 and Theorem~1.2]{quarter}. Put
+$\sigma=\log A/\log X$, $v=\sigma(1-\sigma)$. When $\sigma$
+lies in a fixed compact subinterval of $(0,1)$, the number of
+visits of a single trajectory to any interval inside $[A,2A)$
+of length $\lambda A$ is
+\begin{equation}\label{eq:avlocal}
+                \le (1+\lambda X^v)\exp(O((\log\log X)^2)).
+\end{equation}
+Indeed subdivide into intervals of length at most
+$A n^{-s(1-s)}/64$ with $s=\log A/\log n$. The visits to each
+form a single block to which the quoted proposition applies,
+giving a bound $\exp(O((\log\log X)^2))$.
+Here $n^{s(1-s)}\asymp X^v$. Near $0$ and $1$ use the
+trivial bounds $O(A)$ and $O(R)$ respectively.
+
+\subsection{Sharing a remainder in a short interval}
+
+We will use the elementary estimate
+\begin{equation}\label{eq:avshorttau}
+     \sum_{m\in I}\tau(m)\ll H(\log X)^C,\qquad
+       I\subset[1,3X],\quad |I|\le3H,\quad H\ge X^{1/12},
+\end{equation}
+for any interval $I$ and an absolute $C$.
+Indeed, primes exceeding $X^{1/48}$ account for $O(1)$ prime
+factors of $m$ with multiplicity. Group the rest greedily
+into products at most $X^{1/24}$. Each completed group except
+possibly the last has product at least $X^{1/48}$, so there
+are at most $100$ groups for large $X$. By submultiplicativity,
+\[
+        \tau(m)\ll \sum_{d\mid m,\ d\le X^{1/24}}\tau(d)^{100}.
+\]
+Count multiples of $d$ in $I$ by $O(H/d)$. The resulting sum
+of $\tau(d)^{100}/d$ is at most $(\log X)^C$ by the Euler
+product, since its local factors are $1+O(1/p)$ and
+$\sum_{p\le X}1/p=O(\log\log X)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:avshortinterval}]
+For each $n\in\mathcal S$ fix a trajectory of length $P(n)$.
+Use $t=1/4-\delta$ and write
+$\sigma=1/2+w$, $v=1/4-w^2$. We may suppose
+$|w|<\sqrt\delta$ by \eqref{eq:avlocal} and the trivial bounds.
+If $A\le T^2$, the visits in this band on any trajectory
+are $\lesssim T$. Indeed the drops exceeding $H$ account
+for $O(T)$ visits and each other visit has $x\mid n+h_1$
+for one of at most $H\le T$ positive integers $h_1$.
+Apply \eqref{eq:avshorttau}, since $\sigma\ge1/3$ and
+$H\ge X^{1/12}$. Thus we may restrict to
+\[
+              -2\delta<w<\sqrt\delta,\qquad
+           B=X^{w+1/8-\delta},\qquad U=R/A=X^{-2w}.
+\]
+In particular $1\le B\le H$.
+
+Split the interval into $O(1+D/B)$ pieces of length at most
+$B$. In each piece consider pairs $(n,x)$ from the chosen
+trajectories in this band with three successive drops at most
+$H$. As in \eqref{eq:avrun}, all but $O(T)$ visits per
+denominator give such pairs, with no primitivity requirement.
+Those $x$ occurring for just one denominator in this piece
+account for $\lesssim H$ pairs in all. Indeed $x$ divides
+$n+h_1$ and these integers lie in an interval of length at
+most $B+H$, so \eqref{eq:avshorttau} applies again.
+
+We bound the remaining pairs at a fixed $n$. For a shared $x$
+there is a second denominator $n'=n+j$, $0<|j|\le B$.
+Use primes on the variables of the second run. The first
+digits are equal, since both $n+h_1,n'+h'_1$ are multiples
+of $x$ and their difference has magnitude at most $B+H<x$.
+Then $x'_1=x_1+j$. In each run $x_i=x+O(H)$, and
+$q_i=n/x+O(R/T)$ for $1\le i\le3$, with the same approximations
+for the primed quantities. We used $R\ge T$ here.
+
+If $q'_2\ne q_2$, subtraction gives
+\[
+           h'_2-h_2=(q'_2-q_2)x'_1+q_2 j.
+\]
+Consequently $|j|U\gg1$ and
+\[
+                 \left\|\frac{jn}{x^2}\right\|
+                              \ll |j|U/T .
+\]
+Indeed divide by $x'_1$ and use $q_2/x'_1=n/x^2+O(U/T)$.
+For fixed $j$ this confines $x$ to $O(|j|U)$ intervals of
+length $O(A/T)$, by monotonicity and the derivative of
+$jn/x^2$ on the band. By \eqref{eq:avlocal}, since $v\ge t$,
+the number of visits so covered at $n$, summed over $j$, is
+\[
+       \lesssim B^2 U X^{v-t}
+             = X^{1/4-2\delta+v-t}\le X^t.
+\]
+
+If $q'_2=q_2$, then $|j|U\ll1/T$ and
+$x'_2=x_2-(q_2-1)j$. This time
+\[
+ h'_3-h_3=(q'_3-q_3)x'_2-(q_2 q_3+q_2-q_3)j.
+\]
+Now $R^2/A=X^{1/2-3w}\ge1$ since $w\le1/6$.
+The coefficient of $j$ divided by $x'_2$ differs from
+$n^2/x^3$ by $O(R^2/(AT))$. Thus
+\[
+        \left\|\frac{j n^2}{x^3}\right\|\ll |j|R^2/(AT).
+\]
+As before there are $O(|j|R^2/A)$ intervals of length
+$O(A/T)$ at each $j$. The cost over
+$0<|j|\ll1/(TU)$ is
+\[
+           \lesssim \frac{R^2}{A(TU)^2}X^{v-t}
+                     = X^{w+2\delta+v-t}\le X^t.
+\]
+For the last inequality use $w-w^2+4\delta\le
+\sqrt\delta+3\delta\le1/4$.
+
+Summing the single occurrences and the shared ones gives
+$\lesssim |\mathcal S|T+(1+D/B)H$ in this band. Now
+$H\le X^{1/4+\sqrt\delta+\delta}$ and
+$H/B=X^{1/8+2\delta}$. This proves \eqref{eq:avshortinterval}
+after summing over $O(\log X)$ bands. All constants are
+absolute. For the assertion on intervals, use
+$\sqrt\delta+2\delta\le\kappa$ and $3\delta\le1/8$.
+\end{proof}
+
+\subsection{Two drops on the multiples of an integer}
+
+Here we use the derivative estimate of Heath-Brown
+\cite[Theorem~1]{hb}. If $f$ is smooth on $[0,B]$ with
+$|f^{(k)}|\asymp\lambda$ there, $k\ge3$, it gives
+\begin{equation}\label{eq:avhb}
+ \left|\sum_{1\le b\le B}e(f(b))\right|
+ \ll_{k,\varepsilon} B^{1+\varepsilon}
+   \left(\lambda^{1/(k(k-1))}+B^{-1/(k(k-1))}
+              +(B^k\lambda)^{-2/(k^2(k-1))}\right)
+\end{equation}
+for $B\ge1$, allowing dependence on the comparability constants.
+The sign of the derivative can be reversed by conjugation.
+
+\begin{lemma}\label{lem:avmultprim}
+Let $0<\rho\le1/10$ be fixed, $E\le X^{3/4-\rho}$,
+$J=X/E$, and $\Delta=\rho^3/10^5$. For the maximum $F(n)$
+of primitive visits defined in \eqref{eq:avdil} we have
+\[
+             \sum_{\substack{X\le n<2X\\E\mid n}} F(n)
+                    \lesssim_\rho J X^{1/4-\Delta^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use $t=1/4-\Delta^2$. We need only consider
+$|\sigma-1/2|<\Delta$ by \eqref{eq:avlocal} and the trivial
+bounds. By the run argument for $j=2$, it suffices to
+count primitive pairs with $h=h_1\le H$ and $h_2\le H$.
+Fix $q=q_1\asymp R$. Put $z=x-h=x_1$. We use
+\[
+      (q+1)z+q h=n\equiv0\pmod E,\qquad
+                           \|q h/z\|\ll1/T.
+\]
+The latter follows from $q h=(q_2-q)z-h_2$.
+The lattice $\Lambda_q$ of $(s,b)=(z/A,h/H)$ satisfying
+the congruence for integral $z,h$ has determinant $1/M$
+where
+\[
+                     M=AH/E\ge X^{9\rho/10}.
+\]
+Indeed $(q+1,q)=1$, and the map $(z,h)\mapsto(n,x)$
+has determinant one. Each primitive pair gives a primitive
+lattice vector. We count in a fixed box with $s$ bounded
+away from zero, for instance $1/2\le s\le2,\ 0\le b\le1$.
+
+Let $1/U$ be the length of a shortest nonzero vector
+and $V=M/U$, as above \eqref{eq:avshape}. Thus $U\gg V$.
+We first show that the number of $q$ with $V<X^{\rho/4}$ is
+$\lesssim R X^{-\rho/4}$. Such a lattice has a nonzero
+vector with
+\[
+          |z|\le A\alpha,\quad |h|\le H\alpha,\qquad
+                    \alpha=X^{\rho/4}/M .
+\]
+It satisfies $(q+1)x=E r+h$, $x=z+h$, with
+$|r|\ll J\alpha$. Since $H\alpha=E X^{\rho/4}/A=o(E)$
+we cannot have $x=0$. Also $H\alpha<R/10$ for large $X$
+by the bound on $E$, so $r\ne0$. Thus choosing $r,h$
+and a divisor of $E r+h$ gives at most
+\[
+   \lesssim J\alpha(1+H\alpha)
+           = R\left(\frac{X^{\rho/4}}{H}
+                        +\frac{X^{\rho/2}}{M}\right)
+           \lesssim R X^{-\rho/4}
+\]
+choices. The primitive point bound $O(1+M)$ per lattice
+suffices for these exceptional $q$.
+
+For each remaining $q$, we estimate the sum over the box
+of $e(F_0 b/s)$ with
+\[
+        F_0=fq/T,\qquad 1\le f\le X^{\rho^3/200}
+                   \quad\text{an integer}.
+\]
+In particular $X^{0.23}\le F_0\le X^{0.27}$
+for large $X$. Choose a basis vector $v=(v_1,v_2)$
+with $|v_1|\asymp |v|\asymp1/V$. Such a choice follows
+from the basis described before \eqref{eq:avshape}.
+If the longer vector has too small a first coordinate,
+the shorter one has first coordinate of size $\gg1/U$
+in absolute value by the angle bound. Add a suitable
+integer multiple of the shorter to the longer,
+of size $O(1+U/V)$, preserving the basis.
+
+Slice along $v$. Each line has an integer index
+$r=M\det(v,(s,b))$ with $|r|\ll U$, and contains $O(V)$
+points of the box. The lines with
+$|r|\le U X^{-\rho/8}$ cost $O(M X^{-\rho/8})$, using
+$U\gg V\ge X^{\rho/4}$. On the others parameterize by
+$(s_0,b_0)+a v$ with $a$ in a real interval of length
+$O(V)$ and use its integer points. The $k$th derivative
+of $F_0 b/s$ in $a$ has magnitude
+\[
+    k! F_0\, |v_1|^{k-1}\frac{|r|}{M s^{k+1}}
+             \asymp_k F_0\,\frac{|r|}{U} V^{-k}.
+\]
+Take $k=\lceil2/\rho\rceil$. The right side defines the
+derivative scale $\lambda$, with $\lambda\ll_\rho X^{-1/5}$
+and $V^k\lambda\gg_\rho X^{1/5}$. Apply \eqref{eq:avhb}
+after translation, extending the real interval by at most
+one on the left if necessary. In each of its three terms
+we may replace $B$ by $O(V)$ since the net exponent of
+$B$ is positive. The sum per line is
+$\lesssim_\rho V X^{-\rho^3/100}$, since
+$k\le 3/\rho$ and $V\ge X^{\rho/4}$. In total we obtain
+$\lesssim_\rho M X^{-\rho^3/100}$ at each nonzero frequency.
+
+Use the nonnegative polynomial of the proof of
+Lemma~\ref{lem:avthree}, with degree at most $X^{\rho^3/200}$
+and coefficients $O(X^{-\rho^3/200})$, for the condition
+$\|(q/T)b/s\|\ll1/T$. The zero frequency costs
+$O(M X^{-\rho^3/200})$ per good lattice. Summing all terms
+and including the exceptional $q$, the number of pairs is
+\[
+                  \lesssim_\rho RM X^{-\rho^3/200}
+                    = J H X^{-\rho^3/200}\le JT
+\]
+in the sense of the stated bound, since
+$H\le X^{1/4+\Delta+\Delta^2}$. Summation over bands
+proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:avmultiple}]
+Apply \eqref{eq:avdil}. Divisors $d>X^{\eta/4}$ cost
+$\lesssim_\eta X^{1/4-\eta/16}$ per denominator, by
+the uniform quarter-power bound \cite{quarter} and the divisor
+bound. For the others apply Lemma~\ref{lem:avmultprim} at
+$X'=X/d$, $E'=E/(E,d)$, $\rho=\eta/2$. Indeed
+$E'\le (X')^{3/4-\eta/2}$, and $E\mid dn'$ is equivalent
+to $E'\mid n'$. The sum of the factors $X'/E'$ in this
+application is at most
+\[
+        \frac XE\sum_{d\le X}\frac{(E,d)}d
+                   \le \frac XE \tau(E)(1+\log X),
+\]
+by summing over common divisors. Now
+$\Delta^2=\eta^6/(64\cdot10^{10})$. Absorbing the
+subpower losses proves the stated estimate.
+\end{proof}
+
+\paragraph{Finite checks.}
+The scripts \path{code/sparse_grids.py} and
+\path{code/test_sparse_grids.py} check the two shift identities,
+the signed lattice map, the treatment of common factors and
+sample rational exponents. For example, partition
+$[16384,20480)$ into intervals of length $20$ (shortening
+the last one). With $A=512$ and $T=4$ there are $15348$ pairs
+$(n,x)$ with three drops at most $128$, counting all starting
+$x\in[A,2A)$. Among unordered pairs of such runs with the
+same $x$ and both denominators in the same interval, $2580$
+have different $q_2$ and $5051$ have equal $q_2$.
+See \path{data/sparse_grids.json}.

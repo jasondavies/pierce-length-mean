@@ -1,0 +1,128 @@
+{
+  "averages": [
+    {
+      "cutoff": 6,
+      "period": 15,
+      "valuation_cap": 5,
+      "mean_odd_ancestors": {
+        "numerator": 16,
+        "denominator": 5
+      },
+      "composite_product": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "partial_average": {
+        "numerator": 1263808,
+        "denominator": 1265625
+      },
+      "remainder_upper": {
+        "numerator": 1817,
+        "denominator": 421875
+      }
+    },
+    {
+      "cutoff": 8,
+      "period": 105,
+      "valuation_cap": 5,
+      "mean_odd_ancestors": {
+        "numerator": 128,
+        "denominator": 35
+      },
+      "composite_product": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "partial_average": {
+        "numerator": 54210328545447453184,
+        "denominator": 54296487559248046875
+      },
+      "remainder_upper": {
+        "numerator": 1950404,
+        "denominator": 337640625
+      }
+    },
+    {
+      "cutoff": 10,
+      "period": 945,
+      "valuation_cap": 5,
+      "mean_odd_ancestors": {
+        "numerator": 256,
+        "denominator": 63
+      },
+      "composite_product": {
+        "numerator": 10,
+        "denominator": 9
+      },
+      "partial_average": {
+        "numerator": 60242774611753570304,
+        "denominator": 54296487559248046875
+      },
+      "remainder_upper": {
+        "numerator": 975202,
+        "denominator": 112546875
+      }
+    },
+    {
+      "cutoff": 12,
+      "period": 10395,
+      "valuation_cap": 5,
+      "mean_odd_ancestors": {
+        "numerator": 1024,
+        "denominator": 231
+      },
+      "composite_product": {
+        "numerator": 10,
+        "denominator": 9
+      },
+      "partial_average": {
+        "numerator": 135046807374951225021884476776448,
+        "denominator": 121718312365873442189497119140625
+      },
+      "remainder_upper": {
+        "numerator": 24690059091,
+        "denominator": 1898891946875
+      }
+    }
+  ],
+  "crt": {
+    "small_cutoff": 10,
+    "large_cutoff": 64,
+    "exponents": [
+      1,
+      1,
+      1
+    ],
+    "unit": 1,
+    "smooth_parameter": 105,
+    "rough_lcm": 558516101711461766587,
+    "difference": 33309900306071579759248680,
+    "root": -33309900306071579759248679,
+    "selected_digits": [
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23,
+      29,
+      31,
+      33,
+      35,
+      37,
+      39,
+      41,
+      43,
+      47,
+      51,
+      53,
+      55,
+      57,
+      59,
+      61
+    ],
+    "selected_branch_lower": 55,
+    "actual_odd_ancestor_count": 76
+  }
+}

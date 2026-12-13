@@ -1,0 +1,506 @@
+\subsection{Fluctuations of the number of starts reaching one remainder}
+\label{sec:merger-extremes}
+
+Here we keep the valuation of a remainder. At a deterministic
+digit cutoff the number of starts that have merged has a different
+behavior from the total after pooling the valuations. We give
+a limit law for its logarithm under the actual starting law.
+
+Write $N=2^k$, $R=2^d$, $L=\log N$, $T=\log R$, $s=\log T$
+and $\lambda=\log2$. Start on the full grid or the odd grid
+and process all digits below $R$. Denote by $m$ the positive
+remainder left, using a separate cemetery state if the path
+has already terminated. Write $p(m)$ for the probability of
+each positive outcome. Thus the number of starts with this
+outcome is exactly $Np(m)$ or $Np(m)/2$, respectively.
+For $j=v_2(m)$, define
+\[
+             D(m)=\frac{N}{2R\,2^j}p(m).
+\]
+This is the mass relative to the uniform odd grid at that
+valuation, without conditioning on its value. Set
+\[
+ \theta=2\lambda-1,\qquad \sigma=\lambda\sqrt{2s},
+ \qquad \beta=1+\lambda .
+\]
+Define $u_s$ as the unique positive solution of
+\begin{equation}\label{eq:merger-us}
+          \frac{\sigma}{\beta}\frac{e^{-u_s^2/2}}{\sqrt{2\pi}\,u_s^2}=1.
+\end{equation}
+It satisfies $u_s\sim\sqrt{\log s}$.
+
+\begin{theorem}\label{thm:merger-extremes}
+For an absolute $a>0$, as $d\to\infty$ with
+$d\log(2+d)\le aL$, on either grid the probability of the
+cemetery state tends to zero and, for fixed real $x$,
+\begin{equation}\label{eq:merger-Gumbel}
+ \Pr\left\{\log D(m)\le
+       (\theta-1/2)s+\sigma(u_s+x/u_s),\ m>0\right\}
+                     \longrightarrow \exp(-e^{-x}).
+\end{equation}
+In particular on the positive outcomes
+\[
+   \log p(m)= -L + T+(1+j)\lambda
+             +(2\log 2-3/2+o_{\Pr}(1))\,\log T .
+\]
+\end{theorem}
+
+The proof will use the recent selections with their true
+residue tests. We describe the statistic giving the maximum.
+If $a'$ is a recent digit, let $y_{a'}$ be the residue
+immediately after it and $e_{a'}$ the valuation gain from all
+subsequent digits below $R$. Use the prime range
+\[
+        z=\exp((s-2)^{100}),\qquad P=\exp(T/s^{10}),\qquad
+        \mathcal P=\{p\text{ prime}:z<p\le P\},
+        \qquad Y(y)=\sum_{p\in\mathcal P}\boldsymbol1_{p\mid 1-y}.
+\]
+The score of that digit is
+\[
+       \lambda Y(y_{a'}) -s-\log(R/a')-\lambda e_{a'}.
+\]
+An unusually high count $Y$ restricts the number of possible
+states just after that digit. The last two terms account for
+the number of possible states at that earlier time relative
+to the final one. We shall use this fact for one side of the
+comparison. For the other side we impose upper bounds on the
+score in the pair calculation of Lemma~\ref{lem:l1-diag}.
+
+\subsubsection{The recent experiment}
+
+Take $C>0$ a sufficiently large absolute constant and
+choose the final two intervals of the entrance comparison
+in Lemma~\ref{lem:grid-entrance}, at $A_v=R$, with parameter
+$w=Cs$. In detail use its partition with $r$ nearest $T/w$,
+the penultimate left endpoint $A=2^{\lfloor(r-2)d/r\rfloor}$,
+and let $W=\log(R/A)=2Cs+O(1)$. This is the construction
+of that lemma at band $d+1$, valuation zero, before projection
+onto any final valuations. Fix $a$ sufficiently small depending
+on $C$.
+
+Consider the following subprobability on positive outputs.
+Draw an initial valuation $j_0$ with probabilities
+$\sigma_A(j_0)$ as in Lemma~\ref{lem:grid-entrance}, keeping
+$j_0\le 2T$. Use denominator $n_{j_0}=N/2^{j_0}$ with
+uniform odd input below $n_{j_0}/A$, and run the actual
+digits in $[A,R)$ with positive endpoint. Impose the first
+group of restrictions of Section~\ref{sec:residue-l1} for
+width $W$, namely count between $W/2$ and $2W$, gain at
+most $20W$, single occupancy in bins of relative size between
+$e^{-s^3}$ and $3e^{-s^3}$, $\Omega(b)\le K=\lceil s^6\rceil$
+and the large prime tests at $z$. For a word $u$ with gain
+$e(u)$ the final valuation is $j=j_0+e(u)$ and the outcome
+is $m=2^j\mu$ with $\mu$ odd. At each intermediate step
+the odd-prime residue is the physical remainder divided by $N$.
+It evolves by $y\mapsto1-by$ regardless of valuations.
+
+By the unprojected entrance estimate in the proof of
+Lemma~\ref{lem:grid-entrance}, the total absolute difference
+of the output law and the true law is $o(1)$, with the
+cemetery state included. Indeed the tail $j_0>2T$ is
+exponentially small in $T$ by \eqref{eq:q-real}. The cuts
+on the recent word cost $o(1)$ by the proof of
+Lemma~\ref{lem:l1-loss} and \eqref{eq:win-grid}. This works
+without a final valuation restriction, since the kept
+denominators have logarithm $L-O(T)$. We can also impose
+\begin{equation}\label{eq:merger-central}
+                         |j-T|\le\sqrt T\,s
+\end{equation}
+at cost $o(1)$ by \eqref{eq:q-real}. Let $\mathbb P_*$ be
+the resulting subprobability, retaining the recent trajectory.
+Throughout, $\sigma_A(i)\ll T^{-1/2}$ by \eqref{eq:l1-ll},
+also for the full grid by convolution.
+
+Write $S$ for the maximum score over all recent digits in this
+experiment. Put
+\[
+                    b_s(x)=\theta s+\sigma(u_s+x/u_s).
+\]
+We first relate $S$ to the actual $D(m)$ without using a
+limit law for the prime counts.
+
+\begin{lemma}\label{lem:merger-sandwich}
+For fixed $x$ and $l_s=(\log s)^3$,
+\begin{align*}
+  \mathbb P_*\{S\ge b_s(x),\ \log D(m)<b_s(x)-s/2-l_s\}
+                       &=o(1),\\
+  \mathbb P_*\{S\le b_s(x),\ \log D(m)>b_s(x)-s/2+l_s\}
+                       &=o(1).
+\end{align*}
+Here use $\log 0=-\infty$ on a possible outcome of zero
+true mass.
+\end{lemma}
+
+\begin{proof}[Proof of the first bound]
+Write $b_*=b_s(x)$, and fix $j$ in \eqref{eq:merger-central}.
+Use integers $t=\lfloor\log(R/a')\rfloor$ and $e=e_{a'}$.
+There are $O((1+s)^2)$ possible pairs. The state just after
+$a'$ has valuation $j-e$ and odd part less than
+\[
+                         X=\frac{N e^{t+1}}{R\,2^{j-e}}.
+\]
+For its residue $y$ we must have
+$Y(y)\ge h=\lceil(b_*+s+t+\lambda e)/\lambda\rceil$.
+This threshold is positive and $O_C(s)$. Uniformly over the
+odd parts below $X$, the proportion of such states is
+\[
+                         \ll 2^{-h}T .
+\]
+In fact majorize the indicator by
+$2^{-h}\sum_{i=0}^h\binom{Y(y)}i$ as in
+\eqref{eq:grid-trim-loss}. The uniform-residue expectation
+of the sum is bounded by $\prod_{p\in\mathcal P}(1+1/p)\ll T$.
+There are at most $(1+P)^{h+1}=\exp(o(T))$ tests, so the
+interval error is negligible since $X\ge\exp(L-O(T))$.
+Each of these states gives just one possible outcome at $R$
+by forward iteration, independent of the particular $a'$.
+Thus the proportion of possible final odd numerators at
+valuation $j$, relative to $N/(2R2^j)$, is bounded by
+\[
+       O\left(\sum_{t,e}\exp(t+\lambda e+s-\lambda h)\right)
+                    \ll (1+s)^2 e^{-b_*}.
+\]
+Multiply by $\exp(b_*-s/2-l_s)$ and sum over the
+$O(\sqrt T\,s)$ valuations. This gives $o(1)$ for the
+true probability of the specified small-density outputs
+which can have such a history. The $o(1)$ comparison of
+output laws proves the first assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:merger-row}
+Use $F_1(l)=2^{-\#\{p\in\mathcal P:p\mid l\}}$. In
+\eqref{eq:l1-rows} replace $F_0$ by $F_1$, and replace
+$V_s(n)$ by $\tau(n_s)$. The resulting sum is at most
+$T^{-1/2}(1+s)^{O(1)}$.
+\end{lemma}
+\begin{proof}
+For $1\le X\le e^T$, any $d'=d'_s\le\sqrt X$, and all
+residue classes $c'\bmod d'$,
+\[
+  \sum_{\substack{l\le X\\ l\equiv c'\ (d')}} F_1(l)
+       \ll \frac{X}{d'}\,\frac{(1+s)^{O(1)}}{\sqrt{1+\log X}}.
+\]
+To prove this, set $Z=\min(P,X^{1/(1000s)})$ and count only
+the primes in $\mathcal P$ up to $Z$ for an upper bound.
+If $Z\le z$ the estimate is trivial since $\log X\ll s^{101}$.
+Otherwise use the even Taylor bound of \eqref{eq:grid-trim-energy}
+with degree $2\lceil100s\rceil$. All the primes are coprime to
+$d'$, so that the main term from progression counting is
+at most
+\[
+    \frac{X}{d'}\left(
+       \prod_{z<p\le Z}(1-1/(2p))+O(T^{-100})\right).
+\]
+The product is $O(\sqrt{\log z/\log Z})$ and
+$\log Z\ge(\log X)/(1000s^{10})$ for large $s$.
+Rounding costs at most
+$(1+Z)^{2\lceil100s\rceil+1}\le X^{1/3}$.
+This proves the bound.
+
+Consequently
+\begin{align*}
+ \sum_{l\le X} F_1(l)\tau(l_s)
+     &\ll (1+s)^{O(1)}X(1+\log X)^{-1/2},\\
+ \sum_{v<u} F_1(v)\tau((u-v)_s)
+     &\ll (1+s)^{O(1)}u(1+\log u)^{-1/2}.
+\end{align*}
+Expand the divisor function and sum the progression bound
+over $d'=d'_s$ through $\sqrt X$, using $X=u$ for the
+second estimate. For larger divisors use $X/d'$ for
+the count, since the integer required to be a multiple
+is positive and at most $X$. Their reciprocal sum is
+\[
+       \ll (\log z)^{O(1)} \exp(-\log X/(2\log z))
+       \ll (1+s)^{O(1)}(1+\log X)^{-1/2}
+\]
+by the Euler product with exponent $1-1/\log z$.
+Use the first progression estimate with $d'=1$ for $g$,
+then these two estimates for $u,v$ as in the proof of
+\eqref{eq:l1-rows}. The final sum costs
+\[
+ \sum_{0\le j\le T} (1+j)^{-1}(1+T-j)^{-1/2}
+                         \ll (1+s)T^{-1/2}.
+\]
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the second bound in Lemma~\ref{lem:merger-sandwich}]
+Still write $b_*=b_s(x)$. Consider the recent density $f$ started
+from uniform residues with the word cuts of $\mathbb P_*$ and
+$S\le b_*$, omitting any earlier mark. On the uniform odd grid of
+denominator $n_j=N/2^j$ below $n_j/R$, for each $j$ in
+\eqref{eq:merger-central}, we claim
+\begin{equation}\label{eq:merger-2}
+      \frac{2R}{n_j}\sum_{\substack{0<\mu<n_j/R\\\mu\ {\rm odd}}}
+              f(\mu/n_j)^2\le e^{b_*}(1+s)^{O(1)} .
+\end{equation}
+Use the calculation of Lemma~\ref{lem:l1-diag}. Identical words,
+one empty preceding side, and the exceptional pairs of
+Lemma~\ref{lem:win-rough} together cost $O(1)$ without the
+score cut. On the other pairs, at the last difference $a'>b'$
+with common suffix $\xi$, keep the score cut on the side of
+$a'$ at this position. Its extra factor is at most
+\[
+  e^{b_*+s}(R/a')2^{e(\xi)}
+    F_1(a'b')\, 2^{-Z_0},
+\]
+where $Z_0$ counts primes of $\mathcal P$ absent from both
+words at which the common residue immediately after this
+difference is one. This uses
+$\boldsymbol1_{\{\lambda Y\le B\}}\le e^B 2^{-Y}$.
+With the untrimmed pair kernel the conditional expectation
+of $2^{-Z_0}$ is at most $T^{-1/2}(1+s)^{O(1)}$, since
+$\sum_{p\in\mathcal P}1/p=s+O(\log s)$ and $O(WK)$ primes
+are omitted. The same upper estimate holds in the grid
+calculation with an additive negligible error for the pair,
+as in \eqref{eq:grid-trim-energy}. Indeed after the finite
+Taylor expansion at degree $2\lceil100s\rceil$, the
+extra factor is $\exp(O_C(s))$, the number of congruences
+is $\exp(o(T))$, and the two products together are at most
+$\exp(4WT)$. With sufficiently small $a$ the error is
+$O(e^{-L/2})$ even after summation with the word probabilities.
+
+Now $2^{e(\xi)}$ times the common-suffix multiplier
+$(P_\xi)_o$ is exactly $P_\xi$. Thus
+\[
+       \frac R{a'}\sum_\xi p_{a'+1,R}(\xi)^2 P_\xi
+                    =\frac{a'+1}{a'}\le 2 .
+\]
+Compared with the sum in \eqref{eq:l1-rows}, the factor
+from the suffix and the two last differing choices now
+costs $O(1/(a')^2)$ instead of $1/(Ra')$. We explain
+the harmless loss incurred here. Partition $[A,R)$ for
+$a'$ into dyadic ranges $[R'/2,R')$ with $R'=R/2^i$.
+There are $O(1+W)$ ranges. In each use $O(1/(R'a'))$
+and apply Lemma~\ref{lem:merger-row} with upper limit $R'$
+in the sum. Its proof uses the same $T,s$ and still applies,
+since $\log R'\asymp T$. Use also \eqref{eq:l1-small} with
+$\tau((u-v)_s)$, whose loss there is $O(\log z)$.
+The no-repeat condition gives the product decomposition of
+$F_1(a'b')$. Hence after summation this part costs
+\[
+         e^{b_*+s} T^{-1/2} T^{-1/2}(1+s)^{O(1)},
+\]
+which proves \eqref{eq:merger-2}.
+
+By \eqref{eq:win-finite}, the output subprobability at $m$
+from $\mathbb P_*$ with $S\le b_*$ is $2R/n_j$ times a
+density $f_j^*(\mu/n_j)$ bounded by $O(T^{-1/2})f(\mu/n_j)$.
+Indeed the earlier valuation is $j-e(u)$ with weight at
+most $O(T^{-1/2})$. The sum over central $j$ of its squared
+norms in \eqref{eq:merger-2} is at most
+$e^{b_*-s/2}(1+s)^{O(1)}$.
+On the other hand the set $\log D>b_*-s/2+l_s$ has total
+reference grid mass at most $e^{-b_*+s/2-l_s}$, simply by
+summing the true probabilities. Cauchy--Schwarz gives
+$o(1)$ for its mass under this subprobability, proving
+the second assertion.
+\end{proof}
+
+\subsubsection{The recent prime counts}
+
+Index the selected digits from the end by $i=0,\ldots,J-1$.
+Write $Y_i$ for $Y(y_{a'})$ at that position. The next lemma
+does not assert independence of an entire digit record on
+the original dyadic grid.
+
+\begin{lemma}\label{lem:merger-poisson}
+In $\mathbb P_*$, the joint distribution of $J$ and the
+list $(Y_i)_{0\le i<J}$ differs by $o(1)$ in total absolute
+mass from the following law. Use the independent selections
+in $[A,R)$ for $J$ and, given $J$, use independent Poisson
+variables of common mean
+\[
+                     m_s=2\sum_{p\in\mathcal P}1/p
+                              =2s+O(\log s).
+\]
+\end{lemma}
+\begin{proof}
+In the recent experiment before restrictions keep $j_0\le 2T$
+and restrict only to words with $J\le2W$, with at most one
+selection per bin and with positive final output. This changes
+the subprobability by $o(1)$ by the estimates used in defining
+$\mathbb P_*$. The word mass estimate for each such word
+applies even without the gain cut, since $2^{e(u)}\le P_u\le
+\exp(2WT)$.
+
+Fix $j_0$ in this range and a pattern of at most $2W$ occupied
+bins. Use the independent bin laws (weights proportional to
+$1/b$) for the corresponding word and the following ideal
+calculation for divisibility. For every $p\in\mathcal P$
+take the initial residue and all digit residues independent
+uniform modulo $p$, independently between primes. Apply the
+affine updates in forward order, and record all the events
+that the output after a digit equals one modulo that prime.
+We show that the joint law of the set of such events agrees
+with the actual calculation up to $o(1)$ in total absolute
+mass, after giving the ideal set the independent-selection
+mass of the bin pattern. All error bounds below are uniform
+relative to this pattern mass.
+
+First consider the probability of simultaneous occurrence
+of any list of at most $n=\lceil s^4\rceil$ distinct events,
+with no requirements at the other pairs of indices and primes.
+For a fixed word the required tests on the initial residue
+are either impossible or a single class modulo the product
+of some of the primes. Indeed each test is a linear congruence
+modulo one prime, possibly constant. The grid mass for this
+word with the tests differs from the real word probability
+times the uniform residue probability by a relative-to-word-mass
+error $O(e^{-L/2})$. To see this directly, the possible initial
+odd numerators form the intersection of the odd integers with
+an interval of length $n_{j_0}/(R P_u)$. Counting in one class
+costs an absolute rounding error at most two, and
+$R P_u\le\exp(T+2WT)$. Thus no lower bound on the probability
+of the prescribed events is needed.
+
+The product of the distinct testing primes is at most
+$P^n=\exp(o(T))$. For each occupied bin the harmonic weights
+give total absolute difference $O(e^{-T/2})$ from uniform
+residues modulo this product, by counting each progression
+against the decreasing weight $1/b$. Indeed its length is
+at least $A e^{-s^3}$ up to rounding, and the sum of the
+absolute errors in the residue probabilities is at most a
+constant times the modulus divided by that length.
+The Chinese remainder theorem and independence in the bins
+give the ideal calculation for any such list with total
+error $O(e^{-T/3})$ relative to pattern mass.
+
+Here are details justifying the passage to the whole set.
+For a law on finite subsets let $a(B)$ be the mass of
+sets containing $B$. To recover the mass at $B$, $|B|<n$,
+truncate the inversion
+\[
+             \sum_{C'\supseteq B}(-1)^{|C'|-|B|} a(C')
+\]
+just before $|C'|=n$. Its error is at most
+$\sum_{C'\supseteq B,\,|C'|=n}a(C')$ by the alternating
+binomial formula. The total mass on sets of size at least
+$n$ is at most $\sum_{|C'|=n}a(C')$. Summing the inversion
+errors therefore costs at most
+$(1+2^n)\sum_{|C'|=n}a(C')$.
+The same estimates work for subprobabilities and after
+division by the bin pattern mass. The errors comparing
+the two inclusion calculations together cost at most
+$O(e^{-T/3})(2+4WP)^{n+1}=o(1)$, also with the
+multiplicities $2^{|C'|}$ of the inversion. It suffices
+to bound the order $n$ sum for the ideal law.
+
+For one prime, a nonzero input gives a uniform output.
+A zero input gives output one. Starting from uniform,
+at any step the probability of a zero is at most $1/p$.
+After a prescribed hit the state is one and the same
+zero bound holds at all subsequent steps. Thus the
+probability of any prescribed set of $j'$ hits at that
+prime is at most $(2/p)^{j'}$, by conditioning successively.
+Independence between primes gives
+\[
+             \sum_{|C'|=n}a_{\rm ideal}(C')
+                         \le (Jm_s)^n/n!.
+\]
+Since $J=O(s)$ this suffices for inversion.
+
+It remains to identify the ideal law. At each step the
+chance of zero before the update is $1/p+O(1/p^2)$ by
+the same recursion. The chance of a hit is therefore
+$2/p+O(1/p^2)$. For each prime the law of the vector of
+hits differs from independent Bernoulli variables of
+means $2/p$ by $O(J^2/p^2)$ in total absolute mass.
+Indeed the mass of sets with two or more hits, and their
+contribution to the sum of the marginal hit probabilities,
+are both bounded by the sum of ordered two-hit probabilities.
+This bounds the errors at singletons and at the empty set
+as well. Each Bernoulli can in turn be replaced by a
+Poisson of the same mean with error $O(1/p^2)$ by expanding
+its probabilities of zero and one. The total error is
+$O((1+W)^2/z)=o(1)$. Summing over primes gives the
+stated law, and summing over the occupied bins and earlier
+valuations completes the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:merger-max}
+For fixed $x$ we have
+\[
+                  \mathbb P_*\{S\le b_s(x)\}\to \exp(-e^{-x}).
+\]
+\end{lemma}
+\begin{proof}
+Let $l_i=\log(R/a')$ at the $i$-th position from the end.
+The penalty $l_i+\lambda e_{a'}$ is
+$\beta i+O(s^{2/5})$ simultaneously on
+$0\le i\le s^{2/3}$, with probability tending to one.
+Moreover $l_i\ge i/2$ for all larger $i<J$ with this same
+probability. In fact the recent word law differs in total
+absolute mass from the independent law by $o(1)$, by the
+grid calculation in the preceding lemma without the tests.
+Use the reversed count and gain processes on suffixes
+of $[A,R)$ of logarithmic width $l$. They have means
+$l+O(1)$ uniformly. The exponential maximal estimate
+\eqref{eq:q-real} holds also in this reversed order by
+the same proof. On widths up to $2s^{2/3}$ the maximum
+of the two deviations is $O(s^{2/5})$ with probability
+tending to one. On all widths to $W$ it is $O(s^{3/5})$.
+At width $l_i$ just before including the corresponding
+digit the count and gain are $i$ and $e_{a'}$. Since
+there are more than $s^{2/3}$ selections on the shorter
+range with high probability, these estimates give the
+assertions.
+
+Use Lemma~\ref{lem:merger-poisson} and
+$s^{2/5}=o(\sigma/u_s)$. Terms $i>s^{2/3}$ cannot
+exceed the threshold except with probability $o(1)$.
+Indeed this would require $Y_i\ge 2s+c_6s^{2/3}$ for
+some $c_6>0$, and the Poisson exponential bound gives
+$O(s e^{-c_7 s^{1/3}})$ on the comparison list.
+It is enough to evaluate the maximum for independent
+$Y_i$ of law $\operatorname{Pois}(m_s)$, $0\le i\le
+\lfloor s^{2/3}\rfloor$, of
+$\lambda Y_i-s-\beta i$. The replacement of the penalties
+can be handled by changing $x$ by $o(1)$ in either direction.
+
+Let $u=u_s$, $t_i=u+x/u+\beta i/\sigma$ and
+$\phi(t)=e^{-t^2/2}/\sqrt{2\pi}$. When $t_i\le 4u$ the chance
+of a strict exceedance at $i$ is
+\[
+                          (1+o(1))\,\phi(t_i)/t_i
+\]
+uniformly. For detail, the cutoff in Poisson standard deviations
+is $t_i+O((1+\log s)/\sqrt s)$, including integer rounding
+and the change of mean and variance. For lattice points of
+standardized value $z'$ between $u/2$ and $6u$, Stirling's
+formula for the mass gives
+$(1+o(1))\phi(z')/\sqrt{m_s}$ by Taylor expansion, since
+$(1+u)^3/\sqrt s=o(1)$. Summing these terms gives the normal
+tail with relative error $o(1)$ by monotonicity and
+$\int_t^\infty\phi(y)\,dy\sim\phi(t)/t$ from integration
+by parts. The remaining tail beyond $6u$ is negligible by
+the exponential moment of a Poisson variable, which at
+$z'=O(u)$ bounds the upper tail by
+$\exp(-(z')^2/2+O((1+u)^3/\sqrt s))$. The same bound at
+$4u$ makes the sum for all $t_i>4u$ negligible.
+
+The maximum exceedance probability tends to zero. The sum
+of the probabilities is asymptotic to
+\[
+     \frac{\sigma}{\beta}\int_{u+x/u}^\infty
+                      \frac{\phi(t)}t\,dt
+     \ \sim\ \frac{\sigma}{\beta}\frac{\phi(u+x/u)}{(u+x/u)^2}
+           \ \longrightarrow\ e^{-x}
+\]
+by the monotone sum-integral comparison, another integration
+by parts and \eqref{eq:merger-us}. Independence gives the
+claimed limit by taking the product of the probabilities of
+no exceedance.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:merger-extremes}]
+The probability of termination before $R$ tends to zero by
+the entrance estimate. The output law of $\mathbb P_*$
+differs from the true output law in total absolute mass by
+$o(1)$. Apply both bounds of Lemma~\ref{lem:merger-sandwich}
+with $x$ changed to $x\pm\delta$ for fixed $\delta>0$.
+Since $l_s=o(\sigma/u_s)$, Lemma~\ref{lem:merger-max}
+bounds the desired lower and upper limits by the distribution
+function at $x-\delta$ and $x+\delta$ respectively. Now
+let $\delta\downarrow0$.
+\end{proof}

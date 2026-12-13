@@ -1,0 +1,551 @@
+[
+  {
+    "cutoff_bits": 3,
+    "left": 180,
+    "longest": {
+      "initial": {
+        "0": 28,
+        "1": 39,
+        "2": 5
+      },
+      "tail": {
+        "0": 72
+      },
+      "total": {
+        "0": 28,
+        "1": 39,
+        "2": 5
+      }
+    },
+    "omega_n": 5,
+    "samples": 72,
+    "seed": null,
+    "sums": {
+      "initial": {
+        "changes": 61,
+        "count": 113,
+        "longest": 49,
+        "runs": 47,
+        "unchanged": 52
+      },
+      "tail": {
+        "changes": 58,
+        "count": 58,
+        "longest": 0,
+        "runs": 0,
+        "unchanged": 0
+      },
+      "total": {
+        "changes": 119,
+        "count": 171,
+        "longest": 49,
+        "runs": 47,
+        "unchanged": 52
+      }
+    },
+    "y": 3
+  },
+  {
+    "cutoff_bits": 4,
+    "left": 362,
+    "longest": {
+      "initial": {
+        "0": 54,
+        "1": 77,
+        "2": 10,
+        "3": 2,
+        "4": 1
+      },
+      "tail": {
+        "0": 144
+      },
+      "total": {
+        "0": 54,
+        "1": 77,
+        "2": 10,
+        "3": 2,
+        "4": 1
+      }
+    },
+    "omega_n": 6,
+    "samples": 144,
+    "seed": null,
+    "sums": {
+      "initial": {
+        "changes": 183,
+        "count": 297,
+        "longest": 107,
+        "runs": 97,
+        "unchanged": 114
+      },
+      "tail": {
+        "changes": 88,
+        "count": 88,
+        "longest": 0,
+        "runs": 0,
+        "unchanged": 0
+      },
+      "total": {
+        "changes": 271,
+        "count": 385,
+        "longest": 107,
+        "runs": 97,
+        "unchanged": 114
+      }
+    },
+    "y": 4
+  },
+  {
+    "cutoff_bits": 5,
+    "left": 4334,
+    "longest": {
+      "initial": {
+        "0": 489,
+        "1": 820,
+        "2": 111,
+        "3": 18,
+        "4": 2
+      },
+      "tail": {
+        "0": 1412,
+        "1": 28
+      },
+      "total": {
+        "0": 478,
+        "1": 822,
+        "2": 118,
+        "3": 20,
+        "4": 2
+      }
+    },
+    "omega_n": 8,
+    "samples": 1440,
+    "seed": null,
+    "sums": {
+      "initial": {
+        "changes": 2725,
+        "count": 3979,
+        "longest": 1104,
+        "runs": 1101,
+        "unchanged": 1254
+      },
+      "tail": {
+        "changes": 1022,
+        "count": 1050,
+        "longest": 28,
+        "runs": 28,
+        "unchanged": 28
+      },
+      "total": {
+        "changes": 3747,
+        "count": 5029,
+        "longest": 1126,
+        "runs": 1118,
+        "unchanged": 1282
+      }
+    },
+    "y": 5
+  },
+  {
+    "cutoff_bits": 6,
+    "left": 204724,
+    "longest": {
+      "initial": {
+        "0": 11248,
+        "1": 26339,
+        "2": 4631,
+        "3": 833,
+        "4": 136,
+        "5": 13
+      },
+      "tail": {
+        "0": 38504,
+        "1": 4152,
+        "2": 500,
+        "3": 44
+      },
+      "total": {
+        "0": 10059,
+        "1": 26245,
+        "2": 5309,
+        "3": 1265,
+        "4": 262,
+        "5": 57,
+        "6": 3
+      }
+    },
+    "omega_n": 11,
+    "samples": 43200,
+    "seed": null,
+    "sums": {
+      "initial": {
+        "changes": 105587,
+        "count": 154651,
+        "longest": 38709,
+        "runs": 42252,
+        "unchanged": 49064
+      },
+      "tail": {
+        "changes": 47820,
+        "count": 53190,
+        "longest": 5284,
+        "runs": 4772,
+        "unchanged": 5370
+      },
+      "total": {
+        "changes": 153407,
+        "count": 207841,
+        "longest": 42009,
+        "runs": 45419,
+        "unchanged": 54434
+      }
+    },
+    "y": 6
+  },
+  {
+    "cutoff_bits": 7,
+    "left": 10988126,
+    "longest": {
+      "initial": {
+        "0": 442809,
+        "1": 1131555,
+        "2": 197193,
+        "3": 36369,
+        "4": 5034,
+        "5": 1298,
+        "6": 125,
+        "7": 12,
+        "8": 4,
+        "9": 1
+      },
+      "tail": {
+        "0": 1453460,
+        "1": 286656,
+        "2": 61118,
+        "3": 9174,
+        "4": 2466,
+        "5": 1462,
+        "6": 64
+      },
+      "total": {
+        "0": 360248,
+        "1": 1109772,
+        "2": 255418,
+        "3": 65439,
+        "4": 16992,
+        "5": 5363,
+        "6": 873,
+        "7": 268,
+        "8": 24,
+        "9": 3
+      }
+    },
+    "omega_n": 14,
+    "samples": 1814400,
+    "seed": null,
+    "sums": {
+      "initial": {
+        "changes": 5617955,
+        "count": 7821977,
+        "longest": 1662549,
+        "runs": 1909563,
+        "unchanged": 2204022
+      },
+      "tail": {
+        "changes": 2524866,
+        "count": 3002358,
+        "longest": 453972,
+        "runs": 383574,
+        "unchanged": 477492
+      },
+      "total": {
+        "changes": 8142821,
+        "count": 10824335,
+        "longest": 1919041,
+        "runs": 2200285,
+        "unchanged": 2681514
+      }
+    },
+    "y": 7
+  },
+  {
+    "cutoff_bits": 108,
+    "left": 362123,
+    "longest": {
+      "initial": {
+        "1": 1557,
+        "2": 2719,
+        "3": 612,
+        "4": 93,
+        "5": 15,
+        "6": 4
+      },
+      "tail": {
+        "0": 962,
+        "1": 2453,
+        "2": 1183,
+        "3": 303,
+        "4": 62,
+        "5": 28,
+        "6": 4,
+        "7": 2,
+        "8": 2,
+        "9": 1
+      },
+      "total": {
+        "1": 1057,
+        "11": 1,
+        "2": 2855,
+        "3": 872,
+        "4": 157,
+        "5": 46,
+        "6": 7,
+        "7": 2,
+        "8": 2,
+        "9": 1
+      }
+    },
+    "omega_n": 257,
+    "samples": 5000,
+    "seed": 20261312,
+    "sums": {
+      "initial": {
+        "changes": 321825,
+        "count": 371727,
+        "longest": 9302,
+        "runs": 43375,
+        "unchanged": 49902
+      },
+      "tail": {
+        "changes": 61501,
+        "count": 74526,
+        "longest": 6179,
+        "runs": 10426,
+        "unchanged": 13025
+      },
+      "total": {
+        "changes": 383326,
+        "count": 446253,
+        "longest": 10333,
+        "runs": 53659,
+        "unchanged": 62927
+      }
+    },
+    "y": 100
+  },
+  {
+    "cutoff_bits": 324,
+    "left": 691982,
+    "longest": {
+      "initial": {
+        "1": 352,
+        "2": 2028,
+        "3": 552,
+        "4": 58,
+        "5": 10
+      },
+      "tail": {
+        "0": 18,
+        "1": 1130,
+        "10": 1,
+        "2": 1395,
+        "3": 363,
+        "4": 78,
+        "5": 12,
+        "6": 2,
+        "7": 1
+      },
+      "total": {
+        "1": 141,
+        "10": 1,
+        "2": 1865,
+        "3": 834,
+        "4": 134,
+        "5": 22,
+        "6": 2,
+        "7": 1
+      }
+    },
+    "omega_n": 837,
+    "samples": 3000,
+    "seed": 20261512,
+    "sums": {
+      "initial": {
+        "changes": 601200,
+        "count": 672116,
+        "longest": 6346,
+        "runs": 63639,
+        "unchanged": 70916
+      },
+      "tail": {
+        "changes": 137765,
+        "count": 160929,
+        "longest": 5410,
+        "runs": 19512,
+        "unchanged": 23164
+      },
+      "total": {
+        "changes": 738965,
+        "count": 833045,
+        "longest": 7048,
+        "runs": 83101,
+        "unchanged": 94080
+      }
+    },
+    "y": 300
+  },
+  {
+    "cutoff_bits": 1082,
+    "left": 790001,
+    "longest": {
+      "initial": {
+        "1": 2,
+        "2": 664,
+        "3": 286,
+        "4": 42,
+        "5": 5,
+        "6": 1
+      },
+      "tail": {
+        "1": 131,
+        "2": 652,
+        "3": 185,
+        "4": 28,
+        "5": 4
+      },
+      "total": {
+        "2": 506,
+        "3": 416,
+        "4": 68,
+        "5": 9,
+        "6": 1
+      }
+    },
+    "omega_n": 2966,
+    "samples": 1000,
+    "seed": 20262212,
+    "sums": {
+      "initial": {
+        "changes": 684175,
+        "count": 748764,
+        "longest": 2387,
+        "runs": 58988,
+        "unchanged": 64589
+      },
+      "tail": {
+        "changes": 167294,
+        "count": 188498,
+        "longest": 2122,
+        "runs": 18785,
+        "unchanged": 21204
+      },
+      "total": {
+        "changes": 851469,
+        "count": 937262,
+        "longest": 2583,
+        "runs": 77767,
+        "unchanged": 85793
+      }
+    },
+    "y": 1000
+  },
+  {
+    "cutoff_bits": 2164,
+    "left": 642511,
+    "longest": {
+      "initial": {
+        "2": 213,
+        "3": 167,
+        "4": 20
+      },
+      "tail": {
+        "1": 8,
+        "2": 268,
+        "3": 108,
+        "4": 16
+      },
+      "total": {
+        "2": 140,
+        "3": 225,
+        "4": 35
+      }
+    },
+    "omega_n": 6122,
+    "samples": 400,
+    "seed": 20263212,
+    "sums": {
+      "initial": {
+        "changes": 553404,
+        "count": 600482,
+        "longest": 1007,
+        "runs": 43373,
+        "unchanged": 47078
+      },
+      "tail": {
+        "changes": 139745,
+        "count": 154801,
+        "longest": 932,
+        "runs": 13550,
+        "unchanged": 15056
+      },
+      "total": {
+        "changes": 693149,
+        "count": 755283,
+        "longest": 1095,
+        "runs": 56918,
+        "unchanged": 62134
+      }
+    },
+    "y": 2000
+  },
+  {
+    "cutoff_bits": 4328,
+    "left": 393351,
+    "longest": {
+      "initial": {
+        "2": 36,
+        "3": 76,
+        "4": 8
+      },
+      "tail": {
+        "2": 63,
+        "3": 52,
+        "4": 4,
+        "5": 1
+      },
+      "total": {
+        "2": 19,
+        "3": 88,
+        "4": 12,
+        "5": 1
+      }
+    },
+    "omega_n": 12590,
+    "samples": 120,
+    "seed": 20265212,
+    "sums": {
+      "initial": {
+        "changes": 334840,
+        "count": 360658,
+        "longest": 332,
+        "runs": 23935,
+        "unchanged": 25818
+      },
+      "tail": {
+        "changes": 87364,
+        "count": 96057,
+        "longest": 303,
+        "runs": 7919,
+        "unchanged": 8693
+      },
+      "total": {
+        "changes": 422204,
+        "count": 456715,
+        "longest": 355,
+        "runs": 31852,
+        "unchanged": 34511
+      }
+    },
+    "y": 4000
+  }
+]

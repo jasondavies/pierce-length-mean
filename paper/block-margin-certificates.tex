@@ -1,0 +1,95 @@
+\subsection{One-sided certificates without the full ancestor census}
+
+The complete ancestor computation can spend most of its time counting
+entries into blocks of length one, whose contributions to the bound of
+three are always favorable. The following reduction permits their omission
+and extends a uniform-in-original-exponent result to remaining levels 13
+and 14. It also certifies the bound after conditioning on odd inputs.
+
+\begin{proposition}[A one-sided polynomial certificate]
+\label{prop:block-margin-certificate}
+Fix a remaining level $K$ and a real bound $B$. Suppose an odd cutoff $a$
+satisfies $J_K(\mu)\le B$ for every odd $3\le\mu<a$ with $\mu<2^K$.
+With the entry polynomials defined above, put
+\[
+ D_{K,a,B}(z)=\sum_{\substack{3\le\mu<2^K\\\mu\ \mathrm{odd}}}
+                    (B-J_K(\mu))
+ +\sum_{\substack{a\le\mu<2^K\\\mu\ \mathrm{odd}}}
+       (B-J_K(\mu))(A_{K,\mu}(z)-1).
+\]
+Then $B\mathcal E_K-\mathcal C_K-D_{K,a,B}$ has nonnegative
+coefficients. If every cumulative coefficient sum of $D_{K,a,B}$ is
+nonnegative, then $C_{k,K}\le BE_{k,K}$ for every $k\ge K$.
+If every coefficient of $D_{K,a,B}$ itself is nonnegative, the same
+bound holds separately for odd starting inputs at each exponent $k$,
+whenever their entry probability is positive.
+\end{proposition}
+\begin{proof}
+The difference is exactly
+\[
+ \sum_{\substack{3\le\mu<a\\\mu<2^K,\ \mu\ \mathrm{odd}}}
+       (B-J_K(\mu))(A_{K,\mu}(z)-1).
+\]
+Each scalar coefficient outside the entry polynomial is nonnegative by
+the cutoff hypothesis, and every entry polynomial has nonnegative
+coefficients and constant coefficient one. Thus the difference is
+coefficientwise nonnegative. On the odd grid of exponent $K+h$, the
+entry and visit counts are $[z^h]\mathcal E_K$ and
+$[z^h]\mathcal C_K$. On the full grid they are the corresponding
+cumulative sums through $h$. Apply the indicated sign condition in
+each case. Beyond the degree of $D$ its coefficients are zero and
+its cumulative sums are constant; the omitted terms remain nonnegative.
+No assumption that the full ancestor polynomials have stabilized is needed.
+\end{proof}
+
+\begin{corollary}[The bound of three at every original exponent through level 14]
+\label{cor:block-bound-fourteen}
+For every $2\le K\le14$ and every original exponent $k\ge K$,
+\[
+ C_{k,K}\le3E_{k,K}.
+\]
+The conditional mean is also at most three after restriction to odd
+starting inputs at exponent $k$, provided at least one such input enters
+level $K$ nonterminally. This does not assert monotonicity of those
+odd-input means, which is false as shown above.
+\end{corollary}
+\begin{proof}
+For $2\le K\le6$, every initial block has length at most three, so every
+coefficient of $3\mathcal E_K-\mathcal C_K$ is nonnegative directly.
+For the remaining levels use $B=3$ and take $a$ to be the smallest odd
+state with $J_K(a)>3$. The exact certificates are:
+\[
+\begin{array}{c|r|r|r|r|r}
+ K&a&\lfloor2^K/a\rfloor&\deg D&
+       \min_{0\le h\le\deg D}[z^h]D&D(1)\\\hline
+ 7&23&5&1&10&65\\
+ 8&69&3&1&10&143\\
+ 9&67&7&4&4&481\\
+ 10&43&23&13&16&4711\\
+ 11&69&29&16&12&13783\\
+ 12&57&71&38&16&175821\\
+ 13&137&59&28&4&206463\\
+ 14&59&277&72&4&36621911
+\end{array}
+\]
+In particular every displayed polynomial is coefficientwise nonnegative,
+which proves both assertions by Proposition~\ref{prop:block-margin-certificate}.
+The smallest cumulative margin for each row is its constant coefficient;
+these are respectively $55,133,261,477,943,1711,3521,6991$.
+\end{proof}
+
+The implementation \path{code/block_margin_certificate.py} enumerates the
+initial odd states to verify the cutoff, then uses the exact residue
+recursion only at retained states. Terms with block length exactly three
+have zero cost and need no ancestor calculation. The complete coefficient
+arrays are stored in \path{data/block_margin_certificates.json}.
+Tests compare the unrestricted version with the full entry polynomials,
+verify coefficientwise domination before taking cumulative sums, and
+compare with literal forward trajectories on small grids. Every saved
+certificate is also recomputed in the test suite.
+
+This is a finite-range theorem in $K$, although it covers all original
+exponents $k$. The earlier sharper constant $4430/2047$ at $K\le12$
+is unchanged. A uniform sign theorem for these one-sided polynomials,
+or any other proof of the block criterion at unrestricted $K$, is still
+needed for a linear upper bound on $Q_k$.

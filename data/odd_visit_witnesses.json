@@ -1,0 +1,177 @@
+[
+  {
+    "quotient": 8,
+    "residue": 29,
+    "period": 105,
+    "exponent": 15,
+    "odd_numerator": 3907,
+    "ancestors_by_valuation": [
+      8,
+      8,
+      2,
+      1
+    ],
+    "visiting_inputs": 19,
+    "scaled_probability": {
+      "numerator": 74233,
+      "denominator": 32768
+    }
+  },
+  {
+    "quotient": 12,
+    "residue": 1079,
+    "period": 10395,
+    "exponent": 23,
+    "odd_numerator": 682987,
+    "ancestors_by_valuation": [
+      18,
+      8,
+      4,
+      1
+    ],
+    "visiting_inputs": 31,
+    "scaled_probability": {
+      "numerator": 21172597,
+      "denominator": 8388608
+    }
+  },
+  {
+    "quotient": 16,
+    "residue": 1033876,
+    "period": 2027025,
+    "exponent": 32,
+    "odd_numerator": 265478971,
+    "ancestors_by_valuation": [
+      30,
+      8,
+      8,
+      2,
+      1
+    ],
+    "visiting_inputs": 49,
+    "scaled_probability": {
+      "numerator": 13008469579,
+      "denominator": 4294967296
+    }
+  },
+  {
+    "quotient": 20,
+    "residue": 373908335,
+    "period": 654729075,
+    "exponent": 41,
+    "odd_numerator": 109290952195,
+    "ancestors_by_valuation": [
+      38,
+      32,
+      6,
+      2,
+      1
+    ],
+    "visiting_inputs": 79,
+    "scaled_probability": {
+      "numerator": 8633985223405,
+      "denominator": 2199023255552
+    }
+  },
+  {
+    "quotient": 24,
+    "residue": 255670630925,
+    "period": 316234143225,
+    "exponent": 50,
+    "odd_numerator": 46504334359775,
+    "ancestors_by_valuation": [
+      42,
+      52,
+      6,
+      4,
+      1
+    ],
+    "visiting_inputs": 105,
+    "scaled_probability": {
+      "numerator": 4882955107776375,
+      "denominator": 1125899906842624
+    }
+  },
+  {
+    "quotient": 32,
+    "residue": 162195636845661071,
+    "period": 191898783962510625,
+    "exponent": 70,
+    "odd_numerator": 36538466824523638979,
+    "ancestors_by_valuation": [
+      104,
+      22,
+      22,
+      8,
+      2,
+      1
+    ],
+    "visiting_inputs": 159,
+    "scaled_probability": {
+      "numerator": 5809616225099258597661,
+      "denominator": 1180591620717411303424
+    }
+  },
+  {
+    "quotient": 48,
+    "residue": 884225473843563073458022026869,
+    "period": 1192568192774434123539907640625,
+    "exponent": 114,
+    "odd_numerator": 430743620583918955352729103428321,
+    "ancestors_by_valuation": [
+      212,
+      44,
+      20,
+      12,
+      4,
+      1
+    ],
+    "visiting_inputs": 293,
+    "scaled_probability": {
+      "numerator": 126207880831088253918349627304498053,
+      "denominator": 20769187434139310514121985316880384
+    }
+  },
+  {
+    "quotient": 64,
+    "residue": 64864367005567506712267995007308177566118634,
+    "period": 112275575285571389562324404930670903477890625,
+    "exponent": 161,
+    "odd_numerator": 45459486473976348947208784668176102114260626443,
+    "ancestors_by_valuation": [
+      334,
+      36,
+      88,
+      16,
+      8,
+      2,
+      1
+    ],
+    "visiting_inputs": 485,
+    "scaled_probability": {
+      "numerator": 22047850939878529239396260564065409525416403824855,
+      "denominator": 2923003274661805836407369665432566039311865085952
+    }
+  },
+  {
+    "quotient": 80,
+    "residue": 156274047272622948554205995720453815873010670827466874649,
+    "period": 79777941814291672401518892224505807820921910393015244140625,
+    "exponent": 211,
+    "odd_numerator": 41048913290514820475510094389084725575729811493236683223574527,
+    "ancestors_by_valuation": [
+      534,
+      82,
+      20,
+      60,
+      8,
+      2,
+      1
+    ],
+    "visiting_inputs": 707,
+    "scaled_probability": {
+      "numerator": 29021581696393978076185636733082900982040976725718335039067190589,
+      "denominator": 3291009114642412084309938365114701009965471731267159726697218048
+    }
+  }
+]
