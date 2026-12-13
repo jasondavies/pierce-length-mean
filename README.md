@@ -4,29 +4,38 @@
 
 For a fixed positive integer `N`, start from uniform `1 <= m <= N`
 and count divisions in `m <- N mod m` through the division producing
-zero. Write `Q(N)` for the mean. The [standalone paper](paper/mean-lower-bound.pdf)
-([LaTeX](paper/mean-lower-bound.tex)) gives the following bound for every sufficiently large integer `N`
-with an absolute constant `c > 0`.
+zero. Write `Q(N)` for the mean. The [main paper](paper/uniform-mean.pdf)
+([single LaTeX source](paper/uniform-mean.tex)) gives the following
+bound for every sufficiently large integer `N` with an absolute
+constant `c > 0`.
 
     Q(N) >= c log(N) / log log(N).
 
 For each fixed B > 0 the exceptional fraction is O(log(N)^(-B)) with
 a lower-bound constant depending on B. This also gives the mean bound
-over coprime numerators. Section 15 of the [notebook](paper/research.pdf)
-contains the [proof for arbitrary denominators](paper/universal.tex).
-For a digit cutoff `X` with `log X` a sufficiently small fixed multiple
-of `log N / log log N`, the joint law of the count of digits below `X`
-and the gcd of their product with `N` is close in total variation to
-the independent selection model. The argument uses the estimates on
-[Fourier coefficients](paper/all-primes.tex), allowing the denominator
-to change at every step. It sums over a whole shared ending of a pair
-of words before charging for the different possible gcd values.
+over coprime numerators. Theorem 1.2 compares the **joint record** of
+counts of digits in geometric intervals and the gcd of their total
+product with `N` to the independent selection law. This reaches
+`log X <= b_B log N / log log N` with an absolute choice of the
+ratio of successive interval endpoints. The proof compares two
+consecutive intervals at a time. It retains the last numerator, so the
+next comparison can start with the same deterministic continuation.
 
-[Exact checks](code/test_universal.py) and [data](data/universal.json)
-cover the gcd updates, histories that merge, and the transfer from
-residues to finite grids. These results have not received independent
-review. A matching upper bound on a sequence of highly divisible
-denominators and the logarithmic order for primes are still open here.
+See the [publication notes](PUBLICATION.md) for the proof outline,
+literature, reproducible source archive and scope of verification.
+[Lean](verification/README.md) checks finite arithmetic statements.
+[Exact grid tests](code/test_uniform_mean.py) and
+[phase tests](code/test_uniform_phases.py) complement the paper.
+The analytic proof has yet to receive independent review.
+
+The [longer research draft](paper/mean-lower-bound.pdf)
+([LaTeX](paper/mean-lower-bound.tex)) treats additional questions on
+highly divisible denominators. The [notebook](paper/research.pdf)
+contains an [earlier argument for arbitrary denominators](paper/universal.tex)
+using the [Fourier estimates](paper/all-primes.tex), with
+[checks](code/test_universal.py) and [data](data/universal.json).
+A matching upper bound on a sequence of highly divisible denominators
+and logarithmic order for primes remain open here.
 
 The [inverse count](paper/ancestry.tex) gives a separate estimate
 for very short expansions. For L = log N, S = log L, u = log S,
@@ -82,7 +91,7 @@ the congruence lattice and the passage to primitive pairs.
 
 ## The sublogarithmic upper bound question
 
-The immediate target is **Q(n_y) = o(log n_y)**. It is open here.
+The intermediate upper-bound target **Q(n_y) = o(log n_y)** is open here.
 It would already refute the proposed uniform logarithmic lower
 bound. The [full trajectory estimates](paper/descent.tex) give two
 results toward it. Write L = log n_y, S = log L and u = log S.
@@ -411,6 +420,8 @@ studies the full dyadic trajectories rather than only their short prefixes.
 
 ## Reproduction
 
+For the main paper alone, see the [short build instructions](PUBLICATION.md#reproduction).
+
 Python 3 and a C compiler are sufficient for the experiments. See the scripts in
 `code/`. Exact enumeration and sampled estimates are reported separately.
 The optional sparse short-length counter additionally uses SymPy.
@@ -432,6 +443,7 @@ python3 code/residue_l1.py > data/residue_l1.json
 python3 code/grid_profile.py > data/grid_profile.json
 python3 code/merger_extremes.py > data/merger_extremes.json
 python3 code/universal.py > data/universal.json
+python3 code/uniform_mean.py > data/uniform_mean.json
 python3 code/tuned.py > data/tuned.json
 python3 code/tuned_samples.py > data/tuned_samples.json
 python3 code/gain_counts.py > data/gain_counts.json
@@ -559,7 +571,7 @@ Rebuild the standalone papers with three passes in the `paper` directory.
 
 ```sh
 (cd paper && export SOURCE_DATE_EPOCH=1797120000 FORCE_SOURCE_DATE=1 &&
-  for file in mean-lower-bound average-length; do
+  for file in uniform-mean mean-lower-bound average-length; do
     for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error "$file.tex" || exit 1; done
   done)
 ```
@@ -994,5 +1006,6 @@ distances proportional to `k`; see the notebook.
 - Ahn (2026), https://arxiv.org/abs/2610.26594
 - Shallit (1986), https://www.mathstat.dal.ca/FQ/Scanned/24-1/shallit.pdf
 
-Research and code are being developed with OpenAI Codex. Provisional arguments
-must not be described as independently reviewed or formally verified.
+Research and code are being developed with OpenAI Codex. The scope of formal
+verification is listed [here](verification/README.md). The main theorems
+remain subject to independent mathematical review.
