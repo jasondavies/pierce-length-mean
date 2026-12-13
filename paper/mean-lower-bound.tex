@@ -4186,7 +4186,471 @@ and $b=h=k=2$, Lemma~\ref{lem:ancestry} bounds the count by
 $128/3$ out of 128 divisors. The actual count is two. The
 saved results are in \texttt{data/ancestry.json}.
 
-\begin{thebibliography}{9}
+\section{A longer first product on a fixed grid}
+\label{sec:reciprocals}
+
+We improve the first product in Theorem~\ref{thm:space-transfer}
+from about $N^{1/2}$ to about $N^{10/19}$. The proof will be
+different. We compute correlations of two sums of indicators
+of progressions. For each pair, the Chinese remainder theorem
+gives the phase in the error of counting integers. We use the
+Weil bound for Kloosterman sums after splitting one word into
+two parts. A determinant estimate controls how often the same
+frequency can arise from the shorter part.
+
+Write $L=\log N$, $S=\log L$, $T=L/S$, $\Delta=L/S^3$, and
+put
+\[
+         R=N^{10/19}\exp(-L/\sqrt S),\qquad
+         b_1=\log R,\qquad b_2=L-\Delta.
+\]
+Take $2\le X\le\exp(L/S^6)$, and use the two-part stopping
+rule of Section~\ref{sec:spacing} with these thresholds.
+Here the first crossing digit will be denoted by $a_*$,
+with $a_*=0$ if there is no crossing.
+
+\begin{theorem}\label{thm:recip}
+The joint distributions of
+\[
+              (a_*,\ |v|,\ (N,P_v),\ w)
+\]
+on the full grid, the coprime grid and in the independent
+experiment have pairwise total variation distance
+$O(\exp(-c L/S^5))$ with an absolute $c>0$.
+\end{theorem}
+
+This statement uses the listed statistics of the first
+word. The proof does not allow an arbitrary additional label
+as in Theorem~\ref{thm:space-transfer}. There is no restriction
+on which event in the second word is tested.
+
+\subsection{A bound for collisions of affine phases}
+
+Retain the restriction $\Omega(P)\le J_0=10^{-4}L/S^4$
+of Lemma~\ref{lem:multi-inverse}, applied with $B=N$, and
+the digit bound $a<X$. Each product occurs for at most
+$M_0=\exp(0.002\Delta)$ retained words. We will also use
+the bound $M_0$ for the integer inversions in that lemma.
+For a word $z$ let $\epsilon_z=(-1)^{|z|}$. Recall that
+$|C_z|\le P_z$ by the alternating reciprocal formula, and
+\[
+                 C_{zv}=C_v+\epsilon_v P_v C_z.
+\]
+In this section a factor $\exp(O(T))$ is allowed in intermediate
+estimates for the nonconstant Fourier terms. In particular
+$\tau(m)=\exp(O(T))$ for $1\le m\le N^4$ by
+\eqref{eq:anc-max} or the elementary divisor bound.
+
+\begin{lemma}\label{lem:recip-collision}
+Let $n\le N$ be a positive integer, and $d,G$ positive integers
+at most $N$. Consider retained words $z$ with
+$P_z=G b\le N$, $1\le b\le B$, $(b,d)=1$.
+For arbitrary integers $U,V$, the number satisfying
+\begin{equation}\label{eq:recip-collision}
+                  n C_z+U b\equiv V\pmod d
+\end{equation}
+is at most
+\[
+              \exp(O(T))\left(1+B\sqrt{G(n,d)/d}\right).
+\]
+\end{lemma}
+\begin{proof}
+Set $H=\frac1{10}\sqrt{d/(G(n,d))}$. For $H<1$ the product
+bound suffices. Otherwise take the longest prefix $z_1$ of
+$z=z_1z_2$ such that
+\[
+          G_1=(P_{z_1},G),\qquad b_1=P_{z_1}/G_1\le H.
+\]
+This quotient is nondecreasing along prefixes and increases
+by a factor at most $X$ at any step. Use $G_2=G/G_1$ and
+$P_{z_2}=G_2 b_2$, so $b_1 b_2=b$. If the suffix is
+nonempty then $b_1>H/X$ and $b_2\le XB/H$. Thus after
+fixing $G_1\mid G$ there are at most $1+M_0 XB/H$ choices
+of the suffix.
+
+For fixed $G_1,z_2$, the possible pairs $(b_1,C_{z_1})$
+satisfy a congruence
+\[
+             n\epsilon_{z_2}G_2 C_{z_1}+U b_1\equiv V'\pmod d
+\]
+since $b_2$ is a unit modulo $d$. For any three pairs form
+the determinant $D$ with rows $(1,b_1,C_{z_1})$. We have
+$d\mid nG_2 D$ and $|D|\le6G_1H^2$. If $D\ne0$ then
+$d\le(n,d)G_2 |D|<d$, a contradiction.
+
+If there is only one first coordinate, the prefix product
+is fixed. Otherwise two pairs with different first coordinates
+give integers $r,s,t$ with $r\ne0$ such that all pairs satisfy
+$r C_{z_1}+s b_1=t$. In particular
+\[
+          G_1t\equiv G_1r C_{z_1}\pmod {P_{z_1}}.
+\]
+The integers $G_1t,G_1r$ from the two pairs have modulus
+at most $2N^3$. By Lemma~\ref{lem:multi-inverse} the number
+of possible prefixes in either case is at most $M_0$.
+Summing proves the lemma.
+\end{proof}
+
+\subsection{A sum with a real and a modular reciprocal}
+
+Write $e_q(x)=e(x/q)$ and use bars for inverses modulo $q$.
+For $1<A<q/4$, any interval $I\subset[A,2A]$, an integer
+$K$ and a real $Z$, we have
+\begin{equation}\label{eq:recip-mixed}
+ \left|\sum_{\substack{a\in I\\ (a,q)=1}}
+          e_q(K\bar a)e(Z/a)\right|
+ \ll \tau(q)\log(2q)\sqrt{q(K,q)}\sqrt{1+|Z|/A}.
+\end{equation}
+To see this first replace the interval by a smooth function
+$\psi(a/A)$, equal to one on $[1,2]$ in its argument and
+vanishing outside $[1/2,3]$. The interval restriction can
+be restored with a loss $O(\log(2q))$ by Fourier expansion
+modulo $q$, since the normalized coefficients of the interval
+are $O(1/(1+|k|))$ for $|k|\le q/2$.
+
+For the smooth factor $f(x)=\psi(x/A)e(Z/x)$, extended by
+zero to $x\le0$, let $D=1+|Z|/A$. Its normalized discrete
+Fourier coefficients $c_k$ modulo $q$ satisfy
+\[
+ \sum_{|k|\le q/2}|c_k|^2\ll A/q,\qquad
+ \sum_{|k|\le q/2}(|k|/q)^2|c_k|^2\ll D^2/(Aq).
+\]
+These follow by Parseval for the sampled function and its
+first difference, since $|f'|\ll D/A$. Take one representative
+per residue. Cauchy--Schwarz with weights
+$1+(Ak/(qD))^2$ gives $\sum_k |c_k|\ll\sqrt D$.
+After both expansions use the classical Kloosterman bound
+\cite[(1.2)]{bm}
+\[
+ \left|\sum_{a\in(\mathbb Z/q\mathbb Z)^\times}
+                 e_q(K\bar a+ja)\right|
+         \le \tau(q)\sqrt{q(K,j,q)}.
+\]
+This proves \eqref{eq:recip-mixed}.
+
+\subsection{Correlations of two counts in residue classes}
+
+Let $n=N/t$ where $t\mid N$ and $\log t\le\Delta/10$.
+Fix a group $\mathcal V$ of first crossing words $v$, with
+given $a_*,|v|,(N,P_v)$, subject also to
+\[
+         \Omega(P_v)\le J_0,\qquad (N,P_v)\le e^T .
+\]
+Thus $R<P_v\le RX$. Define on the integers
+\[
+          F(s)=\sum_{v\in\mathcal V}
+                         \boldsymbol1_{s\equiv n C_v\bmod P_v},
+             \qquad \mu=\sum_{v\in\mathcal V}\frac1{P_v}.
+\]
+For another word $v'$ write $P=P_v$, $Q=P_{v'}$,
+$C=C_v$, $D=C_{v'}$, and $g=(P,Q)$. We claim that for
+every integer $0\le j\le n$,
+\begin{align}
+ \frac1n\sum_{1\le s\le n}F(s+j)^2
+  &=\sum_{v,v'\in\mathcal V}
+       \frac{g}{PQ}\boldsymbol1_{g\mid n(D-C)}
+           +O(e^{-T/2}),\label{eq:recip-square}\\
+ \frac1n\sum_{1\le s\le n}F(s)F(s+j)
+  &=\sum_{v,v'\in\mathcal V}
+       \frac{g}{PQ}\boldsymbol1_{g\mid n(D-C)-j}
+           +O(e^{-T/2}).\label{eq:recip-corr}
+\end{align}
+The same formulas hold with the average over any interval
+of $n$ consecutive integers in $[-2n,2n]$. We prove the
+second, allowing this translation or a bounded further
+translation to give the first as well.
+
+For $v'$ fixed, split the first words by $g\mid Q$ and set
+$q=Q/g$. If $g>R^{1/5}$ use the individual rounding error
+of at most one per pair. The total error before dividing by
+$n$ is $\ll \exp(O(T))R^{9/5}$, since there are at most
+$M_0 RX/g$ first words at each $g$, and at most $M_0 RX$
+second choices $v'$. For smaller $g$ assume compatibility,
+that is $g\mid n(D-C)-j$. Then the integer in the correlation
+belongs to a single progression of step $Pq$, with
+representative
+\begin{equation}\label{eq:recip-crt}
+          s_0=n C+P\,\frac{n(D-C)-j}{g}\,\overline{P/g}
+                                  \pmod {Pq}.
+\end{equation}
+Here the fraction before the inverse is an integer.
+
+Count the progression in the specified interval, whose real
+endpoints can be taken to be half-integers. We use upper and
+lower smooth approximations. Enlarge or shrink the interval
+at each end by $n e^{-T}$ and convolve with the probability
+law of a sum of $\lceil S^2\rceil$ independent uniforms,
+each on the symmetric interval of radius
+$n e^{-T}/\lceil S^2\rceil$. The zero-frequency correction
+over all pairs, after division by $n$, is
+\[
+ \ll e^{-T}\sum_{v,v'}\frac{(P,Q)}{PQ}
+      \ll e^{-T}M_0^2(1+L)^3.
+\]
+Indeed expand the gcd by a sum of its divisors and sum the
+two harmonic series over multiples.
+
+Periodize with period $Pq$. For positive Fourier index $h$
+the contribution is a difference of terms of the form
+\[
+ \frac1{2\pi i h}\int e\left(h\frac{s_0-y}{Pq}\right)\,d\nu(y)
+\]
+up to sign, where $\nu$ is the smoothing law translated to
+one of the two adjusted endpoints, independent of the words.
+The series converges absolutely. We may truncate separately
+for each $Q,g$ at
+\[
+                H=\frac{R^2}{g n} e^{3T}.
+\]
+In fact at $h>H$ the modulus of the integral is at most
+$(e^{-T} H/h)^{\lceil S^2\rceil}$ for large $N$, by the
+Fourier transform of the uniform law and $P Q\le R^2 X^2$.
+The omitted contribution is negligible even after summing
+over all pairs. If $H<1$ this already suffices. Negative
+indices give the conjugate sums. We proceed with the
+integrand for fixed $1\le h\le H$ and $|y|\le 5n$.
+
+\subsection{Splitting the word and summing over the shorter part}
+
+Set $A=q^{4/5}$ and $B=q^{1/5}$. Split $v=v_1v_2$ by
+taking the shortest suffix $v_2$ with
+$P_{v_2}/(P_{v_2},g)\ge B$. This exists since
+$P/g\ge q/X$. Write
+\[
+ \begin{split}
+ g_2=(P_{v_2},g),\quad g_1=g/g_2,\quad
+ P_{v_1}=g_1 a,\quad P_{v_2}=g_2 b,\quad
+ C_i=C_{v_i},\\
+ (ab,q)=1,\qquad (b,g_1)=1,\qquad
+ B\le b\le BX,\qquad A/X^2\le a\le AX .
+ \end{split}
+\]
+Fix $g_2\mid g$, the two lengths, and hence
+$\epsilon=\epsilon_{v_2}$. Then $C=C_2+\epsilon g_2 b C_1$.
+Group the first parts by $C_1\equiv c\bmod g_1$. The
+compatibility test is now
+\[
+            g\mid n(D-C_2-\epsilon g_2 b c)-j.
+\]
+For each $v_2$ there are at most $(n,g_1)\le e^T$ such
+classes $c$, since $b$ is a unit modulo $g_1$. Define on
+the compatible second parts
+\[
+ Y_2=\frac{n(D-C_2-\epsilon g_2 b c)-j}{g}\,\bar b\bmod q .
+\]
+From \eqref{eq:recip-crt} the integrand is the product of
+a factor of modulus one depending only on $v_1$ and the
+function
+\begin{equation}\label{eq:recip-phase}
+          e_q(hY_2\bar a)\,e(Z_2/a),
+          \qquad Z_2=\frac{h(n C_2-y)}{g b q}.
+\end{equation}
+Indeed the other terms in the argument are
+\[
+        -\frac{h n\epsilon(C_1-c)\bar a}{g_1 q}
+               +\frac{h n\epsilon C_1}{g_1 q a}
+                      \pmod 1.
+\]
+In particular $|Z_2|/A\ll \exp(O(T))g_2 B$ by the bounds on
+$H,C_2$ and $R\le Q$.
+
+We give details of the remaining restrictions before using
+Cauchy--Schwarz. Fix the first digit of $v_2$ to enforce
+ordering. Whether the suffix is the shortest one satisfying
+the cutoff is a test of $v_2$ alone. The length and
+$\Omega$ restrictions can be imposed by specifying the
+two counts separately on each part. For the gcd statistic
+fix $(N,P_{v_1})=l$ and use
+$(N,P_v)=l(N/l,P_{v_2})$. There are at most
+$\exp(O(T))$ choices for all these specifications and for
+$g_2$. The residue $c$ will be summed separately.
+The only product restriction left is
+\[
+                   R< g a b\le R a_* .
+\]
+Indeed this is just the first crossing condition at the
+given last digit $a_*$. For each second part it restricts
+$a$ to an interval. All other tests, including the condition
+on $g$ and the two coprimalities, are separate tests of
+the two parts.
+
+For each $c$ let $m_c$ be the number of eligible second
+parts before testing the product interval. Thus
+$\sum_c m_c\le\exp(O(T)) B$, by the multiplicity bound
+at each product and the count of eligible $c$'s. For
+$d\mid q$ and a fixed value $Y\bmod d$, the number of
+second parts with $Y_2=Y\bmod d$ is at most
+\begin{equation}\label{eq:recip-fiber}
+              \exp(O(T))(1+B\sqrt{g_2/d}).
+\end{equation}
+Indeed multiplying the definition by $gb$ gives the
+necessary condition
+\[
+       n C_2+(gY+n\epsilon g_2 c)b\equiv nD-j\pmod d.
+\]
+Use Lemma~\ref{lem:recip-collision} with $G=g_2$, bound $BX$
+and $(n,d)\le (N,Q)\le e^T$.
+
+For each $a$ in class $c$ the sum of the factors from
+the first part is bounded in modulus by $M_0$. Apply
+Cauchy--Schwarz over $(a,c)$ with these aggregated factors,
+whose squared sum is at most $\exp(O(T)) A$ by the same
+product count. Expand the other square, extending the
+$a$ sum to all units in its range. For second parts in
+the same class $c$ the product tests give a common
+interval, and we use \eqref{eq:recip-mixed} with
+$K=h(Y_2-Y_2')$, $Z=Z_2-Z_2'$, subdividing the $a$ range
+dyadically. Since $(K,q)\le(h,q)(Y_2-Y_2',q)$, the
+resulting bound, allowing also the trivial estimate, is
+\[
+       \exp(O(T)) A
+         \min\big(1,\ q^{-1/5}\sqrt{g_2(h,q)(Y_2-Y_2',q)}\big).
+\]
+Here $\sqrt{q B}/A=q^{-1/5}$.
+
+Group pairs by $d=(Y_2-Y_2',q)$. For each first member,
+the sum of the minima over the other member in its
+class is at most
+\begin{align*}
+ &\exp(O(T))\sum_{d\mid q}
+    \left(1+B\sqrt{g_2/d}\right)
+                 \min(1,B^{-1}\sqrt{g_2(h,q)d})\\
+ &\hspace{30mm}\le \exp(O(T)) g_2\sqrt{(h,q)}
+\end{align*}
+by \eqref{eq:recip-fiber}. Use the bound on $\sum_c m_c$
+and take the square root in Cauchy--Schwarz. The bound
+for the sum of integrands over compatible $v$ at fixed $v',g$
+is therefore
+\begin{equation}\label{eq:recip-total}
+          \exp(O(T)) A B^{1/2} g^{1/2}(h,q)^{1/4}
+               \le \exp(O(T)) R^{9/10}(h,q)^{1/4},
+\end{equation}
+since $A B^{1/2}=q^{9/10}$ and $q\le RX/g$.
+Finally
+\[
+      \sum_{h\le H}(h,q)^{1/4}/h
+          \ll (1+\log(1+H))\sum_{d\mid q}d^{-3/4}
+                      \le \exp(O(T)).
+\]
+Sum over $g\mid Q$, integrate in $y$ and sum over the
+at most $M_0 RX$ second choices $v'$. Before division by
+$n$ the error for all retained frequencies is at most
+\[
+                 \exp(O(T)) R^{19/10}
+                   =N\exp\{-1.9 L/\sqrt S+O(T)\}.
+\]
+Combining with the larger gcds and the zero frequencies
+proves \eqref{eq:recip-square}--\eqref{eq:recip-corr}.
+
+\subsection{Counting a union of intervals}
+
+\begin{proof}[Proof of Theorem~\ref{thm:recip}]
+Take $K=\lfloor e^{\Delta/4}\rfloor$ and set
+$F_K(s)=K^{-1}\sum_{i=0}^{K-1}F(s+i)$. Then
+\begin{equation}\label{eq:recip-smooth}
+       \frac1n\sum_{s=1}^n |F_K(s)-\mu|^2
+           \ll M_0^2(1+L)^3/K+e^{-T/2}.
+\end{equation}
+Indeed each single first moment differs from $\mu$ by at
+most $M_0 RX/n$ by individual counts. In the second moment,
+for fixed words and fixed first shift, a fraction
+$1/g+O(1/K)$ of the second shifts satisfies the compatibility
+congruence of \eqref{eq:recip-corr}. Thus the leading term
+is $\mu^2$ and the rounding error uses the same gcd sum as
+before.
+
+In a given group test any subset of the second words $w$.
+Their intervals for the remainder in units of $n$ are in
+$(0,1/(a_*+1))$, each of length at least
+$e^{-b_2}/X^2$, with endpoint decisions as in the proof of
+Theorem~\ref{thm:space-transfer}. Rescale these intervals
+by $n$. In their interiors, summing $F(s)$ over integers
+$s$ counts the desired starts exactly, since inversion is
+admissible and integrality is precisely its congruence.
+Any ambiguity at endpoints, including zero, costs at most
+the sum of $F$ over those endpoints. Replacing the sum by
+the sum of $F_K$ over the interiors changes it by at most
+the sum of $F$ on the integers within distance $K+1$ of
+the endpoints. The latter set has cardinality
+\[
+         O(K e^{b_2}X^2)\ll n e^{-0.6\Delta}.
+\]
+By \eqref{eq:recip-square} and the gcd sum bound, the
+resulting error divided by $n$ is
+$O(M_0(1+L)^2 e^{-0.3\Delta})$. This also covers a
+possible integer endpoint at zero by using a translated
+summation interval. By Cauchy--Schwarz and
+\eqref{eq:recip-smooth} we may then replace $F_K$ by
+$\mu$ at cost $O(e^{-0.1\Delta})$ after normalization.
+Replacing the integer counts of the interiors by real
+lengths costs at most $O(\mu e^{b_2} X^2/n)$. The resulting
+quantity is exactly the real probability for the chosen
+first group and second words, by inversion with derivative
+of absolute value $1/P_v$.
+
+Individual first-word intervals have length at least
+$1/(R X^2)$, so their full law on the grid of denominator
+$n$ differs from the real law by $O(R X^2/n)$. Use this
+for first noncrossings and for deleting first words. As
+in Theorem~\ref{thm:space-transfer}, the cost of
+$\Omega(P_v)>J_0$ is $O(\exp(-cL/S^5))$. Also
+$\Pr_*((N,P_v)>e^T)\ll\exp(-cL/S^2)$ by the exponential
+moment at $1/(4S)$ in \eqref{eq:un-budget}, applied
+to all selections below $X$ since $\log X\le L/S^6$.
+There are at most $\exp(0.005\Delta)$ retained groups
+since the gcd has at most $J_0$ prime copies drawn from
+the prime divisors of $N$. Summation proves the comparison
+for the full grid at $n$, retaining $N$ in the statistic.
+Inclusion and exclusion for $t\mid N$, with the larger
+$t$ bounded as in Theorem~\ref{thm:space-transfer}, gives
+the coprime result.
+\end{proof}
+
+\subsection{Consequence for the complete mean}
+
+Take $N=n_y$ again and $W=\sqrt{L u}$, $u=\log S$,
+$X=\lfloor e^{4 W}\rfloor$. Write $\alpha=29/19$.
+\begin{corollary}\label{cor:recip-mean}
+For the full and coprime means,
+\begin{equation}\label{eq:recip-mean}
+ \log Q(n_y)\le L/4-2\sqrt{\alpha}\,W+
+    \sqrt{\alpha}\,(1-\gamma+\log\zeta(5/4)+o(1))W/u .
+\end{equation}
+On either grid write $G=(N,P_vP_w)$ or $G=(N,mP_vP_w)$.
+Then for fixed $0<\lambda\le\infty$,
+\[
+       \log\E G^{-\lambda}=-2\sqrt{\alpha}\,W+
+           \sqrt{\alpha}\,(1+\log c_\lambda+o(1))W/u .
+\]
+\end{corollary}
+\begin{proof}
+As in Corollary~\ref{cor:space-mean}, use the two single
+product thresholds $b_1+b_2$ and $b_1+b_2+\log X$,
+now both equal to $\alpha L+o(L/u)$. The real estimates
+of Theorem~\ref{thm:remaining} and the transfer error
+$o(e^{-4W})$ yield the moment. For including $m$, bound
+above by the moment without $m$ and below by the
+contribution of coprime starts. Apply \cite[Theorem~1.1]{quarter}
+to the remaining reduced denominator as before.
+\end{proof}
+
+The argument still estimates the continuation by a power
+of the denominator. The increased product range improves
+the correction term, leaving the leading exponent unchanged.
+
+
+The exact checks in \texttt{code/reciprocals.py} and its
+tests compare \eqref{eq:recip-crt} with a direct search
+over one period. They verify the split of the phase modulo
+one using rational arithmetic, group the solutions of
+\eqref{eq:recip-collision} by the fixed suffix and check
+their integer inversions. The examples in
+\texttt{data/reciprocals.json} also include correlations
+before smoothing and the measured mean square after smoothing.
+The tests check finite identities. The asymptotic estimates
+are analytic.
+
+\begin{thebibliography}{99}
 \bibitem{ahn} M.~W.~Ahn, Uniform lower bounds for the average length
 of finite Pierce expansions (2026), \url{https://arxiv.org/abs/2610.26594}.
 \bibitem{es} P.~Erd\H{o}s and J.~O.~Shallit, New bounds on the length
@@ -4210,5 +4674,9 @@ Pierce expansions, December 13, 2026,
 \bibitem{pinsky} R.~G.~Pinsky, Probabilistic proofs of some
 generalized Mertens' formulas via generalized Dickman distributions
 (2018), \url{https://arxiv.org/abs/1809.04888}.
+\bibitem{bm} V.~Blomer and S.~H.~Man, Bounds for Kloosterman
+sums on $\mathrm{GL}(n)$, \emph{Math. Ann.}
+\textbf{390} (2024), 1171--1200,
+\url{https://doi.org/10.1007/s00208-023-02777-6}.
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,120 @@
+{
+  "averages": [
+    {
+      "actual": "1701/40",
+      "compatible": 5912,
+      "cutoff": 10,
+      "distinct_moduli": 89,
+      "first": 13,
+      "k": 19,
+      "main": "56057/1680",
+      "n": 160,
+      "shared": 5408,
+      "shift": 0,
+      "smoothed_error": "143404526449/330119193600",
+      "words": 92
+    },
+    {
+      "actual": "76/105",
+      "compatible": 1360,
+      "cutoff": 10,
+      "distinct_moduli": 46,
+      "first": 25,
+      "k": 19,
+      "main": "201/280",
+      "n": 840,
+      "shared": 848,
+      "shift": 2,
+      "smoothed_error": "10673812589/12126827520",
+      "words": 122
+    },
+    {
+      "actual": "2764/1021",
+      "compatible": 2412,
+      "cutoff": 10,
+      "distinct_moduli": 62,
+      "first": 25,
+      "k": 19,
+      "main": "63487/22680",
+      "n": 1021,
+      "shared": 1900,
+      "shift": 6,
+      "smoothed_error": "501369118789/2476298179584",
+      "words": 122
+    },
+    {
+      "actual": "1/16",
+      "compatible": 368,
+      "cutoff": 10,
+      "distinct_moduli": 18,
+      "first": 33,
+      "k": 19,
+      "main": "286/2835",
+      "n": 1152,
+      "shared": 0,
+      "shift": 5,
+      "smoothed_error": "1889666302981/2971072742400",
+      "words": 132
+    },
+    {
+      "actual": "1924/77",
+      "compatible": 13628,
+      "cutoff": 10,
+      "distinct_moduli": 107,
+      "first": 40,
+      "k": 19,
+      "main": "38371/1620",
+      "n": 2310,
+      "shared": 13468,
+      "shift": 0,
+      "smoothed_error": "43238878/78804495",
+      "words": 142
+    }
+  ],
+  "fibers": [
+    {
+      "cutoff": 12,
+      "d": 1009,
+      "g": 1,
+      "groups": 1421,
+      "inputs": 2048,
+      "lines": 452,
+      "max_fiber": 14,
+      "n": 2,
+      "slope": -2
+    },
+    {
+      "cutoff": 12,
+      "d": 10007,
+      "g": 2,
+      "groups": 1760,
+      "inputs": 1984,
+      "lines": 206,
+      "max_fiber": 9,
+      "n": 6,
+      "slope": 3
+    },
+    {
+      "cutoff": 13,
+      "d": 3009,
+      "g": 4,
+      "groups": 180,
+      "inputs": 208,
+      "lines": 28,
+      "max_fiber": 5,
+      "n": 9,
+      "slope": 0
+    },
+    {
+      "cutoff": 12,
+      "d": 65536,
+      "g": 3,
+      "groups": 47,
+      "inputs": 48,
+      "lines": 1,
+      "max_fiber": 3,
+      "n": 5,
+      "slope": -5
+    }
+  ]
+}

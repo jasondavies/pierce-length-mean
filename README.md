@@ -122,6 +122,19 @@ gcd of the prefix and the entire continuation word up to its cut.
 The [code](code/spacing.py) gives [exact comparisons](data/spacing.json)
 on small grids, including products beyond N.
 
+For each fixed grid, a [correlation estimate](paper/reciprocals.tex)
+extends the first product to N^(10/19-o(1)). It uses the Weil bound
+for Kloosterman sums and a bound on the number of words with equal
+affine phases modulo a divisor. Writing a = 29/19, this yields on
+the original family
+
+    log Q(N) <= L/4 - 2 sqrt(a) W
+                + sqrt(a) (1 - EulerGamma + log zeta(5/4) + o(1)) W/u.
+
+The [code](code/reciprocals.py) checks the determinant calculation
+and the reciprocal phases with rational arithmetic, with
+[results](data/reciprocals.json) on small grids.
+
 When [averaging over multiples](paper/multiples.tex), counting close
 pairs of frequencies by inverting both words at an auxiliary integer
 denominator allows the first product to be much larger. On a set
