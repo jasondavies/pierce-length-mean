@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{An average upper bound for the maximum length\\ of a finite Pierce expansion}
+\author{Research draft}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a positive integer $n$, let $P(n)$ be the maximum number of
+steps taken by $x\mapsto n\bmod x$ to reach zero, over positive
+integers $x\le n$. We obtain an elementary bound $O(X^{1/6})$
+for its average over $n\le X$. We improve this to
+$O_\varepsilon(X^{1/7+\varepsilon})$ by counting runs of
+three and four small drops in the remainder. In the three-drop
+count, a congruence between dual frequencies determines one
+drop up to divisors. The same estimate controls the lattices
+used to difference the phase for a fourth drop.
+The resulting exponent applies to averages over primes as well.
+\end{abstract}
+\input{average.tex}
+\begin{thebibliography}{9}
+\bibitem{es} P.~Erd\H{o}s and J.~O.~Shallit, New bounds on the length of finite
+Pierce and Engel series (1991), \url{https://doi.org/10.5802/jtnb.41}.
+\bibitem{quarter} J.~Davies, A quarter-power bound for finite
+Pierce expansions, December 13, 2026,
+\url{https://github.com/jasondavies/pierce-quarter-power}.
+\end{thebibliography}
+\end{document}

@@ -42,6 +42,26 @@ gcd histories with a weight. The [checks](code/ancestry.py) and
 [results](data/ancestry.json) include examples where the recovered
 factor is taken from either side of the divisor pair.
 
+## Average over denominators
+
+Let P(n) be the maximum length over all starting numerators at n.
+The [upper bound paper](paper/average-length.pdf)
+([text](paper/average.tex), [wrapper](paper/average-length.tex))
+gives two estimates for the average of P(n) over n up to X.
+
+- An elementary argument gives O(X^(1/6)). It counts pairs of small
+  drops by congruences and longer runs by spacing of reduced fractions.
+- For every eps > 0, the bound improves to O_eps(X^(1/7+eps)). The
+  argument uses Poisson summation for three drops. The same estimate
+  controls short vectors when counting a fourth drop.
+
+The latter exponent also holds on average over primes, and over any
+set of X^(1-o(1)) integers up to X, including the multiples of an
+integer E = X^o(1). These estimates apply to Q(n) as well. They leave
+the logarithmic bound for primes and the matching upper bound for
+individual highly divisible denominators open.
+See the [exact checks](code/test_average.py) and [results](data/average.json).
+
 ## Highly divisible denominators
 
 For `n_y` having exponent `round(y/(p-1))` at each prime `p <= y`,
@@ -349,6 +369,9 @@ python3 code/uncapped.py > data/uncapped.json
 python3 code/remaining.py > data/remaining.json
 python3 code/spacing.py > data/spacing.json
 python3 code/multiples.py > data/multiples.json
+python3 code/ancestry.py > data/ancestry.json
+python3 code/reciprocals.py > data/reciprocals.json
+python3 code/average.py > data/average.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
@@ -458,11 +481,13 @@ for level in range(2, 12):
 PY_CHECK
 ```
 
-Rebuild the standalone paper with three passes in the `paper` directory.
+Rebuild the standalone papers with three passes in the `paper` directory.
 
 ```sh
 (cd paper && export SOURCE_DATE_EPOCH=1797120000 FORCE_SOURCE_DATE=1 &&
-  for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error mean-lower-bound.tex || exit 1; done)
+  for file in mean-lower-bound average-length; do
+    for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error "$file.tex" || exit 1; done
+  done)
 ```
 
 The research notebook is `paper/research.tex` and `paper/research.pdf`.
