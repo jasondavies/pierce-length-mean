@@ -80,6 +80,22 @@ range than the earlier capped comparison. The [checks](code/uncapped.py)
 cover the new reverse count and the adaptive choice of intervals,
 with [exact results](data/uncapped.json).
 
+For the **complete mean**, put L = log N, u = log log L and
+W = sqrt(L u). The [product cutoff argument](paper/remaining.tex)
+combines the remaining denominator with the
+[quarter-power estimate of Davies](https://github.com/jasondavies/pierce-quarter-power)
+to obtain, for N = n_y,
+
+    log Q(N) <= L/4 - 2 W + (1 - EulerGamma + log zeta(5/4) + o(1)) W/u.
+
+This is still far above the conjectured order y. The two correction
+terms are sharp for the negative moment of the removed factor at
+this cutoff. In particular, the log probability of removing no factor
+is -2 W + (1 - EulerGamma + o(1)) W/u. Getting a substantially
+smaller bound requires control of what happens after this cutoff.
+[Exact checks](code/remaining.py) compare the stopped partition with
+integer trajectories on [small grids](data/remaining.json).
+
 ## Powers of two
 
 Research started October 27, 2026. The full dyadic asymptotic is **unsolved**.
@@ -279,6 +295,7 @@ python3 code/tuned.py > data/tuned.json
 python3 code/tuned_samples.py > data/tuned_samples.json
 python3 code/gain_counts.py > data/gain_counts.json
 python3 code/uncapped.py > data/uncapped.json
+python3 code/remaining.py > data/remaining.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
