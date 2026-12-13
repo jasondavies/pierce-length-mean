@@ -45,8 +45,20 @@ class UniformMeanTests(unittest.TestCase):
     def test_overlaps_with_empty_grids(self):
         for n in (2, 6, 12, 13, 24, 36):
             for cap in (1, n):
-                result = comparison(n, (1, 2, 3, 4, 6, 9), (0, 1, 2, 4, 5), cap)
+                result = comparison(n, (1, 2, 3, 4, 6, 9), ((0, 1, 2), (1, 2, 4), (2, 4, 5)), cap)
                 self.assertLessEqual(Q(result['actual_error']), Q(result['error_bound']))
+
+    def test_windows(self):
+        edges = (1, 2, 3, 5, 6, 7, 9)
+        for n in (24, 42, 60, 127, 255, 360):
+            for cap in (1, n):
+                for last in (5, 6):
+                    for lo in (0, 1):
+                        result = comparison(n, edges, ((0, 1, 4), (1, 2, 4),
+                                                       (2, 3, 5), (3, 4, last)), cap,
+                                            ((1, 4, lo, 2), (2, 4, 0, 1), (2, 5, 0, 2),
+                                             (3, last, lo, 1), (4, 6, 0, 2)))
+                        self.assertLessEqual(Q(result['actual_error']), Q(result['error_bound']))
 
     def test_report(self):
         data = Path(__file__).resolve().parents[1] / 'data' / 'uniform_mean.json'

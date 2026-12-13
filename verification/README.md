@@ -38,7 +38,8 @@ normalized class and `Cell.phase` its integer residue. A class is evaluated at
 the rational grid point `k/n` by testing `k ≡ n * phase (mod modulus)`.
 There is no need to construct the full product of the p-adic integers in Lean.
 
-In `ordered_tail`, index zero means stage three of the manuscript. The
+In `ordered_tail`, index zero means stage three of the manuscript
+or stage four when the iteration is restarted in the centered case. The
 function `F j R c` represents the norm of the linear combination with
 coefficients `c`. The hypothesis `hi` is the one-step inequality with
 the diagonal written as a weighted root mean square. It is an assumption
@@ -66,15 +67,19 @@ python3 -B code/uniform_mean.py | cmp - data/uniform_mean.json
   period. It compares integer coefficients of roots of unity and indices of
   input basis vectors. There are no floating point tolerances.
 - `test_uniform_mean.py` tests inverse word counts against literal division,
-  propagation through a junction, independent word probabilities, cutoffs
-  with equality, and cumulative gcd restrictions.
+  propagation through moving junctions, independent word probabilities,
+  cutoffs with equality, overlapping count tests and cumulative gcd cuts.
 - `test_uniform_initial.py` enumerates reverse choices and auxiliary divisors,
   computes both sides of the second moment identity by independent methods,
   and tests the exceptional bins with a changing denominator. It also checks
   the closed-interval cover in the proof of Theorem 1.1.
 - `uniform_mean.py` reports ten exact calculations. `cutoffs` gives the cell
-  boundaries. `joins` lists their indices at the successive interval ends,
-  including the start. `cap` bounds the cumulative gcd. Each
+  boundaries. Each entry in `windows` gives the indices of the left
+  boundary, junction and right boundary of a comparison. Right boundaries
+  can repeat while the junction moves. Each entry in `bounds` gives the
+  two indices for a range of cells and lower and upper limits on its
+  total count. The limits can test overlapping ranges. The value of
+  `cap` bounds the cumulative gcd. Each
   `overlap_errors` entry is a sum of absolute differences at one replacement,
   retaining the ending numerator. `last_error` drops the final numerator and
   compares the remaining actual interval with its independent word law.

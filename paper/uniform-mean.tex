@@ -33,12 +33,11 @@
 \begin{abstract}
 Let $Q(N)$ be the mean number of steps of the iteration
 $x\mapsto N\bmod x$ from $1\le x\le N$ to zero. We prove that
-$Q(N)\gg\log N/\log\log N$ for every sufficiently large integer $N$.
-More precisely, for some absolute $b,c>0$ and
-$1\le j\le b\log N/\log\log N$, the fraction of starting values
-requiring at most $j$ steps is $O(\exp(-c(\log N)/j))$.
-This improves the scale $\sqrt{\log N}$ of Ahn's lower bound
-for the mean.
+$Q(N)\ge(\log N)/(100\log\log N)$ for every sufficiently large
+integer $N$, improving Ahn's lower bound of order $\sqrt{\log N}$.
+For $1\le j\le(\log N)/(100\log\log N)$, the fraction of starting
+values requiring at most $j$ steps is $O(\exp(-c(\log N)/j))$
+for some absolute $c>0$.
 We compare counts of Pierce digits on the rational grid to sums of
 independent indicators, jointly with the greatest common divisor of
 the digit product and $N$. The comparison uses overlapping intervals
@@ -71,13 +70,13 @@ All logarithms are natural. Throughout, $L=\log N$ and $S=\log L$.
 \begin{theorem}\label{thm:main}
 For every sufficiently large integer $N$,
 \[
-                         Q(N)\gg \frac{L}{S}.
+                     Q(N)\ge\frac{\log N}{100\log\log N}.
 \]
 The same bound holds for the mean over $(m,N)=1$.
-More precisely, there are absolute $b,c>0$ such that
+Moreover, for some absolute $c>0$,
 \begin{equation}\label{eq:main}
  \frac1N\#\{1\le m\le N:\ell_N(m)\le j\}
-          \ll \exp(-c L/j)\qquad(1\le j\le b L/S).
+          \ll \exp(-c L/j)\qquad(1\le j\le L/(100 S)).
 \end{equation}
 \end{theorem}
 
@@ -130,9 +129,10 @@ For two laws on a finite set we use the sum of absolute differences,
 which is twice their total variation distance.
 
 \begin{theorem}\label{thm:comparison}
-There are absolute $b_0,c_0>0$ and an integer $D\ge2$ with the
-following property. For $2\le X\le\exp(b_0 L/S)$ put $x=\log X$.
-Uniformly in this range, the laws of $(\mathbf J_D(X),G(X))$ under $\Pr_N$ and $\Pr_*$
+There are an absolute $c_0>0$ and an integer $D\ge2$ with the
+following property. For $2\le X\le\exp(L/(96 S))$ put $x=\log X$.
+Uniformly in this range, the laws of $(\mathbf J_D(X),G(X))$
+under $\Pr_N$ and $\Pr_*$
 have sum of absolute differences $O(e^{-c_0 L/x})$. The probability
 under $\Pr_N$ that the last digit is less than $X$ is also
 $O(e^{-c_0 L/x})$.
@@ -143,10 +143,13 @@ Under $\Pr_*$, the count $J(X)$ has mean $\nu=\log X+O(1)$
 and exponential moment at $v$ at most $\exp((e^v-1)\nu)$.
 With $v=-1$ this gives $\Pr_*(J(X)\le(\log X)/2)\ll X^{-1/10}$.
 
-For $\sqrt L/4\le j\le b_0 L/(4S)$ take
-$X=\lceil\exp(2j)\rceil$. Then $L/x\gg L/j$.
-Since $\ell_N(m)\ge J(X)$, Theorem~\ref{thm:comparison}
-proves \eqref{eq:main} in this range. For smaller $j$ take
+We prove \eqref{eq:main} up to $L/(99S)$.
+For $\sqrt L/4\le j\le L/(99S)$ take
+$X=\lceil\exp(1.02j)\rceil$. Then $x\le L/(96S)$ for large $N$.
+The independent bound with $v=-0.01$ gives
+$\Pr_*(J(X)\le j)\ll e^{-0.0001j}$.
+Since $\ell_N(m)\ge J(X)$ and $j\gg L/j$, Theorem~\ref{thm:comparison}
+proves the tail estimate in this range. For smaller $j$ take
 $X=\lfloor\exp(L/(2j))\rfloor$. There are at most
 $(1+j)X^j$ increasing lists of at most $j$ digits below $X$.
 For each list the fraction of inputs with these initial digits
@@ -158,10 +161,11 @@ Every start with $\ell_N(m)\le j$ is included, even if the
 remainder is zero. The total is
 $O(X^{-1/10}+(1+j)e^{-L/2})$, as required.
 
-Finally take $j=\lfloor b L/S\rfloor$ with $0<b\le b_0/4$.
-The exceptional fraction tends to zero even on multiplying
-by $N/\ph(N)\ll S$ from \eqref{eq:mertens} below, where $\ph$
-denotes Euler's totient. This gives both mean bounds.
+For the means take $j=\lfloor L/(99 S)\rfloor$. The exceptional
+fraction tends to zero even on multiplying by $N/\ph(N)\ll S$
+from \eqref{eq:mertens} below, where $\ph$ is Euler's totient.
+On either grid the mean is therefore at least
+$(1-o(1))L/(99 S)$, as required.
 \end{proof}
 
 In particular the single count satisfies
@@ -204,9 +208,8 @@ than $1/N$. To go further we retain the numerator at the end of a
 short word. Its possible values form a single arithmetic progression.
 This makes comparison of the numerators a problem on residue classes.
 
-After a short initial range divide the digit range into intervals
-$[A,C)$ of logarithmic width $\log(C/A)$ about a small multiple of
-$\min(\log X,L/\log X)$. On two consecutive intervals compare the following laws.
+On two consecutive intervals $[A,Y)$ and $[Y,C)$ compare the
+following laws.
 \begin{enumerate}
 \item Run the algorithm on the starting grid through both intervals.
 \item Take an independent word on the first interval. Remove its
@@ -217,7 +220,10 @@ the second interval.
 Compare the counts, the total factor removed and the final numerator.
 The last variable allows us to append the next interval to both
 experiments. Repeating the comparison moves the junction forward
-one interval at a time, with additive errors.
+with additive errors. For example, when the junction moves by a
+single cell, only that cell and the next several cells need enter
+the comparison. Those later cells allow time for the effect of
+resampling the numerator to decay.
 
 The main estimate is Proposition~\ref{prop:ordered}. Subtracting the
 second law from the first amounts to centering the residue density
@@ -417,8 +423,16 @@ divisors by $L/\log 2$. For the divisor function $\tau$ we use
  \quad(b\ge1\ \text{fixed}),\qquad
  \max_{d\le e^{10T}}\tau(d)\le\exp(O(T/\log T))
 \end{equation}
-for large $T$. The local factors in the first bound are
-$1+O_b(1/p)$. For the second, primes up to $\sqrt T$ cost at most
+for large $T$. We will use a more precise form of the first bound.
+If $B$ is multiplicative, $B(p)=v+O(p^{-1/2})$ and
+$|B(p^e)|\ll(e+1)^{O(1)}$, uniformly in $p,e$, then
+\[
+        \sum_{d\le e^{10T}}\frac{|B(d)|^2}{d}\ll T^{v^2}
+                  \qquad (v\ge0).
+\]
+Indeed the local factors are $1+v^2/p+O(p^{-3/2})$, so this follows
+from \eqref{eq:mertens}, also giving the first bound by taking
+$B=\tau^{b/2}$. For the second, primes up to $\sqrt T$ cost at most
 $(1+20T)^{\sqrt T}$, and there are at most $20T/\log T$ larger
 prime factors with multiplicity.
 
@@ -871,12 +885,12 @@ $\exp(T^{50}/2)$.
 
 \begin{proposition}\label{prop:ordered}
 Let $0\le j\le T^{20}$ and put $\sigma=1$ for general input,
-$\sigma=9/10$ if each $f_r$ has mass zero. Uniformly in the scalars,
+$\sigma=3/4$ if each $f_r$ has mass zero. Uniformly in the scalars,
 \begin{equation}\label{eq:run}
                        M(F_j)\le e^{O(\xi T)}\sigma^j\|f\|_*.
 \end{equation}
 For input supported at conductor one the prefactor $e^{O(\xi T)}$
-can be replaced by $T^{O(1)}$.
+can be replaced by $T^{5+o(1)}$.
 
 Suppose a preceding interval of whole bins at the same scale
 ends at $A$. Start that interval at position one with uniform
@@ -884,14 +898,14 @@ density and take its output $g$ at count $j_0$, also allowing
 bin scalars. Use the centered input $f_r=g_r-(\E g_r)\one$.
 Then
 \begin{equation}\label{eq:pair}
-                    M(F_j)\le T^{O(1)}(9/10)^j
+                    M(F_j)\le T^{11/2+o(1)}(3/4)^j
                           \qquad(j_0+j\le T^{20}).
 \end{equation}
 \end{proposition}
 
-The polynomial in \eqref{eq:pair} is allowed to be large, but
-its degree is absolute. Thus we can use as few as a large
-constant times $\log T$ digits for decay. The general bound
+The degree in \eqref{eq:pair} matters because in the last
+comparisons only a constant times $\log T$ digits are available.
+The general bound
 \eqref{eq:run} will suffice for a single, longer comparison at
 the beginning.
 
@@ -976,14 +990,18 @@ Put $\sigma_0=1$ for general input and $\sigma_0=3/4$ for zero
 mass. A product of $i$ ideal operators with the factors $u_h$
 removed has norm at most $\exp(o(T))\sigma_0^i$.
 Indeed after one step the coordinates have the form
-$e(-x/d)q_d$ with $|q_d|\le d^{-1/2}\|f\|_2$ since
-$\sum_{m\mid d}\ph(m)=d$. The next step replaces the amplitude by
+$e(-x/d)q_d$ with
+\[
+  |q_d|\le \min\{d^{-1/2}\|f\|_2,\ b(f)\},\qquad
+                  b(f)=\max_{m,y}|f_m(y)|,
+\]
+by $\sum_{m\mid d}\ph(m)=d$. Here $f$ denotes a single density. The next step replaces the amplitude by
 \[
          q'_d=\frac1d\sum_{m\mid d}\mu(m)q_m
 \]
 or zero, using the M\"obius function and
 $\sum_{y\in U_m}e(-y/m)=\mu(m)$ by inclusion-exclusion.
-Thus after two steps $|q_d|\le\tau(d)\|f\|_2/d$.
+Thus after two steps $|q_d|\le\tau(d)b(f)/d$.
 For $d>1$,
 \[
          \sum_{m\mid d}|\mu(m)|\frac{\tau(m)^2}{m}
@@ -994,10 +1012,19 @@ at most $3/4$, with equality possible at $2$. The ideal step
 preserves mass at conductor one. Induction therefore gives
 for $i\ge2$ the bound
 \begin{equation}\label{eq:envelope}
-            |q_d|\le 2\sigma_0^i\,\frac{\tau(d)^2}{d}\|f\|_2.
+            |q_d|\le 2\sigma_0^i\,\frac{\tau(d)^2}{d}b(f).
 \end{equation}
-Now use \eqref{eq:divisors} for $i\ge2$ and the block
-matrix estimate above for $i=1$.
+We use the sharper majorant
+\[
+   B(d)=\prod_{p\mid d}(1+4/\sqrt p),\qquad
+   |q_d|\le 3\sigma_0^i\,\frac{B(d)}d
+     \begin{cases}\|f\|_2 & i=2,\\ b(f)& i\ge3.\end{cases}
+\]
+For $i=2$ use $\sum_{m\mid d}|\mu(m)|m^{-1/2}\le B(d)$
+on the first-step bound. For $i\ge3$ use \eqref{eq:envelope}
+at $i-1$ and the product above. The point of the refinement
+is that $B(p)$ tends to one. Now use \eqref{eq:divisors}
+for $i\ge2$ and the block matrix estimate above for $i=1$.
 
 For a prescribed sequence of occupied bins and $h$'s, divide
 out the scalar weights $u_h$ along the sequence. By
@@ -1014,30 +1041,43 @@ ideal products costs at most
 Conductors never decrease, so the low part only involves such
 products.
 
-To sum over lists, start the nonnegative weights $v_r$ at
-$\|f_r\|_2$ and update $r\mapsto rh$ with weights $u_h(n/r)$,
-$h\le H$. Their total is at most $\|f\|_*$. The resulting weights
+To sum over lists for a low output at step $i\ge2$, start the
+nonnegative weights $v_r$ at $\|f_r\|_2$ for $i=2$ and at
+$b(f_r)$ for $i\ge3$. Update $r\mapsto rh$ with weights
+$u_h(n/r)$, $h\le H$. Their total stays at most its initial value
+\[
+       B_i(f)=\begin{cases}\|f\|_* & i=2,\\
+                         \sum_r b(f_r)&i\ge3.\end{cases}
+\]
+For the errors use $\|f_r\|_2$ at the start in both cases.
+The resulting weights
 at step $i$ are independent of the bins and $R$. At any $R$
 the probabilities for the choices of $i$ occupied bins with
 one digit each sum to at most one by \eqref{eq:law}.
-Thus the low part of $F_i$, $i\ge2$, satisfies \eqref{eq:envelope}
-with $\|f\|_2$ replaced by $v_r$ at position $r$, plus an error
+Thus the low part of $F_i$, $i\ge2$, satisfies the bound with $B(d)$
+above, with the input factor replaced by $v_r$ at position $r$,
+plus an error
 of $M$-norm at most $e^{-\xi T/400}\sigma_0^i\|f\|_*$.
 This also accounts for the bin scalars by the triangle inequality.
 
 One or two further applications of either part of $\cK$ to
 this low family give $M$-norm at most
 \begin{equation}\label{eq:low-end}
-                         T^{O(1)}\sigma_0^i\|f\|_* .
+       \sigma_0^i\left(T^{9/2+o(1)} B_i(f)+e^{-\xi T/500}\|f\|_*\right).
 \end{equation}
 Indeed a digit with specified $h,g$ is a multiple of $hg$ by
 \eqref{eq:allowed}. Its weight is at most $1/R$, so the sum
 of these weights is at most $1/(hg)$. For each $g\mid d$
 the input envelope at $d/g$ times this bound is at most
-$2\sigma_0^i\tau(d)^2 v_r/(hd)$. We therefore increase the
-divisor power by at most one and send $v_r$ to $rh$ with factor
-$1/h$, at cost $1+\log H$ per step. Use \eqref{eq:divisors}
-at conductors up to $e^{4T}$. To handle the error, first fix the
+$3\sigma_0^i B(d/g)v_r/(hd)$. Each step therefore replaces $B$
+by the multiplicative function $d\mapsto\sum_{g\mid d}B(d/g)$
+and sends $v_r$ to $rh$ with factor $1/h$ at total cost
+$\sum_{h\mid N}1/h\ll S$. After $k\le2$ steps the resulting
+function has value $1+k+O(p^{-1/2})$ at $p$ and polynomial
+growth in $e$ at $p^e$. Summing squares over at most $d$ units
+for each $d\le e^{4T}$ gives the asserted norm by the refinement
+of \eqref{eq:divisors}, since $(1+k)^2\le9$ and $S\le25\log T$.
+To handle the error, first fix the
 last one or two bins. At fixed $h$ the bin blocks have norms
 $O(e^{\gamma T}/\sqrt g)$ by counting multiples. The block
 matrix bound and summing over $h\le H$ cost at most
@@ -1087,8 +1127,8 @@ absolute $\epsilon>0$,
  \left\|\sum_r c(r)F_{j,r,R}\right\|_2
    &\le D_R(F_{j-1};c)+\sum_r |c(r)|v_{j,r},\label{eq:rec}\\
  \sum_r v_{j,r}
-   &\le e^{-\epsilon T}(M_{j-2}+M_{j-3})
-                   +T^{O(1)}\sigma_0^{j-3}\|f\|_* .\label{eq:v}
+   &\le e^{-\epsilon T}(M_{j-2}+M_{j-3}+\sigma_0^j M_0)
+                   +T^{9/2+o(1)}\sigma_0^{j-3}B_{j-2}(f).\label{eq:v}
 \end{align}
 First, for any $V$, expand the squared norm for $\cK^+\cK^+V$.
 At fixed last digit $a$ the $+$ restriction is a common
@@ -1121,7 +1161,8 @@ For the low-input parts use \eqref{eq:low-end} with $i-1\ge2$,
 including the extra step where needed. Inside $D_R$ in
 \eqref{eq:plus}, replace $\cK^+V$ by $F_{j-1}$, charging the
 difference $\cK^-V$ by \eqref{eq:diag-error} at a further cost
-at most $1+\log H$. Use the componentwise suprema for the two
+at most $\sum_{h\mid N}1/h\ll S$. Use $B_{j-1}(f)\le B_{j-2}(f)$
+and $M_0=\|f\|_*$. Take componentwise suprema for the two
 omitted terms and group the errors of \eqref{eq:plus} and
 \eqref{eq:diag-error} by the output index of $c$. Their sums
 give \eqref{eq:rec}--\eqref{eq:v} on decreasing $\epsilon$.
@@ -1203,24 +1244,31 @@ $2^{-1/2}<\sigma$ and $\sigma_0\le\sigma$, the geometric sum
 is bounded. Taking maxima gives
 \[
  \max_{i\le j}\frac{M_i}{\sigma^i}\le
-     T^{O(1)}\left(\max_{i\le3}M_i+\|f\|_*\right)
+     T^{1/2+o(1)}\max_{i\le3}M_i+T^{5+o(1)}\|f\|_*
                  +o(1)\max_{i\le j}\frac{M_i}{\sigma^i} .
 \]
 Absorb the last term. For input at conductor one the initial
-four norms are polynomial times $\|f\|_*$ by the $1/(hg)$
-envelope argument of \eqref{eq:low-end} starting at conductor one
-and using \eqref{eq:divisors} up to $e^{3T}$.
+four norms are at most $T^{9/2+o(1)}\|f\|_*$ by the $1/(hg)$
+argument of \eqref{eq:low-end}. Starting with the indicator of
+$d=1$ gives a majorant with value $i$ at $p$ after $i\le3$
+steps, to which we apply the same divisor estimate up to $e^{3T}$.
 
-For the centered input in \eqref{eq:pair}, $M_0$ is polynomial
-by the preceding assertion. For the first three steps from $g$,
+For the centered input in \eqref{eq:pair}, observe that
+$\sum_r b(f_r)\le1$. The coefficient at conductor one is zero
+and each other coefficient is bounded by the sum of the original
+positive word probabilities reaching $r$. We can also bound
+$M_i$ for $0\le i\le4$ directly. For the term coming from $g$,
 take absolute values in residue space and drop the bin scalars
 by positivity. Dropping the count split then bounds the result
 pointwise at each position and cutoff by the positive average
 on the joined interval at count $j_0+i$ from uniform residues.
-This has polynomial $M$-norm. The subtracted family starts at
-conductor one with total norm at most one. Thus all four initial
-norms are polynomial. The maximum estimate with zero masses
-proves \eqref{eq:pair}.
+This has $M$-norm at most $T^{5+o(1)}$. The subtracted family
+starts at conductor one with total norm at most one. Thus all
+five initial norms are at most $T^{5+o(1)}$. Now start
+\eqref{eq:whole} at stage four in place of three, with
+$v_{4,r}=\sup_R\|F_{4,r,R}\|_2$. For every $j\ge5$ we have
+$B_{j-2}(f)\le1$ in \eqref{eq:v}. The same maximum estimate
+therefore costs at most $T^{11/2+o(1)}$, proving \eqref{eq:pair}.
 \end{proof}
 
 \section{An estimate for the initial digits}\label{sec:reverse}
@@ -1351,10 +1399,10 @@ The notation $c$ can denote different positive constants.
 \subsection{The denominator and the temporary tests}
 
 For an integer $a$ let $a_N=\prod_{p\mid N}p^{v_p(a)}$.
-For $\theta=1/(4S)$ there is an absolute $C_0$ such that
+For $\theta=1/(4S)$ and sufficiently large $N$ we have
 \begin{equation}\label{eq:budget}
                 \sum_{a<X}\frac{a_N^\theta}{a}
-                              \le C_0(1+\log X).
+                              \le 2(1+\log X).
 \end{equation}
 Indeed expand $a_N^\theta=\sum_{d\mid a}c(d)$ with nonnegative
 multiplicative coefficients $c(p^i)=p^{i\theta}-p^{(i-1)\theta}$
@@ -1365,17 +1413,21 @@ The factor multiplying the harmonic sum is at most
           =\prod_{p\mid N}
               \left(1+\frac{p^\theta-1}{p(1-p^{\theta-1})}\right).
 \]
-Up to $L^2$ use $p^\theta-1\ll\theta\log p$ and
-\eqref{eq:mertens}. At larger primes there are at most $L/\log2$
-terms each contributing $O(L^{-2+2\theta})$ to the logarithm.
+Up to $L^{1.1}$ we have $p^\theta-1\le1.2\theta\log p$.
+Also $\sum_{p\le L^{1.1}}(\log p)/p\le2.2S$ by the proof of
+\eqref{eq:mertens}, using $\lfloor z\rfloor\ge z/2$ for $z\ge1$.
+Since $(1-p^{\theta-1})^{-1}=1+O(p^{-3/4})$, the contribution to
+the logarithm is at most $0.66+O(\theta)$. At larger primes there
+are at most $L/\log2$ terms each contributing $O(L^{-1.1})$.
+This proves \eqref{eq:budget} since $0.66<\log2$.
 
-First, for $\log X\le b_0 L/S$, independence gives
-$\E_*G(X)^\theta\le\exp(C_0(1+\log X))$. Hence
+First, independence gives $\E_*G(X)^\theta\le\exp(2(1+x))$.
+As $x\le L/(96 S)$, Markov's inequality gives
 \begin{equation}\label{eq:budget-tail}
-                  \Pr_*(G(X)>e^{L/3})\le e^{-L/(20S)}
+                  \Pr_*(G(X)>e^{L/10})\le e^{-L/(250S)} .
 \end{equation}
-when $b_0$ is sufficiently small. We will use this bound to
-keep a large enough denominator for every comparison.
+We will use this bound to keep a large enough denominator
+for every comparison.
 
 Second, for $\theta'=1/1000$ the same expansion gives
 \[
@@ -1447,26 +1499,44 @@ by restoring all omissions.
 
 Suppose henceforth $x>2t$. Set
 \[
- R_1=e^t,\quad R_0=D^{\lfloor 0.95t/\log D\rfloor},\qquad
-              W=\left\lceil\frac{10^{-9} L}{x\log D}\right\rceil\log D .
+ R_1=e^t,\qquad R_0=D^{\lfloor 0.95t/\log D\rfloor},\qquad
+ W=\left\lceil\frac{\min(0.001t,L/(3x))}{\log D}\right\rceil\log D .
 \]
-Then $W\gg L/x$, $W\le 0.001t$ and $W\ge K S$ for any required
-absolute $K$ on taking $b_0$ sufficiently small.
-Use $[1,R_0)$ as the first interval with total count at most $40t$.
-The subsequent complete intervals $[R_{i-1},R_i)$, $1\le i\le q$,
-have widths $w_i=\log(R_i/R_{i-1})$. Require their counts to lie
-between $w_i/2$ and $2w_i$.
-Take successively $w_{i+1}=\max(W,\lceil w_i/(2\log D)\rceil\log D)$
-as long as the next endpoint does not exceed $X$.
-The widths reach $W$ before we run out of space, since
-$w_1=(0.05+o(1))t$ and the sum of the decreasing widths
-up to that point is less than $t/4$ for large $N$.
-The remaining interval $[R_q,X)$ has width less than $W$.
-Require only that its count be at most $4W$. It may be empty.
-The total real loss from the count conditions is $O(L e^{-c W})$
-by the exponential moment bound in the proof of
-Theorem~\ref{thm:main}. Indeed the mean count on each interval
-of width $w$ is $w+O(1)$, and there are at most $L$ intervals.
+Then $W\gg L/x$, since $tx\ge2t^2\ge2\cdot10^{-6}L$.
+Also $W\le0.002t$ and $W\ge32S$ for large $N$.
+
+We specify the triples $(A,Y,C)$ for successive comparisons.
+Each compares the actual grid on $[A,C)$ with the experiment
+that uses real digits on $[A,Y)$ and a fresh grid on $[Y,C)$.
+The next comparison starts at this $Y$.
+\begin{enumerate}
+\item Use $(1,R_0,R_1)$ first. Require at most $40t$ digits
+on $[1,R_0)$ and between $0.75w$ and $1.30w$ digits on
+$[R_0,R_1)$, with $w=\log(R_1/R_0)$.
+\item For each successive power $Y$ of $D$ with
+$R_0<Y\le Xe^{-W}$ use
+\[
+        A=Y/D,\qquad C=\max(R_1,Ye^W),\qquad w=\log(C/Y).
+\]
+Require at least $0.75w$ digits on $[Y,C)$ and at most
+$1.30(w+\log D)$ on $[A,C)$. Here $W\le w\le (0.05+o(1))t$.
+\item For the last junction $Y_*$ require at most $1.30(W+\log D)$
+digits on $[Y_*,X)$, of width in $[W,W+\log D)$. We use a direct
+comparison there.
+\end{enumerate}
+At first the right endpoint stays at $R_1$ while the junction
+advances one cell at a time. Then both advance one cell at a time.
+This arrangement allows almost the whole product of the digits
+in a comparison to come from the interval after the junction.
+
+The total real loss from the count conditions is $O(L e^{-0.033W})$.
+Indeed the expected count on an interval of width $w$ is $w+O(1)$.
+The exponential moment bound in the proof of Theorem~\ref{thm:main}
+at $v=\log\alpha$, with $\alpha=0.75$ or $1.30$, gives the respective
+tail bound $O(\exp(-(\alpha\log\alpha-\alpha+1)w))$. The rate
+exceeds $0.034$ in both cases. Use $W+\log D$ in the upper tail
+for the final segment, and $v=1$ for the count below $R_0$.
+There are $O(L)$ tests.
 
 \subsection{Comparisons in residue space}
 
@@ -1539,30 +1609,28 @@ $e^{50t^2}$. Hence at $R_0$ the sum of norms over counts is
 at most $e^{3\epsilon t+O(\xi t)+o(t)}$.
 
 Center at $R_0$, costing at most a factor two, and use
-\eqref{eq:run} with $\sigma=9/10$ on $[R_0,R_1)$, whose count
+\eqref{eq:run} with $\sigma=3/4$ on $[R_0,R_1)$, whose count
 is at least $0.02t$. After extracting and summing the two
 count vectors, the sum of the signed norms at $R_1$ is at most
 \begin{equation}\label{eq:first}
-   e^{(\delta+3\epsilon)t+O(\xi t)+o(t)}(9/10)^{0.02t}
+   e^{(\delta+3\epsilon)t+O(\xi t)+o(t)}(3/4)^{0.02t}
                                        \le e^{-0.001t}
 \end{equation}
 on taking $\xi$ small enough. All constants in $O(\xi t)$
 here are independent of $\xi$.
 
-For $1\le i<q$ compare on $[R_{i-1},R_{i+1})$ with replacement
-at $R_i$, from uniform residues at any $n\mid N$.
-Use the temporary tests at scale $T=\log R_{i+1}$ on both
-intervals. They lie in $[e^{0.9T},e^T]$ since the widths are
-nonincreasing, $T\ge t+w_2$ and $w_1+w_2=(0.075+o(1))t$.
-The first width is at most twice the second. Thus
-\eqref{eq:pair}, coefficient extraction and summing over
+For each subsequent triple $(A,Y,C)$ start with uniform residues
+at any $n\mid N$. Use the temporary tests at scale $T=\log C$
+on both intervals. They lie in $[e^{0.9T},e^T]$ since their
+combined width is at most $(0.05+o(1))t$ and $T\ge t$.
+Thus \eqref{eq:pair}, coefficient extraction and summing over
 both count vectors cost at most
 \begin{equation}\label{eq:next}
-          T^{O(1)}e^{\delta w_{i+1}}(9/10)^{w_{i+1}/2}
-                                    \ll e^{-c W}.
+     T^{11/2+o(1)} e^{\delta w} (3/4)^{0.75 w}
+                                      \le e^{-0.033 W}.
 \end{equation}
-We used $T\le L$ and $W\ge KS$ with $K$ large enough after
-fixing the polynomial. We discard any path with an exceptional
+We used $T\le L$, $w\ge W\ge32 S$ and
+$0.75\log(4/3)-\delta-11/64>0.033$. We discard any path with an exceptional
 bin on either interval at real cost $O(e^{-cT})$ by
 \eqref{eq:exception}. Equations \eqref{eq:first} and
 \eqref{eq:next} sum the $L^2$ norms over the count records and
@@ -1573,14 +1641,15 @@ they will be removed within each comparison.
 \subsection{Numerator counts on the grid}
 
 Write $A,Y,C$ for the start, junction and end of either comparison,
-and suppose the entering denominator $n\mid N$ has $\log n\ge2L/3$.
+and suppose the entering denominator $n\mid N$ has $\log n\ge9L/10$.
 The two experiments on the grid are as follows.
 \begin{enumerate}
 \item Start uniformly on $0<m<n/A$ and run \eqref{eq:update}
 through to $C$.
 \item Take a real word up to $Y$ with law \eqref{eq:law}.
-Discard it if its count is outside the prescribed range.
-If it removes $r$, start the second interval uniformly on
+Discard it if its count already exceeds the prescribed upper
+bound for the first interval or the pair. If it removes $r$,
+start the second interval uniformly on
 $0<m<(n/r)/Y$ at denominator $n/r$, and run to $C$.
 \end{enumerate}
 In both experiments impose the count conditions and retain the
@@ -1591,27 +1660,27 @@ interior terminal ratio the condition at all intermediate cutoffs
 is automatic by Section~\ref{sec:words}.
 
 Under the count conditions, both the maximum word product and
-the number of words in a comparison are at most $e^{L/100}$.
-Indeed up to and including the first pair reaching width $W$,
-the upper logarithmic endpoint is at most $2t$ and each pair has
-at most $50t$ digits, so we can use $(1+50t)e^{100t^2}$.
-For remaining pairs including the last segment $[R_{q-1},X)$
-use $(1+6W)X^{6W}$, valid since $Wx\le 10^{-9}L+x\log D$.
+the number of words in a comparison are at most $e^{0.44L}$.
+Indeed for comparisons ending at $R_1$ there are at most $50t$
+digits, so we can use $(1+50t)e^{50t^2}$. For all other comparisons,
+including the final segment $[Y_*,X)$, use
+$(1+3W)X^{1.30(W+\log D)}$. This suffices since
+$1.30(W+\log D)x\le(1.30/3+o(1))L$.
 In particular every requested fresh grid is nonempty since
-$\log n\ge2L/3$ and also $X\le e^{L/100}$.
+$\log n\ge9L/10$ and also $X\le e^{L/1000}$.
 
 For an actual part from $A'$ to $C$ with entering denominator
 $n_0$ and word $u$, the open grid probability differs from
 $p_{A',C}(u)$ by $O(A'/n_0)$. Indeed by \eqref{eq:grid} the
 number of possible terminal numerators is
 $n_0/(CP_u)+O(1)$, and the number of inputs is $n_0/A'+O(1)$.
-Here $n_0\ge ne^{-L/100}$ even after a real first part.
-The summed errors are $O(e^{-L/3})$, averaging over the first
+Here $n_0\ge ne^{-0.44L}\ge e^{0.46L}$ even after a real first part.
+The summed errors are $O(e^{-0.01L})$, averaging over the first
 word in the second experiment. This also bounds the error of
 replacing the mass of each starting atom on the actual part
 by $A'/n_0$ after summing over that grid. The temporary
 restrictions can therefore be imposed and removed at their real
-cost plus $O(e^{-L/3})$.
+cost plus $O(e^{-0.01L})$.
 
 Impose them now. For a fixed count record and $G$ let $F$ be
 the difference of the two residue densities at $C$ as in
@@ -1639,60 +1708,71 @@ Multiplying its residue by $n'$ preserves compatibility and
 the modulus. The count of that class in the open interval
 differs from its expected count by at most one. Expand the
 square and apply the triangle inequality.
-In our application $\sum_i|c_i|\le2$, $M_i\le e^{L/100}$
-and $n'\ge ne^{-L/100}$. Thus after multiplying by $C/n'$ the
-error in \eqref{eq:sample-bound} is $O(e^{-L/2})$.
-The sum of absolute differences at this record and $G$ satisfies
+Write $p(F)=\sum_i|c_i|$ using one term per retained word in
+each experiment. Summed over the records and factors $G$, these
+masses total at most two. Moreover $M_i\le e^{0.44L}/G$.
+Indeed the first experiment uses the whole product divided by $G$.
+The second uses the product for the actual part divided by its
+own removed factor, which divides the full quotient. Consequently
 \[
+ \begin{aligned}
  \frac C{n'}\sum_{0<m'<n'/C}|F(m'/n')|
- \le \left(\frac C{n'}\sum_{0<m'<n'/C}|F(m'/n')|^2\right)^{1/2}
- \le \|F\|_2+O(e^{-L/4}).
+ &\le \left(\frac C{n'}\sum_{0<m'<n'/C}|F(m'/n')|^2\right)^{1/2}\\
+ &\le \|F\|_2+\sqrt{\frac{CG}{n}}\,\frac{e^{0.44L}}G p(F)
+ \le \|F\|_2+e^{-0.005L} p(F).
+ \end{aligned}
 \]
-At most $e^{L/100}$ combinations occur
-by counting words. Summing, using \eqref{eq:first} or
-\eqref{eq:next}, and removing the temporary restrictions, gives
-total error $O(e^{-cW})$ for each grid comparison.
+Summing, using \eqref{eq:first} or \eqref{eq:next}, and removing
+the temporary restrictions, gives total error
+$O(e^{-ct}+e^{-0.033W})$ for each grid comparison.
 
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:comparison}]
 Start on $0<m<N$, which changes the sum of absolute differences
-by at most $2/N$. Discard paths violating the count or open-grid
-conditions at any complete interval. Also require the cumulative
-removed factor to be at most $e^{L/3}$ there. This last test
-can be imposed at the end of each comparison, since the factor
-increases by divisibility. In particular all entering denominators
-of comparisons meet the hypothesis used above.
+by at most $2/N$. Discard terminations and insist on open output
+grids. At each right endpoint, including $X$, require the
+cumulative removed factor to be at most $e^{L/10}$. Earlier
+factor tests follow from the current one since this factor
+increases by divisibility. Also impose all count conditions
+introduced up to the current comparison. No surviving mass
+is renormalized.
 
-After the first comparison the approximate law through $R_1$
-consists of a real prefix through $R_0$ and one actual interval
-from a fresh grid. Inductively, after reaching $R_i$, append
-the actual steps through $R_{i+1}$ to both laws. This is a
-contraction for the sum of absolute differences, since the
-numerator and denominator at $R_i$ have been retained.
-Conditional on the real prefix through $R_{i-1}$ in the
-approximate law, apply the comparison on $[R_{i-1},R_{i+1})$.
-This gives a real prefix through $R_i$ followed by one actual
-interval. The intermediate cumulative factor test causes no
-conditioning of the fresh grid in this argument. One can
-append the actual steps to the last interval before imposing its
-factor test, then test at the new endpoint, since a path failing
-the earlier test also fails the later one. No surviving mass is
-renormalized.
+After a triple $(A,Y,C)$ our approximate law has a real prefix
+through $Y$ and an actual interval $[Y,C)$ from a fresh grid.
+We retain the cell counts, cumulative removed factor and final
+numerator. The first comparison gives this description at $R_1$.
+For the induction, suppose the next triple is $(Y,Y',C')$.
+Append the actual steps through $C'\ge C$ to both laws and apply
+the new tests. This contracts the sum of absolute differences,
+since the state at $C$ determines the continuation and all
+count tests can be applied to the retained record.
 
-After the comparison through $R_q$ append the remaining partial
-interval and require its count bound and an open output at $X$.
-Conditional on the real prefix through $R_{q-1}$, compare the
-entire actual segment $[R_{q-1},X)$ directly to its real word
-law by \eqref{eq:grid}, dropping the final numerator. The error
-is $O(e^{-L/3})$ by the word bound above. This includes the case
-$X=R_q$. Thus the retained records differ in absolute sum by
-$O(L e^{-cW})$ after at most $L$ comparisons.
+In the approximate law this gives a real prefix through $Y$
+and an actual interval $[Y,C')$ subject to the tests. Indeed
+the open condition at $C$ follows from the open output at $C'$,
+and the old factor test can be deferred to $C'$. Fix a real
+prefix through $Y$ with its original weight. If its removed
+factor exceeds $e^{L/10}$ both sides are discarded. Otherwise
+the entering denominator for the comparison on $[Y,C')$ is
+at least $e^{9L/10}$. Apply that comparison, retaining all
+count and factor tests as restrictions of the resulting records.
+The new real word on $[Y,Y')$ extends the prefix with its original
+probability by \eqref{eq:law}. Since the prefix weights sum to at
+most one, the comparison error is additive at each step.
 
-The real loss is $O(L e^{-cW})$ by the count bounds and
+Finally append the steps up to $X$ and impose the final tests.
+Given the real prefix through $Y_*$, compare the entire actual
+segment $[Y_*,X)$ directly to its real word law by \eqref{eq:grid},
+dropping the final numerator. The error is $O(e^{-0.01L})$
+by the word bound above. Thus the retained records differ in
+absolute sum by $O(L e^{-ct}+L e^{-0.033W})$.
+
+The real loss is $O(L e^{-0.033W})$ by the count bounds and
 \eqref{eq:budget-tail}. The grid loss is bounded by the real
 loss plus the error of comparison, by subtracting the two
 retained masses. This bounds the probability of termination at
-a digit below $X$. Restoring the omissions and using $W\gg L/x$,
-$W\ge KS$ with $K$ sufficiently large, proves the theorem.
+a digit below $X$. Restore the omissions. Since $W\ge32 S$,
+we have $L e^{-0.033W}\le e^{-0.001W}$. Now $W\gg L/x$ and
+$t\gg W$ prove the theorem.
 \end{proof}
 
 \section*{Verification and use of AI tools}

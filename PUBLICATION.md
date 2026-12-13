@@ -12,15 +12,16 @@ is part of the build.
 Take the uniform mean over integers from 1 through N, including the division
 that first produces zero. Write L = log N and S = log L.
 
-- Theorem 1.1 gives Q(N) ≫ L/S for every sufficiently large N and for the
+- Theorem 1.1 gives Q(N) ≥ L/(100 S) for every sufficiently large N and for the
   mean over coprime starts. The fraction of all starts of length at most j
-  is O(exp(-cL/j)) uniformly from 1 to b L/S, for absolute b, c > 0.
+  is O(exp(-cL/j)) uniformly from 1 to L/(100 S), for an absolute c > 0.
+  The proof gives no numerical threshold for N.
   In particular the fraction below c_B L/S is O_B(L^(-B)) for any fixed
   B > 0 with a sufficiently small c_B > 0.
 - Theorem 1.2 compares the joint law of the vector of digit counts in cells
   [D^i,D^(i+1)) truncated at X and the gcd of the product of **all** digits
   below X with N. The sum of absolute differences is O(exp(-c₀ L/log X))
-  through log X ≤ b₀ L/S for a sufficiently large absolute integer D. The
+  through log X ≤ L/(96 S) for a sufficiently large absolute integer D. The
   same bound holds for the probability of termination below the cutoff.
   There is a normal limit for the total count at growing cutoffs.
 - The theorem concerns a compressed record. At the upper end of this range
@@ -80,11 +81,30 @@ The literature comparison is preliminary. A search cannot certify priority.
    pairwise coprime factors can be tested at the initial numerator.
 6. In Section 6 the scale of the first pair differs from the later pairs.
    The first admits a subexponential prefactor. The later pairs need the
-   polynomial prefactor of (4.4). The order of choice is the absolute cell
-   ratio D, the width constant K and finally the cutoff constant b₀.
+   polynomial prefactor of (4.4). The junction then advances one cell
+   at a time. With the count vector retained, the cuts from earlier
+   comparisons can still be applied, even at a repeated right endpoint.
    Count and denominator restrictions discard mass without renormalizing.
-   Equation (6.7) compares signed sums, so small residue norm survives
-   the transfer to a short final grid.
+   In (6.7) the sum over records of the absolute coefficient masses is
+   at most two. This prevents a loss from the number of output records.
+
+## Numerical margins in the proof
+
+- The moment for G uses θ = 1/(4S). The exponent 2/96 from (6.1)
+  is less than 1/40 − 1/250, giving the loss bound (6.2).
+- The refinement after (4.8) has a local majorant tending to one at
+  primes. Two more steps raise the value at large primes to three.
+  Squaring and summing costs at most T^(9+o(1)). Each use of (4.15)
+  costs T^(1/2+o(1)) in norm, giving exponents 5 for a uniform input
+  and 11/2 in (4.4).
+- For x ≤ L/(96 S) the final width W is at least 32 S. The loss
+  0.75 log(4/3) − 0.0001 − 11/64 exceeds 0.033 in (6.5), and
+  0.033 × 32 exceeds 1. This absorbs O(L) comparisons.
+- With at most 1.30(W + log D) digits, the log of a word product
+  is at most (1.30/3 + o(1))L. In the sampling error, 0.44 is
+  strictly below half of 0.90. The upper range in Theorem 1.2
+  then leaves room to prove the lower tail up to L/(99 S) and
+  the mean bound with denominator 100.
 
 ## Reproduction
 

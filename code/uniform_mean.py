@@ -110,16 +110,24 @@ def advance(n, grid, edges, cap):
     return result
 
 
-def comparison(n, edges, joins, cap=None):
-    """Compare laws keeping the complete count record at every junction.
+def comparison(n, edges, windows, cap, bounds=()):
+    """Use a new fresh grid at every junction, with a nondecreasing right end.
 
-    Each join is an index in edges. Adjacent joins can span several cells.
-    The left and right halves of each comparison use the same real prefix.
+    Each triple (left, join, end) consists of indices in edges. A trial bound
+    (lo, hi, lower, upper) restricts the sum on cells [lo, hi). Bounds involving
+    earlier cells are tested again on the combined record, even at a repeated end.
     """
-    cap = n if cap is None else cap
-    assert edges[0] == 1 and joins[0] == 0 and joins[-1] == len(edges)-1
+    last = len(edges)-1
+    assert edges[0] == 1 and 0 < cap <= n and windows[0][0] == 0
     assert all(x < y for x, y in zip(edges, edges[1:]))
-    assert all(x < y for x, y in zip(joins, joins[1:]))
+    assert all(0 <= i < j < k <= last for i, j, k in windows)
+    assert all(a[1] == b[0] and a[2] <= b[2] for a, b in zip(windows, windows[1:]))
+    assert all(0 <= lo < hi <= last and lower <= upper for lo, hi, lower, upper in bounds)
+
+    def keep(counter):
+        return Counter({atom: p for atom, p in counter.items() if all(
+            hi > len(atom[0]) or lower <= sum(atom[0][lo:hi]) <= upper
+            for lo, hi, lower, upper in bounds)})
 
     @lru_cache(None)
     def actual(den, lo, hi, limit):
@@ -138,14 +146,15 @@ def comparison(n, edges, joins, cap=None):
         for (record, r), p in model(lo).items():
             for (suffix, h, z), q in actual(n//r, lo, hi, cap//r).items():
                 result[record+suffix, r*h, z] += p*q
-        return result
+        return keep(result)
 
-    full = approx = actual(n, 0, joins[1], cap)
+    full = approx = keep(actual(n, 0, windows[0][1], cap))
     total = Q()
     errors = []
-    for prev, mid, end in zip(joins, joins[1:], joins[2:]):
+    old = windows[0][1]
+    for prev, mid, end in windows:
         before = distance(full, approx)
-        full, unchanged = (advance(n, grid, edges[mid:end+1], cap)
+        full, unchanged = (keep(advance(n, grid, edges[old:end+1], cap))
                            for grid in (full, approx))
         assert distance(full, unchanged) <= before
         assert unchanged == restart(prev, end)
@@ -154,26 +163,32 @@ def comparison(n, edges, joins, cap=None):
         errors.append(str(step))
         total += step
         assert distance(full, approx) <= total
+        old = end
 
-    assert full == exact_grid(n, edges, cap)
-    final = model(joins[-1])
+    full, approx = (keep(advance(n, grid, edges[old:], cap)) for grid in (full, approx))
+    assert approx == restart(windows[-1][1], last)
+    assert full == keep(exact_grid(n, edges, cap))
+    final = keep(model(last))
     terminal = distance(project(approx), final)
     total += terminal
     error = distance(project(full), final)
     grid_mass = sum(full.values(), Q())
     model_mass = sum(final.values(), Q())
     assert abs(grid_mass-model_mass) <= error <= total
-    return dict(n=n, cap=cap, cutoffs=list(edges), joins=list(joins),
-                grid_mass=str(grid_mass), model_mass=str(model_mass),
+    return dict(n=n, cap=cap, cutoffs=list(edges), windows=list(map(list, windows)),
+                bounds=list(map(list, bounds)), grid_mass=str(grid_mass), model_mass=str(model_mass),
                 overlap_errors=errors, last_error=str(terminal), error_bound=str(total),
                 actual_error=str(error), positive_records=len(project(full)))
 
 
 def report():
-    return [comparison(n, edges, joins, cap) for n, cap in
+    small = ((1, 2, 3, 4, 6, 8, 10, 12),
+             ((0, 2, 5), (2, 3, 5), (3, 4, 6), (4, 5, 7)),
+             ((0, 2, 0, 1), (2, 5, 1, 3), (3, 5, 1, 2), (4, 6, 1, 2), (5, 7, 0, 2)))
+    powers = ((1, 2, 4, 8, 11), ((0, 1, 3), (1, 2, 3)), ())
+    return [comparison(n, edges, windows, cap, bounds) for n, cap in
             ((512, 8), (2310, 42), (4096, 4096), (5003, 5003), (7560, 54))
-            for edges, joins in (((1, 2, 3, 4, 6, 8, 10, 12), (0, 2, 4, 5, 7)),
-                                 ((1, 2, 4, 8, 11), (0, 1, 2, 3, 4)))]
+            for edges, windows, bounds in (small, powers)]
 
 
 if __name__ == '__main__':
