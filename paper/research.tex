@@ -11,7 +11,7 @@
 \newcommand{\E}{\mathbb E}
 \title{Pierce lengths at powers of two and general denominators}
 \author{Research with OpenAI Codex}
-\date{December 12, 2026}
+\date{December 13, 2026}
 \begin{document}
 \maketitle
 \paragraph{Status.}
@@ -24,7 +24,9 @@ family $n_y$ of \cite{meanproject}, Theorem~\ref{thm:tuned}
 gives $Q(n_y)\ge (1-o(1))y$. Proposition~\ref{prop:factor}
 estimates the mean log gcd in the comparison range, and
 Theorem~\ref{thm:factor-model} gives a second term for the
-independent model. These arguments are research drafts. Optimality and the full dyadic asymptotic remain open.
+independent model. Theorem~\ref{thm:gains} gives a matching upper bound
+for the number of steps that change the reduced denominator on
+$n_y$. These arguments are research drafts. Optimality and the full dyadic asymptotic remain open.
 For $N=2^k$, Theorem~\ref{thm:windows} gives $Q_k\gg k/\log k$.
 Theorem~\ref{thm:typical-windows} extends the same order to individual
 lengths outside a fraction $o(1)$ of the numerators.
@@ -1666,6 +1668,7 @@ identities, not an extension from $D\asymp\sqrt k$ to $D\asymp k$.
 \input{universal.tex}
 \input{tuned.tex}
 \input{factorization.tex}
+\input{gains.tex}
 \input{stopped-record.tex}
 
 \section{The random model can be solved, but is not the rational algorithm}
@@ -3459,5 +3462,8 @@ October 22, 2026, \path{pierce-length-mean/paper/pierce-length-mean.tex}.
 \bibitem{robbins} H.~Robbins, A remark on Stirling's formula,
 \emph{Amer. Math. Monthly} \textbf{62} (1955), 26--29,
 \url{https://doi.org/10.2307/2308012}.
+\bibitem{pinsky} R.~G.~Pinsky, Probabilistic proofs of some
+generalized Mertens' formulas via generalized Dickman distributions
+(2018), \url{https://arxiv.org/abs/1809.04888}.
 \end{thebibliography}
 \end{document}

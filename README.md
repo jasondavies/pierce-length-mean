@@ -51,6 +51,20 @@ the paper gives sample sizes and standard errors. All trajectories
 use integer division. The optional `--fast` switch on
 [the sampler](code/tuned_samples.py) uses python-flint.
 
+The [full trajectory bounds](paper/gains.tex) split the count into
+`D_1` steps that change the reduced denominator and `Z` steps that
+leave it unchanged. For `N=n_y`, the expectation of `D_1` is of order
+`y`, and for a modified family with extra copies of the larger primes
+it equals `y + O(y / log log y)`. Only the bound `E Z = O(y)` remains
+for a matching upper bound on either family. On the original grids
+before the last comparison cutoff, `Z` is asymptotic in probability
+to `exp(-EulerGamma) y / log y` and its longest consecutive run is
+asymptotic in probability to `log y / log log y`. The comparison
+does not give an upper bound for the uncapped mean of `Z`.
+[Data](data/gain_counts.json) include every start through `y=7` and
+sample counts through `y=4000`. The [collector](code/gain_counts.py)
+accepts `--fast` for the optional python-flint arithmetic.
+
 ## Powers of two
 
 Research started October 27, 2026. The full dyadic asymptotic is **unsolved**.
@@ -248,6 +262,7 @@ python3 code/merger_extremes.py > data/merger_extremes.json
 python3 code/universal.py > data/universal.json
 python3 code/tuned.py > data/tuned.json
 python3 code/tuned_samples.py > data/tuned_samples.json
+python3 code/gain_counts.py > data/gain_counts.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv

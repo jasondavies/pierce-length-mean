@@ -10,7 +10,7 @@
 \newcommand{\E}{\mathbb E}
 \title{A lower bound of order $\log N/\log\log N$ for\\ the mean length of finite Pierce expansions}
 \author{Research draft}
-\date{December 12, 2026}
+\date{December 13, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -25,7 +25,9 @@ Its proof uses Fourier estimates for ordered products of affine maps
 and a way of summing the contributions of words with a common
 ending when the denominators change along the two words.
 On a family of highly divisible denominators we obtain a
-lower bound with leading constant one on this scale. We also
+lower bound with leading constant one on this scale and matching
+bounds for the number of steps that change the reduced denominator.
+We also
 compute a second term in a probabilistic model for this family.
 \end{abstract}
 
@@ -108,6 +110,12 @@ according to the digit count. Section~\ref{sec:factor} estimates
 the decrease in the logarithm of the denominator at cutoffs in
 the comparison range. A probabilistic model predicts a full
 length of $y-(1-C_*+o(1))y/\log y$ on this family.
+Section~\ref{sec:gains} gives matching upper and lower
+bounds of order $y$ for the expected number of steps on the
+\emph{full} trajectory that change the reduced denominator.
+For a slightly modified family this expectation is asymptotic
+to $y$. The remaining problem for an upper bound on these
+families is to control the steps leaving the denominator unchanged.
 The order of the best uniform lower bound remains open.
 
 The comparison is for a pair of statistics. A comparison of all
@@ -2026,6 +2034,412 @@ $y$ & Sample size & $\overline\ell$ & Std.\ error
 \label{tab:factor}
 \end{table}
 
+\section{Which steps remain to be bounded on the tuned family?}
+\label{sec:gains}
+
+Use $N=n_y$, $L=\log N$, $S=\log L$ and $u=\log S$ as in
+Section~\ref{sec:tuned}. At a step with physical remainder
+$m_{i-1}$ write
+\[
+ d_i=(N,m_i),\qquad A_i=N/d_i,\qquad
+ H_i=\frac{d_i}{d_{i-1}}=(a_i,A_{i-1}).
+\]
+This follows from $m_i=N-a_im_{i-1}$ and includes the last
+division, for which $d_i=N$. Thus $H_i$ is the exact factor
+by which the reduced denominator drops. Let $\Omega$ count prime
+factors with multiplicity and let
+\[
+ D_b=\#\{1\le i\le\ell_N(m):\Omega(H_i)\ge b\},\qquad
+ Z=\#\{1\le i\le\ell_N(m):H_i=1\}.
+\]
+These statistics are for the \emph{whole} trajectory. In particular
+$\ell_N(m)=D_1+Z$.
+
+\begin{theorem}\label{thm:gains}
+For uniformly distributed $1\le m\le n_y$,
+\begin{equation}\label{eq:gains}
+             \E_N D_1\asymp y,\qquad
+             D_b/y\longrightarrow 1\quad\text{in }L^1
+\end{equation}
+for any integer sequence $b\to\infty$ with
+$b\le(1-\varepsilon)u$ for a fixed $\varepsilon>0$.
+For each fixed $B>0$ there exists $C_B$ such that
+$\Pr_N(D_1>C_By)\ll_B L^{-B}$. The same results hold on the
+coprime grid. In particular
+\[
+              Q(n_y)\ll y\quad\Longleftrightarrow\quad
+                         \E_N Z\ll y.
+\]
+\end{theorem}
+
+The number of steps at which the reduced denominator changes
+therefore has the proposed order of magnitude for the mean. The
+bound on $D_1$ applies even to the contribution from the steps
+after the last cutoff of Theorem~\ref{thm:tuned}. We quantify
+the estimate on the remaining steps \emph{before} that cutoff
+as well. Let $Z(X)$ count the indices with $a_i<X$ and $H_i=1$,
+and let $R(X)$ be the longest consecutive run of such indices,
+zero for an empty set. Write $\gamma_{\rm E}$ for Euler's constant.
+
+\begin{theorem}\label{thm:zero-gain}
+For $K$ a sufficiently large fixed constant set
+\[
+          X=\lfloor\exp(y(1-K/u))\rfloor .
+\]
+Then under $\Pr_N$,
+\[
+   \frac{Z(X)}{y/\log y}\ \longrightarrow\ e^{-\gamma_{\rm E}},
+    \qquad
+    \frac{R(X)}{S/u}\ \longrightarrow\ 1
+          \qquad\text{in probability}.
+\]
+The first convergence also holds in $L^1$ with $Z(X)$ replaced
+by $\min(Z(X),L^2)$. Moreover
+\[
+           \E_N\big(\Omega(A_J)\big)=(K+o(1))y,\qquad
+                J=\#\{i:a_i<X\}.
+\]
+\end{theorem}
+
+\subsection{The remaining prime factors}
+
+Take $B\ge 6$, $K\ge K_B$ as in Theorem~\ref{thm:tuned} and
+$t=\log X=y(1-K/u)+o(1)$. In what follows the notation
+$O_B$ may depend also on the fixed $K$. For each fixed $B$ we
+choose all constants required by Lemma~\ref{lem:gains-record}
+before fixing $K$. We have
+\[
+             \Omega(N)=y\sum_{p\le y}\frac1{p-1}
+                         +O(\pi(y))=y(u+O(1)).
+\]
+Here and below use \eqref{eq:weighted-mertens} and
+\eqref{eq:tuned-primes}. In the real experiment the remaining
+number of prime factors is $\Omega(N/G)=\sum_{p\le y}(e_p-V_p)_+$.
+From the mean and variance of $V_p$ in Proposition~\ref{prop:factor},
+\[
+ \E_*\left|\Omega(N/G)-(y-t)\sum_{p\le y}\frac1{p-1}\right|
+       \ll\sum_{p\le y}\left(1+\sqrt{y/p}\right)
+                  \ll y/\log y.
+\]
+The last step is partial summation using $\pi(x)\ll x/\log x$.
+We can also obtain a strong upper tail. For $0\le v\le1/4$,
+\[
+       \log\E_* e^{\pm v(V_p-\E_* V_p)}\ll v^2y/p
+\]
+as in \eqref{eq:tuned-reserve}, for either sign.
+Put $z=y/(\log y)^6$. Except on a set of probability
+$O_B(L^{-B-2})$, simultaneously for $p\le z$,
+\[
+ |V_p-t/(p-1)|\le C_B\sqrt{(y/p) S}
+              \quad\text{and}\quad e_p-V_p\ge Ky/(3u(p-1)).
+\]
+Indeed take $v$ a sufficiently large fixed multiple of
+$\sqrt{Sp/y}$ and sum over the primes. The total error from
+these bounds on $p\le z$ is $o(y)$. For $p>z$ the sum of all
+$e_p$ is $O(y(1+\log(y/z))/\log z)=o(y)$ by partial summation.
+Hence, with $P_z=\prod_{p\le z}p$,
+\begin{equation}\label{eq:gains-omega}
+             \Omega(A_J)=(K+o(1))y,\qquad P_z\mid A_J
+\end{equation}
+outside a set of grid probability $O_B(L^{-B})$.
+In fact transfer the preceding assertions for the remaining
+exponents to $N/G$ by Theorem~\ref{thm:tuned}. Passing to the
+actual $A_J$ can remove at most $v_p(m)$ further copies of $p$.
+With probability $1-O_B(L^{-B-2})$,
+$\log (m,N)\le C_B S^2$ by the exponential moment at $1/(4S)$
+in Proposition~\ref{prop:factor}. This loss is smaller than the
+margin at every $p\le z$. Formula \eqref{eq:gains-omega}
+also holds in mean absolute error $o(y)$ for the first quantity
+by the deterministic bound $\Omega(N)$.
+
+The count $J$ has $J=(1+o(1))y$ with the same exceptional bound
+by Theorem~\ref{thm:tuned} and the exponential moment of the
+independent count. For any $b\ge1$, deterministically,
+\begin{equation}\label{eq:gains-tail}
+         D_b\le J+\Omega(A_J)/b,\qquad D_b\le\Omega(N)/b.
+\end{equation}
+These estimates prove all the upper bounds of
+Theorem~\ref{thm:gains}, using the second inequality for the
+exceptional starts. The exceptional probability increases by
+at most $O(S)$ on restriction to coprime starts. The lower bounds
+will follow by recording a few alternatives for each digit.
+
+\subsection{Recording categories of digits}
+
+\begin{lemma}\label{lem:gains-record}
+Use the range of Theorem~\ref{thm:tuned}, increasing $K_B$ if
+necessary. For the selected digits in $[R_1,X)$, in order, record
+a label from a fixed finite alphabet at every digit. The label
+can be any function, possibly depending on $N$, of the current
+denominator $n_0$ and $h=(a,n_0)$ in \eqref{eq:un-step}.
+Here $n_0$ starts at $N$ before any digits, with no initial
+numerator cancellation. The conclusions of
+Theorem~\ref{thm:tuned} hold for the joint law of $(J,G)$ and
+the entire list of labels. One can in addition require
+$P_z\mid N/G$ instead of the weaker small-prime restriction
+of \eqref{eq:tuned-reserve}.
+\end{lemma}
+\begin{proof}
+The extra prime condition costs $O_B(L^{-B-4})$ in the real law,
+by the two-sided bound for $V_p$ above with a larger constant in
+the tail test. The same proof applies when $t$ is smaller, by
+monotonicity. In the pair comparison fix one list of labels on
+each of the two blocks, leaving $[R_0,R_1)$ unlabelled. On the
+first block this is among the extra exclusions allowed in
+Lemma~\ref{lem:tuned-ordered}. On the second block at a fixed
+count take the successive operators with the specified label
+at the corresponding position. For a prescribed list of $h$'s
+and the initial denominator, this is a deletion of the entire
+route or no deletion. The low estimates still hold since the
+deleted routes are independent of the occupied bins, and the
+weights of the remaining routes sum to at most one. The
+high estimates apply with the route restrictions at each of
+the last three steps. In \eqref{eq:un-D} a deleted term has
+coefficient zero. The common-ending calculation
+\eqref{eq:tuned-mult} is an upper bound after any further
+deletions. These observations give the same estimate as in
+Lemma~\ref{lem:tuned-ordered}, including with the last-cell
+count specified. In particular the first four norms still use
+positivity on the joined interval after dropping all label
+restrictions.
+
+For alphabet size $c$ the cost of summing the fixed-list bounds
+at one pair of ends is at most $c^{4M}=\exp(o(S))$. Increase
+the power of saving at fixed ends by two before making this
+sum. The costs of the temporary restrictions can be charged
+once, since the label events partition the words. In the
+iteration carry the concatenated list, so a real prefix already
+has its labels determined. No additional cost for previous
+lists is incurred, since the real prefix weights at each stage
+still sum to at most one. The grid count at an incomplete
+block works for arbitrary word restrictions. This proves the
+claim.
+\end{proof}
+
+Let $P_y=\prod_{p\le y}p$. For a selected digit in $[R_1,X)$
+we have on the event in \eqref{eq:gains-omega}
+\begin{equation}\label{eq:gains-squeeze}
+ \boldsymbol1_{(a,P_y)=1}
+ \ \le\ \boldsymbol1_{h=1}
+ \ \le\ \boldsymbol1_{H_i=1}
+ \ \le\ \boldsymbol1_{(h,P_z)=1}=\boldsymbol1_{(a,P_z)=1}.
+\end{equation}
+In fact $P_z\mid A_J\mid A_{i-1}\mid n_0\mid N$.
+Also $\Omega(H_i)\ge\omega((h,P_z))=\omega((a,P_z))$,
+where $\omega$ counts distinct prime factors.
+Record jointly the tests $h=1$, $(h,P_z)=1$, and
+$\omega((h,P_z))\ge b$. On the real side whenever $P_z\mid N/G$
+the last two tests can equally use $a$ in place of $h$, and
+the first dominates $(a,P_y)=1$. Thus the estimates for
+the actual grid follow by bounding statistics of the two
+recorded lists on the appropriate sides of the inequalities.
+We never require that the initial numerator be independent
+of the labels.
+
+\subsection{Counts and runs under independent selections}
+
+Partition $[R_1,X)$ into bins at scales as in the proof of
+Theorem~\ref{thm:tuned}, now with deterministic boundaries,
+for instance by subdividing each cell separately with $T$
+the logarithm of its right endpoint. The probability of a
+repeated bin is $O_B(L^{-B-4})$ by the sum of squared bin means.
+Conditional on the occupied bins and single occupation, the
+digits are independent with the harmonic weights $p_a$.
+Their number is $(1+o(1))y$ outside probability $O_B(L^{-B-4})$
+at our cutoff $t=y(1-K/u)+o(1)$. For each occupied bin
+and $w=z,y$, \eqref{eq:un-sieve} at $h=d=1$ gives
+\begin{equation}\label{eq:gains-rough}
+    \Pr_*((a,P_w)=1\mid\text{occupied bins, single occupation})
+       =(1+o(1))\prod_{p\le w}(1-1/p)
+       =\frac{e^{-\gamma_{\rm E}}+o(1)}{\log y}
+\end{equation}
+uniformly, by Mertens' product formula \cite{pinsky} and
+$\log z\sim\log y$.
+
+Further, in each such bin the variable $\omega((a,P_z))$ has
+mean $u+O(1)$ and variance $O(1+u)$. Indeed for every prime
+and every product of two distinct primes up to $z$ the
+probability of divisibility by that integer $d$ is
+$1/d+O(e^{2T^{1/5}}/Y)$ at bin left endpoint $Y$, by the
+progression estimate in the proof of \eqref{eq:un-sieve}.
+Summation costs a negligible error since $T\ge S^{60}$.
+The mean and variance bounds follow by summing the reciprocals
+of primes. Hence for $b\le(1-\varepsilon)u$ the probability
+of failing the third test with $a$ in place of $h$ is
+$O_\varepsilon(1/u)$. Conditional independence and the
+exponential moment bound show that at most $yu^{-1/2}$
+digits fail this test, outside probability $O_B(L^{-B-4})$.
+Applying Lemma~\ref{lem:gains-record} and
+\eqref{eq:gains-squeeze} proves $D_b\ge(1-o(1))y$ on the
+grid outside probability $O_B(L^{-B})$. Together with
+\eqref{eq:gains-tail}, including its deterministic bound on
+the exceptional set, this proves Theorem~\ref{thm:gains}.
+
+The counts for both $w$ in \eqref{eq:gains-rough}, divided
+by $y/\log y$, tend to $e^{-\gamma_{\rm E}}$ in probability
+and in mean, by the conditional means and the variance bound
+by the mean. More explicitly the event of relative deviation
+larger than $1/S$ from the conditional mean costs $O_B(L^{-B-4})$
+by the exponential moment bound. Transfer upper and lower
+bounds by Lemma~\ref{lem:gains-record} as in
+\eqref{eq:gains-squeeze}. This still gives convergence in
+mean at cap $L^2$, since $B\ge6$.
+
+For the longest run of successes under \eqref{eq:gains-rough}
+take $r_\pm$ to be the nearest integers to
+$(1\pm\varepsilon)S/u$, where $0<\varepsilon<1$. The union
+bound over possible starts gives probability at most
+$2y(C/S)^{r_+}=o(1)$ of a run of length $r_+$. Splitting the
+list into disjoint strings of length $r_-$ gives probability
+at most $\exp(-(y/(3r_-))(c_0/S)^{r_-})=o(1)$ of no run of
+length $r_-$, with $c_0>0$. Again transfer the two
+inequalities with the respective labels.
+
+It remains to check the digits below $R_1$. Their entire
+word can be compared to the real word with error $O_B(L^{-B})$.
+Indeed keep words of length at most $40\log R_1$, whose
+number is $\exp(O(S^{120}))$, apply \eqref{eq:un-grid}
+to each, and use the count tail. Their contribution to the
+count is negligible at the scale $y/\log y$, also with the cap.
+For runs, below $z$ at most digit one can pass $(a,P_z)=1$.
+Above $z$ use $z_0=\exp(S/u^2)<z$. The proportion of integers
+coprime to $P_{z_0}$ in $[A,2A)$, $A\ge z$, is $O(u^2/S)$.
+To verify this truncate inclusion and exclusion at the first
+even integer $k\ge 20u$. There are at most $(1+z_0)^k=\exp(o(S))$
+terms, and the main term differs from the product by at most
+$(\sum_{p\le z_0}1/p)^k/k!=o(1/S)$ by the adjacent truncations.
+Mertens' bound suffices for the product.
+
+Starting at an integer lower cutoff $a_0\ge z$, the next
+selected digit $a\ge a_0$ has probability $a_0/(a(a+1))$,
+by independence. The probability it is coprime to $P_z$ is
+$O(u^2/S)$ by summing dyadic intervals. After that success the
+same assertion applies from $a+1$. For any $r\ge1$ the probability
+of $r$ consecutive successes between $z$ and $R_1$ is at most
+\[
+                 O(1+\log R_1)(C u^2/S)^r .
+\]
+Indeed start at $\lceil z\rceil$ or just after any selected digit
+in this interval, conditioning on its selection. At
+$r=\lceil\varepsilon S/u\rceil$ this tends to zero. On the grid
+the same bound with an $o(1)$ error suffices by
+\eqref{eq:gains-omega}. Thus any run crossing $R_1$ has at most
+$o_{\Pr}(S/u)$ extra digits. Letting $\varepsilon$ decrease to
+zero proves Theorem~\ref{thm:zero-gain}.
+
+\subsection{A nearby family with an asymptotic count of all changes}
+
+We can place extra prime powers at relatively large primes,
+keeping just enough of the smaller primes up to the comparison
+point. In particular there is a sequence of denominators $M_y$
+with $\log M_y\sim y\log y$ and
+\begin{equation}\label{eq:gains-modified}
+         \E_{M_y}|D_1-y|=o(y),\qquad
+               Q(M_y)=y+\E_{M_y} Z+o(y).
+\end{equation}
+Here $D_1$ and $Z$ have the same meaning with $M_y$ in place
+of $n_y$. This statement holds for the entire iteration, without
+truncation. We give a construction which also makes the number
+of steps with small positive gain negligible.
+
+Put $U=\log\log y$, $\delta=U^{-2}$ and take a sufficiently
+large fixed real $C$. One can use
+\[
+ M_y=\prod_{p\le y}p^{f_p},\qquad
+ f_p=\left\lceil
+ \left(1+\delta+\frac{C}{U}\boldsymbol1_{p>\sqrt y}\right)
+ \frac y{p-1}\right\rceil.
+\]
+Use $L=\log M_y$, $S=\log L$, $u=\log S$, so $u\sim U$,
+and take $X=\lfloor e^y\rfloor$. Then
+\[
+  L=(1+\delta+C/(2U))y\log y+O_C(y)
+\]
+by \eqref{eq:tuned-primes}. For independent selections up to
+$X$, outside probability $O_B(L^{-B-4})$ we have
+$|V_p-y/(p-1)|\le C_B\sqrt{(y/p)S}$ for $p\le z$ as before.
+Hence the remaining exponent at each of these primes is at least
+$\delta y/(2(p-1))$ and at $p>\sqrt y$ in this range is
+at least $Cy/(2U(p-1))$. Summing $\log p$ times this latter
+bound gives
+\[
+           \log(M_y/G)\ge C L/(10U),\qquad P_z\mid M_y/G.
+\]
+At the same time
+\begin{align*}
+  \Omega(M_y/G)
+  &\ll_B \delta y (1+u)+
+            (C/U)y\sum_{\sqrt y<p\le y}\frac1{p-1}
+         +\sum_{p\le z}(1+C_B\sqrt{(y/p)S})+\sum_{z<p\le y} f_p\\
+  &\ll_{B,C} y/U.
+\end{align*}
+Here the sum of $1/(p-1)$ on $(\sqrt y,y]$ is $O(1)$.
+
+These estimates are sufficient to use the proof of
+Theorem~\ref{thm:tuned} up to $X$. Indeed the two conditions
+on the right of \eqref{eq:tuned-reserve} are replaced by the
+last lower bound and the divisibility by $P_z$, which are both
+monotone along prefixes. The proof of
+Lemma~\ref{lem:tuned-ordered} only uses $P\mid n/r$ with
+$P=\prod_{p\le\sqrt y}p$, the support of $M_y$ on $p\le y$,
+and $S\sim\log y$. The product and word counts for a pair
+of blocks fit the new lower bound on the denominator since
+$4M\log X\sim4A_B L/u$, choosing $C$ sufficiently large
+after $A_B$ for a fixed $B\ge6$. Therefore both the count
+comparison and Lemma~\ref{lem:gains-record} hold with this
+power of saving. Passing to the physical denominator costs
+at most $O_B(S^2)$ copies at each prime off an event of
+probability $O_B(L^{-B})$ as before. This is smaller than
+the remaining margin even at $p=z$.
+
+Consequently $\E_{M_y}\Omega(A_J)=O_C(y/U)$ and
+\[
+ \E_{M_y}\min(Z(X),L^2)\sim e^{-\gamma_{\rm E}}y/\log y,
+       \qquad \E_{M_y}|\min(J,L^2)-y|\ll_C\sqrt y+1
+\]
+by the same two label tests and the variance of the real count.
+On $J\le L^2$ we have $J-Z(X)\le D_1\le J+\Omega(A_J)$.
+On $J>L^2$ use $D_1\le\Omega(M_y)\ll y(1+u)$ and the
+exceptional probability $O_C(L^{-B})$. This proves
+\eqref{eq:gains-modified} with error $O_C(y/U)$.
+The same argument with the third label shows
+$\E_{M_y}(D_1-D_b)=o(y)$ for the sequences $b$ in
+Theorem~\ref{thm:gains}.
+
+\subsection{Checking the decomposition}
+
+The runs for the original family $n_y$ in
+Table~\ref{tab:gains} use the same samples as
+Table~\ref{tab:factor}. Here $R$ is the longest run on the
+\emph{complete} trajectory. The final column tests the size
+of the contribution still to be bounded. Although the numbers
+are small, Theorem~\ref{thm:zero-gain} concerns an earlier
+cutoff and does not predict the point of termination.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$y$ & $\overline{D_1}$ & $\overline Z$ & $\overline R$
+    & $\overline Z\log y/y$\\
+\midrule
+100  &   76.665 &  12.585 & 2.067 & 0.5796\\
+300  &  246.322 &  31.360 & 2.349 & 0.5962\\
+1000 &  851.469 &  85.793 & 2.583 & 0.5926\\
+2000 & 1732.873 & 155.335 & 2.738 & 0.5903\\
+4000 & 3518.367 & 287.592 & 2.958 & 0.5963\\
+\bottomrule
+\end{tabular}
+\caption{Sample averages for changes and steps without a change.}
+\label{tab:gains}
+\end{table}
+The program \path{code/gain_counts.py} computes reduced steps
+with initial cancellation. The tests compare it to gcds of
+physical remainders. The saved data in \path{data/gain_counts.json}
+also contain exact enumerations for $3\le y\le7$, histograms of
+the longest run, and separate measurements before and after
+the auxiliary cutoffs of \path{code/tuned_samples.py}.
+
 \begin{thebibliography}{9}
 \bibitem{ahn} M.~W.~Ahn, Uniform lower bounds for the average length
 of finite Pierce expansions (2026), \url{https://arxiv.org/abs/2610.26594}.
@@ -2044,5 +2458,8 @@ October 22, 2026, \path{pierce-length-mean/paper/pierce-length-mean.tex}.
 \bibitem{pnt} M.~Eberl and L.~C.~Paulson, The Prime Number Theorem,
 \emph{Archive of Formal Proofs}, September 19, 2018,
 \url{https://isa-afp.org/entries/Prime_Number_Theorem.html}.
+\bibitem{pinsky} R.~G.~Pinsky, Probabilistic proofs of some
+generalized Mertens' formulas via generalized Dickman distributions
+(2018), \url{https://arxiv.org/abs/1809.04888}.
 \end{thebibliography}
 \end{document}
