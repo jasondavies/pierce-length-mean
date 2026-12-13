@@ -164,9 +164,10 @@ from `verification/`. The audit checks each public theorem in the project.
 The optional `--verify-pdf` checks byte equality to the tracked PDF. This
 requires the same TeX environment. The scripts pin the PDF date and archive
 metadata. A TeX distribution or font change can change the PDF bytes.
-The Lean verification covers the specific finite statements listed in the
-supplement. The analytic estimates and the two main theorems have written
-proofs and still need independent review.
+The Lean verification proves the deduction of Theorem 1.1 from Theorem
+1.2 and the short-length estimate on both grids. Theorem 1.2 still
+requires a complete Lean proof. The supplement lists which intermediate
+estimates have been checked. Independent review remains necessary.
 
 ## Author decisions before circulation
 

@@ -21,6 +21,11 @@ SOURCE = ROOT / "paper" / (NAME + ".tex")
 SUPPLEMENT = (
     "verification/README.md", "verification/lean-toolchain",
     "verification/lakefile.toml", "verification/lake-manifest.json",
+    "verification/PierceWords.lean",
+    "verification/PierceIndependent.lean",
+    "verification/PierceShort.lean",
+    "verification/PierceStatements.lean",
+    "verification/PierceMean.lean",
     "verification/verify.py", "verification/Axioms.lean",
     "verification/PierceResidues.lean", "verification/PierceGrid.lean",
     "verification/PierceSampling.lean", "verification/PierceEnding.lean",
