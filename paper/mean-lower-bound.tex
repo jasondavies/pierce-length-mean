@@ -4650,6 +4650,570 @@ before smoothing and the measured mean square after smoothing.
 The tests check finite identities. The asymptotic estimates
 are analytic.
 
+\section{Which parts of the factorization history can be retained?}
+\label{sec:records}
+
+Return to $N=n_y$, $L=\log N$, $S=\log L$, $u=\log S$.
+We can keep much more than the product of the factors removed
+from the denominator. In particular we can record this product
+separately for each group of three successive digits. When
+the remaining numerator is included, groups of two and groups
+of three behave differently.
+
+Use the cancellation rule \eqref{eq:un-step} starting with
+denominator $N$, without cancelling the initial numerator.
+Thus $h_i=(a_i,n_{i-1})$ with $n_0=N$, $n_i=n_{i-1}/h_i$.
+At the end of the digits below $X$ write $J$ for the number
+of digits, $G=\prod_{i\le J}h_i$, and $m'$ for the current
+numerator at denominator $N/G$. Equivalently, $Gm'$ is
+the physical remainder. Allow $m'=0$.
+
+Use $R_1=\lceil\exp(S^{60})\rceil$ as before. Keep the count and
+product of the removed factors below $R_1$. Number the subsequent
+selected digits from one in increasing order. For each $p\le y$
+choose an integer $k_p\in[1,K]$ where $K$ is fixed. Group these
+later positions into consecutive groups of $k_p$ positions, with
+a possibly shorter final group. In each group keep the sum of the
+$v_p(h_i)$. The group boundaries can differ between primes.
+Let $\mathcal H$ be this record including $J,G$ and the early
+count and product, and set
+\[
+   \mathcal R=(\mathcal H,m'),\qquad
+   d_y=\frac1u\sum_{p\le y}\frac{\log k_p}{p-1}.
+\]
+The grid law of the record uses the usual uniform starting
+numerator. Let $W(\mathcal R)$ be the number of starting
+numerators on that grid giving exactly the specified record.
+
+\begin{theorem}\label{thm:recsize}
+Suppose $t=\log X$ with $X$ integral, $t\asymp y$ and
+$(1-t/y)u\to+\infty$. Uniformly over the choices of the $k_p$,
+\begin{equation}\label{eq:recsize}
+      \frac{\log W(\mathcal R)}{tu}-(d_y-1)_+
+                      \longrightarrow 0\qquad\text{in probability}.
+\end{equation}
+Here the record is obtained from a uniform starting numerator.
+For $k_p=k$ for all primes, $d_y=\log k+o(1)$. In particular
+the limit of the first term is zero for $k=2$ and
+$\log3-1$ for $k=3$.
+\end{theorem}
+
+We give the comparison behind this theorem explicitly. For a
+fixed sufficiently large $A$ put $M=\lceil AS/u\rceil$ and
+$Y=\lfloor X e^{-4M}\rfloor$. In a second experiment use
+independent selections up to $Y$ and remove the corresponding
+factor $G_Y$. At $Y$ draw a fresh uniform integer
+\[
+                   0<m<\frac{N}{G_Y Y}.
+\]
+Use the grid algorithm from this numerator at denominator
+$N/G_Y$ through all digits below $X$. Join the two parts before
+recording $\mathcal R$, remembering to use the actual terminal
+numerator of the second part. If the grid is empty, return a
+separate symbol. Denote the resulting law by $\nu$ and
+the original grid law by $\mu$.
+
+\begin{theorem}\label{thm:rectv}
+Let $\eta>0$ be fixed. For a sufficiently large $A$ and then
+a sufficiently large $C$, depending on $\eta,K$, the following
+hold for $y/10\le t\le y(1-C/u)$.
+\begin{enumerate}
+\item If $d_y\ge1+\eta$ then
+$\|\mu-\nu\|_{\rm TV}\ll L^{-8}+\exp(-cM)$ with $c>0$.
+Also the marginal law of $\mathcal H$ differs from its
+independent selection law through $X$ by $O(L^{-8})$ in
+total variation.
+\item If $d_y\le1-\eta$ then
+$\|\mu-\nu\|_{\rm TV}=1-o(1)$.
+\end{enumerate}
+The same conclusions hold with any smaller fixed positive
+multiple of $y$ as the lower endpoint.
+\end{theorem}
+
+The second assertion of part 1 will also imply that the later
+gains in groups of three carry almost all the information of
+the original numerator as $t/y\to1$. Part 2 concerns a record
+that \emph{includes} $m'$. It gives no such obstruction for
+the gain history alone.
+
+\subsection{Regular histories under independent selection}
+
+Let $z=y/(\log y)^6$ and put $P_z=\prod_{p\le z}p$.
+Use the reserve conditions
+\begin{equation}\label{eq:recreserve}
+              P_z\mid N/G,\qquad \log(N/G)\ge C L/(10u).
+\end{equation}
+These hold in the real experiment except on a set of probability
+$O(L^{-30})$, for fixed large $C$, by the proof of
+\eqref{eq:gains-omega} and \eqref{eq:tuned-reserve}.
+Both are inherited by earlier positions.
+
+For clarity we record a useful description of the real
+experiment on $[R_1,X)$. Conditional on the singly occupied bins
+and no repeated bin, the digits in these bins are independent
+with the harmonic weights used in \eqref{eq:un-sieve}.
+Choose the bins inside cells of logarithmic width between 1
+and 2, using the scale of the cell's right endpoint. We can
+respect any bounded number of additional prescribed boundaries
+by choosing the cells separately on the resulting intervals of
+logarithmic width at least 2. The probability of a repeat is
+$O(L^{-30})$.
+
+Within each occupied bin the vector $(v_p(a))_{p\le y}$ can be
+replaced, at total cost $O(L^{-30})$ over the whole range,
+by independent variables $V_p$ with
+\[
+                \Pr(V_p=i)=(1-1/p)p^{-i},\qquad i\ge0 .
+\]
+Take a new vector at every selection. To verify this at scale
+$T$ use \eqref{eq:un-sieve} at $d=1$ with denominator
+$\prod_{p\le y}p^{\lceil T\rceil}$. Its proof depends on the
+number of primes and the bound $h\le\exp(T^{1/3})$, not on
+these exponents. For every product $h$ below this bound the
+relative error is $O(e^{-T^{4/5}})$, and none of the
+artificial exponents can be exhausted there. In the independent
+vector the moment of the product at $1/(4S)$ is $O(1)$
+by the product in \eqref{eq:un-budget}. Hence the omitted
+probability is $\ll\exp(-T^{1/3}/(4S))$ and the bin law
+has the same tail bound up to the relative error. There are
+at most $2y$ selections except with exponentially small
+probability. This proves the asserted replacement.
+It can be used conditionally on any earlier word.
+
+In the case $d_y\ge1+\eta$ impose the following test on
+each comparison block above $R_1$. For the estimate intersect the original prime groups
+with each block, retaining the two possible partial groups at
+its boundaries. In a stretch of $b$ consecutive
+positions in the block let
+\[
+   D_b^*=\sum_{2K<p\le z}(\log k_p)
+           \sum_{\substack{i\text{ in complete }p\text{ groups}\\
+                           \text{contained in the stretch}}}
+                    v_p(h_i),
+\]
+where a complete group has its original size $k_p$. Require
+\begin{equation}\label{eq:rectest}
+         D_b^*\ge (1+\eta/2)u b
+                  \qquad\text{for all } b\ge \epsilon M.
+\end{equation}
+Here $\epsilon>0$ will be a sufficiently small fixed constant.
+This test is available from the sums in the record separated
+at the two block boundaries. It can be imposed successively
+as the right end advances, since at that end it uses only
+groups already complete.
+
+The total cost in the real experiment is $O(L^{-30})$ on
+choosing $A$ large after $\epsilon$. In fact, off the failure
+of \eqref{eq:recreserve}, all copies at $p\le z$ in the
+selected digits are removed. Discard at most $K$ positions
+at each end of a stretch. On the remaining positions use
+the independent vectors above. The mean weighted sum per
+position is $d_yu+O_K(1)$, since the omitted reciprocal prime
+sums are bounded. The logarithm of the centered moment
+generating function at $-\theta$ is $O_K(\theta^2 u)$ for
+$0<\theta\le1$. This follows by twice differentiating
+the logarithm of the geometric series at each prime, with
+second derivative $O_K(1/p)$ on this interval.
+The failure probability for each stretch is $O(\exp(-c_{\eta,K}ub))$.
+Sum over all pairs of ends among the at most $2y$ positions.
+This argument works for any subsequent choice of the blocks.
+
+
+\subsection{The cost of keeping separate products}
+
+Here we modify the proof of Lemma~\ref{lem:tuned-ordered}
+to retain all the products just described. The usual digit
+and bin tests and \eqref{eq:recreserve} are in force. For
+$T\ge S^{60}$ give every component $r$ an additional index
+consisting of its record in the current block so far, including
+partial groups. In a pair of blocks also retain the record of
+the first block as a separate index. The norms always sum
+over these indices, and we write $M_j$ for the sum of the
+suprema of the norms after $j$ digits.
+
+We explain why the estimates through \eqref{eq:un-recurse}
+and \eqref{eq:un-v} continue to hold. For a fixed incoming
+index and $h$ the outgoing index is determined or the route
+is deleted. In particular each low step uses the same
+$u_h(n/r)$ and has at most one destination for that route.
+The low estimates sum over routes with the same weights,
+and the low contraction factor on centered input can be
+taken to be $S^{-1}$ by the reserve, as in
+Lemma~\ref{lem:tuned-ordered}. The high estimates in
+\eqref{eq:un-plus} fix the incoming indices separately and
+pay for at most $H^i$ outgoing routes for $i\le3$ at each
+one, with $H=\exp(T^{1/3})$. There is still one common
+orthogonal projection on the last digit in the equal-digit
+term, since the new record places no restrictions on the
+residue variable. In \eqref{eq:un-D} the coefficient
+$c(rh)$ now means the coefficient at the updated index.
+Thus no bound on the cardinality of the set of records
+enters these estimates.
+
+Consider a common ending of $b$ digits from any fixed
+incoming index. Write $t'$ for its product of removed factors.
+For a specified outgoing record $\rho$, the sums for each
+prime over the intersections of the groups with this ending
+are known, by subtracting the known part at the beginning.
+Write $e_{p,I}$ for such a sum on an intersection $I$ of
+length $r_{p,I}$, and set
+\[
+            D(\rho)=\prod_{p,I}
+               \binom{e_{p,I}+r_{p,I}-1}{r_{p,I}-1}.
+\]
+This bounds the number of lists of individual factors producing
+the given data. As in \eqref{eq:tuned-mult}, using the bin
+estimate separately on each list, we have
+\[
+    \sum_{\xi\ {\rm giving}\ \rho} B_R(\xi)
+               \le (C_1/S)^b D(\rho)/t'.
+\]
+The record and the incoming index determine $t'$.
+It follows from \eqref{eq:un-D} iterated as in
+\eqref{eq:un-sum} that the total cost of the common ending,
+including the supremum at each output, is at most
+\begin{equation}\label{eq:recending}
+                 (C_1/S)^{b/2}\sum_{\rho}\frac{\sqrt{D(\rho)}}{t'}.
+\end{equation}
+
+For a long ending use \eqref{eq:rectest}. Multiply the
+summand by
+\[
+             \exp\big((D_b^*-(1+\eta/2)ub)/2\big)\ge1 .
+\]
+Now drop all remaining restrictions and sum over nonnegative
+prime exponents independently. For a complete group at
+$2K<p\le z$ the local series is
+\[
+       \sum_{e\ge0}\binom{e+k_p-1}{k_p-1}^{1/2}
+                       \frac{k_p^{e/2}}{p^e}
+                   =1+\frac{k_p}p+O_K(p^{-2}).
+\]
+For an intersection of length $r$ without the extra factor
+$k_p^{e/2}$ the sum is at most $(1-1/p)^{-r}$,
+by omitting the square root on the binomial coefficient.
+Since the intersection lengths at each prime sum to $b$,
+the product of all local bounds has logarithm at most
+$bu+O_K(b)$ by \eqref{eq:weighted-mertens}. Consequently
+\eqref{eq:recending} is bounded by
+\[
+      \begin{cases}
+        \exp(-\eta u b/4+O_K(b)) & b\ge\epsilon M,\\
+        \exp(u b/2+O_K(b)) & b<\epsilon M.
+      \end{cases}
+\]
+The short case uses only the untilted series.
+In particular there are constants $a\in(0,1/10)$ and $C_2$
+depending at most on $\eta,K$ for which the cost is
+\begin{equation}\label{eq:recdecay}
+             \le E\,S^{-2ab},\qquad E=\exp(C_2\epsilon M u).
+\end{equation}
+This cost uses all the new indices even for $b=1$.
+
+Here are details for applying the recurrence. For a block of
+at most $10M$ digits from uniform input, its first four norms
+are $T^{O(1)}$ by the low envelope with the last steps
+estimated by $1/(hg)$, which still sums over $h$.
+Use \eqref{eq:recdecay} in place of the ending cost in
+\eqref{eq:un-sum}. It follows from \eqref{eq:un-v} that
+\[
+            \max_{j\le 10M} M_j\le T^{O(1)} E .
+\]
+Indeed the sum of the contributions with low inputs uses
+$\sum_{b\ge0} S^{-2ab}\le2$, and the terms with earlier
+norms are absorbed since $T^{O(1)} E e^{-10^{-9}T}=o(1)$.
+The same bound applies to a joined pair through three
+additional positions past the first block. In this use
+\eqref{eq:rectest} on a common ending straddling a boundary
+is used on its two pieces separately, giving at most $E^2$
+in place of $E$. For a first block $[R_0,R_1)$ the ordinary
+unlabelled estimate is polynomial, even retaining its total
+factor. For that first block followed by at most three
+positions, apply the common-ending proof with an unlabelled
+initial piece using \eqref{eq:un-sum} and a final
+piece costing at most $S^{O(1)}$. A specified total at the
+boundary separates the two products, so the two sums over
+factors multiply as upper bounds. These uses of the joined
+bounds permit dropping the count split by positivity, or
+imposing the boundary in the record at a fixed count by
+restricting the bins on the respective sides.
+
+Subtracting the component masses from the first output
+now gives centered input to the second block. For its
+first four norms use positivity on the joined pair and
+the mass subtraction as in \eqref{eq:un-run-signed}, at
+cost $T^{O(1)} E^2$. For a second count $j$ the recurrence
+with $s_0=S^{-1}$ and \eqref{eq:recdecay} gives
+\begin{equation}\label{eq:reccompare}
+                     M_j\le T^{O(1)} E^3 S^{-a j}.
+\end{equation}
+In detail take the maximum of $S^{ai}M_i$ for $i\le j$,
+sum the geometric weights $S^{-ab}$, and absorb the high
+errors as above, including the factor $S^{3a}$ from the
+bounded offsets. The same bounds apply if counts in a fixed
+number of portions cut at bin boundaries are specified.
+As in Lemma~\ref{lem:tuned-ordered}, insert constant phases
+on bins in each portion of the second interval and extract
+coefficients by integration. On the first interval such
+restrictions only lower the positive input. Choose
+$\epsilon$ so that $3 C_2\epsilon<a/2$. For $j\ge M$
+the bound \eqref{eq:reccompare} is at most $L^{-30}$ on
+taking $A$ sufficiently large since $T\le L$.
+
+
+\subsection{Comparison on the grid}
+
+\begin{proof}[Proof of part 1 of Theorem~\ref{thm:rectv}]
+For the marginal on $\mathcal H$ use exactly the blocks of
+Theorem~\ref{thm:tuned} above $R_1$, with the present $M$.
+Start at $R_1$ with the original first comparison through
+$[R_0,R_1)$, retaining the early count and product. For
+each subsequent pair use \eqref{eq:reccompare}. Separate
+the records at block boundaries, keeping the offset of the
+groups for the next block as determined by the count so far.
+This is extra information that can be forgotten in forming
+$\mathcal H$. Within any comparison the incoming offset
+is fixed by the earlier prefix, or by the first count when
+starting the second block. The tests used to obtain
+\eqref{eq:reccompare} are imposed internally to each block.
+The test for all stretches within a block follows from the
+real event proved above, even when a group meeting the
+boundary is not used in that test.
+
+The grid argument \eqref{eq:un-grid}--\eqref{eq:un-grid-mass}
+applies with the newly separated indices. In fact a pair of
+blocks with at most $10M$ digits each uses at most
+$(1+10M)^2 X^{20M}$ words and products bounded by the same
+quantity. This is at most $\exp(CL/(10^4 u))$ by choosing
+$C$ sufficiently large after $A$. The initial comparison
+and the pair involving $[R_0,R_1)$ easily fit this bound
+by their smaller upper cutoffs. Every nonempty component
+in the grid calculation comes from at least one word,
+so this also bounds the number of components. The lower
+bound in \eqref{eq:recreserve} gives a rounding error
+exponentially small in $L/u$ even after summation. The
+temporary digit and bin tests are paid for once across
+the disjoint records. As in Theorem~\ref{thm:tuned}, the
+number of terms from the choices of endpoints and counts,
+including all iterations, costs at most a fixed power of $L$
+(one may use $L^{15}$). The real prefix weights at any
+one stage sum to at most one. Impose the width limit and
+cell count limits there with failure probability $O(L^{-30})$.
+An incomplete final interval, for the marginal law, is
+handled by the direct real word comparison. This proves
+the asserted marginal estimate.
+
+For the full record we instead use the count-based blocks
+only up to $Y_0=\lfloor Y e^{-4M}\rfloor$. Join any incomplete
+last block there to $[Y_0,Y)$, or use $[Y_0,Y)$ alone if
+the previous block ends exactly at $Y_0$. Finish with
+$[Y,X)$. Require both fixed intervals to have between $M$
+and $8M$ digits. This fails with real probability
+$O(e^{-cM})$ by the count tails. The joined block is
+complete for the purpose of \eqref{eq:reccompare}, and
+has fewer than $10M$ digits. At given ends the decision
+to join an incomplete part requires only its count, as no
+earlier cell boundary in that part can have reached $M$.
+The proof with the two adjoining fixed intervals works with
+the same width restriction on the incomplete part and
+cell boundaries respecting $Y_0,Y$. No decision before
+the current block needs to use a later selection.
+
+At the last comparison, retain the actual grid output
+at $X$ on both sides. One law has now been replaced by a
+real prefix to $Y$ followed by the fresh grid interval,
+which is the experiment defining $\nu$. The omitted probability
+on this side is bounded by the real costs just given and
+the direct word comparison on this single terminal grid
+interval. The grid mass lost in the successive restrictions
+is then bounded by the loss on this side plus the accumulated
+comparison error. This proves the first assertion.
+\end{proof}
+
+\subsection{Sizes of atoms in the resampling experiment}
+
+\begin{lemma}\label{lem:recatoms}
+In the range of Theorem~\ref{thm:rectv}, with no restriction
+on $d_y$, a random record $r$ drawn from $\nu$ satisfies
+\[
+        \log\big(N\nu(r)\big)=(d_y-1+o_{\Pr}(1))tu .
+\]
+This holds for any fixed $A>0$ with $C$ sufficiently large
+depending on $A,K$.
+\end{lemma}
+\begin{proof}
+Refine the experiment by keeping the full word below $R_1$,
+the count $j$ in $[R_1,Y)$, all group products split at
+$Y$, and the actual word $w$ in $[Y,X)$. We continue to
+keep $m'$. Work first on a subprobability of mass $1-o(1)$.
+
+On the real portion keep the reserve at $Y$, at most
+$40\log R_1$ early selections, no repeated bins above
+$R_1$, and individual removed factors in $[R_1,Y)$
+at most $e^{S^6}$. This last restriction costs $o(1)$
+even when $S^6$ in the exponent is replaced by $S^5$,
+by the geometric comparison and its product moment.
+Also $j=(1+o_{\Pr}(1))t$. On the terminal grid portion
+keep $|w|\le 8M$, $\Omega(P_w)\le S^5$ and $0<m'<(N/G)/X$.
+This still gives mass $1-o(1)$ by \eqref{eq:un-grid} and
+the count tail. For the prime factor restriction, in the
+real law the expected $\Omega(P_w)$ is $O((M+1)S)$ by
+summing multiples of each prime power up to $X$ on
+$[Y,X)$ with harmonic weights. Explicitly, at a power $d$
+the sum is at most $(1+\log(X/Y))/d$ up to an absolute
+factor, and $\sum_{p^a\le X}p^{-a}\ll S$.
+
+For the part $[R_1,Y)$ use $D(\rho)$ defined above with
+the groups cut at $Y$. In the real law,
+\begin{equation}\label{eq:reclists}
+                     \log D(\rho)=(d_y+o_{\Pr}(1))tu .
+\end{equation}
+Indeed, at a prime in a group of length $r$ the logarithm
+of the binomial coefficient for $e$ copies is at most
+$e\log r$, by counting assignments of distinguishable copies.
+It equals $e\log r$ for $e\le1$. Replacing it by $e\log r$
+in complete groups costs in expectation $O_K(t)$, since
+in a group of at most $K$ independent geometric variables
+$\E e(e-1)\ll_K p^{-2}$. Here and in the following estimates
+we may use the geometric vectors on their successful coupling
+event. The copies at $p>z$ contribute $o(tu)$ in probability
+even before truncation at the available exponents, by the
+reciprocal prime sum on $(z,y]$. End groups of fewer than
+$k_p$ positions cost $O_K(u)$ in expectation. Below $z$ the
+reserve means the full valuations are used. Finally the
+sum with weights $\log k_p$ over the independent vectors
+has conditional mean $j d_y u$ and variance $O_K(ju)$
+given the occupied bins. These estimates prove
+\eqref{eq:reclists}.
+
+Let $g_0$ be the product removed below $R_1$ and
+$t'=G_Y/g_0$. For a record coming from individual factors
+of size at most $e^{S^5}$ in $[R_1,Y)$, all $D(\rho)$
+possible lists at this record have every factor at most
+$e^{S^6}$. In fact each position receives copies from
+positions at distance less than $K$. Every list is feasible
+because each final prime sum is at most the available
+exponent. The reserve at the end implies the same reserve
+at every intermediate position. Given the occupied bins
+and the early word, each such list has probability between
+\[
+                 \frac{(c_1/S)^j}{t'}\quad\text{and}\quad
+                 \frac{(c_2/S)^j}{t'}
+\]
+for fixed $c_1,c_2>0$, by \eqref{eq:un-sieve} and the
+bounds on the remaining primes from $P_z$ and $P_y$.
+This uses the probabilities in the original bins with
+only single occupancy imposed, before discarding large
+factors. The joint probability of $j$ and no repeated bin
+is at least $\exp(-o(tu))$ with probability $1-o(1)$,
+since there are at most $2y+1$ relevant values of $j$
+and we can discard those of probability below $e^{-\sqrt t}$.
+The early word has probability at least $\exp(-O(S^{120}))$
+by \eqref{eq:reverse-law}, and $\log g_0=O(S^{120})$.
+Thus the log probability for these refined prefix data is
+\[
+                -\log G_Y+(d_y-1+o_{\Pr}(1))tu.
+\]
+At fixed $w,m'$ there is exactly one possible starting
+numerator at $Y$ for a record realized by the experiment,
+by the affine inverse. Its probability is
+$(1+o(1))G_Y Y/N$. Since $\log Y=O(t)=o(tu)$, the refined
+subprobability has the asserted typical atom size.
+
+The number of refinements of a given record on this retained
+set is $\exp(o(tu))$. The early word costs at most
+$\exp(O(S^{120}))$ choices. Given $j$ and $G_Y\mid N$ there
+are at most $\exp(O(y))$ choices so far by \eqref{eq:anc-max}.
+For $w$ invert from the fixed physical endpoint $Gm'>0$ at
+denominator $N$, with the original digits. All inverted
+states are less than $N$, so each digit divides a nonzero
+integer less than $N$. Encoding its prime copies by their
+indices in that integer, as in Lemma~\ref{lem:multi-inverse},
+costs $\exp(O(S^6))$ possibilities since
+$\Omega(P_w)\le S^5$ and $|w|\le8M$. Once $w,G_Y$ are known
+the group products split at $Y$ are determined.
+
+To see why these costs suffice, if there are at most $D_0$
+refinements then a sampled refined atom has probability
+at least $e^{-\sqrt t}/D_0$ times that of the coarse atom
+except on a set of mass at most $e^{-\sqrt t}$. Also removing
+a subprobability of mass $o(1)$ changes probabilities by a
+factor at most two outside a set of probability $o(1)$.
+This proves the lemma for the unrefined law.
+\end{proof}
+
+
+\begin{proof}[Proof of part 2 of Theorem~\ref{thm:rectv}]
+If $d_y\le1-\eta$, outside mass $o(1)$ each atom of $\nu$
+has probability at most $e^{-\eta tu/2}/N$ by
+Lemma~\ref{lem:recatoms}. The support of $\mu$ has at most
+$N$ elements, hence has $\nu$-mass $o(1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:recsize}]
+For $d_y\ge1+\eta$ the comparison gives
+$\mu(r)/\nu(r)=1+o_{\Pr}(1)$ for a sampled atom, by summing
+absolute differences and using Markov's inequality. Hence
+the estimate follows from Lemma~\ref{lem:recatoms} since
+$N\mu(r)=W(r)$.
+
+Fix arbitrarily small $\eta>0$. For $d_y<1+\eta$ multiply
+$k_p$ by a common fixed integer $b$ on a subset of the
+primes chosen successively to bring $d_y$ into
+$[1+\eta,1+2\eta]$. Indeed take $\log b>2+2\eta$, and
+note that each increment is at most $\log b/u$.
+The new sizes are bounded by $bK$ and all groups of a
+given prime remain aligned from the beginning. The resulting
+record is a function of the old one. Therefore its multiplicity
+bounds the old multiplicity from above, and its log multiplicity
+divided by $tu$ is at most $2\eta+o_{\Pr}(1)$.
+Since $C$ in the comparison can be any required fixed constant
+under the hypothesis on $t$, letting $\eta$ decrease proves
+\eqref{eq:recsize}.
+\end{proof}
+
+\subsection{Information and the outstanding part of the mean}
+
+Take $k_p=3$ for all $p$ and $t/y\to1$ in the range of
+Theorem~\ref{thm:recsize}. Then
+\[
+                    H_{\rm Sh}(\mathcal H)\sim\log N
+\]
+for the Shannon entropy with natural logarithms on the grid.
+Indeed the entropy of $\mathcal R$ is
+$L-\E_\mu\log W(\mathcal R)=L-o(L)$ by
+\eqref{eq:recsize}, since $tu=o(L)$ and $0\le\log W\le L$.
+Moreover $H_{\rm Sh}(m'\mid\mathcal H)\le
+\E_\mu\log(1+N/G)=o(L)$ by \eqref{eq:factor-mean} or
+the prime estimates for \eqref{eq:gains-omega} with
+$t/y\to1$. For example, sum the bounds
+$\E_*(e_p-V_p)_+\ll (y-t)/(p-1)+1+\sqrt{y/p}$
+with weights $\log p$ and use Theorem~\ref{thm:tuned}.
+The same entropy conclusion holds for the full ordered list
+of removed factors by refinement.
+
+The comparison with $\nu$ controls any bounded test of the
+entire subsequent path, since its remaining numerator and
+denominator are known. It does not give uniform integrability
+of the subsequent number of steps without a change of
+denominator. In particular a very small exceptional mass
+can still affect the proposed upper bound on $Q(n_y)$.
+
+
+\paragraph{Finite calculations.}
+The examples in \path{data/records.json} replace $R_1,Y,X$
+by $2,7,18$ respectively. At $N=n_6=43200$ there are
+$41532$ distinct records including the numerator when all
+$k_p=1$, $34272$ for pairs, and $30768$ for triples.
+At these very small cutoffs the comparison distances are small
+in all three cases. These data test the definitions and are
+far outside the limiting regime of Theorem~\ref{thm:rectv}.
+The programs \path{code/records.py} and \path{code/test_records.py}
+compare the two cancellation conventions without reducing
+the initial numerator, enumerate the resampling law with
+rational probabilities, and verify the binomial factors
+by distributing small numbers of prime copies.
+
 \begin{thebibliography}{99}
 \bibitem{ahn} M.~W.~Ahn, Uniform lower bounds for the average length
 of finite Pierce expansions (2026), \url{https://arxiv.org/abs/2610.26594}.

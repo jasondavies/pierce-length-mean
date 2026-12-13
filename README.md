@@ -99,6 +99,23 @@ does not give an upper bound for the uncapped mean of `Z`.
 sample counts through `y=4000`. The [collector](code/gain_counts.py)
 accepts `--fast` for the optional python-flint arithmetic.
 
+The [grouped history theorem](paper/records.tex) retains much of
+the arithmetic information beyond the total gcd. Use the convention
+of dividing out only the factors removed by digits. Keep the remaining
+numerator and products of removed factors in consecutive groups of k
+selected digits after the initial cutoff. If t = log X is comparable to y
+and (1-t/y) log log log N tends to infinity, the number W of starting
+numerators giving the same record as a uniform start satisfies
+
+    log W / (t log log log N) -> max(log k - 1, 0) in probability.
+
+In particular a fresh grid near the final cutoff succeeds in total
+variation with groups of three, and fails with groups of two, for the
+joint record including the remaining numerator. The result extends to
+different group sizes at different primes. The [checks](code/test_records.py)
+include the resampling law computed by [exact enumeration](data/records.json).
+The theorem leaves the uncapped contribution of the later steps open.
+
 The [uncapped estimates](paper/uncapped.tex) give, on the original
 family and for some absolute positive c, the mean number of digits
 below X as the harmonic number H_X minus one with error O(X^(-2))
@@ -372,6 +389,7 @@ python3 code/multiples.py > data/multiples.json
 python3 code/ancestry.py > data/ancestry.json
 python3 code/reciprocals.py > data/reciprocals.json
 python3 code/average.py > data/average.json
+python3 code/records.py > data/records.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
