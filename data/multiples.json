@@ -1,0 +1,120 @@
+{
+  "averages": [
+    {
+      "b1": 5,
+      "b2": 16,
+      "cutoff": 10,
+      "e": 6,
+      "full_tv": "258636007387/1044074631600",
+      "grouped_tv": "124103719609/544734590400",
+      "k": 13,
+      "past_n": "29178061/847463175",
+      "units": false
+    },
+    {
+      "b1": 5,
+      "b2": 16,
+      "cutoff": 10,
+      "e": 6,
+      "full_tv": "20259653/43243200",
+      "grouped_tv": "27239887/64864800",
+      "k": 13,
+      "past_n": "203/4680",
+      "units": true
+    },
+    {
+      "b1": 5,
+      "b2": 16,
+      "cutoff": 10,
+      "e": 30,
+      "full_tv": "914399/6350400",
+      "grouped_tv": "250914271/1816214400",
+      "k": 7,
+      "past_n": "12157/1351350",
+      "units": false
+    },
+    {
+      "b1": 5,
+      "b2": 16,
+      "cutoff": 10,
+      "e": 30,
+      "full_tv": "11453/35280",
+      "grouped_tv": "1211921/4233600",
+      "k": 7,
+      "past_n": "1/336",
+      "units": true
+    },
+    {
+      "b1": 5,
+      "b2": 16,
+      "cutoff": 10,
+      "e": 120,
+      "full_tv": "157273/2268000",
+      "grouped_tv": "311609/4536000",
+      "k": 5,
+      "past_n": "0",
+      "units": false
+    },
+    {
+      "b1": 5,
+      "b2": 16,
+      "cutoff": 10,
+      "e": 120,
+      "full_tv": "5291/28350",
+      "grouped_tv": "64979/362880",
+      "k": 5,
+      "past_n": "0",
+      "units": true
+    }
+  ],
+  "pairs": [
+    {
+      "cutoff": 12,
+      "e": 2,
+      "equal_first": 644,
+      "first": 7,
+      "free_step": 632,
+      "frequencies": 126,
+      "k": "11",
+      "near_first": 632,
+      "r": 7,
+      "records": 608
+    },
+    {
+      "cutoff": 12,
+      "e": 6,
+      "equal_first": 408,
+      "first": 4,
+      "free_step": 1440,
+      "frequencies": 96,
+      "k": "5",
+      "near_first": 1440,
+      "r": 13,
+      "records": 1440
+    },
+    {
+      "cutoff": 12,
+      "e": 10,
+      "equal_first": 908,
+      "first": 5,
+      "free_step": 2784,
+      "frequencies": 170,
+      "k": "7/3",
+      "near_first": 6896,
+      "r": 18,
+      "records": 6568
+    },
+    {
+      "cutoff": 12,
+      "e": 3,
+      "equal_first": 1048,
+      "first": 7,
+      "free_step": 1152,
+      "frequencies": 224,
+      "k": "20",
+      "near_first": 1168,
+      "r": 17,
+      "records": 1152
+    }
+  ]
+}

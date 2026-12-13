@@ -3560,6 +3560,363 @@ real partitions. They check the bounds on the two stopping
 positions, the composition of removed factors and the
 frequency multiplicities used in \eqref{eq:space-pairs}.
 
+\section{A longer comparison for most multiples}
+\label{sec:multiples}
+
+We can take a larger first product when averaging over
+denominators. This gives a further saving in the complete
+mean on a sequence. In particular, on a set of denominators
+whose counting function is $x^{1-o(1)}$, we obtain
+\begin{equation}\label{eq:multi-mean}
+ \log Q(N)\le L/4-\sqrt8\,W+
+       \sqrt2\,(1-\gamma+\log\zeta(5/4)+o(1))W/u
+\end{equation}
+where $L=\log N$, $u=\log\log L$ and $W=\sqrt{Lu}$.
+We will specify the set by a divisibility condition with an
+exceptional set of explicitly bounded relative size. No claim
+on the exponent $1/4$ itself follows.
+
+Let $E,K$ be positive integers, $B=EK$, and take
+$N=Ek$ with $K\le k<2K$. In the proof of the comparison write
+$L=\log B$, $S=\log L$, $\Delta=L/S^3$. Use the same
+two-part stopping rule as in Theorem~\ref{thm:space-transfer}
+but with
+\begin{equation}\label{eq:multi-cuts}
+ b_1=L-\tfrac12\log E-\Delta,\qquad
+ b_2=L-\Delta,\qquad 2\le X\le\exp(L/S^6).
+\end{equation}
+Write $v,w$ for the two words, $q$ for the first crossing
+digit or zero, and $\eta(v)$ for a label taking at most
+$\exp(o(\Delta))$ values, specified independently of $k$.
+
+\begin{theorem}\label{thm:multi}
+Let $\delta_k$ be the total variation distance between the
+grid at denominator $N=Ek$ and the real law for
+\[
+                (q,\ |v|,\ (N,P_v),\ \eta(v),\ w).
+\]
+Then
+\[
+            \frac1K\sum_{K\le k<2K}\delta_k
+                      \ll \exp(-c L/S^5)
+\]
+for an absolute $c>0$ and sufficiently large $B$. The same
+bound holds for the coprime grid.
+\end{theorem}
+
+\subsection{Counting integral inverse paths}
+
+A key point is that the following bound also applies to
+formal inverse paths, with no range conditions on remainders.
+Put $J_0=10^{-4}L/S^4$, and retain only words $v$ with
+digits $<X$ and $\Omega(P_v)\le J_0$.
+
+\begin{lemma}\label{lem:multi-inverse}
+For integers $A,z$, $|A|,|z|\le B^4$, not both zero, the
+number of retained words satisfying
+\[
+                    z\equiv A C_v\pmod {P_v}
+\]
+is at most $\exp(0.002\Delta)$. The same bound holds for the
+number of retained words with a fixed product.
+\end{lemma}
+\begin{proof}
+The congruence permits successive integer inversions
+$z\gets(A-z)/a$ in reverse digit order. Indeed if $a$ is
+last and $v=v'a$, division leaves the congruence modulo
+$P_{v'}$. Conversely the final congruence is necessary
+for these inversions. The number of digits is at most
+$J_0+1$ since at most one is one. At every step
+$|A-z|\le B^5$ by the triangle inequality and this length
+bound. If $A-z\ne0$, a digit with $i$ prime factors counted
+with multiplicity has at most $(10L)^i$ choices, by recording
+each prime among the divisors of $|A-z|$.
+
+There is at most one step with $A=z$. For $A=0$ the nonzero
+input remains nonzero. Otherwise the exceptional step gives
+zero, and the next step, if present, gives $A/a$. Unless
+$a=1$, the ratio to $A$ belongs to $(0,1)$ and stays there
+under subsequent inversions. Digit one can occur only at the
+end of the inverse process. Thus an exceptional digit costs
+at most a single factor $X$. Recording the length, the
+position of this step if any and the ordered list of prime
+counts costs at most $(2+J_0)^{J_0+4}$ possibilities. The
+total is bounded by $X(10L)^{J_0}(2+J_0)^{J_0+4}$, which
+suffices. For a fixed product use the assignment of prime
+copies in Theorem~\ref{thm:space-transfer}.
+\end{proof}
+
+\subsection{The close pairs of frequencies}
+
+For clarity allow the coefficient and the scale of the
+denominators to be $E_0,K_0$ with $E_0$ a positive integer,
+$K_0\ge1/2$ real, $B_0=E_0K_0\le B$,
+$B_0\ge B e^{-\Delta/20}$. This will allow a coprimality
+restriction. Use retained words with $R\le P_v<2R$,
+$1\le R\le B$, and $H\le h<2H$ with $H\ge1$. Associate
+to $(v,h)$ the point
+\begin{equation}\label{eq:multi-point}
+        (\alpha,\beta)=(B_0 h/P_v,\ -E_0 h C_v/P_v).
+\end{equation}
+For two such points call them close if
+$|\alpha-\alpha'|\le1$ and
+$\|\beta-\beta'\|_{\mathbb R/\mathbb Z}\le 1/K_0$.
+
+\begin{lemma}\label{lem:multi-pairs}
+The number of ordered close pairs is at most
+\begin{equation}\label{eq:multi-pairs}
+   e^{0.01\Delta}\big(RH+ E_0(R^2/B_0)^2(1+H/R)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $P=P_v$, $P'=P_{v'}$, $C=C_v$, $C'=C_{v'}$.
+Closeness implies that the integers
+\[
+    d=hP'-h'P,\qquad
+    z=E_0(hCP'-h'C'P)-l P P'
+\]
+satisfy $|d|\le J=4R^2/B_0$, $|z|\le E_0J$ for some integer
+$l$. If $d=0$, ignore the second coordinate and use
+\eqref{eq:space-pairs}, which did not require spacing of
+distinct fractions, with Lemma~\ref{lem:multi-inverse}.
+If $d\ne0$ then
+\[
+        z\equiv E_0d C\pmod P,\qquad
+        z\equiv E_0d C'\pmod {P'}.
+\]
+Hence there are at most $e^{0.004\Delta}$ choices of the two
+words at fixed $d,z$. Once these are given, the first linear
+equation allows at most $1+H(P,P')/R$ choices of $h,h'$.
+Moreover $(P,P')$ divides both $d$ and $z$. The sum of
+$(|d|,|z|)$ over $1\le |d|\le J$, $|z|\le E_0J$ is
+$O(E_0 J^2\log(2J))$ for $J\ge1$, by summing over common
+divisors, including at $z=0$. The range is empty for $J<1$.
+These bounds prove \eqref{eq:multi-pairs}.
+\end{proof}
+
+\subsection{Testing many grids at once}
+
+We need a bound for sums at the points in
+\eqref{eq:multi-point}. Take $m$ intervals as in
+Lemma~\ref{lem:space-rectangle}, with $Z\le B_0$, and
+$x_i$ the points at the same relative position in them.
+For integer $K_0\le j<2K_0$ and $1\le i\le m$ allow
+arbitrary $c_{j,i}$ of modulus at most one. Put
+\[
+ g(s,t)=\sum_{j,i}c_{j,i} e\left(s\frac{j x_i}{K_0}
+                                              +t\frac j{K_0}\right).
+\]
+For any $F\ge1$, the sum of $\sup |g|^2$ over unit squares
+of the integer lattice meeting $[-F,F]\times[0,K_0]$ is
+\begin{equation}\label{eq:multi-sieve}
+                  \ll (F+Z\log(2B)) K_0^2 m .
+\end{equation}
+To see this, apply the elementary integral estimate in
+the proof of \eqref{eq:space-sieve} first in $s$ at fixed
+$j$, using the points $jx_i/K_0$ of spacing at least $1/Z$.
+Orthogonality in $t$ over one period $K_0$ gives the sum
+over $j$ times $K_0$. The enlarged $t$ range needed here
+is covered by a bounded number of periods. These integral
+bounds also apply to $\partial_s g,\partial_t g$ and
+$\partial_s\partial_t g$, since the corresponding multipliers
+are bounded. On each square the supremum squared is bounded
+by a constant times the integral of the sum of the four
+squares, by the one-dimensional unit interval estimate in
+each coordinate. This proves \eqref{eq:multi-sieve}.
+
+The evaluation for a prefix and frequency uses
+$g(\alpha,K_0\beta)$, with the second coordinate reduced
+modulo $K_0$. Two evaluations in the same square come from
+a close pair. Therefore for $F=2B_0 H/R$ and
+$|a_{v,h}|\le1$ we have
+\begin{equation}\label{eq:multi-bilinear}
+ \frac1{K_0}\left|\sum_{v,h} a_{v,h}\,
+                        g(\alpha,K_0\beta)\right|
+ \le e^{0.01\Delta}
+      \left[\left(RH+ E_0(R^2/B_0)^2(1+H/R)\right)
+                          (B_0 H/R+Z)m\right]^{1/2}.
+\end{equation}
+Indeed use Cauchy--Schwarz over squares with the count of
+evaluations as one factor, then apply
+\eqref{eq:multi-sieve} and Lemma~\ref{lem:multi-pairs}.
+We use only $R\le B_0$. A common sign change of the two
+coordinates has no effect on the bound.
+
+Now take any common group of retained prefixes of like
+parity and any common group of admissible intervals, with
+a subset of those intervals tested on each grid of size
+$E_0j$. The chosen subset may depend on $j$. The sum of
+absolute errors in these counts, normalized by the respective
+grid sizes and divided by $K_0$, is at most
+\begin{equation}\label{eq:multi-errors}
+        e^{0.02\Delta}
+        \left(\sqrt{m/B_0}+\sqrt{E_0}\,R/B_0\right).
+\end{equation}
+Here the main term after normalization for a pair $(v,I_i)$
+is $|I_i|/P_v$ as before.
+
+To prove this, divide the $j$'s by the sign of the error,
+using upper or lower tests as appropriate. Repeat the
+smoothing calculation in Lemma~\ref{lem:space-rectangle}
+with $\rho=B^{-3}/10$. The phases from the interval
+endpoints in integer scale are
+\[
+      e\left(\epsilon h E_0 j (x_i-C_v)/P_v\right)
+          =e\left(\epsilon(\alpha j x_i/K_0+\beta j)\right).
+\]
+The factor $1/(E_0j)$ is at most $1/B_0$ and can be absorbed
+after extracting $1/B_0$ into the $c_{j,i}$, as can the
+choices of intervals and the bounded factors in the
+relative-position integral. As in that calculation, on
+a dyadic group indexed by $H$ apply
+\eqref{eq:multi-bilinear} with factor
+\[
+        \ll\frac1{B_0}\min(H^{-1},B_0/(RZ))\,
+                              \min(1,(\rho H)^{-2}).
+\]
+For the smaller frequencies the shift integrations are
+permitted since $\rho\le B_0/(R Z)$. The constant term
+error is negligible by the fixed-product count.
+
+For detail put $H_0=RZ/B_0\le R$. At $H\le H_0$ use the
+bound at $H_0$ before the smoothing multiplier, since
+the other factors are nondecreasing there. At $H\ge H_0$
+the bound before that multiplier is nonincreasing. At
+$H=H_0$ the squared bound apart from the exponential
+factor is
+\[
+       \ll \frac{m}{B_0}+
+                    \frac{E_0 R^2}{B_0^2}\frac mZ .
+\]
+Use $m\le Z$ and sum the groups with the smoothing multiplier
+to obtain \eqref{eq:multi-errors}.
+
+\subsection{Retaining a gcd that depends on the grid}
+
+\begin{proof}[Proof of Theorem~\ref{thm:multi}]
+We give the argument also for the subgrids with denominators
+$N/t$, $t\mid N$, $t\le e^{\Delta/20}$, retaining the original
+$N$ in the statistic. Fix $t$ and put $g=(E,t)$, $a=t/g$.
+The condition $t\mid N$ says $a\mid k$. Put
+\[
+       j=k/a,\quad E_0=E/g,\quad K_0=K/a,\quad
+                      B_0=B/t,\quad N=tE_0j.
+\]
+We may assume $K_0\ge1/2$, as otherwise there are no terms.
+
+As before the first-word law is compared with total error
+$O(e^{-0.8\Delta})$ on each grid by the interval bound, since
+$B_0 e^{-b_1}/X^2\ge e^{0.8\Delta}$. This deals with first
+noncrossings and permits deletion of all unretained first
+words at total cost $O(\exp(-cL/S^5))$ on each grid by the
+same exponential moment of $\Omega$.
+For retained crossing words group by the first crossing
+digit, length, label and dyadic product interval, but
+\emph{omit} the gcd at this stage. Group second words by
+interval lengths as in Theorem~\ref{thm:space-transfer}.
+There are $e^{o(\Delta)}$ groups in total, with
+\[
+          R\le e^{b_1}X,\qquad Z\le 2e^{b_2}X^2,\qquad
+          \sqrt{E_0}\,R/B_0,\ Z/B_0\le e^{-0.9\Delta}.
+\]
+Both terms in \eqref{eq:multi-errors} are therefore small.
+
+Here is why the gcd can be restored without a large loss.
+Take any event, allowed to vary with $j$. In a fixed group
+let $f_{j,i}(d)$ be its indicator on second interval $i$
+when the recorded gcd is $d$. Expand by divisor inversion
+\[
+ f_{j,i}((P_v,N))=
+  \sum_{\substack{d\mid P_v\\d\mid N}} b_{j,i}(d),
+ \qquad b_{j,i}(d)=\sum_{l\mid d}\mu(d/l) f_{j,i}(l).
+\]
+It suffices to use $d$ with $\Omega(d)\le J_0$, and
+$|b_{j,i}(d)|\le 2^{J_0}$. In the smoothing argument for
+the event we first choose upper or lower tests for its
+nonnegative indicators and only then expand. For fixed $d$
+take just the prefixes with $d\mid P_v$, and multiply
+$c_{j,i}$ by $\boldsymbol1_{d\mid N} b_{j,i}(d)$ in
+\eqref{eq:multi-bilinear}. We can sum over $d$ there
+at cost at most $e^{0.01\Delta}$ in addition to the
+displayed bound. Indeed use Cauchy--Schwarz over the joint
+index of $d$ and the unit square. The count of pairs of
+evaluations in common squares is now multiplied by at most
+$2^{J_0}$ because $d$ must divide both products. The
+integral proof of \eqref{eq:multi-sieve} uses
+$\sum_{j,i}|c_{j,i}|^2$ in place of its bound
+$O(K_0 m)$. Summed over the new $d$, this is multiplied by
+at most
+\[
+        4^{J_0}(1+10L)^{J_0+1}\le e^{0.002\Delta},
+\]
+since a fixed $N\le2B$ has at most $(1+10L)^{J_0+1}$
+divisors with $\Omega(d)\le J_0$. This proves the claimed
+loss. The constant term error needs no expansion.
+
+Thus the sum over $j$ of the total variation errors,
+divided by $K_0$, is $O(\exp(-cL/S^5))$. Indeed choose on
+each grid a maximizing event and sum the absolute bounds
+for the groups. This gives the full-grid statement at $t=1$.
+For the coprime average use inclusion and exclusion as in
+Theorem~\ref{thm:space-transfer}. The tail above
+$e^{\Delta/20}$ costs $O(\exp(-c\Delta/S))$ pointwise by
+the same Euler product. The shorter sum has absolute
+coefficients $1/t$ before normalization. The subgrid
+errors just proved have to be multiplied by $K_0/K\le1$,
+and the harmonic sum and the maximal normalization
+$N/\varphi(N)$ cost only a polynomial in $L$. Decreasing
+$c$ proves the theorem.
+\end{proof}
+
+\subsection{Application to the complete mean}
+
+For an integer $B_1$ tending to infinity let
+\[
+        y=\left\lfloor
+             \frac{\log B_1}{(\log\log B_1)^5}
+           \right\rfloor,\qquad
+        E=n_y,\qquad K=\lfloor B_1/E\rfloor .
+\]
+Thus $B=EK\sim B_1$, $\log E=O(L/S^4)$ and $\log y\sim S$.
+Set $u=\log S$, $W=\sqrt{Lu}$ and $X=\lfloor e^{4W}\rfloor$.
+For the mean bound we can count just the gcd removed from
+the common factor $E$. In fact, for either grid at $N=Ek$,
+outside $O(K\exp(-cL/S^5))$ exceptional $k$,
+\begin{equation}\label{eq:multi-E}
+ \log\E (E,P_vP_w)^{-1/4}
+       =-\sqrt8\,W+\sqrt2(1+\log c_{1/4}+o(1))W/u.
+\end{equation}
+This uses Theorem~\ref{thm:multi}, by Markov's inequality
+for the distance with a smaller $c$, since $E\mid N$ and
+$L/S^5\gg W$. The statistic determines the gcd in the
+moment. For the real law use the proof of
+Corollary~\ref{cor:space-mean} with the thresholds
+\eqref{eq:multi-cuts}, whose sum is $2L+o(L/u)$. The
+harmonic estimate \eqref{eq:remaining-harmonic} uses only
+$\log y\sim S$, $W=o(y)$ and the stated prime exponents
+in $E$, with the count of its prime divisors still $O(L)$.
+The upper bound thus uses $b'=2L+o(L/u)$, and the lower
+change of measure uses $\sqrt2 W$ in place of $W$. This
+proves \eqref{eq:multi-E}.
+
+The actual removed factor $(N,mP_vP_w)$ is a multiple of
+$(E,P_vP_w)$. Apply \cite[Theorem~1.1]{quarter} after the
+two words and add at most $X$ for the prefix as before.
+Since $\log N=L+O(1)$ this proves \eqref{eq:multi-mean}.
+Taking $B_1$ over powers of two gives the asserted counting
+function since $K=B_1^{1-o(1)}$ and the next dyadic scale
+has bounded ratio to the present one. The variable
+cofactor can be very large here. Hence the estimate concerns
+a different family from \eqref{eq:space-mean}.
+
+The checks in \texttt{code/multiples.py} count close pairs
+with rational arithmetic and verify both formal congruences
+including $z=0$. Independent tests invert the affine formulas
+with both signs of the denominator and compare the scaled
+index ranges in the coprime argument. The accompanying data
+also give exact averages of the two-word errors on small
+grids and their coprime subsets.
+
 \begin{thebibliography}{9}
 \bibitem{ahn} M.~W.~Ahn, Uniform lower bounds for the average length
 of finite Pierce expansions (2026), \url{https://arxiv.org/abs/2610.26594}.

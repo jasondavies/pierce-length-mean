@@ -108,6 +108,18 @@ gcd of the prefix and the entire continuation word up to its cut.
 The [code](code/spacing.py) gives [exact comparisons](data/spacing.json)
 on small grids, including products beyond N.
 
+When [averaging over multiples](paper/multiples.tex), counting close
+pairs of frequencies by inverting both words at an auxiliary integer
+denominator allows the first product to be much larger. On a set
+with counting function x^(1-o(1)), for the full and coprime means,
+
+    log Q(N) <= L/4 - sqrt(8) W
+                + sqrt(2) (1 - EulerGamma + log zeta(5/4) + o(1)) W/u.
+
+These denominators allow a large variable cofactor. This estimate
+does not assert the stronger saving on n_y. See the [finite
+checks](code/multiples.py) and [results](data/multiples.json).
+
 ## Powers of two
 
 Research started October 27, 2026. The full dyadic asymptotic is **unsolved**.
@@ -309,6 +321,7 @@ python3 code/gain_counts.py > data/gain_counts.json
 python3 code/uncapped.py > data/uncapped.json
 python3 code/remaining.py > data/remaining.json
 python3 code/spacing.py > data/spacing.json
+python3 code/multiples.py > data/multiples.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
