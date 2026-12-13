@@ -65,6 +65,21 @@ does not give an upper bound for the uncapped mean of `Z`.
 sample counts through `y=4000`. The [collector](code/gain_counts.py)
 accepts `--fast` for the optional python-flint arithmetic.
 
+The [uncapped estimates](paper/uncapped.tex) give, on the original
+family and for some absolute positive c, the mean number of digits
+below X as the harmonic number H_X minus one with error O(X^(-2))
+through
+
+    log X <= c sqrt(log(N) log log log(N)).
+
+For growing log X at least (log log N)^62 in this range, the mean
+number of steps leaving the reduced denominator unchanged before X
+is asymptotic to exp(-EulerGamma) log(X) / log(y). These results
+include all starts with their actual counts. They cover a smaller
+range than the earlier capped comparison. The [checks](code/uncapped.py)
+cover the new reverse count and the adaptive choice of intervals,
+with [exact results](data/uncapped.json).
+
 ## Powers of two
 
 Research started October 27, 2026. The full dyadic asymptotic is **unsolved**.
@@ -263,6 +278,7 @@ python3 code/universal.py > data/universal.json
 python3 code/tuned.py > data/tuned.json
 python3 code/tuned_samples.py > data/tuned_samples.json
 python3 code/gain_counts.py > data/gain_counts.json
+python3 code/uncapped.py > data/uncapped.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory
 python3 code/dyadic.py 64 256 1024 4096 --samples 2000 > data/sampled.csv
@@ -375,7 +391,7 @@ PY_CHECK
 Rebuild the standalone paper with three passes in the `paper` directory.
 
 ```sh
-(cd paper && export SOURCE_DATE_EPOCH=1797033600 FORCE_SOURCE_DATE=1 &&
+(cd paper && export SOURCE_DATE_EPOCH=1797120000 FORCE_SOURCE_DATE=1 &&
   for pass in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error mean-lower-bound.tex || exit 1; done)
 ```
 

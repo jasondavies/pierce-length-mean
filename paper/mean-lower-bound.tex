@@ -27,8 +27,10 @@ ending when the denominators change along the two words.
 On a family of highly divisible denominators we obtain a
 lower bound with leading constant one on this scale and matching
 bounds for the number of steps that change the reduced denominator.
-We also
-compute a second term in a probabilistic model for this family.
+On the same family we obtain the mean count of digits below $X$
+without truncating the count, for $\log X$ up to a small multiple
+of $\sqrt{\log N\log\log\log N}$. We also compute a second term
+in a probabilistic model for this family.
 \end{abstract}
 
 \section{The main results}
@@ -2439,6 +2441,533 @@ physical remainders. The saved data in \path{data/gain_counts.json}
 also contain exact enumerations for $3\le y\le7$, histograms of
 the longest run, and separate measurements before and after
 the auxiliary cutoffs of \path{code/tuned_samples.py}.
+
+\section{Upper estimates for the count without a cap}
+\label{sec:uncapped}
+
+On the family $n_y$, Corollary~\ref{cor:uc-mean} determines
+the expected number of digits below $X$ for
+$\log X\le c\sqrt{\log N\log\log\log N}$. The comparison of
+Theorem~\ref{thm:tuned} covers much larger cutoffs with weaker
+precision. Here we require an error small compared with $1/X$,
+since the count can be as large as $X-1$ by ordering alone.
+We keep even digits failing the regularity tests, up to a bound
+on their aggregate cost.
+
+\subsection{A reverse estimate with varying denominators}
+
+There is a useful simplification for an arbitrary denominator.
+Write $n$ for the initial denominator, $n_i$ for the denominator
+after $i$ digits, $h_i=n_{i-1}/n_i$, and $b_i=a_i/h_i$,
+where $n_0=n$ and \eqref{eq:un-step} is used. A uniform variable
+on all residue classes will mean a compatible family of uniform
+residues, one modulo each positive integer. Equivalently one can
+give an initial integer variable a sufficiently large period
+throughout a fixed finite calculation. If $x$ is such a variable,
+put
+\[
+             x_0=x,\qquad x_i=n_i-b_i x_{i-1}.
+\]
+For a word $w$ of length $j$, put $H=\prod_{i=1}^j h_i$,
+$B=\prod_{i=1}^j b_i$. Then $x_j=n_j C_w+(-1)^j B x$.
+One may use $x_j$ at a fixed $H$ in place of the normalized
+coordinate in \eqref{eq:un-density}, since $n_j$ is a unit
+at the primes of $B$. This gives the same norms.
+
+\begin{lemma}\label{lem:uc-small}
+Let $1\le A<R$ be integers, and $j\ge0$. Use the real word law
+on $[A,R)$ and keep words with $j$ digits and
+$\prod_i \tau(a_i)\le V$, possibly with further deletions.
+Let $f_H$ be the output density with removed factor $H$,
+including its probability mass. For $V\ge1$ we have
+\begin{equation}\label{eq:uc-small}
+          \sum_H\|f_H\|_2
+          \le \sqrt V\,\big(C(1+\log R)^3\big)^j .
+\end{equation}
+Here $C$ is absolute, uniformly even in the initial $n$.
+\end{lemma}
+\begin{proof}
+We first fix the whole list of $h_i$. For an endpoint $z$
+the summand of a consistent word in its density is
+\[
+ c_w(z)=\frac A{R H}\,
+        \boldsymbol1_{z\equiv n_jC_w\bmod B}.
+\]
+We assign reverse choices at $z$ as follows. At step $i$ choose
+one of the dyadic intervals $[D,2D)$ meeting $[A,R)$ uniformly.
+Choose with equal probabilities among the possible $a=h_i b$
+in that interval and range, with $(a,n_{i-1})=h_i$ and
+$b\mid n_i-z$. Continue at $(n_i-z)/b$. If there are no
+possible choices, stop with failure. This is well-defined on
+compatible residues, since multiplication by $b$ is injective
+there. The product $\pi_w(z)$ of the reverse probabilities
+sums to at most one over all consistent retained words.
+One can ignore ordering in making these choices.
+
+On the actual step from $x_{i-1}$ to $x_i$, every competing
+$b$ divides $b_i x_{i-1}$. Consequently the number of choices
+in the interval $[D_i,2D_i)$ of $a_i$ is at most
+\[
+      \tau(b_i)\,\sum_{d\le 2D_i/h_i}
+                 \boldsymbol1_{d\mid x_{i-1},\ (d,n_i)=1}.
+\]
+In fact remove $(b,b_i)$ from $b$. The remaining divisor
+divides $x_{i-1}$ and is coprime to $n_i$, since $(b,n_i)=1$.
+The two factors determine $b$.
+By Cauchy--Schwarz at an endpoint we have
+\[
+ \left(\sum_w c_w(z)\right)^2
+          \le \sum_w c_w(z)\frac{c_w(z)}{\pi_w(z)} .
+\]
+Use just consistent words. To integrate the right side, use
+that $c_w(z)$ times uniform measure is the image of the
+uniform initial variable with weight $A/(RP_w)$. At a true
+endpoint the ratio is at most
+\[
+ \frac{A V}{R H}
+    \big(C(1+\log R)\big)^j
+        \prod_{i=1}^j\sum_{d\le 2D_i/h_i}
+                              \boldsymbol1_{d\mid x_{i-1},\ (d,n_i)=1} .
+\]
+
+We use Cauchy--Schwarz also on the lists $\mathbf h=(h_i)$,
+writing $f_{\mathbf h}$ for their separate densities. Thus
+\[
+ \left(\sum_H \|f_H\|_2\right)^2
+       \le (1+\log R)^j\sum_{\mathbf h}H\|f_{\mathbf h}\|_2^2 ,
+\]
+since the sum of $1/H$ over lists is at most $(1+\log R)^j$.
+This cancels the $1/H$ from the reverse estimate. It remains
+to sum the product of divisor counts against the real word law,
+now allowing $h_i$ to vary with the digit. We may drop the bound
+on the divisor product and all extra deletions for this sum.
+
+Fix the dyadic intervals with $D_1\le\cdots\le D_j$. Use
+$d_i$ for a divisor counted in the $i$th sum above. Put
+\[
+       g_1=d_1,\qquad
+       g_i=(d_i,x_{i-2})\quad (2\le i\le j).
+\]
+By $d_i\mid x_{i-1}=n_{i-1}-b_{i-1}x_{i-2}$ we have
+$g_i\mid n_{i-1}$ for $i\ge2$. The earlier $b$'s are units
+at the primes of $n_{i-1}$, so $g_i\mid x_0$. This holds for
+$g_1$ too. Since $(d_i,n_i)=1$, the $g_i$ are in fact
+pairwise coprime. Indeed $g_k\mid n_{k-1}\mid n_i$ for $k>i$.
+
+For fixed $g_i$ and $i\ge2$, if $d_i=g_i e$ then
+\[
+        a_{i-1}\, (x_{i-2}/g_i)
+                    \equiv n_{i-2}/g_i\pmod e .
+\]
+This follows by multiplying the divisibility by $h_{i-1}$
+and then dividing by $g_i$. The coefficient $x_{i-2}/g_i$
+is a unit modulo $e$. This is only a necessary condition.
+Its advantage is that the same progression of original
+digits applies without specifying $h_{i-1}$. It includes the
+case where a prime is removed at step $i$, even if $d_i$
+uses a higher power of that prime than $n_{i-1}$ does.
+
+For any earlier input and digits we can therefore sum over
+$a_{i-1}$ in its dyadic interval, with weight $1/a_{i-1}$,
+and over $e\le 2D_i/g_i$, at cost
+\[
+     \sum_{e\le 2D_i/g_i}(1/e+1/D_{i-1})
+                \le C(1+\log R)D_i/D_{i-1}.
+\]
+Eliminate digits from last to first, starting with $a_j$
+at cost at most one. At each step drop the tests already
+accounted for, in particular the constraint involving $n_i$
+on $d_i$, retaining only the necessary conditions above.
+For fixed $g_1,\ldots,g_j$ the divisibility of $x_0$ costs
+$1/\prod_i g_i$ by coprimality and uniformity. Summing over
+$g_i\le 2R$ costs at most $(1+\log(2R))^j$. The factor
+$D_j/D_1\le 2R/A$ is absorbed by the $A/R$ in the word
+probability. There are at most $(C(1+\log R))^j$ lists of
+dyadic intervals. Combining these bounds gives
+\eqref{eq:uc-small}, with room to spare. The case $j=0$
+is immediate.
+\end{proof}
+
+\subsection{A longer range of counts in the ordered estimate}
+
+We return to $N=n_y$. Write $u=\log S$ as before.
+Here we allow a different reserve of primes,
+\[
+                 P=\prod_{p\le y^{1/4}}p .
+\]
+In this subsection let $s$ be a scale with $s\le L$ and
+$y\le s^{30}$. Use the operators with $T=s$ and require
+$P\mid n/r$ at every position, including the input. Make
+the following changes:
+\begin{itemize}
+\item use bins of length between $Y e^{-\beta s}/4$ and
+$4Y e^{-\beta s}$ at left endpoint $Y$, with $\beta=10^{-26}$,
+\item allow $h\le \exp(\rho s)$, where $\rho=10^{-21}$.
+\end{itemize}
+Keep the two digit tests \eqref{eq:ap-good} and at most one
+selection per bin. We call a word meeting these requirements
+regular. We may specify a sequence of labels as in
+Lemma~\ref{lem:gains-record} and use the bin scalars of
+Lemma~\ref{lem:tuned-ordered}.
+
+\begin{lemma}\label{lem:uc-operator}
+For an arbitrary admissible family $f$ with the conductor
+support of Proposition~\ref{prop:un-run}, the regular evolution
+has
+\begin{equation}\label{eq:uc-run}
+       M(F_j)\le e^{10^{-5}s} q^j\|f\|_*,
+       \qquad 0\le j\le s^{20},
+\end{equation}
+where $q=1$, and we may take $q=S^{-1/8}$ when every component
+of $f$ has mass zero.
+\end{lemma}
+\begin{proof}
+We check the changes to the ordered proof.
+For \eqref{eq:un-sieve} use adjacent truncations at
+$\lfloor s/(200\log s)\rfloor$ and the following integer.
+There are at most $(1+y)^{1+s/(200\log s)}\le e^{s/4}$
+terms. Each progression costs $O(e^{2\beta s}/Y)$ in error.
+The main-term tail relative to $1/(hd)$ is at most
+$(1+\log y)^i/i!$ at the truncation order $i$, which is
+$\le e^{-s/300}$ for large $s$. This gives a relative error
+$O(e^{-s/500})$, using $d\le e^{0.05s}$, $Y\ge e^{0.9s}$
+and $u_h(n_0)\ge e^{-\rho s}(1+S)^{-O(1)}$.
+
+All the high estimates have the same bin weight bound as in
+Section~\ref{sec:all-primes} since $\beta<\gamma$.
+In \eqref{eq:un-error}, deleting the failures of
+\eqref{eq:ap-good} costs at most $e^{-10^{-18}s}$ in norm. To see this,
+use the bin mass $O(e^{-c_0s})$ with $c_0>10^{-17}$ and
+the block Cauchy--Schwarz argument of \eqref{eq:ap-squares}
+with $e^{2\beta s}$ in place of $e^{2\gamma s}$.
+Thus the relative error in norm in the low step is at most
+$e^{-10^{-19}s}$. The ideal strings of the low argument
+cost $O(e^{s^{2/3}})$ each, with the decay $s_0^i$ and the
+factor $O(S^2)$ allowed in Lemma~\ref{lem:tuned-ordered}.
+Here the least possible prime of a nontrivial conductor
+is larger than $y^{1/4}$, so the same $s_0=S^{-1}$ applies
+on centered input. Expanding in errors now costs at most
+$e^{-10^{-20}s}s_0^i$ for $i\le s^{20}$ on unit input.
+In \eqref{eq:un-low-end} the extra one or two bin operations
+on the error each cost at most
+$\exp(2\beta s+2s^{2/3}+\rho s)$, by the same weighted
+matrix bound and summing over $h$. These errors remain
+exponentially small. For \eqref{eq:un-v} the route counts
+for up to three consecutive steps are at most $e^{3\rho s}$,
+which keeps all the required exponential margins there.
+The initial four norms for general $f$ follow from
+\eqref{eq:ap-basic} with this same route cost. All these
+calculations permit the label tests for individual steps,
+since at fixed $h$ and entering denominator such a test is
+constant. For the maximum argument at count $j$ use the
+prescribed restrictions on the first $i$ positions for the
+quantities at earlier counts $i\le j$.
+
+It remains to extend \eqref{eq:tuned-suffix} to long strings.
+The proof of \eqref{eq:tuned-mult} applies unchanged since
+$\prod_{p\le y^{1/4}}(1-1/p)\ll 1/S$. We have for every $k\ge1$
+\[
+    \log\sum_{d\mid N}\frac{\sqrt{\tau_k(d)}}d
+                  \ll k+\sqrt k\log S .
+\]
+Indeed at $p\le 2\sqrt k$ use Cauchy--Schwarz to give
+\[
+ \sum_{j\ge0}\frac{\sqrt{\tau_k(p^j)}}{p^j}
+    \le (1-p^{-3/2})^{-k/2}(1-p^{-1/2})^{-1/2}.
+\]
+Their logarithms sum to $O(k)$. At the remaining primes use
+$\tau_k(p^j)\le k^j$ to get a factor $1+O(\sqrt k/p)$.
+This proves the displayed estimate, including when $2\sqrt k>y$.
+Consequently \eqref{eq:tuned-suffix} holds for all $k$
+by $C\sqrt k\le k/8+O_C(1)$. Applying the maximum argument
+of Proposition~\ref{prop:un-run} with the indicated $q$ proves
+\eqref{eq:uc-run}. The polynomial factors and the bounds for the
+initial four norms fit in $e^{10^{-5}s}$.
+\end{proof}
+
+\subsection{Comparison at exponential precision}
+
+\begin{theorem}\label{thm:uc-exp}
+Let $N=n_y$, $L=\log N$, $S=\log L$, $u=\log S$ and $t=\log X$
+for integer $X$. For each fixed $B>0$ there is $c_B>0$ such
+that, uniformly for
+\begin{equation}\label{eq:uc-range}
+               \log 2\le t\le c_B\sqrt{Lu},
+\end{equation}
+the sum of the absolute differences of probabilities in
+Theorem~\ref{thm:un-tv} is $O_B(e^{-Bt})$. We may include
+the labels of Lemma~\ref{lem:gains-record} on \emph{all}
+digits, including those below $R_1$, using any fixed finite
+alphabet. The probability of termination below $X$ is also
+$O_B(e^{-Bt})$. Constants may depend on the alphabet.
+\end{theorem}
+
+\begin{proof}
+It is enough to treat $B\ge 10$. If $t\le L^{0.49}$,
+retain all words with at most $C_B t$ digits, the other
+real words having total probability $O_B(e^{-2Bt})$ by
+the count moment bound. The number of retained words is
+at most $\exp(O_B(1+t^2))=\exp(o(L))$.
+The estimate \eqref{eq:un-grid} compares their probabilities
+with total error $O(e^{-L/2})$ and positive grid endpoints.
+Restoring omissions proves the claim in this case.
+
+Assume henceforth $t>L^{0.49}$. Put $s_* = t^{1/10}$,
+$R=\lceil e^{s_*}\rceil$. On the real portion $[1,R)$ keep
+only
+\begin{equation}\label{eq:uc-early}
+        j\le J_0=\lfloor 10 B t/\log t\rfloor,\qquad
+                       \prod_i\tau(a_i)\le e^{4Bt}.
+\end{equation}
+The number of selections has mean at most $1+\log R$,
+so the cost of dropping larger counts is at most
+$(e(1+\log R)/J_0)^{J_0}$. For the divisor test the expectation
+of the product is at most
+$\exp(\sum_{a<R}\tau(a)/a)\le\exp((1+\log R)^2)$, by independence
+and summing over divisor pairs. These costs together are
+$O(e^{-3Bt})$. Lemma~\ref{lem:uc-small} gives a sum of norms
+$\le e^{C_B t}$ on this interval, even at a prescribed count
+and prescribed labels. We use $C_B$ for bounds independent of
+the block size chosen below.
+
+Divide $[R,X)$ into cells of logarithmic width between 1 and 2
+with integer boundaries. Group cells into consecutive intervals
+with upper logarithmic endpoints $s$, each within
+$[e^{0.9s},e^s]$ in the digit variable, with $O(\log t)$ such
+intervals and $\sum s\le 30t$. For instance, working downwards
+from an upper logarithmic endpoint $s$, stop at the first cell
+boundary at or below $0.95s$, or at $R$ if earlier. Use the
+bins of Lemma~\ref{lem:uc-operator} at this scale respecting
+each cell boundary. This is possible by rounding and absorbing
+the last fragment in each cell. We have $s\ge s_*$,
+$y\le s^{30}$ and $s\le t\le L$. In particular both our
+count and conductor hypotheses in that lemma hold for
+concatenations of at most $O_B(t)$ digits below $X$, since
+$t=o(s_*^{20})$ and $t^2=o(s_*^{50})$.
+
+We always impose
+\begin{equation}\label{eq:uc-reserve}
+                P\mid N/G,\qquad G\le e^{L/3}
+\end{equation}
+at the ends of blocks, with cumulative removed factor $G$.
+These conditions may be imposed throughout by monotonicity.
+The real failure probability is $O_B(e^{-3Bt})$. For the
+second condition use \eqref{eq:un-budget-tail}. For the first,
+each $p\le y^{1/4}$ has $e_p\gg y^{3/4}$. Using the moment
+in the proof of \eqref{eq:tuned-reserve} with parameter $1/4$,
+$\log \E_* e^{V_p/4}\ll (1+t)/p$, so summation over $p$ gives
+$O(\exp(-c y^{3/4}))$. Here $t\le L^{0.51}$ for large $y$.
+
+\paragraph{Exceptional bins.}
+A bin is exceptional if it has at least two selections, or has
+a single selection that fails \eqref{eq:ap-good} or the new
+bound on $h$. Let $J_I$ be the count in bin $I$. We claim that
+for an appropriate constant $D_B$, the cost of imposing
+\begin{equation}\label{eq:uc-weight}
+             \sum_{I\ {\rm exceptional}} s(I)J_I
+                                   \le D_B t
+\end{equation}
+on any portion of whole bins is $O(e^{-3Bt})$ in the real
+law. This holds with any entering denominator dividing $N$.
+
+Indeed the failure of the $h$ bound implies $a_N>e^{\rho s}$.
+At $\theta=1/100$, the proof of \eqref{eq:un-budget} gives
+\[
+    \sum_{a< e^s}\frac{a_N^\theta}a
+      \le (1+s)\exp\left(C\sum_{p\le y}p^{\theta-1}\right)
+      \le (1+s)\exp(O(s^{0.3})).
+\]
+Consequently the total harmonic mass of these possible failures
+at scale $s$ is at most $e^{-\theta\rho s/2}$. Use this
+larger test, independent of the entering state, only to
+bound the probability in \eqref{eq:uc-weight}.
+Choose $0<\nu<\min(\beta/4,\theta\rho/4,c_0/4)$.
+For single selections the sum of the excess above one in the
+exponential moments at $\nu$ of $s J_I$ on exceptional bins
+is $O(e^{-c s})$ at each scale, by this estimate and the
+harmonic bound for \eqref{eq:ap-good}. For multiple selections
+the cost on a bin of mean $\mu_I=O(e^{-\beta s})$ is at most
+\[
+          \sum_{j\ge2}(\mu_I e^{\nu s})^j/j!
+                             \ll \mu_I^2 e^{2\nu s}.
+\]
+The sum of the means at that scale is $O(s)$. Independence
+between bins for the larger test bounds the exponential moment
+of the total by $O(1)$. Take $D_B>4B/\nu$.
+
+\paragraph{Blocks and the comparison.}
+Take $M=\lceil A_B t/u\rceil$ with $A_B$ a large constant
+chosen after $D_B$. Starting at $R$, end a block at the
+first cell boundary with at least $M$ digits, or at $X$ if
+that count is never reached. Start the next block at this
+boundary when less than $X$. Call a block complete when its
+count is at least $M$. Require counts at most $2M$ in these
+blocks. Failure implies a cell of count greater than $M$,
+of total probability $O(t)(3e/M)^M=O(e^{-3Bt})$ in the real
+law, since $\log M/u\to\infty$. There is no restriction on
+the widths of complete blocks. We use $[1,R)$ as a separate
+first block with \eqref{eq:uc-early} in place of these count
+conditions.
+
+Fix two successive blocks with the second complete. The first
+may be $[1,R)$. Start with uniform residues at a denominator
+$n\mid N$ satisfying $\log n\ge 2L/3$ and $P\mid n$.
+Use \eqref{eq:uc-weight} temporarily on each block above $R$.
+These tests can be imposed separately since the entering
+denominator and the word determine all exceptions. We compare
+residue densities after both blocks with and without resampling
+uniform residues at their junction. Fix the two counts and
+lists of labels. For any complete block its stopping rule
+is imposed by specifying the count in its last cell as well,
+as in Theorem~\ref{thm:tuned}. We check that, for fixed ends,
+the sum of norms of these differences is $O_B(e^{-3Bt})$,
+provided $A_B$ is chosen sufficiently large.
+
+To apply \eqref{eq:uc-run} within one block, expand according
+to the exceptional bins and their exact selected digits.
+A run of regular bins at a single scale is treated at a
+specified count with its prescribed labels. One can split also
+at the beginning of the last cell to specify its count. The
+unconditional word probabilities multiply over disjoint
+intervals. A specified exceptional bin acts by its ordered
+digit updates with its word probability and a projection
+requiring that it really be exceptional at the entering
+component. Without the scalar probability, its norm on
+$\|\cdot\|_*$ is at most $\exp(s J_I/2)$ by
+\eqref{eq:un-isometry} and the triangle inequality. A complete
+list of exceptional bins and their words thus costs at most
+$e^{D_B t/2}$ before the probabilities. The sum of the
+probability factors of all such choices is bounded by the
+product over bins of one plus the probability of the larger
+exceptional event used in the moment bound. This is $O(1)$.
+The regular intervals use their original probabilities, with
+no conditioning.
+
+The number of regular runs is at most
+$O(\log t)+ D_B t/s_*$, up to a bounded number of additional
+splits. Thus the choices of their counts cost
+$\exp(O_B((\log t+t/s_*)\log t))=\exp(o(t))$. The sum of their
+scales with multiplicity is at most $32t+D_Bt$ since each
+exceptional bin can create one extra run. Applying
+Lemma~\ref{lem:uc-operator} successively gives a bound
+$e^{C_Bt}$ for the output of the first block on unit input,
+also valid for the special first block from uniform input
+by Lemma~\ref{lem:uc-small}. Subtract its mass at each
+component times uniform density at cost at most a factor two.
+The resulting input is centered at every component. All
+operators used in the expansion of the second block preserve
+this condition, even the projections by entering and leaving
+denominators, since no test depends on the residue variable.
+There are at least $M-D_Bt/s_*$ regular digits in the second
+block. Its output difference is therefore bounded by
+\[
+               e^{C'_B t} S^{-(M-D_Bt/s_*)/8}
+              \le \exp\big((C'_B-A_B/8+o(1))t\big) .
+\]
+The constants $C_B,C'_B$ here can be taken independently of
+$A_B$. Indeed use $2M\le t$ for large enough $y$ after fixing
+$A_B$. The count choices in a pair are polynomial in $t$
+and the lists of labels cost at most $c^{4M+J_0}=\exp(o(t))$
+for alphabet size $c$. This proves the required bound by
+taking $A_B$ sufficiently large.
+
+\paragraph{Actual grids.}
+Now choose $c_B$ in \eqref{eq:uc-range} sufficiently small.
+For any such pair the product and number of words are bounded
+by
+\[
+            (1+4M+J_0)^2 X^{4M} R^{J_0}\le e^{L/100}.
+\]
+Indeed $Mt\le A_B c_B^2 L+t$ and $J_0\log R=o(L)$.
+These same bounds apply when the second block is incomplete.
+The argument of \eqref{eq:un-grid}--\eqref{eq:un-grid-mass}
+gives the transfer with exponentially small rounding errors
+in $L$. In particular the temporary tests on exceptional
+bins can be removed in each fixed pair by the word
+probability estimate at cost $O_B(e^{-3Bt})$, counting this
+cost once across all the disjoint label and count choices.
+The remaining denominator tests may be enforced in both
+experiments by restricting the total removed factor, by
+monotonicity.
+
+Iterate as in the proof of Theorem~\ref{thm:tuned}, including
+the special first pair. There are $O(t)$ iterations and
+$O(t^2)$ choices of ends per real prefix. Every terminal
+incomplete pair, or a single block reaching $X$, uses just
+\eqref{eq:un-grid} for the final comparison, since the final
+numerator need not be retained. The real prefix law has
+total mass at most one at a specified block number. Thus
+the total discrepancy and the real probabilities of the
+permanent exclusions together are $O_B(e^{-Bt})$. Restoring
+the excluded starts proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:uc-mean}
+There is an absolute $c>0$ such that, as $y\to\infty$, at
+$N=n_y$ and $\log 2\le t=\log X\le c\sqrt{Lu}$,
+\[
+       \E_N J=\sum_{i=2}^X\frac1i+O(X^{-2}).
+\]
+If also $t\ge S^{62}$, then
+\[
+       \E_N\left|\frac{Z(X)}{t/\log y}-e^{-\gamma_{\rm E}}\right|=o(1).
+\]
+There is no cap on the count in either formula. For every
+fixed integer $r\ge1$, reducing $c$ depending on $r$ if
+necessary, $\E_N J^r=\E_* J^r+O_r(X^{-2})$.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:uc-exp} with $B\ge r+3$, since $J<X$
+on both sides. This proves the moment estimates and the first
+assertion by independence. In particular $\E_N J^2\ll t^2$
+taking $r=2$. Write $z=y/(\log y)^6$ again. Except on an
+event of probability $O(L^{-10})$ the physical denominator
+after these digits is divisible by $P_z$. In fact the
+real exponential moment bound used for \eqref{eq:uc-reserve}
+shows $V_p\le e_p/2$ simultaneously for $p\le z$ with
+failure probability $\ll y\exp(-c'(\log y)^6)$, since
+$t=o(y)$ and $e_p\ge y/(2p)$. Transfer this assertion about
+$N/G$ to the grid, then use the bound on the initial gcd
+in the proof of \eqref{eq:gains-omega}. By Cauchy--Schwarz
+the contribution to $\E_N J$ from this exceptional event
+is $O(t L^{-5})$.
+
+Record the labels $h=1$ and $(h,P_z)=1$ as in
+\eqref{eq:gains-squeeze}. Use both sides of that comparison,
+discarding the exceptional sets just estimated. In the real
+law the two bounding counts with $(a,P_w)=1$ for $w=y,z$
+have means $(e^{-\gamma_{\rm E}}+o(1))t/\log y$, by
+\eqref{eq:gains-rough} or \eqref{eq:un-sieve} on each
+bin above $R_1$, summing $1/(a+1)$ in place of $1/a$
+at total cost $O(1/R_1)$. The selections below $R_1$ have
+mean $O(S^{60})=o(t/\log y)$. The variances of the counts are
+bounded by their means. Thus both counts have the stated
+mean absolute convergence. In using the upper bound on the
+real side we may discard failure of $P_z\mid N/G$ by the same
+second moment argument. The label comparison transfers the
+positive and negative deviations separately, since the
+unnormalized counts are bounded by $X$. This proves the result.
+\end{proof}
+
+This argument uses the saving from having many small primes in
+two ways. It gives decay of a centered density by a power of
+$S$ per digit even on a long block. It also lets us impose the
+reserve with extremely small failure probability in this range.
+The restriction $Mt\ll L$ to compare pairs of blocks on the
+grid remains. For $t$ comparable with $y$ it would allow only
+$O(S)$ digits in each comparison. Thus the corollary does not
+yet remove the cap in Theorem~\ref{thm:zero-gain}.
+
+\paragraph{Finite checks.}
+At $n=6$ with two digits from $[1,6)$ the sum
+$\sum_{\mathbf h}H\|f_{\mathbf h}\|_2^2$ is $101/1440$,
+and the upper bound using the actual inverse probabilities
+before estimating the divisor counts is $77/160$.
+The program \path{code/uncapped.py} checks these quantities
+by whole periods and the overlaps, tests the divisibility
+argument on 87,358 lists, and compares adaptive stopping
+against the full list of real words at finite cutoffs.
+The results are in \path{data/uncapped.json}.
 
 \begin{thebibliography}{9}
 \bibitem{ahn} M.~W.~Ahn, Uniform lower bounds for the average length

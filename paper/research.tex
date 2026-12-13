@@ -26,7 +26,10 @@ estimates the mean log gcd in the comparison range, and
 Theorem~\ref{thm:factor-model} gives a second term for the
 independent model. Theorem~\ref{thm:gains} gives a matching upper bound
 for the number of steps that change the reduced denominator on
-$n_y$. These arguments are research drafts. Optimality and the full dyadic asymptotic remain open.
+$n_y$. Corollary~\ref{cor:uc-mean} gives an uncapped estimate for
+the number of digits below $X$ through a constant times
+$\sqrt{\log N\log\log\log N}$ in $\log X$ on this family.
+These arguments are research drafts. Optimality and the full dyadic asymptotic remain open.
 For $N=2^k$, Theorem~\ref{thm:windows} gives $Q_k\gg k/\log k$.
 Theorem~\ref{thm:typical-windows} extends the same order to individual
 lengths outside a fraction $o(1)$ of the numerators.
@@ -1669,6 +1672,7 @@ identities, not an extension from $D\asymp\sqrt k$ to $D\asymp k$.
 \input{tuned.tex}
 \input{factorization.tex}
 \input{gains.tex}
+\input{uncapped.tex}
 \input{stopped-record.tex}
 
 \section{The random model can be solved, but is not the rational algorithm}
