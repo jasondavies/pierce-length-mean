@@ -1,8 +1,11 @@
 # Supplement to *Mean length of finite Pierce expansions at a fixed denominator*
 
-The Lean project checks several finite statements used in the proof. The paper
-gives the analytic estimates and the main theorems. Neither asymptotic theorem
-has been formalized. The Python examples test identities on small finite sets.
+**The two main theorems have written proofs only.** Lean verifies finite
+parts of the argument, including the moment bounds, projections, estimates
+for pairs of Fourier blocks and the iteration under explicit hypotheses.
+The audit covers all 278 named public theorems in the 14 proof modules,
+including auxiliary lemmas. The Python examples test identities on small
+finite sets.
 
 ## Lean
 
@@ -18,19 +21,45 @@ lake env lean Axioms.lean
 
 The last command prints the axiom dependencies of the named results.
 Only `propext`, `Classical.choice` and `Quot.sound` occur. All declarations
-are in the namespace `PierceResidues`.
+are in the namespace `PierceResidues`. For the full check, run
+
+```sh
+python3 -B verify.py --replay
+```
+
+This rebuilds the project modules in a fresh directory with warnings
+treated as errors. It compares the list of named public theorems, in the
+source format used here, with the audit file and checks every printed
+axiom list. It then uses Lean's own `leanchecker` to replay each local
+proof module with its imports. This trusts Lean and the external
+libraries. Use `--packages PATH` for an existing compiled directory of
+pinned packages, or `--audit-only` to check the declarations in an
+existing Lake build.
+
+## Correspondence with the manuscript
+
+The following table gives entry points into the proofs. In the five
+modules `PierceFourier`, `PierceProjection`, `PierceSpectrum`,
+`PierceOrdered` and `PierceRefined` the namespaces are `Fourier` for
+the first four and `Refined` for the last, inside `PierceResidues`.
 
 | In the paper | Lean file and results | Exact scope |
 | --- | --- | --- |
 | (2.2)–(2.4) | `PierceGrid.lean`, `affine_formula`, `inverse`, `grid_iff` | Given a strictly interior endpoint and an increasing list in the interval, the congruence is equivalent to the existence of a unique integer input. `Trace` uses the ordinary floor quotient and remainder. |
 | (2.5)–(2.7) | `PierceResidues.lean`, `run_formula`, `run_admissible`, `compatible_iff`, `common_ending` | The new denominator and modulus, coprimality, and the overlap of two residue classes after any shared word of positive digits, with the lcm cleared. |
 | (2.9) | `PierceResidues.lean`, `conductor_test` | The exact divisibility criterion for a Fourier block on a class. |
-| Lemma 2.1 | `PierceSampling.lean`, `common_ending_bilinear` | Finite real linear combinations, using the arithmetic formula for overlap. The complex version in the text follows by sesquilinearity. |
+| Lemma 2.1 | `PierceSampling.lean`, `common_ending_bilinear` | Finite real linear combinations, using the arithmetic formula for overlap. The equal-digit complex formula is in `PierceOrdered.lean`. |
+| Lemma 3.1 and (3.4) | `PierceFourier.lean`, `moment`, `multiplicity`, `exceptional`, `matrix_vanish` | Character moment, ordered product multiplicities, count in each coset, and vanishing between cosets. |
+| Lemma 3.1 | `PierceSpectrum.lean`, `projected_character`, `matrix_sharp`, `eligible_spectrum`, `eligible_lift`, `small_gcd`, `large_gcd`, `blocks_counting` | At three fixed conductors, the two exceptional-set estimates, the phased lift and the scalar factors. See below for the hypotheses. |
+| (3.5)–(3.8) | `PierceFourier.lean`, `unit_frame`, and `PierceProjection.lean`, `unit_pull`, `digit_projection`, `unit_phase_average`, `replace_input` | The frame identity on the unit group for any divisor, the phase and norm estimates for squarefree divisors, and the average at a given bound per phase class. |
+| Lemma 3.4 | `PierceFourier.lean`, `distinct_change`, `paired`, `fiber_control` | The unit condition and sign for the distinct digits, and Cauchy–Schwarz with supplied multiplicities. |
 | (3.5) to (3.7) | `PierceLifts.lean`, `Lifts.fiber_frame`, `Lifts.prime_fiber`, `Lifts.factor_bound`, `Lifts.phase_pull`, `Lifts.digit_unique`, `Lifts.insert_projection` | Sum of projection energies on one fiber, phase transport with the common phase removed, cancellation bound, unique digit residue and insertion of a projection in the inner product. The summed estimate (3.7) is a written argument. |
 | (4.6) to (4.8) | `PierceLow.lean`, `local_sum_bound`, `ramanujan`, `amplitude_phased`, `ideal_contraction` | Ideal low-conductor iteration for bounded input coordinates, with a primitive root at each conductor and multipliers of modulus at most one that may depend on both conductors at every step. Includes the centered case. |
+| After (4.8) | `PierceRefined.lean`, `majorants`, `refined_ideal` | Sharper bound using B(d), with a bound on the sum of squared coordinates on each contributing set for step two. The later steps use a uniform bound on individual inputs. |
 | (4.10) | `PierceDigits.lean`, `equal_digit` | Pair of classes after the same digit with a shared uniform residue on 1 through n. |
 | (4.12) to (4.15) | `PierceEnding.lean`, `Ending.iteration`, `Ending.cap_bound`, `Ending.sum_ending` | Iterates an assumed one-step norm inequality for real coefficients. The final cutoff can depend on the output divisor. |
 | (4.15) | `PierceDigits.lean`, `digitWeight_half`, `average_test`, `digitEnding_cost`, `ordered_tail` | Specializes the iteration to the digit weights, denominators, divisor tests and the exact harmonic factors. |
+| (4.10)–(4.15) | `PierceOrdered.lean`, `equal_digit_complex`, `diagonal_complex`, `diagonal_error`, `Bounds.step`, `Bounds.decay` | Complex overlap, the diagonal error with its 1/h weight, and iteration from the component bounds through the final geometric estimate. |
 | Lemma 5.1 | `PierceInitial.lean`, `competitor`, `initial_progression`, `same_progression`, `initial_divides` | Integer lifts of the reverse choices, the unit coefficient and the single progression for the preceding digit, and pairwise coprimality of the recovered factors whose product divides the initial numerator. |
 | (6.7) | `PierceSampling.lean`, `progression`, `overlap_discrepancy`, `sampling` | A discrepancy of at most one for a progression, followed by the signed second-moment estimate for real coefficients, with the residue energy defined as a double sum of overlaps. |
 | After (6.7) | `PierceTransfer.lean`, `sample_abs`, `sample_records` | Absolute error on open grids with varying denominators and moduli. Each record has its own index set. The bound on the total mass of the coefficients and the upper bounds on the moduli are hypotheses. |
@@ -41,6 +70,20 @@ normalized class and `Cell.phase` its integer residue. A class is evaluated at
 the rational grid point `k/n` by testing `k ≡ n * phase (mod modulus)`.
 There is no need to construct the full product of the p-adic integers in Lean.
 
+In Lemma 3.1, `Alphabet` takes a finite set of distinct reduced digits
+coprime to the input conductor. The parameters Z, K, P, A and W bound
+the digit, the exponent in Z ≤ 2^K, the small-prime threshold, the
+number of larger prime factors with multiplicity, and the absolute
+weight. The product multiplicity is bounded by (K+1)^(rP) r^(rA).
+The threshold and moment orders are parameters. `energy` is the mean
+square over the unit group. The code bounds the energy of each
+projected character by g/φ(g)² using additive Parseval. The compression
+bound follows by Cauchy–Schwarz and the row and column sums.
+`blocks_counting` restores counting measure on the units and the
+factor 1/(g₁g₂) for squared norms.
+
+The two proofs of the phase identity are complementary.
+`Fourier.unit_pull` uses the reduction kernels and Möbius inversion.
 In `Lifts.phase_pull`, take D = ab, g = ha, m = Khab and l = Kb,
 with a and b equal to D₁ and D₂ of Lemma 3.2. The variable t indexes
 the lift x + Kht modulo m. The complex root z is primitive of order D.
@@ -63,6 +106,25 @@ number by setting the norm to zero off the set of cutoffs and `keep`
 to false for all unavailable digits. The real coefficients suffice
 because the iteration begins with one output indicator and pulls it
 back by multiplication by divisibility indicators.
+
+In `PierceOrdered.lean`, read the fields of `Bounds` before
+`Bounds.decay`. The fields `different`, `equal` and `missing` assume
+a bound for pairs of distinct final digits, domination of the projected
+diagonal and an estimate for the omitted terms. The theorem also
+requires the aggregate error estimate `hV`, initial bounds and
+256 H E ≤ 1. Here H bounds √(2 H_C U_r) and E is an error coefficient.
+The paper supplies these estimates for the actual operators.
+
+## What remains outside Lean
+
+The choices of scale, exceptional-set rates and summation over the
+conductors in Lemma 3.1 are written arguments. So are the arithmetic
+choice of projection divisors and the full estimates (3.7) and (3.10),
+the weighted sieve and error terms (4.5), (4.7), (4.9), the verification
+of the hypotheses of the ordered iteration including (4.13), and the
+centered restart. Lemma 5.1 has a formal arithmetic core. The reverse
+probabilities, global transfer through the successive intervals,
+subgrid inversion and asymptotic conclusions have written proofs.
 
 The sampling and transfer files use real signed sums and unweighted
 laws. Section 6.4 also uses complex weights of modulus one. The triangle

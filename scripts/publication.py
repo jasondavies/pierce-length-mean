@@ -21,19 +21,19 @@ SOURCE = ROOT / "paper" / (NAME + ".tex")
 SUPPLEMENT = (
     "verification/README.md", "verification/lean-toolchain",
     "verification/lakefile.toml", "verification/lake-manifest.json",
+    "verification/verify.py", "verification/Axioms.lean",
     "verification/PierceResidues.lean", "verification/PierceGrid.lean",
     "verification/PierceSampling.lean", "verification/PierceEnding.lean",
     "verification/PierceDigits.lean", "verification/PierceLow.lean",
-    "verification/PierceInitial.lean",
-    "verification/PierceTransfer.lean",
-    "verification/PierceLifts.lean",
-    "verification/Axioms.lean",
+    "verification/PierceInitial.lean", "verification/PierceTransfer.lean",
+    "verification/PierceLifts.lean", "verification/PierceFourier.lean",
+    "verification/PierceProjection.lean", "verification/PierceSpectrum.lean",
+    "verification/PierceOrdered.lean", "verification/PierceRefined.lean",
     "code/uniform_mean.py", "code/test_uniform_mean.py",
     "code/test_uniform_phases.py", "code/test_uniform_initial.py",
     "code/test_uniform_weights.py",
     "data/uniform_mean.json",
 )
-USUAL_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
 def run(args, cwd, env=None):
@@ -67,23 +67,8 @@ def lean_checks():
     log = run(["lake", "build"], work)
     if re.search(r"warning:.*uses .sorry.", log):
         raise SystemExit(log)
-    audit = work / "Axioms.lean"
-    targets = re.findall(r"^#print axioms (\S+)$", audit.read_text(), re.MULTILINE)
-    result = run(["lake", "env", "lean", audit.name], work)
-    for name in targets:
-        entry = re.search(r"'(?:PierceResidues\.)?" + re.escape(name)
-                          + r"' depends on axioms:\s*\[([^\]]*)\]", result)
-        if not entry:
-            if re.search(r"'(?:PierceResidues\.)?" + re.escape(name)
-                         + r"' does not depend on any axioms", result):
-                continue
-            raise SystemExit(f"missing axiom report for {name}\n{result}")
-        axioms = {item.strip() for item in entry[1].split(",")}
-        if not axioms <= USUAL_AXIOMS:
-            raise SystemExit(f"unexpected axioms for {name}: {axioms}")
-    if not targets:
-        raise SystemExit("empty list of audited declarations")
-    print(f"Lean built successfully. Checked {len(targets)} axiom reports.")
+    report = run([sys.executable, "-B", "verify.py", "--audit-only"], work)
+    print(report.splitlines()[-1])
 
 
 def archive(path, members):
@@ -120,6 +105,9 @@ def main():
         if args.verify_pdf and pdf.read_bytes() != SOURCE.with_suffix(".pdf").read_bytes():
             raise SystemExit("The isolated PDF differs from the checked-in PDF.")
         supplement = {s: ROOT / s for s in SUPPLEMENT}
+        if set((ROOT / "verification").glob("*.lean")) != {
+                p for p in supplement.values() if p.suffix == ".lean"}:
+            raise SystemExit("supplement list differs from the Lean files in verification/")
         for name, source in supplement.items():
             (tmp / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, tmp / name)
