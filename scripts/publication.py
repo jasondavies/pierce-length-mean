@@ -22,7 +22,8 @@ SUPPLEMENT = (
     "verification/README.md", "verification/lean-toolchain",
     "verification/lakefile.toml", "verification/lake-manifest.json",
     "verification/PierceResidues.lean", "verification/PierceGrid.lean",
-    "verification/PierceSampling.lean", "verification/Axioms.lean",
+    "verification/PierceSampling.lean", "verification/PierceEnding.lean",
+    "verification/PierceDigits.lean", "verification/Axioms.lean",
     "code/uniform_mean.py", "code/test_uniform_mean.py",
     "code/test_uniform_phases.py", "data/uniform_mean.json",
 )

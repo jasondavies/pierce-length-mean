@@ -1080,48 +1080,74 @@ omitted terms and group the errors of \eqref{eq:plus} and
 \eqref{eq:diag-error} by the output index of $c$. Their sums
 give \eqref{eq:rec}--\eqref{eq:v} on decreasing $\epsilon$.
 
-Set $v_{3,r}=\sup_R\|F_{3,r,R}\|_2$. We now show that
+Set $v_{3,r}=\sup_R\|F_{3,r,R}\|_2$. Let $C$ be the largest
+right endpoint and put
+\[
+            H_C=1+\sum_{1\le a<C}1/a,
+            \qquad U_r=\sum_{t\mid n/r}1/t .
+\]
+We claim the following finite bound for $j\ge3$.
 \begin{equation}\label{eq:whole}
-             M_j\le T^{O(1)}\sum_{i=3}^j 2^{-(j-i)/2}
-                                       \sum_r v_{i,r}.
+  M_j\le\sum_{k=0}^{j-3}\sum_{r\mid n}
+               v_{j-k,r}\sqrt{U_r}\,\sqrt{2H_C\,2^{-k}} .
 \end{equation}
-In \eqref{eq:rec} start with $c(r)=\one_{r=G}$ for a fixed output
-position $G$. Repeatedly apply \eqref{eq:diagonal} and
-\eqref{eq:rec}, using the triangle inequality in the direct sum
-over the later digits and uniform residues. At each step the new
-coefficient is $c'(r)=c(rh)\one_{h\mid Z}$, zero for excluded
-digits, with a new independent $Z$. For a common ending
-$u=(a_1,\ldots,a_k)$ in distinct bins, $k=j-i$, write
-\[
- B_R(u)=\prod_{\nu=1}^k w_{a_\nu}(R_\nu)^2 a_\nu,\qquad
-              R_k=R,\quad R_\nu=Y_{a_{\nu+1}}\quad(\nu<k).
-\]
-Use weight one for $k=0$. Starting at $r$, the product of
-removed factors is $t=(n/r,P_u)$ and the joint probability of
-the divisibility tests on the $Z$'s is $1/t$. Thus the contribution
-at level $i$ after the triangle inequality over $r$ is at most
-\[
-     \sum_r v_{i,r}
-        \left(\sum_{\substack{u:\ |u|=k\\ r(n/r,P_u)=G}}
-                       B_R(u)/(G/r)\right)^{1/2}.
-\]
-We may drop exclusions here, keeping the distinct bins and order.
+Here $U_r\le N/\ph(N)\ll S$ by the Euler product, and
+$H_C\le 2+T$. In particular the cost of the possible removed
+factors occurs only once per common ending.
 
-For any $R$, $\sum_{u:\,|u|=k}B_R(u)\le 2^{-k}$ by iteration
-of $\sum_{a<R} a/R^2<1/2$. For fixed $r$ sum over $G=rt$
-after taking the supremum in $R$. By Cauchy--Schwarz, the
-coefficient of $v_{i,r}$ is bounded by
+To prove \eqref{eq:whole}, consider endings $u=(a_1,\ldots,a_k)$
+in distinct increasing bins below $R$. Write
 \[
-       \bigg(\sum_{t\le e^{kT}}1/t\bigg)^{1/2}
-       \bigg(\sum_t\sup_R\sum_{\substack{u:\,|u|=k\\(n/r,P_u)=t}}
-                                        B_R(u)\bigg)^{1/2}
-                  \ll (1+kT)^{1/2}(1+T)^{1/2}2^{-k/2}.
+  B_R(u)=\prod_{\nu=1}^k w_{a_\nu}(R_\nu)^2a_\nu,\qquad
+        R_k=R,\qquad R_\nu=Y_{a_{\nu+1}}\quad(\nu<k).
 \]
-For the second factor, group $R$ into dyadic intervals and use
-the largest boundary in each interval. Increasing $R$ this way
-retains all earlier words and reduces their weights by at most
-a factor four. This proves \eqref{eq:whole}. In particular we
-have paid for $t$ once for the entire ending.
+Use $B_R(\varnothing)=1$. At entering position $r$ let
+$t_r(u)=(n/r,P_u)$ and define
+\[
+   A_{k,R}(r;c)^2=\sum_{u:\,|u|=k}
+       B_R(u)\,\frac{|c(r t_r(u))|^2}{t_r(u)},
+\]
+summing only over endings retained from $r$ and taking the
+nonnegative square root. In particular $A_{0,R}(r;c)=|c(r)|$.
+For digit $a$ and uniform residue $Z$ let
+\[
+  c_{a,Z}(s)=c(sh)\one_{h\mid Z},\qquad h=(a,n/s),
+\]
+with value zero if this step is excluded at $s$. Separating the
+last digit gives
+\[
+ A_{k+1,R}(r;c)^2=\sum_{A\le a<R}w_a(R)^2 a\,
+            \E_Z A_{k,Y_a}(r;c_{a,Z})^2 .
+\]
+Indeed, appending $a$ to $u$ multiplies $t_r(u)$ by
+$h=(a,n/(r t_r(u)))$, and the test $h\mid Z$ has probability
+$1/h$. Thus \eqref{eq:rec} and \eqref{eq:diagonal} give
+\[
+   \left\|\sum_s c(s)F_{j,s,R}\right\|_2
+       \le\sum_{k=0}^{j-3}\sum_r v_{j-k,r} A_{k,R}(r;c).
+\]
+This follows by induction, using the triangle inequality in
+the weighted $L^2$ space of $(a,Z)$ for the induction step.
+Only nonnegative real coefficients $c$ are needed, since we will
+start from $c(s)=\one_{s=G}$.
+
+For each output $G$ take its own maximizing cutoff $R_G$.
+At fixed $r,k$ only outputs $G=rt$ with $t\mid n/r$ contribute.
+The sum of the multipliers of $v_{j-k,r}$ is at most
+\[
+    \sqrt{U_r}\left(\sum_{t\mid n/r}
+             \sum_{\substack{|u|=k\\t_r(u)=t}} B_{R_{rt}}(u)
+                  \right)^{1/2}
+\]
+by Cauchy--Schwarz. A weight is zero if the ending lies outside
+the indicated range. For any fixed cutoff the total weight of
+$k$-digit endings is at most $2^{-k}$, by iteration of
+$\sum_{a<R}w_a(R)^2a\le\sum_{a<R}a/R^2\le1/2$.
+For $k\ge1$ replace just the last factor $w_a(R_{rt})^2 a$ by
+$1/a$. The remaining factors are independent of $R_{rt}$.
+Each ending specifies a unique $t$, so the double sum is now
+bounded by $H_C 2^{-(k-1)}$. For $k=0$ it is one. This proves
+\eqref{eq:whole}.
 
 \begin{proof}[Proof of Proposition~\ref{prop:ordered}]
 By \eqref{eq:basic}, $M_i\le e^{o(T)}\|f\|_*$ for $i\le3$,
@@ -1431,12 +1457,14 @@ a digit below $X$. Restoring the omissions proves the theorem.
 
 \section*{Verification and use of AI tools}
 The accompanying Lean files verify the arithmetic of
-\eqref{eq:grid}, Lemma~\ref{lem:overlap} for residue classes
-and their finite real linear combinations, the divisibility
-test in \eqref{eq:allowed}, and \eqref{eq:sample-bound}.
-The proofs of the analytic estimates and of the two main
-theorems are given in this paper. Only the specified finite
-parts have been formalized.
+\eqref{eq:grid}, the overlap formula of Lemma~\ref{lem:overlap}
+for classes and their finite real linear combinations, the
+divisibility test in \eqref{eq:allowed} and the signed sampling
+estimate \eqref{eq:sample-bound}. They also verify the deduction
+of \eqref{eq:whole} from the one-step norm inequality
+\eqref{eq:rec} with the diagonal term written as in
+\eqref{eq:diagonal}. The Fourier estimates, the proof of
+\eqref{eq:rec} and the main theorems have not been formalized.
 
 OpenAI Codex contributed substantially to the development of the
 argument, the preparation of the manuscript and the computational

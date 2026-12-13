@@ -68,8 +68,9 @@ The literature comparison is preliminary. A search cannot certify priority.
 4. Section 4.1 controls small Fourier conductors. For the other conductors
    the equal last digits remain after Section 3. Read (4.10)–(4.15) to
    check that the sum over possible removed factors is made only once
-   per entire common ending. Repeating that loss at every digit would
-   give a different estimate.
+   per entire common ending. The Lean theorem `ordered_tail` verifies
+   this iteration conditionally on the one-step estimate. The final
+   cutoff can depend on the output divisor.
 5. In Section 5 the scale of the first pair differs from the later pairs.
    The first admits a subexponential prefactor. The later pairs need the
    polynomial prefactor of (4.4). The order of choice is the absolute cell

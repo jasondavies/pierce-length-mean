@@ -26,12 +26,28 @@ are in the namespace `PierceResidues`.
 | (2.5)–(2.7) | `PierceResidues.lean`, `run_formula`, `run_admissible`, `compatible_iff`, `common_ending` | The new denominator and modulus, coprimality, and the overlap of two residue classes after any shared word of positive digits, with the lcm cleared. |
 | (2.9) | `PierceResidues.lean`, `conductor_test` | The exact divisibility criterion for a Fourier block on a class. |
 | Lemma 2.1 | `PierceSampling.lean`, `common_ending_bilinear` | Finite real linear combinations, using the arithmetic formula for overlap. The complex version in the text follows by sesquilinearity. |
+| (4.10) | `PierceDigits.lean`, `equal_digit` | Pair of classes after the same digit with a shared uniform residue on 1 through n. |
+| (4.12) to (4.15) | `PierceEnding.lean`, `Ending.iteration`, `Ending.cap_bound`, `Ending.sum_ending` | Iterates an assumed one-step norm inequality for real coefficients. The final cutoff can depend on the output divisor. |
+| (4.15) | `PierceDigits.lean`, `digitWeight_half`, `average_test`, `digitEnding_cost`, `ordered_tail` | Specializes the iteration to the digit weights, denominators, divisor tests and the exact harmonic factors. |
 | (5.6) | `PierceSampling.lean`, `progression`, `overlap_discrepancy`, `sampling` | A discrepancy of at most one for a progression, followed by the signed second-moment estimate for real coefficients, with the residue energy defined as a double sum of overlaps. |
 
 `Cell.den` is the current denominator, `Cell.modulus` the period of the
 normalized class and `Cell.phase` its integer residue. A class is evaluated at
 the rational grid point `k/n` by testing `k ≡ n * phase (mod modulus)`.
 There is no need to construct the full product of the p-adic integers in Lean.
+
+In `ordered_tail`, index zero means stage three of the manuscript. The
+function `F j R c` represents the norm of the linear combination with
+coefficients `c`. The hypothesis `hi` is the one-step inequality with
+the diagonal written as a weighted root mean square. It is an assumption
+of this finite result. The paper proves it using the Fourier estimates.
+Here `Y a` is the left boundary of the bin of digit a, `keep` incorporates
+all exclusions at a divisor, and the extra digit zero has weight zero.
+The finitely many relevant cutoffs can be extended to every natural
+number by setting the norm to zero off the set of cutoffs and `keep`
+to false for all unavailable digits. The real coefficients suffice
+because the iteration begins with one output indicator and pulls it
+back by multiplication by divisibility indicators.
 
 ## Exact finite tests
 

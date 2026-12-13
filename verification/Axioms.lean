@@ -3,6 +3,8 @@ module
 import PierceResidues
 import PierceGrid
 import PierceSampling
+import PierceEnding
+import PierceDigits
 
 open PierceResidues
 
@@ -18,3 +20,11 @@ open PierceResidues
 #print axioms overlap_discrepancy
 #print axioms sampling
 #print axioms common_ending_bilinear
+#print axioms equal_digit
+#print axioms Ending.iteration
+#print axioms Ending.cap_bound
+#print axioms Ending.sum_ending
+#print axioms digitWeight_half
+#print axioms average_test
+#print axioms digitEnding_cost
+#print axioms ordered_tail
