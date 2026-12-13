@@ -75,7 +75,9 @@ The literature comparison is preliminary. A search cannot certify priority.
 3. For the main analytic step, read Lemma 3.1 for small gcds and
    Lemmas 3.2–3.4 for different last digits with large gcds. The projections
    act on units. In Lemma 3.1 the trace bound is applied on each coset
-   after compression to the exceptional characters. In Lemma 3.2 the
+   after compression to the exceptional characters. The diagonal bound
+   follows by extending the sum of squares to all residues and using
+   additive Parseval. In Lemma 3.2 the
    factor at a prime dividing the multiplier can have
    modulus one at the prime 2. The lift estimate allows this.
 4. Section 4.1 controls small Fourier conductors. Check (4.5) after
@@ -157,6 +159,8 @@ python3 -B scripts/publication.py --lean --verify-pdf
 (cd build/uniform-mean && sha256sum -c SHA256SUMS)
 ```
 
+For a clean build with kernel replay, run `python3 -B verify.py --replay`
+from `verification/`. The audit checks each public theorem in the project.
 The optional `--verify-pdf` checks byte equality to the tracked PDF. This
 requires the same TeX environment. The scripts pin the PDF date and archive
 metadata. A TeX distribution or font change can change the PDF bytes.
