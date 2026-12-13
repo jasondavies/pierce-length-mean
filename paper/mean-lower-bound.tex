@@ -4653,6 +4653,382 @@ before smoothing and the measured mean square after smoothing.
 The tests check finite identities. The asymptotic estimates
 are analytic.
 
+\section{A longer comparison using the factorization of the modulus}
+\label{sec:dual}
+
+We strengthen the bound for the full mean on $n_y$. Write
+$L=\log N$, $S=\log L$, $u=\log S$, $W=\sqrt{L u}$. The
+argument uses the fact that every prime in a product of
+digits below $X$ is itself below $X$. We can therefore
+factor a large modulus at prescribed scales, after removing
+a small exceptional set of words. We apply this observation
+to the Kloosterman sums obtained by Fourier expansion in
+Section~\ref{sec:reciprocals}. We need cancellation between
+these sums as the frequency varies.
+
+\begin{theorem}\label{thm:dual}
+For the family $N=n_y$ we have, with $\alpha=81/53$,
+\begin{equation}\label{eq:dual-mean}
+ \log Q(N)\le \frac L4-2\sqrt{\alpha}\,W+
+       \sqrt{\alpha}\big(1-\gamma+\log\zeta(5/4)+o(1)\big)W/u .
+\end{equation}
+The same holds for the coprime mean.
+
+For every sufficiently large integer $N$, use the two words
+$v,w$ of Theorem~\ref{thm:recip} with
+\[
+      T=L/S,\quad \Delta=L/S^3,\quad
+      R=N^{28/53}e^{-L/\sqrt S},\quad
+      b_1=\log R,\quad b_2=L-\Delta,\quad 2\le X\le e^{L/S^6}.
+\]
+Then the conclusion of that theorem holds with these parameters.
+\end{theorem}
+
+The difference between $81/53$ and $29/19$ is $2/1007$.
+This improvement affects the exponential saving in the
+upper bound. The main term $L/4$ there persists.
+
+\subsection{The reciprocal estimate}
+
+In this section $U_1\lesssim U_2$ means $U_1\le e^{O(T)}U_2$
+with an absolute implied constant. In particular this allows
+a bounded power of $\tau(m)$ or $C^{\omega(m)}$ for fixed $C$
+and $m\le N^{10}$, by \eqref{eq:anc-max}. Put
+\[
+  b=\frac3{14},\qquad \kappa=\frac1{28},\qquad
+          B=q^b,\qquad A=q^{1-b},\qquad
+  r(m)=\prod_{\substack{p^j\parallel m\\j\ge2}}p^j .
+\]
+Here $q$ is a modulus. We use $e(x)=\exp(2\pi i x)$ and
+$e_q(x)=e(x/q)$.
+
+\begin{lemma}\label{lem:dual}
+Let $N^{1/3}\le q\le N$, with $r(q)\le e^T$ and every prime
+factor at most $X$. Let $A e^{-T}\le A_0\le A e^T$,
+$I\subset[A_0,2A_0]$ an interval, $K$ an integer and $Z$ real.
+If $1\le G\le N$ and $|Z|/A_0\le B G e^{10T}$, we have
+\begin{equation}\label{eq:dual-mixed}
+ \bigg|\sum_{\substack{a\in I\\ (a,q)=1}} e_q(K\bar a)e(Z/a)\bigg|
+       \lesssim q^{1/2} B^{1/2} q^{-\kappa}G\sqrt{(K,q)}
+       = \frac{A}{B}G\sqrt{(K,q)} .
+\end{equation}
+\end{lemma}
+
+Here $q^{1/2}B^{1/2}$ is the cost from
+\eqref{eq:recip-mixed} with $G=(K,q)=1$. We prove the
+extra saving by two steps of differencing on the dual side.
+For clarity we give the details of both the real and the
+modular factors.
+
+Write
+\[
+   U=\max(1,|Z|/A_0),\quad D=q U/A_0,\quad d=(K,q),
+   \qquad
+   \mathcal K_q(k)=q^{-1/2}
+       \sum_{a\bmod q,\ (a,q)=1}e_q(K\bar a+k a).
+\]
+In particular $q^b U\lesssim D\lesssim q^b U$. By the
+Weil bound \cite[(1.2)]{bm},
+\begin{equation}\label{eq:dual-point}
+       |\mathcal K_q(k)|\le \tau(q)\sqrt{(k,d)}.
+\end{equation}
+When $U\le B q^{-2\kappa}$, \eqref{eq:recip-mixed}
+already suffices. We suppose that $U>Bq^{-2\kappa}=q^{1/7}$.
+
+\paragraph{Completion and the stationary point.}
+Enlarge or shrink $I$ to half-integer endpoints without
+changing its integers, then convolve its indicator with a
+fixed smooth probability density supported on $[-1/4,1/4]$.
+An empty sum needs no estimate. Denote the resulting weight
+by $\psi$. It equals the original indicator at integers.
+It has bounded variation and is supported in
+$[A_0/2,3A_0]$. Fourier expansion modulo $q$ gives the sum
+on the left of \eqref{eq:dual-mixed} as
+\[
+      \frac1{\sqrt q}\sum_{k\in\mathbb Z}
+           \mathcal K_q(k)\int_{\mathbb R}
+                          \psi(x)e(Z/x-kx/q)\,dx.
+\]
+For $|k|>20D$ integration by parts bounds the integral
+by $O(q/|k|)$, since the phase derivative is monotone
+and has magnitude $\gg |k|/q$. For $|k|>q^{10}$ use also
+$O((q/k)^2(1+U)^2)$ by differentiating $\psi(x)e(Z/x)$
+twice. Indeed its second derivative has $L^1$ norm
+$O((1+U)^2)$, using the bounded $L^1$ norms of $\psi'$
+and $\psi''$. These tails together contribute
+$\lesssim\sqrt q$ by \eqref{eq:dual-point}, using
+\[
+      \sum_{1\le k\le H}\sqrt{(k,d)}
+             \le H\sum_{l\mid d}l^{-1/2}\le H\tau(d)
+\]
+on dyadic ranges, and $U\le q^4$ for large $N$.
+The term $k=0$ costs $\lesssim\sqrt{q d}$ by the trivial
+bound for the integral. For $0<|k|\le20D$ the integral is
+$O(A_0/\sqrt U)$, by the second derivative bound, since
+the second derivative has magnitude comparable with $U/A_0^2$.
+This bound also follows by omitting an interval of length
+$O(A_0/\sqrt U)$ around a possible stationary point and
+integrating by parts on the rest. Thus the entire nonzero
+sum is $\lesssim\sqrt{q U}$. This suffices if $dG\ge q^{2\kappa}$.
+We now take $dG<q^{2\kappa}$.
+
+We specify the stationary phase calculation with the sharp
+interval endpoints. In $0<|k|\le20D$ replace $\psi$ by the
+indicator of the interval with half-integer endpoints,
+at cost $\lesssim D/\sqrt q\lesssim\sqrt q$, since
+$D\lesssim q^{2b+2\kappa}=q^{1/2}$. In the integral use
+$x=A_0 t$, $t\in I'$, with $I'$ an interval in $[1/2,3]$.
+If $kZ>0$ or $|k|<D/20$, the first derivative bound gives
+$O(A_0/U)$, for total $\lesssim\sqrt q$. Otherwise
+put $\sigma=\operatorname{sign} Z$ and $v=|k|/D$, so the
+phase is $\sigma U(1/t+v t)$ with $1/20\le v\le20$.
+Uniformly in the interval we have
+\begin{align}
+ \int_{I'} e(\sigma U(1/t+v t))\,dt
+  &=\boldsymbol1_{\{v^{-1/2}\in I'\}}
+    \frac{e(2\sigma U\sqrt v+\sigma/8)}
+           {\sqrt{2 U}v^{3/4}} +O\left(\frac{1}{U}
+       +\sum_{t_0\in\partial I'}
+       \min\left\{\frac1{\sqrt U},\frac{1}{U|v-t_0^{-2}|}\right\}\right).
+ \label{eq:dual-stationary}
+\end{align}
+Indeed change variables by $z=\sqrt{v t}-1/\sqrt t$,
+so $1/t+v t=2\sqrt v+z^2$. The Jacobian $dt/dz$
+is $v^{-3/4}$ at zero and has bounded first two derivatives
+on the needed compact set including zero. The difference from
+its value at zero is $z$ times a function of bounded variation,
+costing $O(1/U)$ by integration by parts. For the constant
+part use the Fresnel integral on the line and the bound
+$O(\min(U^{-1/2},(U|z|)^{-1}))$ for a half-line starting
+at $|z|$, from rescaling and integration by parts.
+At an endpoint $|z|\asymp|v-t_0^{-2}|$. We take the
+minimum in \eqref{eq:dual-stationary} to be $U^{-1/2}$
+when the difference vanishes.
+
+The sum of the error bounds in \eqref{eq:dual-stationary}
+over $k$ is $O(U^{-1/2}+(D/U)\log(2D))$ by spacing.
+After restoring $A_0/\sqrt q$ and applying
+\eqref{eq:dual-point} this costs $\lesssim\sqrt{q d}$.
+For the main term it suffices, by partial summation in $v$,
+to prove for every interval $J$ in the specified signed
+range the bound
+\begin{equation}\label{eq:dual-sum}
+  \left|\sum_{k\in J} \mathcal K_q(k)
+                e\left(2\sigma U \sqrt{|k|/D}\right)\right|
+       \lesssim D q^{-c}\sqrt d,
+  \qquad
+       c=\kappa-\tfrac12\max(0,b-\log_q U).
+\end{equation}
+Here $\log_q U=(\log U)/\log q$, so $0<c\le\kappa$.
+Indeed $A_0 D/\sqrt{q U}=\sqrt{q U}$ and
+$U^{1/2} q^{-c}\lesssim B^{1/2} q^{-\kappa}\sqrt G$.
+
+\paragraph{Two shifts on the dual side.}
+Use the pairwise coprime factorization $q=q_1 q_2 q_3$
+with
+\[
+ q^{7/28}\le q_1\le Xq^{7/28},\qquad
+ q^{5/28}\le q_2\le Xq^{5/28},\qquad
+ q_3\asymp_{*} q^{16/28},
+\]
+where $\asymp_{*}$ means $\lesssim$ in both directions.
+Put all prime powers of exponent at least two, all primes
+dividing $d$ and the prime 2 if present in $q_1$. Their
+product is at most $2e^T d<q^{7/28}$. Multiply by unused
+primes until reaching the first threshold and then construct
+$q_2$ in the same way. This works since each prime is at
+most $X$ and the remaining factors are squarefree.
+In particular $q_3$ is odd, squarefree and coprime to $K$.
+
+By the Chinese remainder theorem
+$\mathcal K_q(k)=K_1(k)K_2(k)K_3(k)$, with $K_i$ periodic
+modulo $q_i$, $|K_1|\lesssim\sqrt d$, $|K_2|,|K_3|\lesssim1$,
+using \eqref{eq:dual-point} on the factors.
+At a prime $p\mid q_3$ the corresponding factor is
+\[
+     p^{-1/2}\sum_{x\in(\mathbb Z/p)^\times}
+                         e_p(c_p(K\bar x+k x)),
+         \qquad c_p=\overline{q/p}\pmod p.
+\]
+It is the normalized classical Kloosterman sum at
+$c_p^2 K k$. At $k=0\bmod p$ its value is $-1/\sqrt p$.
+
+For $h_i\ge1$ let $l_i=h_i q_i$ for $i=1,2$. The periodic
+function
+\[
+  V(k)=K_3(k+l_1+l_2)\overline{K_3(k+l_1)}
+                     \overline{K_3(k+l_2)} K_3(k)
+\]
+has the complete sum bound
+\begin{equation}\label{eq:dual-corr}
+       \left|\sum_{k\bmod q_3} V(k)e_{q_3}(j k)\right|
+            \lesssim \sqrt{q_3 (h_1 h_2,q_3)}
+                           \quad(j\in\mathbb Z).
+\end{equation}
+In fact the prime factors of the Kloosterman sums are real
+by replacing $x$ by $-x$. For $p\mid q_3$ not dividing
+$h_1 h_2$, the four shifts $0,l_1,l_2,l_1+l_2$ modulo $p$
+include a value of odd multiplicity. If $l_1+l_2\ne0$
+then zero occurs once. If $l_1+l_2=0$ then $l_1\ne l_2$,
+since $p$ is odd. The same multiplicities hold for the
+four affine transformations after the common nonzero scaling.
+Corollary~3.3 of Fouvry, Kowalski and Michel \cite{fkm}
+at rank two bounds the complete twisted sum by $O(\sqrt p)$.
+A change in convention at a zero argument affects at most
+four bounded summands. At the other primes use the trivial
+$O(p)$ bound. Multiplication gives \eqref{eq:dual-corr}.
+For intervals of length at most $q_3$, Fourier expansion
+of the interval indicator costs $O(1+\log q_3)$, using
+the usual geometric series estimate for its coefficients.
+Thus \eqref{eq:dual-corr} also bounds the incomplete sum of
+$V$ with the same $\lesssim$ convention.
+
+Take $H_1=\lfloor q^{2c}\rfloor$ and $H_2=\lfloor q^{4c}\rfloor$.
+For the phase $f(k)=2\sigma U\sqrt{|k|/D}$ the variation
+of the second difference
+$\Delta_{l_1}\Delta_{l_2} f(k)$ on the common interval is
+$O(U l_1 l_2/D^2)$, by integrating the third derivative.
+Here $\Delta_l f(k)=f(k+l)-f(k)$.
+We record the needed inequalities
+\begin{align}
+ q_i H_i&=o(D)\quad(i=1,2),\qquad D=o(q_3),\notag\\
+ U q_1 q_2 H_1 H_2/D^2&\lesssim 1,\qquad
+              \sqrt{q_3}/D\lesssim q^{-4c} .\label{eq:dual-scales}
+\end{align}
+For the first line use $q_i H_i\lesssim q^{9/28}$ and
+$q^{10/28}\lesssim D\lesssim q^{14/28}$.
+For the second, at $\log_q U=b$ both inequalities are
+equalities of exponents since $D\asymp_{*}q^{12/28}$
+there. Larger $U$ only helps. When $\log_q U$ decreases
+by $a>0$ from $b$, $6c$ decreases by $3a$ while the cost
+$U/D^2$ increases by a factor $q^a$ up to $e^{O(T)}$.
+Also $4c$ decreases by $2a$ while $1/D$ increases by
+a factor $q^a$ up to $e^{O(T)}$. This proves
+\eqref{eq:dual-scales}.
+
+For completeness, for a product $Y(k)Z_0(k)$ on an interval
+of length $O(D)$ with both factors $\lesssim1$ and $Y$
+periodic modulo $m$, extend $Z_0$ by zero. If $mH=O(D)$,
+shift the sum by $jm$ for $1\le j\le H$, average, and use
+Cauchy--Schwarz on $Y$. For the normalized sum $S_0$,
+divided by $D$, this yields
+\[
+    |S_0|^2\lesssim \frac1H+\frac1H\sum_{h=1}^{H}
+       \left|\frac1D\sum_k Z_0(k+hm)\overline{Z_0(k)}\right|.
+\]
+Apply this first with $Y=K_1/\sqrt d$, $m=q_1$, $H=H_1$,
+and $Z_0=\boldsymbol1_J K_2 K_3 e(f)$.
+Square and use Cauchy--Schwarz on the $h_1$ average.
+Apply the same estimate with $m=q_2$, $H=H_2$ and
+$Y(k)=K_2(k+l_1)\overline{K_2(k)}$. The fourth power of
+the sum in \eqref{eq:dual-sum} divided by $(D\sqrt d)^4$
+is at most, in the sense of $\lesssim$,
+\[
+    H_1^{-2}+H_2^{-1}+
+    \frac1{H_1 H_2}\sum_{1\le h_i\le H_i}
+                      \frac{\sqrt{q_3(h_1 h_2,q_3)}}D .
+\]
+Here we used partial summation of the residual phase on
+the interval where all four arguments are in $J$, using
+\eqref{eq:dual-corr} and \eqref{eq:dual-scales}.
+The average of $\sqrt{(h_1 h_2,q_3)}$ is
+$\le\tau(q_3)^2$, by the same divisor sum as before.
+The result is $\lesssim q^{-4c}$, proving \eqref{eq:dual-sum}
+and hence Lemma~\ref{lem:dual}.
+
+\subsection{Use in the two-word comparison}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dual}]
+Use the notation of the proof of Theorem~\ref{thm:recip}.
+In the two correlations, separate the pairs with
+$r(Q)>e^T$ where $Q=P_{v'}$. Their entire contribution
+is small. In fact $l^2\mid Q$ for some $l>e^{T/3}$,
+by taking half the exponents rounded down. There are
+at most $M_0 R X\sum_{l>e^{T/3}}l^{-2}$ such second words,
+by Lemma~\ref{lem:multi-inverse}. Each progression has
+density at most $1/R+1/n$ on the counting interval.
+The first factor $F$ in the correlation is everywhere
+at most $M_0$ on that interval, also for the required
+translates, by the integer inversion part of the same lemma.
+Hence this contribution is $O(e^{-T/4})$ after division
+by $n$. Its proposed main term is just as small, since
+at fixed $Q$
+\[
+     \sum_v \frac{(P_v,Q)}{P_v Q}
+          \le \frac{M_0}Q\sum_{m\le RX}\frac{(m,Q)}m
+          \le \frac{M_0}Q(1+\log(RX))\tau(Q),
+\]
+and $\tau(Q)\le2^{J_0}$. For the exponential precision
+in \eqref{eq:recip-square} and \eqref{eq:recip-corr} one
+can take the error $O(e^{-T/4})$ in place of $O(e^{-T/2})$
+throughout. This is still negligible in the smoothing
+argument since $\Delta=o(T)$.
+
+For the other pairs keep the treatment of $g>R^{1/5}$.
+This costs $\lesssim R^{9/5}$ before division by $n$,
+which suffices. For $g\le R^{1/5}$ we have
+$q=Q/g\ge R^{4/5}\ge N^{1/3}$, $r(q)\le r(Q)\le e^T$
+and all its prime factors are at most $X$. Use the split
+of Section~\ref{sec:reciprocals} with $A=q^{1-b}$ and
+$B=q^b$ as above. We have imposed no new condition on
+the word $v$ being split. In particular all the separations
+of variables and the bound \eqref{eq:recip-fiber} apply.
+
+By \eqref{eq:recip-phase} and the estimate immediately
+following it, each dyadic portion of the inner sum in $a$
+meets \eqref{eq:dual-mixed} with $G=g_2$. To check the size
+condition explicitly, $|C_2|\le g_2 b'$ with
+$B\le b'\le B X$ the second quotient of products, and
+$H=(R^2/(g n))e^{3T}$. Consequently
+$|Z_2|/A\ll e^{3T}g_2 B$ since $q\ge R/g$.
+The dyadic lower endpoints can be taken between $A/X^2$
+and $AX$. Thus for the difference of two such phases the
+factor $e^{10T}$ suffices. At
+$d=(Y_2-Y'_2,q)$ the bound on the inner sum becomes
+\[
+       \lesssim A\min\big(1,B^{-1}g_2\sqrt{(h,q)d}\big).
+\]
+Now use \eqref{eq:recip-fiber}. For each first member of
+a pair of second parts, the sum of these minima over its
+partners is
+\[
+   \lesssim\sum_{d\mid q}(1+B\sqrt{g_2/d})
+            \min\big(1,B^{-1}g_2\sqrt{(h,q)d}\big)
+                \lesssim g_2^{3/2}\sqrt{(h,q)} .
+\]
+The bound replacing \eqref{eq:recip-total} is therefore
+\[
+             \lesssim AB^{1/2}g^{3/4}(h,q)^{1/4}
+                   \lesssim R^{25/28}(h,q)^{1/4},
+\]
+since $AB^{1/2}=q^{25/28}$ and $q\le R X/g$.
+The sum over $h$, divisors $g$ and the other word now
+costs in total
+\[
+       \lesssim R^{53/28}=N\exp\big(-53L/(28\sqrt S)\big)
+\]
+before division by $n$. This proves both correlations
+with errors $O(e^{-T/4})$. The interval count and removal of
+the temporary restrictions give the comparison for all
+$N$ as before.
+
+Finally $b_1+b_2=(81/53)L+o(L/u)$. For $N=n_y$ take
+$X=\lfloor e^{4W}\rfloor$. The proof of
+Corollary~\ref{cor:recip-mean} now gives the same moment
+formula with $\alpha=81/53$. Substituting the maximum bound
+for the remaining denominator gives \eqref{eq:dual-mean}.
+\end{proof}
+
+The finite checks in \texttt{code/dual.py} compare complete
+sums before and after Chinese remaindering by counting the
+multiplicities of the individual roots of unity, including
+zero arguments. They also enumerate the multiplicity types
+at odd primes up to 29. The data in \texttt{data/dual.json}
+record the exponents on both sides of \eqref{eq:dual-scales}
+at the endpoints and the change of slope of $c$. These are
+checks on the finite algebra, independent of the estimate
+for complete sums of products.
+
 \section{Which parts of the factorization history can be retained?}
 \label{sec:records}
 
@@ -5726,5 +6102,8 @@ generalized Mertens' formulas via generalized Dickman distributions
 sums on $\mathrm{GL}(n)$, \emph{Math. Ann.}
 \textbf{390} (2024), 1171--1200,
 \url{https://doi.org/10.1007/s00208-023-02777-6}.
+\bibitem{fkm} \'E.~Fouvry, E.~Kowalski and Ph.~Michel,
+A study in sums of products (2014),
+\url{https://arxiv.org/abs/1405.2293}.
 \end{thebibliography}
 \end{document}

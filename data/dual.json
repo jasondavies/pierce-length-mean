@@ -1,0 +1,103 @@
+{
+  "crt": [
+    {
+      "factors": [
+        8,
+        3,
+        5
+      ],
+      "q": 120,
+      "comparisons": 720
+    },
+    {
+      "factors": [
+        9,
+        5,
+        7
+      ],
+      "q": 315,
+      "comparisons": 1890
+    },
+    {
+      "factors": [
+        4,
+        7,
+        11
+      ],
+      "q": 308,
+      "comparisons": 1848
+    },
+    {
+      "factors": [
+        3,
+        5,
+        13
+      ],
+      "q": 195,
+      "comparisons": 1170
+    }
+  ],
+  "shift_multiplicities": {
+    "3": {
+      "112": 4
+    },
+    "5": {
+      "1111": 8,
+      "112": 8
+    },
+    "7": {
+      "1111": 24,
+      "112": 12
+    },
+    "11": {
+      "1111": 80,
+      "112": 20
+    },
+    "13": {
+      "1111": 120,
+      "112": 24
+    },
+    "17": {
+      "1111": 224,
+      "112": 32
+    },
+    "19": {
+      "1111": 288,
+      "112": 36
+    },
+    "23": {
+      "1111": 440,
+      "112": 44
+    },
+    "29": {
+      "1111": 728,
+      "112": 56
+    }
+  },
+  "scales": {
+    "1/7": {
+      "saving": "0",
+      "first_shift_over_D": "-3/28",
+      "second_shift_over_D": "-5/28",
+      "D_over_q3": "-3/14",
+      "phase_variation": "-1/7",
+      "completed_sum_over_target": "-1/14"
+    },
+    "3/14": {
+      "saving": "1/28",
+      "first_shift_over_D": "-3/28",
+      "second_shift_over_D": "-3/28",
+      "D_over_q3": "-1/7",
+      "phase_variation": "0",
+      "completed_sum_over_target": "0"
+    },
+    "2/7": {
+      "saving": "1/28",
+      "first_shift_over_D": "-5/28",
+      "second_shift_over_D": "-5/28",
+      "D_over_q3": "-1/14",
+      "phase_variation": "-1/14",
+      "completed_sum_over_target": "-1/14"
+    }
+  }
+}

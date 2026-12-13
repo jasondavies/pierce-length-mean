@@ -210,15 +210,20 @@ on small grids, including products beyond N.
 For each fixed grid, a [correlation estimate](paper/reciprocals.tex)
 extends the first product to N^(10/19-o(1)). It uses the Weil bound
 for Kloosterman sums and a bound on the number of words with equal
-affine phases modulo a divisor. Writing a = 29/19, this yields on
-the original family
+affine phases modulo a divisor. A [second argument](paper/dual.tex)
+reaches N^(28/53-o(1)) using two steps of differencing in the
+Fourier variable and [Fouvry, Kowalski and Michel, Corollary 3.3](https://arxiv.org/pdf/1405.2293#page=18).
+Writing a = 81/53, this yields on the original family
 
     log Q(N) <= L/4 - 2 sqrt(a) W
                 + sqrt(a) (1 - EulerGamma + log zeta(5/4) + o(1)) W/u.
 
 The [code](code/reciprocals.py) checks the determinant calculation
 and the reciprocal phases with rational arithmetic, with
-[results](data/reciprocals.json) on small grids.
+[results](data/reciprocals.json) on small grids. The [additional
+checks](code/test_dual.py) compare exact Kloosterman phase counts,
+the shift multiplicities and the exponents in the second argument.
+See the [data](data/dual.json).
 
 When [averaging over multiples](paper/multiples.tex), counting close
 pairs of frequencies by inverting both words at an auxiliary integer
@@ -436,6 +441,7 @@ python3 code/spacing.py > data/spacing.json
 python3 code/multiples.py > data/multiples.json
 python3 code/ancestry.py > data/ancestry.json
 python3 code/reciprocals.py > data/reciprocals.json
+python3 code/dual.py > data/dual.json
 python3 code/average.py > data/average.json
 python3 code/sparse_grids.py > data/sparse_grids.json
 python3 code/descent.py > data/descent.json
