@@ -30,6 +30,7 @@ SUPPLEMENT = (
     "verification/Axioms.lean",
     "code/uniform_mean.py", "code/test_uniform_mean.py",
     "code/test_uniform_phases.py", "code/test_uniform_initial.py",
+    "code/test_uniform_weights.py",
     "data/uniform_mean.json",
 )
 USUAL_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}

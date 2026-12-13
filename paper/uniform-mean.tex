@@ -40,7 +40,8 @@ values requiring at most $j$ steps is $O(\exp(-c(\log N)/j))$
 for some absolute $c>0$.
 We compare counts of Pierce digits on the rational grid to sums of
 independent indicators, jointly with the greatest common divisor of
-the digit product and $N$. The comparison uses overlapping intervals
+the digit product and $N$. The comparison also holds for reduced
+fractions. We use overlapping intervals
 of digits. Fourier analysis on residue classes bounds the error
 in replacing the earlier interval by an independent sample
 while retaining the numerator at the end of the later interval.
@@ -72,12 +73,12 @@ For every sufficiently large integer $N$,
 \[
                      Q(N)\ge\frac{\log N}{100\log\log N}.
 \]
-The same bound holds for the mean over $(m,N)=1$.
 Moreover, for some absolute $c>0$,
 \begin{equation}\label{eq:main}
  \frac1N\#\{1\le m\le N:\ell_N(m)\le j\}
           \ll \exp(-c L/j)\qquad(1\le j\le L/(100 S)).
 \end{equation}
+Both bounds hold also for the uniform law on $(m,N)=1$.
 \end{theorem}
 
 Erd\H{o}s and Shallit \cite[Theorem 7 and p.~44]{ES} proved
@@ -93,7 +94,7 @@ $\sqrt L$ at every fixed multiple of $\sqrt L$, with an implicit
 rate. It also gives exceptional fraction $O_B(L^{-B})$ at
 $c_B L/S$ for any fixed $B>0$ and sufficiently small $c_B>0$.
 For the maximum over $m$, lower bounds of order $L/S$ were
-obtained by Ke\v{s}elj \cite{Keselj} and Chase and Pandey
+obtained by Ke\v{s}elj \cite[Theorem 3]{Keselj} and Chase and Pandey
 \cite[Theorem 1.2]{CP}. Theorem~\ref{thm:main} reaches this order
 for almost all numerators at each denominator. The question of
 a uniform logarithmic lower bound remains open.
@@ -130,12 +131,17 @@ which is twice their total variation distance.
 
 \begin{theorem}\label{thm:comparison}
 There are an absolute $c_0>0$ and an integer $D\ge2$ with the
-following property. For $2\le X\le\exp(L/(96 S))$ put $x=\log X$.
-Uniformly in this range, the laws of $(\mathbf J_D(X),G(X))$
-under $\Pr_N$ and $\Pr_*$
-have sum of absolute differences $O(e^{-c_0 L/x})$. The probability
-under $\Pr_N$ that the last digit is less than $X$ is also
-$O(e^{-c_0 L/x})$.
+following property. Let $2\le X\le\exp(L/(96 S))$, $x=\log X$.
+Under $\Pr_N$ the joint law of
+\[
+                    \big((m,N),\mathbf J_D(X),G(X)\big)
+\]
+differs in sum of absolute differences by $O(e^{-c_0L/x})$
+from the law obtained by drawing $m$ uniformly and, independently,
+drawing the digits under $\Pr_*$. The comparison of
+$(\mathbf J_D(X),G(X))$ with its independent digit law holds with
+the same error for uniform $m$ coprime to $N$. On either grid the
+probability that the last digit is less than $X$ is $O(e^{-c_0L/x})$.
 \end{theorem}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:comparison}]
@@ -161,10 +167,11 @@ Every start with $\ell_N(m)\le j$ is included, even if the
 remainder is zero. The total is
 $O(X^{-1/10}+(1+j)e^{-L/2})$, as required.
 
-For the means take $j=\lfloor L/(99 S)\rfloor$. The exceptional
-fraction tends to zero even on multiplying by $N/\ph(N)\ll S$
-from \eqref{eq:mertens} below, where $\ph$ is Euler's totient.
-On either grid the mean is therefore at least
+For coprime starts multiply the exceptional fraction by at most
+$N/\ph(N)\ll S$ by \eqref{eq:mertens} below, where $\ph$ is
+Euler's totient. This factor is absorbed by decreasing $c$ since
+$L/j\ge99S$. Taking $j=\lfloor L/(99 S)\rfloor$ shows that on
+either grid the mean is at least
 $(1-o(1))L/(99 S)$, as required.
 \end{proof}
 
@@ -173,7 +180,7 @@ In particular the single count satisfies
              \frac{J(X)-\log X}{\sqrt{\log X}}
                          \ \Longrightarrow\ \mathcal N(0,1)
 \end{equation}
-under $\Pr_N$ whenever $X$ tends to infinity in the range of
+on either grid whenever $X$ tends to infinity in the range of
 Theorem~\ref{thm:comparison}. Indeed the independent variance is
 $\log X+O(1)$ and the bounded summands satisfy the Lindeberg
 condition. For each $B>0$, the error in Theorem~\ref{thm:comparison}
@@ -288,7 +295,9 @@ This leaves the ratio equal to $1-am/n$. We allow arbitrary
 common factors of $m$ and $n$. In particular, starting with the
 original denominator $N$, the pair after several updates is the
 physical remainder and $N$ both divided by the product of the
-$h$'s so far. Over a word $u$, the product
+$h$'s so far. For example, at $N=30$, $m=12$ the digits
+are $2,5$. After the first step the pair is $(m',n')=(3,15)$,
+and after the second it is $(0,3)$. Over a word $u$, the product
 of the successive $h$'s is $H_u=(n,P_u)$, by considering each
 prime separately. With $n_u=n/H_u$ and $B_u=P_u/H_u$ we have
 \begin{equation}\label{eq:endpoint}
@@ -441,8 +450,9 @@ prime factors with multiplicity.
 We begin with $T_a$ and allow deletions depending on the digit
 and the conductor block. This includes \eqref{eq:allowed} once
 the denominator and removed factor are fixed. The estimates in
-this section are uniform in such deletions, which must be the
-same at every unit of a given block.
+this section allow a multiplier of modulus at most one depending
+on the digit and conductor block, the same at every unit of the
+block. This includes deletions.
 
 \subsection{Digits and conductors at one scale}
 
@@ -594,35 +604,36 @@ The norm between the two sets is therefore at most
                         \le m^{-3/10+o(1)} .
 \]
 
-For $g=g_1\ge e^{0.001T}$ let $P$ be the projection onto lifts
+For $g=g_1\ge e^{0.001T}$ let $P$ project onto lifts
 from $U_l$ to $U_m$, let $D_0$ multiply by $e(-x/m)$ and let
-$A_0$ project onto the second exceptional set.
-The projection $P$ averages over multiplication by the
-$\ph(m)/\ph(l)\ge\ph(g)$ elements $t=1+ul$ of the kernel
-of $U_m\to U_l$. In the character basis each term of
-$D_0 P D_0^*$, before averaging, has entries of modulus
+$A_0$ project onto the second exceptional set. The matrix
+$D_0 P D_0^*$ is positive semidefinite. We estimate its diagonal
+in the normalized character basis. In fact $P$ averages over
+multiplication by the $\ph(m)/\ph(l)\ge\ph(g)$ elements
+$t=1+ul$ of the kernel of $U_m\to U_l$. After conjugation by
+$D_0$ this multiplication acquires the phase $e(ux/g)$.
+It preserves each coset of the characters pulled back from $U_g$,
+since the phase is a function on $U_g$.
+
+Each diagonal entry before averaging has modulus
 \[
- \frac1{\ph(m)}
-     \left|\sum_{x\in U_m}e((t-1)x/m)
-                               \chi(x)\overline{\chi'(x)}\right|.
+ \frac1{\ph(m)}\left|\sum_{x\in U_m}e(ux/g)\right|
+                   =\frac{|\mu(h)|}{\ph(h)},\qquad h=g/(g,u),
 \]
-The phase has conductor $h=g/(g,u)$. The sum vanishes unless
-$\chi\overline{\chi'}$ factors modulo $h$, by averaging over the
-kernel of reduction to $U_h$. Otherwise the normalized entry is
-at most $\sqrt h/\ph(h)$ by the same Parseval bound.
-At most $\ph(h)$ values of $u\bmod g$ give this conductor.
-The entries therefore vanish between distinct cosets for $U_g$,
-and after averaging are at most
-$\tau(g)\sqrt g/\ph(g)=g^{-1/2+o(1)}$.
-Each coset contains at most $g^{1/5}$ exceptional characters.
-Estimating the norm on each coset by the maximum entry times
-the dimension gives
+by reduction to $U_h$ and the Ramanujan sum
+$\sum_{x\in U_h}e(x/h)=\mu(h)$, which follows by inclusion-exclusion.
+At most $\ph(h)$ values of $u\bmod g$ give this $h$.
+Thus each diagonal entry after averaging is at most
+$\tau(g)/\ph(g)$. Each coset contains at most $g^{1/5}$
+exceptional characters. Bounding the norm on each coset by
+the trace of its positive compression gives
 \[
        \|A_0 D_0 P\|^2=\|A_0 D_0 P D_0^* A_0\|
-                             \le g^{-3/10+o(1)} .
+                        \le g^{1/5}\frac{\tau(g)}{\ph(g)}
+                        = g^{-4/5+o(1)} .
 \]
-This bounds the contribution from the second exceptional set
-without any restriction on the first convolution.
+This bounds the second exceptional part without a restriction
+on the first convolution.
 
 Restoring the scalar factors, either case gives a bound
 $e^{-\lambda T/2}/\sqrt{g_1g_2}$ for the product of the two blocks.
@@ -744,8 +755,9 @@ bin boundaries, define
        \qquad w_a(R)=\frac{Y_a}{aR}.
 \end{equation}
 Here and below the digit tests are understood. We may multiply
-each bin average by a scalar of modulus at most one, constant on
-the bin. This will allow coefficient extraction for counts.
+each digit term by a scalar of modulus at most one. We will
+use scalars constant on each bin to extract counts, as well
+as multiplicative weights on the digits.
 The weights of the bin averages are
 $Y\sum_{a\ {\rm in\ bin}}(1/a)/R$, of sum at most one.
 Consequently \eqref{eq:basic}, Lemma~\ref{lem:small} and
@@ -865,12 +877,16 @@ In addition to \eqref{eq:good} require
 \begin{equation}\label{eq:cap}
               h=(a,n/r)\le H=\exp(\rho T)
 \end{equation}
-at position $r$. With $|z_Y|\le1$ a scalar for each bin, extend
+at position $r$. To pass to coprime numerators at the end of the
+proof, we will need to weight the words by $\omega(P_u)$ for
+a completely multiplicative function $\omega$ with
+$|\omega|=1$ and $\omega(p)=1$ at primes $p\nmid N$.
+In addition let $|z_Y|\le1$ be a scalar for each bin. Extend
 the ordered operator \eqref{eq:ordered} by
 \begin{equation}\label{eq:family}
  (\cK F)_{r',R}
     =\sum_{\substack{A\le a<R,\ r\mid n\\rh=r'}}^{\rm retained}
-           z_{Y_a}w_a(R) T_{a,n/r} F_{r,Y_a}.
+           z_{Y_a}\omega(a) w_a(R) T_{a,n/r} F_{r,Y_a}.
 \end{equation}
 We keep the split \eqref{eq:split} using $g=(a,d)$.
 For input $f$ at a single cutoff put
@@ -879,13 +895,13 @@ For input $f$ at a single cutoff put
 \]
 These are averages over $j$-digit words in $[A,R)$ with at most
 one digit per bin. The weights telescope to $p_{A,R}$ times the
-product of the scalars. Each word moves position $r$ to
+product of the scalars and $\omega(P_u)$. Each word moves position $r$ to
 $r(n/r,P_u)$. Throughout, initial conductors are at most
 $\exp(T^{50}/2)$.
 
 \begin{proposition}\label{prop:ordered}
 Let $0\le j\le T^{20}$ and put $\sigma=1$ for general input,
-$\sigma=3/4$ if each $f_r$ has mass zero. Uniformly in the scalars,
+$\sigma=3/4$ if each $f_r$ has mass zero. Uniformly in $\omega$ and the bin scalars,
 \begin{equation}\label{eq:run}
                        M(F_j)\le e^{O(\xi T)}\sigma^j\|f\|_*.
 \end{equation}
@@ -918,57 +934,82 @@ Fix $h\mid n_0$ with $h\le H$ and put
 \]
 These numbers are the probabilities of different gcds with
 $n_0$ for a uniform residue. We suppress the common bin scalar.
-Before the tests \eqref{eq:good}, for $d\le e^{T/20}$
-coprime to $n_0/h$ and any $v\bmod d$, we have
-\begin{equation}\label{eq:sieve}
-  \sum_{\substack{a\ {\rm in\ bin},\ (a,n_0)=h\\a/h\equiv v\bmod d}}
-         p_a=\frac{u_h(n_0)}{d}\big(1+O(e^{-T/500})\big).
-\end{equation}
-To see this, impose coprimality of $a/h$ to $n_0/h$ by the
-upper and lower inclusion-exclusion bounds at consecutive orders
-$i=\lfloor T/(200\log T)\rfloor$ and $i+1$. There are at most
-$(1+L/\log 2)^{i+1}\le e^{T/4}$ terms since $S\le25\log T$.
-For each squarefree product $k$ of the primes used, $(k,d)=1$,
-so the conditions give a single progression modulo $hdk$.
-Its harmonic weight in the bin is the full harmonic weight
-divided by $hdk$, plus $O(1/Y)$ by partial summation. The sum
-of errors after normalization by the bin weight is therefore
-$O(e^{T/4+\gamma T}/Y)$. This is $O(e^{-T/2}u_h(n_0)/d)$
-since $Y\ge e^{0.9T}$, $d\le e^{0.05T}$ and
-$u_h(n_0)\gg e^{-\rho T}/S$ by \eqref{eq:mertens}.
-
-The same two bounds for uniform residues bracket the main term
-$u_h(n_0)/d$. Their difference, with $j=i+1$, is at most
+Fix $d\le e^{T/20}$ coprime to $n_0/h$ and write $d=gm$ with
+$(m,n_0)=1$. In the block from $m$ to $d$, write $a=hgk$.
+By \eqref{eq:allowed} the conditions on $k$ are just
+$(k,n_0/h)=1$ and $(k,m)=1$, since $(g,n_0/h)=(h,m)=1$.
+At $v\in U_m$ put
 \[
-       \frac1{hd}\,\frac{(\sum_{p\mid N}1/p)^j}{j!}
-                         \le \frac1{hd}e^{-T/300}.
+  W(v)=\sum_{\substack{a=hgk\ {\rm in\ bin}\\
+         (k,n_0/h)=1,\ k\equiv v\bmod m}} p_a\omega(a)
 \]
-Indeed $\sum_{p\mid N}1/p\ll1+\log S$ and
-$j!\ge(j/e)^j$. This proves \eqref{eq:sieve}.
-
-Define the ideal low-conductor operator at $h$ to be
-$u_h(n_0)$ times
-\begin{equation}\label{eq:ideal}
-  (P_{n_0/h}f)_d(x)=\one_{(d,n_0/h)=1}
-        \frac{e(-x/d)}d\sum_{m\mid d}\sum_{y\in U_m} f_m(y)
-                       \quad(d\le e^{T/20}).
+before imposing the tests \eqref{eq:good}. There is a scalar
+$\lambda_{h,d,m}$ of modulus at most one, independent of the bin,
+such that
+\begin{equation}\label{eq:sieve}
+ \sum_{v\in U_m}
+  \left|W(v)-\frac{u_h(n_0)}{d}\lambda_{h,d,m}\right|
+                       \le \frac{u_h(n_0)}g e^{-T/6000}.
 \end{equation}
-In fact, for $m\mid d$ with $(m,n_0)=1$ put $g=d/m$.
-Of the residues of $a/h\bmod d$ exactly those of gcd $g$
-give this input block under \eqref{eq:allowed}. For such residues
-$(a,d)=g$ since $h$ is a unit modulo $m$. The argument
-$-(a/g)x$ runs through $U_m$ once. All other input blocks
-vanish by admissibility.
+For $\omega=1$ the scalar is one. In general we allow it to
+depend on $n_0$ and $\omega$.
 
-For conductors at most $e^{4T}$ a matrix with blocks of norms
-at most $B/\sqrt g$ from $d/g$ to $d$ has norm $B e^{o(T)}$,
-by the row and column calculation at the end of
-Lemma~\ref{lem:small}, using $\tau(d)=e^{o(T)}$ here.
+Indeed let $F(k)=\omega(k)\one_{(k,n_0/h)=1}$ and expand
+$F(k)=\sum_{t\mid k}c(t)$ with $c$ multiplicative and
+$c(p^i)=F(p^i)-F(p^{i-1})$ for $i\ge1$. These coefficients are
+supported on integers with all prime factors dividing $N$.
+For $\theta'=1/1000$,
+\[
+       \sum_{t\ge1}\frac{|c(t)|}{t^{1-\theta'}}
+         \le\prod_{p\mid N}\left(1+\frac{2}{p^{1-\theta'}-1}\right)
+         =\exp(O(L^{2\theta'}))=e^{o(T)} .
+\]
+For $p\le L^2$ sum even over all integers from $2$ to $L^2$,
+and use at most $L/\log2$ terms above $L^2$.
+For $(t,m)=1$ the conditions $t\mid k$, $k\equiv v\bmod m$
+give a progression for $a$ modulo $hdt$. Its normalized harmonic
+weight is $1/(hdt)+O(e^{\gamma T}/Y)$ by partial summation.
+Terms with $(t,m)>1$ contribute nothing. Keeping $t\le e^{T/4}$,
+the total error over $v$ is at most
+$O(m e^{\gamma T+T/4+o(T)}/Y)$. For larger $t$, sum over
+$v$ first. Both the actual weights and the main terms then
+cost at most $O(e^{\gamma T}/(hgt))$ per $t$ before multiplication
+by $|c(t)|$, by counting multiples of $hgt$. Their total
+contribution is at most
+\[
+              (hg)^{-1}\exp((\gamma-\theta'/4)T+o(T)).
+\]
+Since $u_h(n_0)\gg1/(hS)$, $h\le H$ and $S\le25\log T$,
+these errors suffice for \eqref{eq:sieve}.
+
+The main term is $\omega(hg)/(hd)$ times
+\[
+   \sum_{(t,m)=1}\frac{c(t)}t
+      =\prod_{\substack{p\mid N\\p\nmid m}}
+                      \frac{1-1/p}{1-F(p)/p}.
+\]
+Each factor has modulus at most one, and the primes dividing
+$n_0/h$ contribute exactly $\ph(n_0/h)/(n_0/h)$.
+This proves \eqref{eq:sieve} with the indicated scalar.
+
+Since $-(a/g)x=-h kx$ ranges over $U_m$ as $v$ does, the
+ideal low-conductor operator at $h$ is $u_h(n_0)$ times
+\begin{equation}\label{eq:ideal}
+  (P f)_d(x)=\one_{(d,n_0/h)=1}
+        \frac{e(-x/d)}d\sum_{m\mid d}\lambda_{h,d,m}
+                  \sum_{y\in U_m} f_m(y)\qquad(d\le e^{T/20}).
+\end{equation}
+On excluded blocks set $\lambda_{h,d,m}=0$. Each block error
+has norm at most $u_h(n_0)e^{-T/6000}/\sqrt g$
+by \eqref{eq:sieve}, since each permutation followed by a lift
+has norm at most $\sqrt g$. On conductors at most $e^{4T}$,
+a matrix with block norms at most $B/\sqrt g$ from $d/g$ to $d$
+has norm $B e^{o(T)}$, by the row and column calculation at the
+end of Lemma~\ref{lem:small}, using $\tau(d)=e^{o(T)}$ here.
 The blocks of \eqref{eq:ideal} have norm at most
-$\sqrt{\ph(d)\ph(d/g)}/d\le 1/\sqrt g$
-even with entries replaced by absolute values.
-Consequently the relative error in \eqref{eq:sieve} costs
-$O(u_h(n_0)\exp(-T/500+o(T)))$ in norm.
+$\sqrt{\ph(d)\ph(d/g)}/d\le1/\sqrt g$.
+Consequently the total sieve error costs at most
+$u_h(n_0)e^{-T/6000+o(T)}$ in norm.
 
 For the deleted digits failing \eqref{eq:good}, repeat the
 Cauchy--Schwarz calculation in \eqref{eq:basic}, using $\tau(d)$
@@ -997,7 +1038,7 @@ $e(-x/d)q_d$ with
 \]
 by $\sum_{m\mid d}\ph(m)=d$. Here $f$ denotes a single density. The next step replaces the amplitude by
 \[
-         q'_d=\frac1d\sum_{m\mid d}\mu(m)q_m
+         q'_d=\frac1d\sum_{m\mid d}\lambda_{h,d,m}\mu(m)q_m
 \]
 or zero, using the M\"obius function and
 $\sum_{y\in U_m}e(-y/m)=\mu(m)$ by inclusion-exclusion.
@@ -1009,7 +1050,7 @@ For $d>1$,
 \]
 For this last inequality each prime contributes a ratio of
 at most $3/4$, with equality possible at $2$. The ideal step
-preserves mass at conductor one. Induction therefore gives
+does not increase the absolute value at conductor one. Induction therefore gives
 for $i\ge2$ the bound
 \begin{equation}\label{eq:envelope}
             |q_d|\le 2\sigma_0^i\,\frac{\tau(d)^2}{d}b(f).
@@ -1133,7 +1174,7 @@ absolute $\epsilon>0$,
 First, for any $V$, expand the squared norm for $\cK^+\cK^+V$.
 At fixed last digit $a$ the $+$ restriction is a common
 orthogonal projection on output conductors, since it depends
-only on $a,d,Y_a$. The bin scalar is common as well.
+only on $a,d,Y_a$. The scalar $z_{Y_a}\omega(a)$ is common as well.
 The equal-digit contribution is hence at most $D_R(\cK^+V;c)^2$.
 For two different digits fix the input positions and the two
 removed factors on each side separately. Apply Lemma~\ref{lem:distinct}
@@ -1259,7 +1300,7 @@ and each other coefficient is bounded by the sum of the original
 positive word probabilities reaching $r$. We can also bound
 $M_i$ for $0\le i\le4$ directly. For the term coming from $g$,
 take absolute values in residue space and drop the bin scalars
-by positivity. Dropping the count split then bounds the result
+and $\omega$ by positivity. Dropping the count split then bounds the result
 pointwise at each position and cutoff by the positive average
 on the joined interval at count $j_0+i$ from uniform residues.
 This has $M$-norm at most $T^{5+o(1)}$. The subtracted family
@@ -1392,9 +1433,22 @@ word satisfies it directly.
 
 \section{Transfer to the rational grid}\label{sec:transfer}
 
-We prove Theorem~\ref{thm:comparison}. All constants here are
-absolute. We continue to write $x=\log X$.
-The notation $c$ can denote different positive constants.
+We first compare laws on slightly smaller grids. Fix
+$M\mid N$ with $M\ge e^{0.99L}$. On the grid of denominator $M$
+or under $\Pr_*$ put $G_M=(M,P_u)$ for the word below $X$.
+We retain $(\mathbf J_D(X),G_M)$ and weight each outcome by
+$\omega(P_u)$, with $\omega$ as in Section~\ref{sec:many}.
+We shall show that the two resulting complex measures differ in
+sum of absolute differences by
+\begin{equation*}
+                   O(e^{-cL/x})\qquad(x=\log X)
+\end{equation*}
+uniformly in $M,\omega$ and in the range of
+Theorem~\ref{thm:comparison}. We also bound the probability
+of termination below $X$ on this grid by the same quantity.
+In Section~\ref{sec:mobius} we use the weights to recover the gcd
+with $N$ and sum over the smaller grids. The notation $c$ may
+denote different positive absolute constants.
 
 \subsection{The denominator and the temporary tests}
 
@@ -1424,7 +1478,7 @@ This proves \eqref{eq:budget} since $0.66<\log2$.
 First, independence gives $\E_*G(X)^\theta\le\exp(2(1+x))$.
 As $x\le L/(96 S)$, Markov's inequality gives
 \begin{equation}\label{eq:budget-tail}
-                  \Pr_*(G(X)>e^{L/10})\le e^{-L/(250S)} .
+                  \Pr_*(G(X)>e^{0.09L})\le e^{-L/(1000S)} .
 \end{equation}
 We will use this bound to keep a large enough denominator
 for every comparison.
@@ -1490,12 +1544,13 @@ If $x\le2t$, compare words directly using \eqref{eq:grid}.
 Keep counts at most $J_0=\lfloor L/(2x)\rfloor$. The mean
 count under $\Pr_*$ is at most $x$, so the discarded real mass
 is at most $\exp((e-1)x-J_0)\ll e^{-cL/x}$.
-There are at most $(1+J_0)e^{L/2}$ kept words, and on $0<m<N$
+There are at most $(1+J_0)e^{L/2}$ kept words, and on $0<m<M$
 their open grid probabilities differ from \eqref{eq:law} by
-$O(1/N)$ each. Thus the loss of open grid mass is also
-$O(e^{-cL/x})$, by subtracting the retained masses. This proves
-the theorem in this range, including the termination assertion,
-by restoring all omissions.
+$O(1/M)$ each.
+Thus the loss of open grid mass is also $O(e^{-cL/x})$ by
+subtracting the retained masses before weighting. Multiplying
+by $\omega(P_u)$ does not increase any error. Restoring the
+omissions gives both assertions in this range.
 
 Suppose henceforth $x>2t$. Set
 \[
@@ -1540,8 +1595,13 @@ There are $O(L)$ tests.
 
 \subsection{Comparisons in residue space}
 
+In all comparisons a word $u$ carries weight $\omega(P_u)$
+in addition to its probability. This weight multiplies over
+adjacent intervals. All discarded masses are estimated with
+$\omega=1$.
+
 The first comparison starts from uniform residues at denominator
-$N$ and ends at $R_1$. At $R_0$ compare continuing with the
+$M$ and ends at $R_1$. At $R_0$ compare continuing with the
 actual residue density to replacing it by the uniform density
 of the same mass at each removed factor. Use the regular
 operator of Proposition~\ref{prop:ordered} on $[R_0,R_1)$,
@@ -1693,7 +1753,9 @@ each $0<m'<n'/C$ equals
 Indeed a word $u$ in the actual part contributes its class
 of height $B_u$ from \eqref{eq:class}, and
 $(C/n')p_{A',C}(u)B_u=A'/n_0$. In the second experiment
-multiply also by the real first word probability. Evaluation
+multiply also by the real first word probability. The common
+word weight $\omega(P_u)$ for the combined word occurs on both
+sides of \eqref{eq:sampling}. Evaluation
 of $m'/n'$ in \eqref{eq:sampling} uses only moduli coprime to $n'$.
 
 For a finite signed sum $F=\sum_i c_i\rho_{M_i,z_i}$ with
@@ -1726,11 +1788,11 @@ Summing, using \eqref{eq:first} or \eqref{eq:next}, and removing
 the temporary restrictions, gives total error
 $O(e^{-ct}+e^{-0.033W})$ for each grid comparison.
 
-\begin{proof}[Completion of the proof of Theorem~\ref{thm:comparison}]
-Start on $0<m<N$, which changes the sum of absolute differences
-by at most $2/N$. Discard terminations and insist on open output
+\begin{proof}[Completion of the weighted comparison]
+Start on $0<m<M$, which changes the sum of absolute differences
+by at most $2/M$. Discard terminations and insist on open output
 grids. At each right endpoint, including $X$, require the
-cumulative removed factor to be at most $e^{L/10}$. Earlier
+cumulative removed factor to be at most $e^{0.09L}$. Earlier
 factor tests follow from the current one since this factor
 increases by divisibility. Also impose all count conditions
 introduced up to the current comparison. No surviving mass
@@ -1743,21 +1805,21 @@ numerator. The first comparison gives this description at $R_1$.
 For the induction, suppose the next triple is $(Y,Y',C')$.
 Append the actual steps through $C'\ge C$ to both laws and apply
 the new tests. This contracts the sum of absolute differences,
-since the state at $C$ determines the continuation and all
-count tests can be applied to the retained record.
+since the state at $C$ determines the continuation, the extra
+weight has modulus one and all count tests can be applied to the retained record.
 
 In the approximate law this gives a real prefix through $Y$
 and an actual interval $[Y,C')$ subject to the tests. Indeed
 the open condition at $C$ follows from the open output at $C'$,
 and the old factor test can be deferred to $C'$. Fix a real
 prefix through $Y$ with its original weight. If its removed
-factor exceeds $e^{L/10}$ both sides are discarded. Otherwise
+factor exceeds $e^{0.09L}$ both sides are discarded. Otherwise
 the entering denominator for the comparison on $[Y,C')$ is
 at least $e^{9L/10}$. Apply that comparison, retaining all
 count and factor tests as restrictions of the resulting records.
 The new real word on $[Y,Y')$ extends the prefix with its original
-probability by \eqref{eq:law}. Since the prefix weights sum to at
-most one, the comparison error is additive at each step.
+probability by \eqref{eq:law}. Since the absolute prefix weights
+sum to at most one, the comparison error is additive at each step.
 
 Finally append the steps up to $X$ and impose the final tests.
 Given the real prefix through $Y_*$, compare the entire actual
@@ -1767,12 +1829,60 @@ by the word bound above. Thus the retained records differ in
 absolute sum by $O(L e^{-ct}+L e^{-0.033W})$.
 
 The real loss is $O(L e^{-0.033W})$ by the count bounds and
-\eqref{eq:budget-tail}. The grid loss is bounded by the real
-loss plus the error of comparison, by subtracting the two
-retained masses. This bounds the probability of termination at
+\eqref{eq:budget-tail}. Use the comparison with $\omega=1$ to bound the grid loss
+by the real loss plus the comparison error, by subtracting the
+two retained masses. This bounds the probability of termination at
 a digit below $X$. Restore the omissions. Since $W\ge32 S$,
 we have $L e^{-0.033W}\le e^{-0.001W}$. Now $W\gg L/x$ and
-$t\gg W$ prove the theorem.
+$t\gg W$ prove the weighted comparison.
+\end{proof}
+
+\subsection{Recovering the original gcd}\label{sec:mobius}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:comparison}]
+Write $b=N/M$. We need the record with
+$G(X)=(N,P_u)$ even on the grid of denominator $M$.
+For each $p^e\parallel b$ with $e\ge1$ let $a=v_p(M)$ and record
+\[
+                    i_p=\min(e,\max(0,v_p(P_u)-a)).
+\]
+Then $G(X)=G_M\prod_{p\mid b}p^{i_p}$. At a fixed value of $G_M$,
+if $v_p(G_M)<a$ we know $i_p=0$. Otherwise the possibilities
+$i_p=0,\ldots,e-1$ are the exact tests $v_p(P_u)=a+i_p$,
+and $i_p=e$ is the complement of their union.
+
+Take $\omega(p)=\exp(2\pi i t_p)$ for $p\mid b$ and one elsewhere,
+with $t_p$ uniform and independent on $[0,1]$.
+Fourier inversion for the exact tests and subtraction for
+the complements now cost at most
+\[
+                       \prod_{p^e\parallel b}(2e+1)=\tau(b^2)
+\]
+in the sum of absolute differences. Indeed for a fixed $G_M$
+each exact test has coefficient of modulus one, the complement
+has coefficient bounded by $1+e$, and a known value costs one.
+Sum the absolute values at each record under the integral before
+applying the weighted comparison. Thus for $b\le e^{0.01L}$
+the laws of $(\mathbf J_D(X),G(X))$ on the grid of denominator
+$N/b$ and under $\Pr_*$ differ by $O(\tau(b^2)e^{-cL/x})$.
+
+For $h\mid N$ the indicator of $(m,N)=h$ is
+$\sum_{d\mid N/h}\mu(d)\one_{hd\mid m}$. The grid with $hd\mid m$
+has mass $1/(hd)$ and the digits of the grid of denominator
+$N/(hd)$, since the ratio is unchanged. Apply the last bound
+with $b=hd$, using the trivial bound two for larger $b$.
+Summing over $h$, the joint error in the theorem is
+\[
+ \ll e^{-cL/x}\sum_{b\mid N}\frac{\tau(b)\tau(b^2)}b
+         +\sum_{\substack{b\mid N\\ b>e^{0.01L}}}\frac{\tau(b)}b
+ \ll S^6 e^{-cL/x}+e^{-0.01L+o(L)} .
+\]
+For the first sum the local factors are $1+6/p+O(1/p^2)$.
+For the second use $\tau(N)=e^{o(L)}$.
+To condition on coprime numerators, restrict to $h=1$ and
+multiply by $N/\ph(N)\ll S$. The termination bound at $M=N$
+transfers to coprime numerators by the same factor. Since
+$L/x\ge96 S$, all the estimates hold with a common $c_0>0$.
 \end{proof}
 
 \section*{Verification and use of AI tools}
@@ -1783,8 +1893,9 @@ in \eqref{eq:frame}--\eqref{eq:pull}, and the ideal bound
 \eqref{eq:envelope}. They also check the deduction of
 \eqref{eq:whole} from \eqref{eq:rec} and \eqref{eq:diagonal},
 the integer congruences and coprimality in Lemma~\ref{lem:reverse},
-the signed grid estimate \eqref{eq:sample-bound} and the addition
-of errors for finite measures. The analytic estimates, including
+the grid estimate \eqref{eq:sample-bound} for real coefficients
+and the addition of errors for unweighted finite measures.
+The analytic estimates, including
 \eqref{eq:rec}, and the main theorems have not been formalized.
 
 OpenAI Codex contributed substantially to the development of the

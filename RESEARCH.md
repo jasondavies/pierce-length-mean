@@ -1,33 +1,7 @@
-# Pierce lengths for general denominators and powers of two
+# Further research on Pierce expansions
 
-## Universal lower bound
-
-For a fixed positive integer `N`, start from uniform `1 <= m <= N`
-and count divisions in `m <- N mod m` through the division producing
-zero. Write `Q(N)` for the mean. The [main paper](paper/uniform-mean.pdf)
-([single LaTeX source](paper/uniform-mean.tex)) gives the following
-bound for every sufficiently large integer `N`.
-
-    Q(N) >= log(N) / (100 log log(N)).
-
-More precisely, for 1 <= j <= log(N) / (100 log log(N)) the fraction
-of starts of length at most j is O(exp(-c log(N)/j)) for an absolute
-constant c > 0. This gives the same mean bound over
-coprime numerators. Theorem 1.2 compares the **joint record** of
-counts of digits in geometric intervals and the gcd of their total
-product with `N` to the independent selection law. This reaches
-`log X <= log N / (96 log log N)` with an absolute choice of the
-ratio of successive interval endpoints. The proof compares two
-consecutive intervals at a time. It retains the last numerator, so the
-next comparison can start with the same deterministic continuation.
-
-See the [publication notes](PUBLICATION.md) for the proof outline,
-literature, reproducible source archive and scope of verification.
-[Lean](verification/README.md) checks finite arithmetic statements.
-[Exact grid tests](code/test_uniform_mean.py),
-[phase tests](code/test_uniform_phases.py) and
-[initial digit tests](code/test_uniform_initial.py) complement the paper.
-The analytic proof has yet to receive independent review.
+For the current theorem and submission materials see the
+[main page](README.md) and [review guide](PUBLICATION.md).
 
 The [longer research draft](paper/mean-lower-bound.pdf)
 ([LaTeX](paper/mean-lower-bound.tex)) treats additional questions on

@@ -83,23 +83,24 @@ theorem local_sum_bound (d : ℕ) (hd : 1 < d) :
       (by positivity)).trans ?_
     nlinarith [mul_nonneg (sq_nonneg (tau a)) (sq_nonneg (tau b))]
 
-/-- A normalized divisor update. Whole output blocks may be deleted. -/
-def lowStep (u : ℕ → ℂ) (q : ℕ → ℂ) (d : ℕ) : ℂ :=
-  u d * ((∑ m ∈ d.divisors, (μ m : ℂ) * q m) / (d : ℂ))
+/-- A normalized divisor update. The multiplier may depend on both conductors. -/
+def lowStep (u : ℕ → ℕ → ℂ) (q : ℕ → ℂ) (d : ℕ) : ℂ :=
+  (∑ m ∈ d.divisors, u d m * ((μ m : ℂ) * q m)) / (d : ℂ)
 
-theorem lowStep_le (u q : ℕ → ℂ) (hu : ∀ d, ‖u d‖ ≤ 1) (d : ℕ) :
+theorem lowStep_le (u : ℕ → ℕ → ℂ) (q : ℕ → ℂ) (hu : ∀ d m, ‖u d m‖ ≤ 1) (d : ℕ) :
     ‖lowStep u q d‖ ≤ (∑ m ∈ d.divisors, |(μ m : ℝ)| * ‖q m‖) / d := by
-  rw [lowStep, norm_mul, norm_div, Complex.norm_natCast]
-  refine (mul_le_of_le_one_left (by positivity) (hu _)).trans ?_
-  refine div_le_div_of_nonneg_right ?_ (by positivity)
-  simpa only [norm_mul, Complex.norm_intCast] using
-    norm_sum_le d.divisors (fun m => (μ m : ℂ) * q m)
+  rw [lowStep, norm_div, Complex.norm_natCast]
+  refine div_le_div_of_nonneg_right ((norm_sum_le _ _).trans ?_) (by positivity)
+  refine sum_le_sum fun m _ => ?_
+  rw [norm_mul]
+  refine (mul_le_of_le_one_left (norm_nonneg _) (hu d m)).trans ?_
+  exact le_of_eq (by rw [norm_mul, Complex.norm_intCast])
 
 theorem tau_ge_one {d : ℕ} (hd : 0 < d) : 1 ≤ tau d := by
   unfold tau
   exact_mod_cast card_pos.mpr ⟨d, Nat.mem_divisors_self d hd.ne'⟩
 
-theorem lowStep_first (u q : ℕ → ℂ) (hu : ∀ d, ‖u d‖ ≤ 1)
+theorem lowStep_first (u : ℕ → ℕ → ℂ) (q : ℕ → ℂ) (hu : ∀ d m, ‖u d m‖ ≤ 1)
     {b : ℝ} (hq : ∀ d, 0 < d → ‖q d‖ ≤ b) (d : ℕ) :
     ‖lowStep u q d‖ ≤ b * tau d / d := by
   refine (lowStep_le u q hu d).trans (div_le_div_of_nonneg_right ?_ (by positivity))
@@ -108,7 +109,7 @@ theorem lowStep_first (u q : ℕ → ℂ) (hu : ∀ d, ‖u d‖ ≤ 1)
     exact (mul_le_of_le_one_left (norm_nonneg _) hmo).trans (hq m (Nat.pos_of_mem_divisors hm))
   simpa [tau, mul_comm] using sum_le_sum hs
 
-theorem lowStep_gain (u q : ℕ → ℂ) (hu : ∀ d, ‖u d‖ ≤ 1)
+theorem lowStep_gain (u : ℕ → ℕ → ℂ) (q : ℕ → ℂ) (hu : ∀ d m, ‖u d m‖ ≤ 1)
     {b : ℝ} (hb : 0 ≤ b) (hq : ∀ d, 0 < d → ‖q d‖ ≤ b * tau d ^ 2 / d)
     (d : ℕ) (hd : 1 < d) :
     ‖lowStep u q d‖ ≤ (3/4*b) * tau d ^ 2 / d := by
@@ -123,13 +124,13 @@ theorem lowStep_gain (u q : ℕ → ℂ) (hu : ∀ d, ‖u d‖ ≤ 1)
   rw [← mul_sum]
   exact (mul_le_mul_of_nonneg_left (local_sum_bound d hd) hb).trans (le_of_eq (by ring))
 
-theorem lowStep_one (u q : ℕ → ℂ) (hu : ∀ d, ‖u d‖ ≤ 1) :
+theorem lowStep_one (u : ℕ → ℕ → ℂ) (q : ℕ → ℂ) (hu : ∀ d m, ‖u d m‖ ≤ 1) :
     ‖lowStep u q 1‖ ≤ ‖q 1‖ := by
   simpa using lowStep_le u q hu 1
 
 /-- Bound for any sequence of normalized ideal updates. Input q 0 is the
 amplitude after the first ideal step in the paper. -/
-theorem low_envelope (q u : ℕ → ℕ → ℂ) (hu : ∀ k d, ‖u k d‖ ≤ 1)
+theorem low_envelope (q : ℕ → ℕ → ℂ) (u : ℕ → ℕ → ℕ → ℂ) (hu : ∀ k d m, ‖u k d m‖ ≤ 1)
     (hr : ∀ k, q (k+1) = lowStep (u k) (q k))
     {b σ : ℝ} (hb : 0 ≤ b) (hσ : 3/4 ≤ σ) (hm : σ = 1 ∨ q 0 1 = 0)
     (hq : ∀ d, 0 < d → ‖q 0 d‖ ≤ b) (k d : ℕ) (hd : 0 < d) :
@@ -228,31 +229,33 @@ def unitsBelow (d : ℕ) := (range d).filter (fun x => Nat.Coprime x d)
 
 /-- Amplitude at d of the ideal Fourier step in (4.6), with any block
 multiplier of modulus at most one, and omitting the scalar u_h. -/
-def amplitude (u : ℕ → ℂ) (f : ℕ → ℕ → ℂ) (d : ℕ) : ℂ :=
-  u d * ((∑ m ∈ d.divisors, ∑ y ∈ unitsBelow m, f m y) / (d : ℂ))
+def amplitude (u f : ℕ → ℕ → ℂ) (d : ℕ) : ℂ :=
+  (∑ m ∈ d.divisors, u d m * ∑ y ∈ unitsBelow m, f m y) / (d : ℂ)
 
 def phased (z q : ℕ → ℂ) (d x : ℕ) : ℂ := z d ^ x * q d
 
-theorem amplitude_phased (u z q : ℕ → ℂ) (hz : ∀ d, 0 < d → IsPrimitiveRoot (z d) d) :
+theorem amplitude_phased (u : ℕ → ℕ → ℂ) (z q : ℕ → ℂ) (hz : ∀ d, 0 < d → IsPrimitiveRoot (z d) d) :
     amplitude u (phased z q) = lowStep u q := by
   ext d : 1
   have he (m : ℕ) (hm : m ∈ d.divisors) :
       ∑ y ∈ unitsBelow m, phased z q m y = (μ m : ℂ) * q m := by
     unfold phased unitsBelow
     rw [← sum_mul, ramanujan (Nat.pos_of_mem_divisors hm) (hz m (Nat.pos_of_mem_divisors hm))]
-  rw [amplitude, lowStep, sum_congr rfl he]
+  rw [amplitude, lowStep]
+  exact congrArg (· / (d : ℂ)) (sum_congr rfl fun m hm => congrArg (u d m * ·) (he m hm))
 
 /-- A coordinatewise bound for the first step using the input norm B.
 A uniform bound by B is sufficient for the contraction after step two. -/
-theorem amplitude_first (u : ℕ → ℂ) (f : ℕ → ℕ → ℂ) (hu : ∀ d, ‖u d‖ ≤ 1)
+theorem amplitude_first (u f : ℕ → ℕ → ℂ) (hu : ∀ d m, ‖u d m‖ ≤ 1)
     {b : ℝ} (hf : ∀ d, 0 < d → ∀ x ∈ unitsBelow d, ‖f d x‖ ≤ b)
     (d : ℕ) (hd : 0 < d) : ‖amplitude u f d‖ ≤ b := by
-  rw [amplitude, norm_mul, norm_div, Complex.norm_natCast]
-  refine (mul_le_of_le_one_left (by positivity) (hu d)).trans ?_
+  rw [amplitude, norm_div, Complex.norm_natCast]
   rw [div_le_iff₀ (by positivity)]
   refine (norm_sum_le _ _).trans ?_
   have h (m : ℕ) (hm : m ∈ d.divisors) :
-      ‖∑ y ∈ unitsBelow m, f m y‖ ≤ (Nat.totient m : ℝ) * b := by
+      ‖u d m * ∑ y ∈ unitsBelow m, f m y‖ ≤ (Nat.totient m : ℝ) * b := by
+    rw [norm_mul]
+    refine (mul_le_of_le_one_left (norm_nonneg _) (hu d m)).trans ?_
     refine (norm_sum_le _ _).trans ?_
     refine (sum_le_sum (hf m (Nat.pos_of_mem_divisors hm))).trans (le_of_eq ?_)
     have he : #(unitsBelow m) = Nat.totient m := by
@@ -261,11 +264,11 @@ theorem amplitude_first (u : ℕ → ℂ) (f : ℕ → ℕ → ℂ) (hu : ∀ d,
   refine (sum_le_sum h).trans (le_of_eq ?_)
   rw [← sum_mul, ← Nat.cast_sum, Nat.sum_totient, mul_comm]
 
-/-- Ideal estimate (4.8) with arbitrary block deletions. Here q k is the
+/-- Ideal estimate (4.8) with arbitrary bounded multipliers at the pairs of conductors. Here q k is the
 amplitude after k+1 steps, and the centered hypothesis is the vanishing of
 the single Fourier coefficient at conductor one. -/
 theorem ideal_contraction (z : ℕ → ℂ) (hz : ∀ d, 0 < d → IsPrimitiveRoot (z d) d)
-    (u : ℕ → ℕ → ℂ) (hu : ∀ j d, ‖u j d‖ ≤ 1)
+    (u : ℕ → ℕ → ℕ → ℂ) (hu : ∀ j d m, ‖u j d m‖ ≤ 1)
     (f : ℕ → ℕ → ℂ) (q : ℕ → ℕ → ℂ)
     (h0 : q 0 = amplitude (u 0) f)
     (hr : ∀ k, q (k+1) = amplitude (u (k+1)) (phased z (q k)))

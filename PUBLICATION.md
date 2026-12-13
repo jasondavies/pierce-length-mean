@@ -13,8 +13,9 @@ Take the uniform mean over integers from 1 through N, including the division
 that first produces zero. Write L = log N and S = log L.
 
 - Theorem 1.1 gives Q(N) ≥ L/(100 S) for every sufficiently large N and for the
-  mean over coprime starts. The fraction of all starts of length at most j
-  is O(exp(-cL/j)) uniformly from 1 to L/(100 S), for an absolute c > 0.
+  mean over coprime starts. On either grid the fraction of starts of length
+  at most j is O(exp(-cL/j)) uniformly from 1 to L/(100 S), for an absolute
+  c > 0.
   The proof gives no numerical threshold for N.
   In particular the fraction below c_B L/S is O_B(L^(-B)) for any fixed
   B > 0 with a sufficiently small c_B > 0.
@@ -23,6 +24,8 @@ that first produces zero. Write L = log N and S = log L.
   below X with N. The sum of absolute differences is O(exp(-c₀ L/log X))
   through log X ≤ L/(96 S) for a sufficiently large absolute integer D. The
   same bound holds for the probability of termination below the cutoff.
+  The theorem retains the starting gcd as an independent variable in
+  the comparison law and gives the same estimate on coprime starts.
   There is a normal limit for the total count at growing cutoffs.
 - The theorem concerns a compressed record. At the upper end of this range
   the full independent word law gives negligible probability to any set
@@ -38,6 +41,10 @@ on highly divisible denominators. The [notebook](paper/research.pdf) records
 work on powers of two and several approaches to upper bounds. Neither document
 is required for the proof in the main manuscript.
 
+The [October review](OCTOBER-REVIEW.md) and [root Lean project](OCTOBER.md)
+concern the earlier work. The verification project for this paper lives in
+[`verification/`](verification/README.md).
+
 ## Prior results
 
 - [Erdős and Shallit (1991), Theorem 7 and p. 44](https://www.numdam.org/item/JTNB_1991__3_1_43_0/)
@@ -46,7 +53,7 @@ is required for the proof in the main manuscript.
   gives a square-root lower bound with an explicit error and exponential
   decay in √L at length a√L for fixed 0 < a < √2. Theorem 1.1 here gives
   exponential decay in √L at every fixed multiple, with an implicit rate.
-- [Kešelj (1996)](https://cs.uwaterloo.ca/research/tr/1996/21/cs-96-21.pdf)
+- [Kešelj (1996), Theorem 3](https://cs.uwaterloo.ca/research/tr/1996/21/cs-96-21.pdf#page=21)
   and [Chase and Pandey, Theorem 1.2](https://arxiv.org/pdf/2211.08374#page=3)
   give lower bounds at scale L/S for the maximum at each denominator.
   The present paper needs a bound for a large proportion of starting values.
@@ -67,9 +74,15 @@ The literature comparison is preliminary. A search cannot certify priority.
    the denominator after a word can exceed the denominator in lowest terms.
 3. For the main analytic step, read Lemma 3.1 for small gcds and
    Lemmas 3.2–3.4 for different last digits with large gcds. The projections
-   act on units. The factor at a prime dividing the multiplier can have
+   act on units. In Lemma 3.1 the trace bound is applied on each coset
+   after compression to the exceptional characters. In Lemma 3.2 the
+   factor at a prime dividing the multiplier can have
    modulus one at the prime 2. The lift estimate allows this.
-4. Section 4.1 controls small Fourier conductors. For the other conductors
+4. Section 4.1 controls small Fourier conductors. Check (4.5) after
+   writing a = hgk. The absolute errors are summed on the units before
+   the block norm is taken. The scalar in (4.6) may depend on the two
+   conductors. It is bounded by one and independent of the bin.
+   For the other conductors
    the equal last digits remain after Section 3. Read (4.10)–(4.15) to
    check that the sum over possible removed factors is made only once
    per entire common ending. The Lean theorem `ordered_tail` verifies
@@ -87,11 +100,18 @@ The literature comparison is preliminary. A search cannot certify priority.
    Count and denominator restrictions discard mass without renormalizing.
    In (6.7) the sum over records of the absolute coefficient masses is
    at most two. This prevents a loss from the number of output records.
+7. Section 6.5 explains why knowing the gcd at the reduced denominator
+   would be insufficient for the joint law. The extra prime exponents
+   are recovered with a cost at most τ(b²) on the subgrid of index b.
+   Möbius inversion then gives the starting gcd using the original
+   denominator in the digit record.
 
 ## Numerical margins in the proof
 
 - The moment for G uses θ = 1/(4S). The exponent 2/96 from (6.1)
-  is less than 1/40 − 1/250, giving the loss bound (6.2).
+  is less than 0.09/4 − 1/1000, giving the loss bound (6.2). A subgrid
+  with log denominator ≥ 0.99L retains log denominator ≥ 0.90L under
+  that cut.
 - The refinement after (4.8) has a local majorant tending to one at
   primes. Two more steps raise the value at large primes to three.
   Squaring and summing costs at most T^(9+o(1)). Each use of (4.15)
@@ -125,7 +145,7 @@ exact data, and writes the following files to `build/uniform-mean/`.
 | --- | --- |
 | `uniform-mean.pdf` | PDF compiled from the single source |
 | `uniform-mean-source.tar.gz` | Only `uniform-mean.tex`, including the bibliography |
-| `uniform-mean-supplement.tar.gz` | Lean project, verification guide, three Python test files, calculation script and exact data |
+| `uniform-mean-supplement.tar.gz` | Lean project, verification guide, four Python test files, calculation script and exact data |
 | `SHA256SUMS` | SHA-256 digests of the three files above |
 
 The source can also be built by running `pdflatex uniform-mean.tex` three
@@ -146,11 +166,13 @@ proofs and still need independent review.
 
 ## Author decisions before circulation
 
-- The byline follows the [October manuscript](paper/pierce-length-mean.pdf). Confirm authorship, contact details and
-  any acknowledgements or funding before release. No affiliation was assumed.
+- The byline follows the [October manuscript](paper/pierce-length-mean.pdf).
+  Confirm authorship, contact details and any acknowledgements or funding
+  before release. No affiliation was assumed.
 - The final section discloses substantive use of OpenAI Codex in the
   mathematics, exposition and verification. Review the statement and any
   venue-specific requirements before submission.
 - The natural subject is number theory, with Pierce expansions, iterated
-  remainders and rational grids as keywords. Confirm the target venue,
-  licensing and how to distribute the optional supplement.
+  remainders and rational grids as keywords. The repository retains its
+  [Apache 2.0 license](LICENSE). Confirm the venue, preprint license and
+  distribution of the optional supplement.
