@@ -26,17 +26,29 @@ are in the namespace `PierceResidues`.
 | (2.5)–(2.7) | `PierceResidues.lean`, `run_formula`, `run_admissible`, `compatible_iff`, `common_ending` | The new denominator and modulus, coprimality, and the overlap of two residue classes after any shared word of positive digits, with the lcm cleared. |
 | (2.9) | `PierceResidues.lean`, `conductor_test` | The exact divisibility criterion for a Fourier block on a class. |
 | Lemma 2.1 | `PierceSampling.lean`, `common_ending_bilinear` | Finite real linear combinations, using the arithmetic formula for overlap. The complex version in the text follows by sesquilinearity. |
+| (3.5) to (3.7) | `PierceLifts.lean`, `Lifts.fiber_frame`, `Lifts.prime_fiber`, `Lifts.factor_bound`, `Lifts.phase_pull`, `Lifts.digit_unique`, `Lifts.insert_projection` | Sum of projection energies on one fiber, phase transport with the common phase removed, cancellation bound, unique digit residue and insertion of a projection in the inner product. The summed estimate (3.7) is a written argument. |
 | (4.6) to (4.8) | `PierceLow.lean`, `local_sum_bound`, `ramanujan`, `amplitude_phased`, `ideal_contraction` | Ideal low-conductor iteration for bounded input coordinates, with a primitive root at each conductor and arbitrary block multipliers of modulus at most one. Includes the centered case. |
 | (4.10) | `PierceDigits.lean`, `equal_digit` | Pair of classes after the same digit with a shared uniform residue on 1 through n. |
 | (4.12) to (4.15) | `PierceEnding.lean`, `Ending.iteration`, `Ending.cap_bound`, `Ending.sum_ending` | Iterates an assumed one-step norm inequality for real coefficients. The final cutoff can depend on the output divisor. |
 | (4.15) | `PierceDigits.lean`, `digitWeight_half`, `average_test`, `digitEnding_cost`, `ordered_tail` | Specializes the iteration to the digit weights, denominators, divisor tests and the exact harmonic factors. |
 | Lemma 5.1 | `PierceInitial.lean`, `competitor`, `initial_progression`, `same_progression`, `initial_divides` | Integer lifts of the reverse choices, the unit coefficient and the single progression for the preceding digit, and pairwise coprimality of the recovered factors whose product divides the initial numerator. |
 | (6.7) | `PierceSampling.lean`, `progression`, `overlap_discrepancy`, `sampling` | A discrepancy of at most one for a progression, followed by the signed second-moment estimate for real coefficients, with the residue energy defined as a double sum of overlaps. |
+| After (6.7) | `PierceTransfer.lean`, `sample_abs`, `sample_records` | Absolute error on open grids with varying denominators and moduli. Each record has its own index set. The bound on the total mass of the coefficients and the upper bounds on the moduli are hypotheses. |
+| End of Section 6 | `PierceTransfer.lean`, `Transfer.contraction`, `Transfer.mixing`, `Transfer.accumulate`, `Transfer.restore` | Finite laws on states with possible discards, prefix weights with sum at most one, sum of replacement errors and restoration of omitted mass. The identification of the actual transitions and prefix laws is done in the paper. |
 
 `Cell.den` is the current denominator, `Cell.modulus` the period of the
 normalized class and `Cell.phase` its integer residue. A class is evaluated at
 the rational grid point `k/n` by testing `k ≡ n * phase (mod modulus)`.
 There is no need to construct the full product of the p-adic integers in Lean.
+
+In `Lifts.phase_pull`, take D = ab, g = ha, m = Khab and l = Kb,
+with a and b equal to D₁ and D₂ of Lemma 3.2. The variable t indexes
+the lift x + Kht modulo m. The complex root z is primitive of order D.
+After dividing out the phase common to the fiber, r in Lean denotes the
+net frequency r − q in the paper. The hypothesis on s is the congruence
+s·cg = r modulo b with that net frequency. The factor on the lost
+coordinates has its own estimate `Lifts.factor_bound`. All the prime
+and composite cases use counting measure.
 
 In `ordered_tail`, index zero means stage three of the manuscript
 or stage four when the iteration is restarted in the centered case. The

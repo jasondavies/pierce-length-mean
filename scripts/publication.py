@@ -25,6 +25,8 @@ SUPPLEMENT = (
     "verification/PierceSampling.lean", "verification/PierceEnding.lean",
     "verification/PierceDigits.lean", "verification/PierceLow.lean",
     "verification/PierceInitial.lean",
+    "verification/PierceTransfer.lean",
+    "verification/PierceLifts.lean",
     "verification/Axioms.lean",
     "code/uniform_mean.py", "code/test_uniform_mean.py",
     "code/test_uniform_phases.py", "code/test_uniform_initial.py",

@@ -1,6 +1,6 @@
 name = "pierce_residues"
 version = "0.1.0"
-defaultTargets = ["PierceResidues", "PierceGrid", "PierceSampling", "PierceEnding", "PierceDigits", "PierceLow", "PierceInitial", "Axioms"]
+defaultTargets = ["PierceResidues", "PierceGrid", "PierceSampling", "PierceEnding", "PierceDigits", "PierceLow", "PierceInitial", "PierceTransfer", "PierceLifts", "Axioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -30,6 +30,12 @@ name = "PierceLow"
 
 [[lean_lib]]
 name = "PierceInitial"
+
+[[lean_lib]]
+name = "PierceTransfer"
+
+[[lean_lib]]
+name = "PierceLifts"
 
 [[lean_lib]]
 name = "Axioms"

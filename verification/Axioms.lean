@@ -6,6 +6,8 @@ import PierceEnding
 import PierceDigits
 import PierceLow
 import PierceInitial
+import PierceTransfer
+import PierceLifts
 
 open PierceResidues
 
@@ -37,3 +39,15 @@ open PierceResidues
 #print axioms initial_progression
 #print axioms same_progression
 #print axioms initial_divides
+#print axioms sample_abs
+#print axioms sample_records
+#print axioms Transfer.contraction
+#print axioms Transfer.mixing
+#print axioms Transfer.accumulate
+#print axioms Transfer.restore
+#print axioms Lifts.fiber_frame
+#print axioms Lifts.prime_fiber
+#print axioms Lifts.factor_bound
+#print axioms Lifts.phase_pull
+#print axioms Lifts.digit_unique
+#print axioms Lifts.insert_projection
