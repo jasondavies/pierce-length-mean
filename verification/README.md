@@ -26,10 +26,12 @@ are in the namespace `PierceResidues`.
 | (2.5)–(2.7) | `PierceResidues.lean`, `run_formula`, `run_admissible`, `compatible_iff`, `common_ending` | The new denominator and modulus, coprimality, and the overlap of two residue classes after any shared word of positive digits, with the lcm cleared. |
 | (2.9) | `PierceResidues.lean`, `conductor_test` | The exact divisibility criterion for a Fourier block on a class. |
 | Lemma 2.1 | `PierceSampling.lean`, `common_ending_bilinear` | Finite real linear combinations, using the arithmetic formula for overlap. The complex version in the text follows by sesquilinearity. |
+| (4.6) to (4.8) | `PierceLow.lean`, `local_sum_bound`, `ramanujan`, `amplitude_phased`, `ideal_contraction` | Ideal low-conductor iteration for bounded input coordinates, with a primitive root at each conductor and arbitrary block multipliers of modulus at most one. Includes the centered case. |
 | (4.10) | `PierceDigits.lean`, `equal_digit` | Pair of classes after the same digit with a shared uniform residue on 1 through n. |
 | (4.12) to (4.15) | `PierceEnding.lean`, `Ending.iteration`, `Ending.cap_bound`, `Ending.sum_ending` | Iterates an assumed one-step norm inequality for real coefficients. The final cutoff can depend on the output divisor. |
 | (4.15) | `PierceDigits.lean`, `digitWeight_half`, `average_test`, `digitEnding_cost`, `ordered_tail` | Specializes the iteration to the digit weights, denominators, divisor tests and the exact harmonic factors. |
-| (5.6) | `PierceSampling.lean`, `progression`, `overlap_discrepancy`, `sampling` | A discrepancy of at most one for a progression, followed by the signed second-moment estimate for real coefficients, with the residue energy defined as a double sum of overlaps. |
+| Lemma 5.1 | `PierceInitial.lean`, `competitor`, `initial_progression`, `same_progression`, `initial_divides` | Integer lifts of the reverse choices, the unit coefficient and the single progression for the preceding digit, and pairwise coprimality of the recovered factors whose product divides the initial numerator. |
+| (6.7) | `PierceSampling.lean`, `progression`, `overlap_discrepancy`, `sampling` | A discrepancy of at most one for a progression, followed by the signed second-moment estimate for real coefficients, with the residue energy defined as a double sum of overlaps. |
 
 `Cell.den` is the current denominator, `Cell.modulus` the period of the
 normalized class and `Cell.phase` its integer residue. A class is evaluated at
@@ -66,6 +68,10 @@ python3 -B code/uniform_mean.py | cmp - data/uniform_mean.json
 - `test_uniform_mean.py` tests inverse word counts against literal division,
   propagation through a junction, independent word probabilities, cutoffs
   with equality, and cumulative gcd restrictions.
+- `test_uniform_initial.py` enumerates reverse choices and auxiliary divisors,
+  computes both sides of the second moment identity by independent methods,
+  and tests the exceptional bins with a changing denominator. It also checks
+  the closed-interval cover in the proof of Theorem 1.1.
 - `uniform_mean.py` reports ten exact calculations. `cutoffs` gives the cell
   boundaries. `joins` lists their indices at the successive interval ends,
   including the start. `cap` bounds the cumulative gcd. Each

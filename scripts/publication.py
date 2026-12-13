@@ -23,9 +23,12 @@ SUPPLEMENT = (
     "verification/lakefile.toml", "verification/lake-manifest.json",
     "verification/PierceResidues.lean", "verification/PierceGrid.lean",
     "verification/PierceSampling.lean", "verification/PierceEnding.lean",
-    "verification/PierceDigits.lean", "verification/Axioms.lean",
+    "verification/PierceDigits.lean", "verification/PierceLow.lean",
+    "verification/PierceInitial.lean",
+    "verification/Axioms.lean",
     "code/uniform_mean.py", "code/test_uniform_mean.py",
-    "code/test_uniform_phases.py", "data/uniform_mean.json",
+    "code/test_uniform_phases.py", "code/test_uniform_initial.py",
+    "data/uniform_mean.json",
 )
 USUAL_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 

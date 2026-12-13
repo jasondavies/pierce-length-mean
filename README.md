@@ -11,12 +11,13 @@ constant `c > 0`.
 
     Q(N) >= c log(N) / log log(N).
 
-For each fixed B > 0 the exceptional fraction is O(log(N)^(-B)) with
-a lower-bound constant depending on B. This also gives the mean bound
-over coprime numerators. Theorem 1.2 compares the **joint record** of
+More precisely, for 1 <= j <= b log(N) / log log(N) the fraction
+of starts of length at most j is O(exp(-c' log(N)/j)) for absolute
+positive constants b and c'. This gives the same mean bound over
+coprime numerators. Theorem 1.2 compares the **joint record** of
 counts of digits in geometric intervals and the gcd of their total
 product with `N` to the independent selection law. This reaches
-`log X <= b_B log N / log log N` with an absolute choice of the
+`log X <= b_0 log N / log log N` with an absolute choice of the
 ratio of successive interval endpoints. The proof compares two
 consecutive intervals at a time. It retains the last numerator, so the
 next comparison can start with the same deterministic continuation.
@@ -24,8 +25,9 @@ next comparison can start with the same deterministic continuation.
 See the [publication notes](PUBLICATION.md) for the proof outline,
 literature, reproducible source archive and scope of verification.
 [Lean](verification/README.md) checks finite arithmetic statements.
-[Exact grid tests](code/test_uniform_mean.py) and
-[phase tests](code/test_uniform_phases.py) complement the paper.
+[Exact grid tests](code/test_uniform_mean.py),
+[phase tests](code/test_uniform_phases.py) and
+[initial digit tests](code/test_uniform_initial.py) complement the paper.
 The analytic proof has yet to receive independent review.
 
 The [longer research draft](paper/mean-lower-bound.pdf)

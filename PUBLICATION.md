@@ -13,13 +13,16 @@ Take the uniform mean over integers from 1 through N, including the division
 that first produces zero. Write L = log N and S = log L.
 
 - Theorem 1.1 gives Q(N) ≫ L/S for every sufficiently large N and for the
-  mean over coprime starts. For any fixed B > 0 the fraction below c_B L/S
-  is O_B(L^(-B)). The constant at the length threshold can depend on B.
+  mean over coprime starts. The fraction of all starts of length at most j
+  is O(exp(-cL/j)) uniformly from 1 to b L/S, for absolute b, c > 0.
+  In particular the fraction below c_B L/S is O_B(L^(-B)) for any fixed
+  B > 0 with a sufficiently small c_B > 0.
 - Theorem 1.2 compares the joint law of the vector of digit counts in cells
   [D^i,D^(i+1)) truncated at X and the gcd of the product of **all** digits
-  below X with N. The comparison is uniform through log X ≤ b_B L/S, for a
-  sufficiently large absolute integer D. It implies a normal limit for the
-  total count at growing cutoffs. Its proof also bounds early termination.
+  below X with N. The sum of absolute differences is O(exp(-c₀ L/log X))
+  through log X ≤ b₀ L/S for a sufficiently large absolute integer D. The
+  same bound holds for the probability of termination below the cutoff.
+  There is a normal limit for the total count at growing cutoffs.
 - The theorem concerns a compressed record. At the upper end of this range
   the full independent word law gives negligible probability to any set
   of N words. A full-word approximation there is impossible.
@@ -39,9 +42,9 @@ is required for the proof in the main manuscript.
 - [Erdős and Shallit (1991), Theorem 7 and p. 44](https://www.numdam.org/item/JTNB_1991__3_1_43_0/)
   give a lower bound of order log log N and suggest a logarithmic one.
 - [Ahn (2026), Theorems 1.1 and 1.2](https://arxiv.org/pdf/2610.26594#page=3)
-  gives a square-root lower bound with an explicit error. Ahn's exponential
-  estimate for the exceptional fraction at the smaller length scale is
-  stronger than the exceptional fraction asserted here.
+  gives a square-root lower bound with an explicit error and exponential
+  decay in √L at length a√L for fixed 0 < a < √2. Theorem 1.1 here gives
+  exponential decay in √L at every fixed multiple, with an implicit rate.
 - [Kešelj (1996)](https://cs.uwaterloo.ca/research/tr/1996/21/cs-96-21.pdf)
   and [Chase and Pandey, Theorem 1.2](https://arxiv.org/pdf/2211.08374#page=3)
   give lower bounds at scale L/S for the maximum at each denominator.
@@ -55,7 +58,7 @@ The literature comparison is preliminary. A search cannot certify priority.
 ## Guide for a mathematical reader
 
 1. Start with the deduction of Theorem 1.1 from Theorem 1.2. Then read
-   Section 5 using Proposition 4.1 as a black box. The key point is that
+   Section 6 using Proposition 4.1 and Lemma 5.1 as black boxes. The key point is that
    the two laws compared at the end of a pair of intervals retain the
    numerator. Appending further steps contracts the absolute error.
 2. Check (2.2)–(2.9) with arbitrary common factors allowed in the input.
@@ -71,12 +74,16 @@ The literature comparison is preliminary. A search cannot certify priority.
    per entire common ending. The Lean theorem `ordered_tail` verifies
    this iteration conditionally on the one-step estimate. The final
    cutoff can depend on the output divisor.
-5. In Section 5 the scale of the first pair differs from the later pairs.
+5. Lemma 5.1 controls the initial density by counting inverse choices with
+   fixed gcds. Check how the progression for the preceding digit allows
+   the auxiliary divisors to be summed in reverse order, and how the
+   pairwise coprime factors can be tested at the initial numerator.
+6. In Section 6 the scale of the first pair differs from the later pairs.
    The first admits a subexponential prefactor. The later pairs need the
    polynomial prefactor of (4.4). The order of choice is the absolute cell
-   ratio D, the width constant K_B and finally the cutoff constant b_B.
+   ratio D, the width constant K and finally the cutoff constant b₀.
    Count and denominator restrictions discard mass without renormalizing.
-   Equation (5.6) compares signed sums, so small residue norm survives
+   Equation (6.7) compares signed sums, so small residue norm survives
    the transfer to a short final grid.
 
 ## Reproduction
@@ -98,7 +105,7 @@ exact data, and writes the following files to `build/uniform-mean/`.
 | --- | --- |
 | `uniform-mean.pdf` | PDF compiled from the single source |
 | `uniform-mean-source.tar.gz` | Only `uniform-mean.tex`, including the bibliography |
-| `uniform-mean-supplement.tar.gz` | Lean project, verification guide, two Python test files, calculation script and exact data |
+| `uniform-mean-supplement.tar.gz` | Lean project, verification guide, three Python test files, calculation script and exact data |
 | `SHA256SUMS` | SHA-256 digests of the three files above |
 
 The source can also be built by running `pdflatex uniform-mean.tex` three

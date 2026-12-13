@@ -1,10 +1,11 @@
 module
-
 import PierceResidues
 import PierceGrid
 import PierceSampling
 import PierceEnding
 import PierceDigits
+import PierceLow
+import PierceInitial
 
 open PierceResidues
 
@@ -28,3 +29,11 @@ open PierceResidues
 #print axioms average_test
 #print axioms digitEnding_cost
 #print axioms ordered_tail
+#print axioms local_sum_bound
+#print axioms ramanujan
+#print axioms amplitude_phased
+#print axioms ideal_contraction
+#print axioms competitor
+#print axioms initial_progression
+#print axioms same_progression
+#print axioms initial_divides
