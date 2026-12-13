@@ -28,6 +28,20 @@ residues to finite grids. These results have not received independent
 review. A matching upper bound on a sequence of highly divisible
 denominators and the logarithmic order for primes are still open here.
 
+The [inverse count](paper/ancestry.tex) gives a separate estimate
+for very short expansions. For L = log N, S = log L, u = log S,
+there are at most
+
+    2^(j L/S - j L u/S² + O(L/S + j L/S²))
+
+starts of length at most j. In particular, for fixed 0 < eps < 1,
+at length (S + (1-eps) u)/log 2 the exceptional fraction is at
+most exp(-(eps+o(1)) L u/S). The proof recovers deleted prime
+factors from a congruence at the next inverse step and sums over
+gcd histories with a weight. The [checks](code/ancestry.py) and
+[results](data/ancestry.json) include examples where the recovered
+factor is taken from either side of the divisor pair.
+
 ## Highly divisible denominators
 
 For `n_y` having exponent `round(y/(p-1))` at each prime `p <= y`,

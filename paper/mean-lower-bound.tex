@@ -3917,6 +3917,275 @@ index ranges in the coprime argument. The accompanying data
 also give exact averages of the two-word errors on small
 grids and their coprime subsets.
 
+\section{Consecutive inverse steps at a fixed endpoint}
+\label{sec:ancestry}
+
+Here we bound the number of starts that can share an
+endpoint after a given number of steps without a change of
+denominator. Let $A$ be the reduced denominator and $s$ the
+endpoint, with $1\le s<A$ and $(s,A)=1$. Write $B_j(A,s)$ for
+the number of integers $1\le x<A$ reaching $s$ after exactly
+$j$ divisions at $A$. All intermediate remainders are coprime to
+$A$ automatically. Define
+\[
+ L=\log A,\qquad S=\log L,\qquad u=\log S,\qquad R=L/S .
+\]
+The bound by the largest divisor count up to $A$ at
+each step has logarithm at most $j(\log 2)R+O(jR/S)$.
+There is a saving as soon as $j\ge 2$.
+
+\begin{theorem}\label{thm:ancestry}
+Uniformly in the endpoint and $j\ge1$, as $A\to\infty$,
+\[
+ B_j(A,s)\ \le\
+ 2^{\,jR-(j-1)R u/S+O(jR/S)} .
+\]
+\end{theorem}
+
+The proof makes use of the difficulty in having many divisors
+of $A-s$ and simultaneously many divisors of $A-x$ at many
+of the choices $x\mid A-s$. For a real interval
+$I$, let $\omega_I(n)$ count distinct prime divisors of $n$
+in $I$ and let $\pi_I$ count the primes there.
+
+\begin{lemma}\label{lem:ancestry}
+Let $1\le M<A$ and $(A,M)=1$. Let $I=[Z,Y]$ with
+$Z>1$ and $P\ge 2$. Write $r=\omega_{[2,P]}(M)$.
+For positive integers $b,h,k$ satisfying $b\ge h$,
+$k\le\lceil r/2\rceil$ and $P^k<Z^h$,
+\[
+ \#\{x\mid M:\omega_I(A-x)\ge b\}\le
+ \frac{2\tau(M)}{\binom{\lceil r/2\rceil}k}
+      \frac{\binom{\pi_I}h}{\binom bh}.
+\]
+\end{lemma}
+\begin{proof}
+For each such $x$ choose $D\mid A-x$ a product of $h$
+distinct primes in $I$. Then $(D,A)=1$ since $(A,x)=1$,
+and $(D,x)=1$. At least one of $x,M/x$ contains
+$\lceil r/2\rceil$ distinct prime factors at most $P$.
+Specify which side to use, and delete a product $F$ of
+$k$ distinct such primes from that side, leaving a divisor
+$z$ of $M$. Given $z,D$ and the side, when $x=zF$ we
+have $zF\equiv A\bmod D$, determining $F$ since $z$
+is invertible and $F<D$. For the second side write
+$M/z=xF$. Then $M/z\equiv AF\bmod D$, also determining
+$F$. No coprimality between $M$ and $D$ is needed.
+The same data now recover $x$. Comparing numbers of
+choices gives the bound.
+\end{proof}
+
+\subsection{A weighted count of children}
+
+For $1\le M\le A$ and $L\le Y\le L S^5$ we have, with $Z=L/S^3$,
+\begin{equation}\label{eq:anc-tau}
+ \log_2\tau(M)
+ \le \frac L{\log Y}+O(R/S)
+  +\frac1{\log Y}\sum_{\substack{Z\le p\le Y\\p\mid M}}
+              \log(Y/p).
+\end{equation}
+Indeed subtract $a\log p/\log Y$ from $\log_2(1+a)$ at
+$p^a\parallel M$. For $p<Z$ the sum of the positive parts
+is $O(Z S)=O(R/S)$. Above $Z$ only the first copy can
+give a positive increment since $\log Z/\log Y>\log_2(3/2)$.
+With $Y=L$ we obtain
+\begin{equation}\label{eq:anc-max}
+               \log_2 \tau(M)\le R+O(R/S),
+\end{equation}
+using $\sum_{p\le L}\log(L/p)=\int_2^L\pi(t)\,dt/t=O(R)$.
+With $Y=P=L S^5$ it follows that
+\begin{equation}\label{eq:anc-many}
+ \log_2\tau(M)>R-3R u/S\quad\Longrightarrow\quad
+          r=\omega_{[2,P]}(M)\ge R/10 .
+\end{equation}
+Indeed $\log(P/Z)=8u$ and $L/\log P=R-5Ru/S+o(R/S)$.
+
+Suppose now that $r\ge R/10$ and $M<A$ is coprime to $A$.
+Draw a divisor $x$ of $M$ uniformly, and take $Y=L S/C$
+for a sufficiently large absolute constant $C$.
+For integers $0\le i\le4u$ write
+\[
+ I_i=[Z,Y e^{-i}],\qquad B_i=\omega_{I_i}(A-x),\qquad
+                D=\sum_{0\le i\le4u} B_i.
+\]
+In particular $D$ majorizes the sum in \eqref{eq:anc-tau}
+for $A-x$. In fact a prime $p$ appearing there is counted
+$\lfloor\log(Y/p)\rfloor+1$ times. If $I_i$ has reversed
+endpoints take it empty.
+
+We need a tail bound only for $b\ge R/S$. With absolute
+$c>0$ independent of the fixed $C$,
+\begin{equation}\label{eq:anc-tail}
+ \Pr(B_i\ge b)\le 2\exp\{-c b\min(1,Ce^i/S)\}
+                   \qquad (b\ge R/S).
+\end{equation}
+It suffices to consider integers $b\le \pi_{I_i}$.
+Put $H=\pi_{I_i}\le C_0 R S e^{-i}/C$ by the elementary
+prime bound, and use
+\[
+ h=\lfloor\eta b\min(1,r/H)\rfloor,\qquad
+ k=\lceil h\log Z/\log P\rceil-1
+\]
+for a sufficiently small fixed $\eta>0$. We have
+$h\gg R/S^2$, $1\le k\le h\le\eta r$, $P^k<Z^h$ and
+$h-k\le 8hu/S+1$. By Lemma~\ref{lem:ancestry} and the
+elementary binomial bounds, the probability is at most
+\[
+ 2(eH/b)^h(2k/r)^k
+   \le 2(2e\eta)^h(r/h)^{h-k}.
+\]
+Now $r\ll R$ by \eqref{eq:anc-max}, so
+$(h-k)\log(r/h)\ll h u^2/S=o(h)$.
+Taking $\eta=1/100$ proves \eqref{eq:anc-tail}.
+
+For $d\ge 8R$, if $D\ge d$ then some $B_i\ge
+d/(2(i+1)^2)\ge R/S$. Thus for large $A$ and some
+absolute $c_1>0$ we have
+\[
+       \Pr(D\ge d)\le 2(4u+1)\exp(-c_1 C d/S).
+\]
+Here $\min(S,Ce^i)/(i+1)^2\gg C$ uniformly for
+$0\le i\le4u$, with $C$ fixed before taking $A$ large.
+Take $C$ such that $c_1 C>4$. Since $D\ll R(1+u)$,
+summing the tail gives $\E\,2^{D/\log Y}\le 2^{O(R/S)}$.
+As $L/\log Y=R-Ru/S+O_C(R/S)$, it follows from
+\eqref{eq:anc-tau} that
+\begin{equation}\label{eq:anc-avg}
+   \sum_{x\mid M}\tau(A-x)
+      \le \tau(M)\, 2^{R-Ru/S+O(R/S)}
+                   \qquad (r\ge R/10).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ancestry}]
+For $1\le s<A$ coprime to $A$ use the weight
+\[
+                v(s)=\max(\tau(A-s),2^{R-Ru/S}).
+\]
+At $M=A-s$ with $\tau(M)>2^{R-3Ru/S}$,
+\eqref{eq:anc-many} and \eqref{eq:anc-avg} yield
+\[
+        \sum_{x\mid M} v(x)\le 2^{R-Ru/S+O(R/S)}v(s).
+\]
+Otherwise use \eqref{eq:anc-max} to bound the left side by
+$2^{2R-3Ru/S+O(R/S)}$, which suffices as well. Each
+predecessor is a divisor $x\mid A-s$ with $x>s$, and
+conversely. In particular $B_1(A,s)\le v(s)$. Iterating
+the weighted inequality $j-1$ times and applying
+\eqref{eq:anc-max} to $v(s)$ proves the theorem.
+\end{proof}
+
+\subsection{Changes in the gcd and the low tail of the length}
+
+We now allow the gcd to change. Redefine $L,S,u,R$ using $N$
+in place of $A$. Put $B=2^{R-Ru/S}$. For $0\le s<N$ let
+$d=(N,s)$, $n=N/d$, $t=s/d$ and $M=n-t$. This includes
+$s=0$, where $n=M=1$. Use the weight
+\[
+          V(s)=\max\{d^\rho\tau(M),B\},\qquad
+                      \rho=(\log 2)/(2S).
+\]
+We have uniformly
+\begin{equation}\label{eq:anc-weight}
+ V(s)\le 2^{R+O(R/S)},\qquad
+ d^\rho\tau(M)>2^{R-3Ru/S}\ \Longrightarrow\ r\ge R/10 .
+\end{equation}
+Indeed apply \eqref{eq:anc-tau} at $Y=L$ and $Y=P=L S^5$
+with $L-\log d$ replacing the numerator $L$ of the first term,
+since $M\le N/d$. At either $Y$ the extra saving covers
+$\log_2 d^\rho$.
+
+For a predecessor $x$ with $N\bmod x=s$, let $e=(N,x)$.
+Then $e\mid d$. Writing $x=e z$ gives
+\[
+                z\mid M,\qquad (z,N/e)=1,\qquad x>s.
+\]
+Indeed $z\mid (d/e)M$ and $z$ is coprime to $d/e$.
+Conversely these conditions, with $e\mid d$, describe exactly
+the predecessors of gcd $e$. When $r\ge R/10$ we have for
+each $e\mid d$
+\[
+       \sum_{\substack{z\mid M,\ (z,N/e)=1\\s<ez<N}}
+            e^\rho \tau(N/e-z)\le 2^{R-Ru/S+O(R/S)}\tau(M)
+\]
+where $ez=N$ is excluded.
+To see this, in Lemma~\ref{lem:ancestry} take $A=N/e$,
+using only the divisors $z$ coprime to $N/e$ with $z<N/e$.
+The proof needs coprimality only for the divisors counted
+and the strict inequality only to ensure positive differences.
+This gives \eqref{eq:anc-tail} for the fraction of all divisors
+satisfying the restrictions and the prime count. In
+\eqref{eq:anc-tau} for $N/e-z$ with $Y=L S/C$, take
+$L-\log e$ in the numerator of the first term. Again the
+saving covers the extra weight, proving the displayed bound.
+The possible predecessor $x=N$ of zero has no further
+predecessors. Set $V(N)=B$ to include it.
+
+Thus for $r\ge R/10$,
+\begin{equation}\label{eq:anc-edge}
+   \sum_{\substack{1\le x\le N,\ N\bmod x=s\\(x,N)=e}} V(x)
+     \le 2^{R-Ru/S+O(R/S)} d^{-\rho} V(s)
+                           \qquad (e\mid d).
+\end{equation}
+For $r<R/10$ the same follows by \eqref{eq:anc-weight},
+bounding $d^\rho\tau(M)$ by $2^{R-3Ru/S}$ and each
+summand by $2^{R+O(R/S)}$. For $s=N$ the sum is empty.
+
+Fix a chain of gcds $d_0\mid d_1\mid\cdots\mid d_j$, where
+$d_j=(N,s)$. Iterating \eqref{eq:anc-edge} and using
+$V(x)\ge B$ bounds the number reaching $s$ after $j$ steps
+with this chain by
+\[
+       (V(s)/B) 2^{j(R-Ru/S+O(R/S))}
+                   \prod_{i=1}^j d_i^{-\rho}.
+\]
+The sum of the products over all chains is $2^{O(R)}$.
+To prove this write $g_0=d_0$, $g_i=d_i/d_{i-1}$ for $i>0$.
+A prime copy entering at $g_0$ or $g_1$ incurs $p^{-\rho j}$,
+and one entering at $g_i$, $i>1$, incurs
+$p^{-\rho(j-i+1)}$. Allowing any multiplicities gives
+the upper bound
+\[
+ \prod_{p\mid N}\prod_{l\ge1}(1-p^{-\rho l})^{-2}.
+\]
+The logarithm is at most
+$2\sum_{p\mid N}\sum_{k\ge1}1/(k^2\rho\log p)$,
+by expanding the logarithm and summing the geometric series.
+This is $O(R)$, since $\omega(N)\ll R$ and $p\le\sqrt L$
+contribute at most $O(S\sqrt L)$.
+
+\begin{corollary}\label{cor:anc-low}
+Uniformly for all sufficiently large $N$ and all $j\ge1$,
+\begin{equation}\label{eq:anc-low}
+ \#\{1\le m\le N:\ell_N(m)\le j\}
+                   \le 2^{j(R-Ru/S)+O(R+jR/S)}.
+\end{equation}
+In particular for fixed $c>0$ there are at most
+$N^{c\log 2+o(1)}$ starts of length at most $c\log\log N$.
+For $0<\varepsilon<1$ there are at most
+\[
+            N\exp\{-(\varepsilon+o(1))L u/S\}
+\]
+starts of length at most $(S+(1-\varepsilon)u)/\log 2$.
+\end{corollary}
+\begin{proof}
+Take $s=0$ above and sum over lengths at most $j$. The sum
+is bounded by a geometric series times the largest bound.
+For the last assertion,
+$(S+(1-\varepsilon)u)(R-Ru/S)=L-\varepsilon R u+o(R)$.
+\end{proof}
+
+The estimate \eqref{eq:anc-low} treats a much shorter range
+of lengths than Theorem~\ref{thm:universal}, with a smaller
+exceptional set in that range. It does not control the
+number of visits in long paths. The checks in
+\texttt{code/ancestry.py} and \texttt{code/test\_ancestry.py}
+compare inverse trees with literal forward paths including
+changes of gcd, and verify the recovery of each deleted factor.
+For example at $M=510510$, $A=510581$, $P=17$, $I=[19,23]$
+and $b=h=k=2$, Lemma~\ref{lem:ancestry} bounds the count by
+$128/3$ out of 128 divisors. The actual count is two. The
+saved results are in \texttt{data/ancestry.json}.
+
 \begin{thebibliography}{9}
 \bibitem{ahn} M.~W.~Ahn, Uniform lower bounds for the average length
 of finite Pierce expansions (2026), \url{https://arxiv.org/abs/2610.26594}.
