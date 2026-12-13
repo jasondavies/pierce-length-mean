@@ -62,6 +62,24 @@ the logarithmic bound for primes and the matching upper bound for
 individual highly divisible denominators open.
 See the [exact checks](code/test_average.py) and [results](data/average.json).
 
+The [short interval and prescribed factor estimates](paper/sparse.tex)
+give further bounds on the average of P(n) in [X,2X).
+
+- On every interval of length X^k for 0 < k <= 1, the bound is
+  X^(1/4-d) exp(O((log log X)^2)), where
+  d = min(1/36, ((sqrt(1+8k)-1)/4)^2). This also saves on the
+  quarter power when log of the interval length grows faster than
+  sqrt(log X) log log X, including intervals of length exp(y)
+  starting at n_y.
+- For fixed 0 < eta <= 1/10, on the multiples of any E <= X^(3/4-eta)
+  the bound is O_eta(X^(1/4-10^(-15) eta^6)). This includes large
+  prescribed factors E = n_y. The argument uses Heath-Brown's
+  [derivative estimate](https://arxiv.org/abs/1601.04493).
+
+The [finite checks](code/test_sparse_grids.py) and
+[data](data/sparse_grids.json) cover both types of shared remainders,
+the congruence lattice and the passage to primitive pairs.
+
 ## Highly divisible denominators
 
 For `n_y` having exponent `round(y/(p-1))` at each prime `p <= y`,
@@ -389,6 +407,7 @@ python3 code/multiples.py > data/multiples.json
 python3 code/ancestry.py > data/ancestry.json
 python3 code/reciprocals.py > data/reciprocals.json
 python3 code/average.py > data/average.json
+python3 code/sparse_grids.py > data/sparse_grids.json
 python3 code/records.py > data/records.json
 cc -O3 -Wall -Wextra -Werror code/exact.c -o build/exact
 build/exact 31 > data/exact.csv # optional: 8 GiB memory

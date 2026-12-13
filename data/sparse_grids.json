@@ -1,0 +1,114 @@
+{
+  "exponents": [
+    {
+      "delta": "1/14400",
+      "derivative_saving": "1/159600000",
+      "kappa": "61/7200",
+      "order": 400,
+      "rho": "1/200",
+      "t": "3599/14400"
+    },
+    {
+      "delta": "1/3600",
+      "derivative_saving": "1/19900000",
+      "kappa": "31/1800",
+      "order": 200,
+      "rho": "1/100",
+      "t": "899/3600"
+    },
+    {
+      "delta": "1/1600",
+      "derivative_saving": "1/5970370",
+      "kappa": "21/800",
+      "order": 134,
+      "rho": "3/200",
+      "t": "399/1600"
+    },
+    {
+      "delta": "1/576",
+      "derivative_saving": "1/1264000",
+      "kappa": "13/288",
+      "order": 80,
+      "rho": "1/40",
+      "t": "143/576"
+    },
+    {
+      "delta": "1/144",
+      "derivative_saving": "1/156000",
+      "kappa": "7/72",
+      "order": 40,
+      "rho": "1/20",
+      "t": "35/144"
+    },
+    {
+      "delta": "1/36",
+      "derivative_saving": "1/19000",
+      "kappa": "2/9",
+      "order": 20,
+      "rho": "1/10",
+      "t": "2/9"
+    }
+  ],
+  "grids": [
+    {
+      "A": 32,
+      "E": 5,
+      "T": 4,
+      "hi_exclusive": 2048,
+      "lo": 1024,
+      "pairs_different_q2": 64,
+      "pairs_equal_q2": 0,
+      "primitive_runs_at_multiples": 23,
+      "runs": 248,
+      "runs_at_multiples": 37,
+      "shared_runs": 74,
+      "singleton_runs": 174,
+      "width": 8
+    },
+    {
+      "A": 64,
+      "E": 7,
+      "T": 6,
+      "hi_exclusive": 8192,
+      "lo": 4096,
+      "pairs_different_q2": 37,
+      "pairs_equal_q2": 0,
+      "primitive_runs_at_multiples": 37,
+      "runs": 391,
+      "runs_at_multiples": 59,
+      "shared_runs": 65,
+      "singleton_runs": 326,
+      "width": 8
+    },
+    {
+      "A": 512,
+      "E": 19,
+      "T": 4,
+      "hi_exclusive": 20480,
+      "lo": 16384,
+      "pairs_different_q2": 2580,
+      "pairs_equal_q2": 5051,
+      "primitive_runs_at_multiples": 451,
+      "runs": 15348,
+      "runs_at_multiples": 779,
+      "shared_runs": 9669,
+      "singleton_runs": 5679,
+      "width": 20
+    },
+    {
+      "A": 2048,
+      "E": 23,
+      "T": 6,
+      "hi_exclusive": 69632,
+      "lo": 65536,
+      "pairs_different_q2": 0,
+      "pairs_equal_q2": 7072,
+      "primitive_runs_at_multiples": 348,
+      "runs": 13680,
+      "runs_at_multiples": 562,
+      "shared_runs": 8787,
+      "singleton_runs": 4893,
+      "width": 24
+    }
+  ]
+}
