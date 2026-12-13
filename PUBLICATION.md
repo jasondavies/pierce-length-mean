@@ -1,5 +1,54 @@
 # Publication review and Palomar preparation
 
+## October 22, 2026: stronger occupancy and a distribution draft
+
+The main manuscript now acknowledges Ahn's October 19 preprint
+[arXiv:2610.26594](https://arxiv.org/abs/2610.26594), which matches the leading
+mean and lower-tail results and provides quantitative and discrepancy extensions.
+The historical novelty assessment below predates this comparison.
+
+The occupancy range is now `r ≤ exp(0.6 sqrt(log a))`, with the same relative-error
+rate `exp(-sqrt(log a)/2)`. The explicit constant is 6 for `a ≥ exp(4096)`.
+The old range 0.4, constant `2 + 4 exp(3)`, and threshold `exp(13)` are retained
+as `occupancy_explicit`; the wider bound is `occupancy_wide_explicit`.
+
+The updated thirteen Challenge/Solution declarations passed Comparator's statement
+and axiom checks and sandboxed Lean, NanoDa, and con-ron kernel replays.
+Con-ron accepted 20,298 declarations. Exports were freshly generated from this
+workspace, including the primitive targets from the pinned toolchain; the
+`--challenge-from-export` and `--solution-from-export` path avoided the workspace's
+dependency symlink. Exporting and building used the normal workspace; the kernel
+replays used bubblewrap. The initial restricted run could not create a network
+namespace; the permitted rerun completed successfully.
+
+`paper/digit-law-transition.tex` and its PDF contain a separate research draft:
+an approximation for the entire truncated digit law, a sharp total-variation
+transition at `log R = sqrt(2 log a)`, its Gaussian critical profile, and a central
+limit theorem for the number of digits below the cutoff. These have written
+proofs. `PierceLengthMean/Information.lean` verifies the general finite probability
+inequalities used in that proof, with only standard axioms. It does **not**
+formalize the application to Pierce pattern intervals or the Gaussian limit.
+The three information lemmas are axiom-audited but are not in the thirteen
+Comparator targets.
+
+New exact tests passed 204,600 pattern-atom discrepancies and 5,000 information
+bounds. Exhaustive comparisons for denominators 1,000, 10,000, and 100,000 are
+in `data/digit_law.csv`; the Gaussian values and their analytic error bounds are
+evaluated in floating point, while total variation is computed exactly before
+decimal printing. The existing ten numerical regression tests and all existing
+exact mathematical checks passed. The Lean build and both PDFs build cleanly
+apart from the thirteen intentional Challenge proof-hole warnings.
+
+Searches for Pierce joint digit distributions, total variation, independence on
+fixed-denominator rational grids, and entropy did not locate the same transition
+result. Shallit's real-variable independence law, Ahn's October mean-bound paper,
+and the non-identically-distributed Berry--Esseen inequality in Tyurin's Theorem 7
+were checked for the relevant inputs. This is a preliminary novelty assessment,
+not a claim of exhaustive coverage. The new draft requires independent mathematical
+review, further novelty review, and author review before submission.
+
+## October 19 review record
+
 Reviewed on October 19, 2026, starting from commit
 `8c631c0` (the project rename). This is an automated repository review, not
 independent human peer review or a certification of novelty.

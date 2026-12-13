@@ -19,7 +19,7 @@
 \emergencystretch=2em
 \title{A uniform lower bound for the mean length\\of finite Pierce expansions}
 \author{Jason Davies}
-\date{October 19, 2026}
+\date{October 22, 2026}
 \begin{document}
 \maketitle
 
@@ -35,7 +35,7 @@ proof combines a count of rationals with denominator $a$ in the cylinders of the
 map with a moment bound for the product of the first $d$ digits of a uniform real number. The
 constant $\sqrt2$ marks the depth at which these cylinders become shorter than $1/a$. We also
 prove an asymptotic formula for the number of numerators whose expansion contains a given digit
-$r\le\exp(0.4\sqrt{\ln a})$, and an exact identity that splits each step of the expansion into
+$r\le\exp(0.6\sqrt{\ln a})$, and an exact identity that splits each step of the expansion into
 a real shrinking factor and an arithmetic gain from $\gcd$s with $a$. A random model built on
 this identity agrees with sampled means to within $1.7$ for $28$ denominators from five
 families, which is within $2\%$ once $\ln a\ge100$. It suggests that $Q(a)$ is of order $\ln a$
@@ -90,7 +90,12 @@ to $Q(a)$. Baraskar and Vukusic \cite{baraskarvukusic2025} study the sizes of se
 distinct remainders at fixed iteration depths; Baraskar, Gokhale, Jain and Kie\.{z}un
 \cite{baraskaretal2026} prove that their normalized sizes fail to converge at every fixed
 depth at least two. These set sizes do not count starting numerators with multiplicity.
-We are not aware of any earlier improvement of the $\Omega(\log\log a)$ bound for the mean.
+Ahn's preprint \cite{ahn2026}, submitted on October 19, 2026, obtains the same leading
+constant $\sqrt2$ and an exponential lower-tail estimate, with an explicit mean bound
+$Q(a)\ge\sqrt{2\ln a}-3(\ln a)^{1/4}-11$ and a generalization to rational multisets of
+controlled interval discrepancy. The mean and lower-tail conclusions below therefore
+overlap with that work. Our digit-occupancy asymptotic, arithmetic analysis, and formal
+verification are separate contributions.
 
 Our main result controls the lower tail of $L(\cdot,a)$ uniformly in $a$.
 
@@ -354,7 +359,7 @@ each $b$ is counted once for each of its digits, $\sum_r\mathrm{occ}_a(r)=aQ(a)$
 real the corresponding density is $1/(r+1)$, by Lemma~\ref{lem:real}(iii).
 
 \begin{proposition}\label{prop:occ}
-Uniformly for $2\le r\le\exp(0.4\sqrt{\ln a})$,
+Uniformly for $2\le r\le\exp(0.6\sqrt{\ln a})$,
 \[
 \mathrm{occ}_a(r)=\frac{a}{r+1}\Bigl(1+O\bigl(e^{-\frac12\sqrt{\ln a}}\bigr)\Bigr).
 \]
@@ -401,23 +406,34 @@ and since $r^t\le e$,
 (r+1)\,\mathbb P(D)\le2X^{-t}\exp\Bigl(\frac{r^t-1}{t}\Bigr)\le2\exp\bigl(-\ln X/\rho+(e-1)\rho\bigr).
 \]
 
-\emph{Step 4: choice of $X$.} Take $X=\sqrt a$ and write $\ell=\ln a$. If
-$1\le\rho\le0.4\sqrt\ell$, then
+\emph{Step 4: choice of $X$.} Write $\ell=\ln a$ and $s=\sqrt\ell$, and assume
+$s\ge64$. Take $X=\exp(s^2-4s)$ and suppose $2\le r\le\exp(0.6s)$, so
+$1\le\rho\le0.6s$. Since $e-1<1.75$ and $s\ge64$,
 \[
-(r+1)\,\mathbb P(D)\le2\exp\Bigl(-\frac{\ell}{2\rho}+(e-1)\rho\Bigr)
-\le2\exp\bigl(-(1.25-0.4(e-1))\sqrt\ell\bigr)\le2e^{-\sqrt\ell/2}.
+(e-1)\rho\le1.05s,\qquad
+\frac{\ln X}{\rho}\ge\frac{s-4}{0.6}\ge1.55s.
 \]
-Finally, Lemma~\ref{lem:S} with $\varepsilon=\frac12$ gives $S(\sqrt a)\le e^3a^{3/4}$. Since
-$r+1\le2e^{0.4\sqrt\ell}$, this yields
+Thus $(r+1)\mathbb P(D)\le2e^{-s/2}$. Applying Lemma~\ref{lem:S} with
+$\varepsilon=1/s$ gives
 \[
-\frac{2(r+1)S(\sqrt a)}{a}\le4e^3\exp\bigl(-\ell/4+0.4\sqrt\ell\bigr),
+S(X)\le\exp\bigl((s^2-4s)(1+1/s)+1+s\bigr)
+=\exp(s^2-2s-3)\le a e^{-2s}.
 \]
-which is at most $4e^3e^{-\sqrt\ell/2}$ once $\sqrt\ell\ge3.6$.
-Dividing the bound of Step~2 by $a/(r+1)$ proves the proposition.
+Consequently,
+\[
+\frac{2(r+1)S(X)}a\le4e^{-1.4s}\le4e^{-s/2}.
+\]
+Combining these estimates with Step~2 proves the proposition with implied constant $6$
+for $a\ge e^{4096}$.
 \end{proof}
 
-Summing Proposition~\ref{prop:occ} over $r\le\exp(0.4\sqrt{\ln a})$ gives only
-$Q(a)\ge(0.4-o(1))\sqrt{\ln a}$. So Theorem~\ref{thm:main} is stronger as a bound on the mean.
+For a smaller threshold, the original parameter choices $X=\sqrt a$ and
+$\varepsilon=1/2$ give the same relative-error rate with constant $2+4e^3$,
+for $a\ge e^{13}$ and $2\le r\le\exp(0.4\sqrt{\ln a})$. Both explicit
+bounds are retained in the formalization.
+
+Summing Proposition~\ref{prop:occ} over $r\le\exp(0.6\sqrt{\ln a})$ gives only
+$Q(a)\ge(0.6-o(1))\sqrt{\ln a}$. So Theorem~\ref{thm:main} is stronger as a bound on the mean.
 Proposition~\ref{prop:occ} instead gives the distribution of small digits.
 
 Mangerel \cite[App.~A]{mangerel} bounds a related first moment by $O(a\log r/r)$, for
@@ -427,7 +443,7 @@ $(a/(r+1),a/r)$ after a nonempty prefix of digits below $r$. These chains form a
 those counted by $\mathrm{occ}_a(r)$, which also allows $r$ to be the first digit and includes
 the terminating endpoint $m=a/r$ when it is integral. Thus Proposition~\ref{prop:occ}
 improves the upper bound for that first moment and gives an asymptotic formula for the full
-occupancy, with no factor $\log r$, in the wider range $\ln r\le0.4\sqrt{\ln a}$.
+occupancy, with no factor $\log r$, in the wider range $\ln r\le0.6\sqrt{\ln a}$.
 
 \section{An exact gcd structure}\label{sec:gcd}
 
@@ -620,7 +636,9 @@ paper.
 Theorem~\ref{thm:main}, both parts of Corollary~\ref{cor:mean}, Proposition~\ref{prop:occ}
 and Lemma~\ref{lem:gcd} have been formalized in Lean~4 \cite{lean4} with Mathlib
 \cite{mathlib}. Proposition~\ref{prop:occ}
-is formalized with explicit constants: the implied constant is $2+4e^3$ for all $a\ge e^{13}$.
+is formalized with explicit constant $6$ for $a\ge e^{4096}$ in the range
+$r\le\exp(0.6\sqrt{\ln a})$. The smaller-range bound with constant $2+4e^3$
+for $a\ge e^{13}$ and $r\le\exp(0.4\sqrt{\ln a})$ is also retained.
 The measure-theoretic statements Lemma~\ref{lem:real}(ii)--(iii), Lemma~\ref{lem:count} and
 Lemma~\ref{lem:moment} are not formalized as stated; they are replaced as described below. The formalization accompanies this paper.
 The proof development has no \texttt{sorry}, and the main
@@ -667,12 +685,14 @@ This work was carried out with substantial assistance from AI systems. Anthropic
 working in Claude Code, was used to explore proof strategies, write and check proofs, draft
 and revise the text, write the numerical code, and produce the Lean formalization. OpenAI's GPT-6
 Pro was used for independent assessment and review, and OpenAI Codex for repository reviews,
-citation checks and corrections. The main results are formally
+citation checks, corrections, and the October 22 occupancy improvement. The main results are formally
 verified in Lean~4 (Section~\ref{sec:lean}), and every numerical claim is reproducible from the
-accompanying code. The author has reviewed the paper and takes full responsibility for its
-content.
+accompanying code. The October 22 revisions await author review before publication.
 
 \begin{thebibliography}{99}
+\bibitem{ahn2026} M.~W.~Ahn, Uniform lower bounds for the average length of finite Pierce
+expansions, preprint, \href{https://arxiv.org/abs/2610.26594}{arXiv:2610.26594} (2026),
+\href{https://doi.org/10.48550/arXiv.2610.26594}{doi:10.48550/arXiv.2610.26594}.
 \bibitem{ahn2023} M.~W.~Ahn, On the error-sum function of Pierce expansions,
 \emph{J. Fractal Geom.} \textbf{10} (2023), 389--421,
 \href{https://doi.org/10.4171/JFG/142}{doi:10.4171/JFG/142}.

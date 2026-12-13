@@ -40,6 +40,15 @@ sources:
     location: "Journal de Théorie des Nombres de Bordeaux 3 (1991), 43–53, Theorem 7"
     relationship: background
     note: "Previous Omega(log log a) mean bound and the expectation of a uniform logarithmic lower bound."
+  - title: "Uniform lower bounds for the average length of finite Pierce expansions"
+    authors: ["Min Woong Ahn"]
+    type: paper
+    id: "https://doi.org/10.48550/arXiv.2610.26594"
+    location: "arXiv:2610.26594 (2026), Theorems 1.1–1.3"
+    relationship: background
+    note: >-
+      Matching leading mean and lower-tail results, an explicit mean error,
+      and a general discrepancy theorem. Added in the October 22 comparison.
   - title: "Metric theory of Pierce expansions"
     authors: ["Jeffrey O. Shallit"]
     type: paper
@@ -92,14 +101,17 @@ sources:
 
 status:
   scope: >-
-    Comparator covers twelve declarations: the lower-tail theorem, both mean
-    bounds, the asymptotic and explicit occupancy estimates, the gcd recurrence,
+    Comparator covers thirteen declarations: the lower-tail theorem, both mean
+    bounds, the asymptotic and two explicit occupancy estimates, the gcd recurrence,
     divisibility of the reduced remainder, the stopping criterion, the budget
     identity, and three finite-expansion normalization facts. All mathematical
-    definitions in Challenge.lean are supplied in full. The twelve deliberate
+    definitions in Challenge.lean are supplied in full. The thirteen deliberate
     theorem holes in that independent statement module are excluded from the
     proof-development counts below. The random model, conjecture, numerical
     asymptotics, and measure-theoretic statements are not claimed as formalized.
+    The separate digit-law transition research draft is not part of these targets.
+    Information.lean verifies its general finite probability inequalities only,
+    not the Pierce application or the Gaussian limit.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -124,9 +136,10 @@ automation:
         Repository reviews, corrections, citation checks, module-system
         migration, independent Challenge/Solution preparation, axiom audits,
         numerical reproduction, exact-rational checks, metadata, and CI.
+        The October 22 revision strengthens the occupancy range and its Lean proof.
   notes: >-
-    The paper reports that Jason Davies reviewed it and takes responsibility
-    for its content. This metadata records that self-review without claiming
+    The October 19 paper reported author self-review; the October 22 revisions
+    await author review. This metadata records the earlier self-review without claiming
     independent human peer review. Exact Claude versions used during
     development, prompts, costs, and elapsed development time were not recorded. Kernel checking is distinct
     from mathematical review of the statements, provenance, and originality.
@@ -142,7 +155,9 @@ fidelity:
     argument is replaced by an explicit potential-function induction with a
     weaker polynomial factor that yields the same final bounds. The coprime
     proof uses an elementary totient lower bound instead of Rosser–Schoenfeld.
-    Occupancy has the explicit constant 2 + 4 exp(3) for a ≥ ceil(exp(13)).
+    Occupancy has constant 6 for a ≥ ceil(exp(4096)) and log(r) ≤ 0.6 sqrt(log(a)).
+    The smaller-range bound retains constant 2 + 4 exp(3) for a ≥ ceil(exp(13))
+    and log(r) ≤ 0.4 sqrt(log(a)).
     Numerical samples use 1 ≤ b < a; the formal mean uses 1 ≤ b ≤ a.
 
 review:
@@ -174,6 +189,10 @@ alignment:
     - source: "Corollary 2, coprime mean"
       lean: "PierceLengthMean.mean_lower_coprime"
       module: "PierceLengthMean.Main"
+      status: proved
+    - source: "Proposition 10, wider explicit bound"
+      lean: "PierceLengthMean.occupancy_wide_explicit"
+      module: "PierceLengthMean.Occupancy"
       status: proved
     - source: "Proposition 10"
       lean: "PierceLengthMean.occupancy"

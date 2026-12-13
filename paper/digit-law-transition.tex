@@ -1,0 +1,356 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={A sharp transition in the joint law of small Pierce digits},
+  pdfauthor={Jason Davies},pdfsubject={Research draft, October 22, 2026}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\emergencystretch=2em
+\title{A sharp transition in the joint law of small Pierce digits}
+\author{Jason Davies}
+\date{Research draft, October 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Choose a numerator uniformly from $1,\ldots,a$, and record the set of Pierce digits
+of its quotient by $a$ that do not exceed $R$. We compare the law of this entire set
+with Shallit's independent Bernoulli law, in which digit $j$ is present with
+probability $1/(j+1)$. A finite information bound and the Berry--Esseen theorem give
+a Gaussian approximation for the total-variation distance, uniformly in the
+denominator. In particular, for $R=\lfloor\exp(c\sqrt{\log a})\rfloor$, the distance
+tends to zero when $c<\sqrt2$ and to one when $c>\sqrt2$. At
+$\log R=\sqrt{2\log a}+t(\log a)^{1/4}+o((\log a)^{1/4})$, it tends to
+$\Phi(\sqrt3\,t/2^{1/4})$. This identifies a sharp limitation of the independent
+model for the full digit set, rather than a limitation of a particular proof.
+\end{abstract}
+
+\paragraph{Status.}
+This draft contains conventional mathematical proofs and reproducible exact finite
+checks. The general finite information bounds are verified in Lean; the application
+to Pierce digit patterns and the Gaussian limit are not yet formalized. The draft
+has not been independently reviewed.
+The accompanying mean-length manuscript has a separate, completed Lean verification,
+including the strengthened occupancy bound with range $\exp(0.6\sqrt{\log a})$.
+Novelty is subject to further specialist literature review.
+
+\section{The joint digit law}
+For $x\in(0,1]$, use the canonical Pierce algorithm
+$x_0=x$, $q_i=\lfloor1/x_{i-1}\rfloor$, $x_i=1-q_ix_{i-1}$, stopping at zero.
+Its finite digits strictly increase. For an integer $R\ge1$, put
+\[
+D_R(x)=\{j\le R:j\text{ occurs as a Pierce digit of }x\}.
+\]
+Let $P_{a,R}$ be the distribution of $D_R(b/a)$ for uniform $b\in\{1,\ldots,a\}$.
+Let $Q_R$ be the distribution of $\{j\le R:B_j=1\}$, where the $B_j$ are independent
+and $\PP(B_j=1)=1/(j+1)$. Shallit's metric theory identifies $Q_R$ as the law of
+$D_R(x)$ for Lebesgue-uniform $x$ \cite[Theorems 14--15]{shallit}.
+For every $S\subseteq\{1,\ldots,R\}$,
+\begin{equation}\label{eq:mass}
+q_R(S):=Q_R(\{S\})=\frac1{(R+1)\prod_{j\in S}j}.
+\end{equation}
+Products over the empty set are one. All logarithms are natural. Define
+\begin{align*}
+I_R&=-\log q_R(\{j:B_j=1\})
+ =\log(R+1)+\sum_{j=1}^R B_j\log j,\\
+m_R&=\log(R+1)+\sum_{j=1}^R\frac{\log j}{j+1},\\
+\sigma_R^2&=\sum_{j=1}^R\frac{j(\log j)^2}{(j+1)^2},\\
+\beta_R&=\sum_{j=1}^R(\log j)^3p_j(1-p_j)
+                       \bigl(p_j^2+(1-p_j)^2\bigr),\qquad p_j=\frac1{j+1}.
+\end{align*}
+Thus $m_R=\EE I_R$, $\sigma_R^2=\operatorname{Var} I_R$, and $\beta_R$ is the sum
+of the third absolute centered moments of its independent summands.
+Write $\Phi$ for the standard Gaussian distribution function and use
+$\TV(P,Q)=\frac12\sum_S|P(S)-Q(S)|$.
+
+\begin{theorem}[Finite Gaussian approximation]\label{thm:gauss}
+For every integer $a\ge1$, integer $R\ge2$, and real $h\ge0$,
+\begin{equation}\label{eq:finite}
+\left|\TV(P_{a,R},Q_R)-\Phi\left(\frac{m_R-\log a}{\sigma_R}\right)\right|
+\le \frac{\beta_R}{\sigma_R^3}
+       +\frac{h}{\sigma_R\sqrt{2\pi}}+e^{-h}.
+\end{equation}
+Consequently, uniformly in $a\ge1$ as $R\to\infty$,
+\begin{equation}\label{eq:uniform}
+\TV(P_{a,R},Q_R)=\Phi\left(\frac{m_R-\log a}{\sigma_R}\right)
+                    +O((\log R)^{-1/2}).
+\end{equation}
+The coefficient one in the first term of \eqref{eq:finite} is a permissible
+universal Berry--Esseen constant, not an optimal one.
+\end{theorem}
+
+\begin{corollary}[Sharp threshold and critical window]\label{cor:transition}
+Let $L=\log a$. For each fixed $c>0$, put
+$R=\lfloor\exp(c\sqrt L)\rfloor$. As $a\to\infty$ through all integers,
+\[
+\TV(P_{a,R},Q_R)\longrightarrow
+\begin{cases}0,&c<\sqrt2,\\[2pt]1/2,&c=\sqrt2,\\[2pt]1,&c>\sqrt2.\end{cases}
+\]
+More generally, if $t\in\mathbb R$ is fixed and
+\[
+\log R=\sqrt{2L}+tL^{1/4}+o(L^{1/4}),
+\]
+then
+\begin{equation}\label{eq:profile}
+\TV(P_{a,R},Q_R)\longrightarrow \Phi\left(\frac{\sqrt3}{2^{1/4}}t\right).
+\end{equation}
+For $R=\lfloor\exp(\sqrt{2L}+tL^{1/4})\rfloor$, the error in \eqref{eq:profile}
+is $O_t(L^{-1/4})$.
+\end{corollary}
+
+The threshold concerns the entire vector of digit indicators. It does not assert
+that an individual digit frequency fails beyond this scale, nor that the full
+expansion length has order $\sqrt{\log a}$.
+
+\section{Intervals and a finite information bound}
+\begin{lemma}[Pattern intervals]\label{lem:atoms}
+For every $S\subseteq\{1,\ldots,R\}$, the set
+$\{x\in(0,1]:D_R(x)=S\}$ contains the open interval between two endpoints and is
+contained in the corresponding closed interval. Its length is $q_R(S)$.
+In particular,
+\begin{equation}\label{eq:atomerror}
+|P_{a,R}(S)-q_R(S)|\le\frac1a.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $S=\varnothing$ the set is $(0,1/(R+1)]$, so the claim is immediate.
+Otherwise write $S=\{q_1<\cdots<q_k\}$, put $Q=q_1\cdots q_k$, and let
+$z=\sum_{i=1}^k(-1)^{i-1}/(q_1\cdots q_i)$. The inverse relation after these
+digits is $x=z+(-1)^kx_k/Q$. Having no further digit at most $R$ means either
+$x_k=0$ (termination) or $0<x_k\le1/(R+1)$.
+
+Conversely, every $0<x_k<1/(R+1)$ gives the specified initial digits.
+To check this directly, reconstruct backwards by $x_{i-1}=(1-x_i)/q_i$.
+If $0<x_i<1/(q_i+1)$, then
+$1/(q_i+1)<x_{i-1}<1/q_i$, so the digit is $q_i$. Moreover,
+$x_{i-1}<1/q_i\le1/(q_{i-1}+1)$, allowing the induction to continue.
+The initial inequality holds since $q_k\le R$.
+At the two endpoints, the canonical termination and consecutive-digit conventions
+may remove an endpoint, but cannot introduce any other points. Thus the endpoints
+are $z$ and $z+(-1)^k/(Q(R+1))$, proving the interval assertion and its length.
+An interval of length $v$ contains between $av-1$ and $av+1$ points of the grid
+$\{1/a,\ldots,1\}$, with either endpoint convention. This proves
+\eqref{eq:atomerror}. Finally, the independent law gives the same mass because
+\[
+\prod_{j\in S}\frac1{j+1}\prod_{j\notin S}\frac j{j+1}
+=\frac1{R+1}\prod_{j\in S}\frac1j.
+\]
+\end{proof}
+
+\begin{lemma}[Information sandwich]\label{lem:sandwich}
+Suppose $P,Q$ are probability laws on a finite set, $Q$ is positive on every atom,
+$P$ has support size at most $a$, and $|P(s)-Q(s)|\le1/a$ for every atom.
+Let $I(s)=-\log Q(s)$ and let probabilities involving $I$ be taken under $Q$.
+For every $h\ge0$,
+\begin{equation}\label{eq:sandwich}
+Q(I>\log a+h)-e^{-h}\le\TV(P,Q)
+                  \le Q(I>\log a-h)+e^{-h}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the upper bound, let $G=\{s:Q(s)\ge e^h/a\}$. Since $Q(G)\le1$,
+$|G|\le ae^{-h}$. The identity
+$\TV(P,Q)=\sum_s(Q(s)-P(s))_+$ gives
+\[
+\TV(P,Q)\le\frac{|G|}a+Q(G^c)\le e^{-h}+Q(I>\log a-h).
+\]
+For the lower bound let $H=\{s:Q(s)<e^{-h}/a\}$ and
+$T=\operatorname{supp}P$. Then $Q(H\cap T)\le |T|e^{-h}/a\le e^{-h}$.
+Since $P(H\setminus T)=0$, total variation is at least
+$Q(H\setminus T)\ge Q(H)-e^{-h}$. This is the lower bound.
+Notice that the lower bound only uses the support size, not the interval estimate.
+\end{proof}
+
+\section{Proof of the Gaussian approximation}
+\begin{proof}[Proof of Theorem~\ref{thm:gauss}]
+The law $P_{a,R}$ is supported on at most $a$ patterns. Lemma~\ref{lem:atoms}
+therefore permits application of Lemma~\ref{lem:sandwich}, with $I=I_R$.
+The Berry--Esseen theorem for independent, not necessarily identically distributed
+summands \cite[inequality (1) and Theorem 7]{tyurin} gives
+\[
+\sup_x\left|\PP\left(\frac{I_R-m_R}{\sigma_R}\le x\right)-\Phi(x)\right|
+\le\frac{\beta_R}{\sigma_R^3}.
+\]
+Here $\sigma_R>0$ for $R\ge2$. Using the two tails in \eqref{eq:sandwich} and
+$\sup_x\Phi'(x)=1/\sqrt{2\pi}$ proves \eqref{eq:finite}, including when the
+threshold is an atom of $I_R$.
+
+Put $u=\log R$. Sum--integral comparison gives
+\begin{equation}\label{eq:moments}
+m_R=\tfrac12u^2+u+O(1),\qquad
+\sigma_R^2=\tfrac13u^3+O(1),\qquad
+\beta_R=O(u^4).
+\end{equation}
+Indeed, replacing $1/(j+1)$ by $1/j$ in the mean, and $j/(j+1)^2$ by $1/j$
+in the variance, introduces convergent sums. The errors in comparing
+$\sum_{j\le R}(\log j)^k/j$ with its integral are bounded for each fixed
+$k\ge1$, since the absolute derivative is integrable away from a fixed compact
+interval. Also $\EE|B_j-p_j|^3\le p_j$, giving the third estimate.
+Thus $\beta_R/\sigma_R^3=O(u^{-1/2})$. For $u\ge1$, choose $h=\log u$ in
+\eqref{eq:finite}. The other two terms are
+$O((\log u)/u^{3/2}+u^{-1})$, proving \eqref{eq:uniform}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:transition}]
+When $u=c\sqrt L+o(1)$,
+\[
+\frac{m_R-L}{\sigma_R}
+=\frac{(c^2/2-1)L+c\sqrt L+O(1)}
+       {(c^{3/2}/\sqrt3)L^{3/4}(1+o(1))}.
+\]
+This tends to $-\infty$, $0$, or $+\infty$ according as $c<\sqrt2$,
+$c=\sqrt2$, or $c>\sqrt2$.
+In the critical window, \eqref{eq:moments} gives
+\[
+m_R-L=\sqrt2\,tL^{3/4}+o(L^{3/4}),\qquad
+\sigma_R=\frac{2^{3/4}}{\sqrt3}L^{3/4}(1+o(1)),
+\]
+proving the asserted limit. With the stated floor choice the errors in the
+normalized argument are $O_t(L^{-1/4})$, as is the Berry--Esseen remainder
+in \eqref{eq:uniform}.
+\end{proof}
+
+\section{Exponential agreement and a rational digit-count limit law}
+\begin{theorem}\label{thm:exp}
+For each fixed $0<c<\sqrt2$ there are constants $C_c,\eta_c>0$ such that, for
+all sufficiently large $a$ and every integer $1\le R\le\exp(c\sqrt{\log a})$,
+\[
+\TV(P_{a,R},Q_R)\le C_c e^{-\eta_c\sqrt{\log a}}.
+\]
+For each fixed $c>\sqrt2$, with $R=\lfloor\exp(c\sqrt{\log a})\rfloor$,
+\[
+1-\TV(P_{a,R},Q_R)\le C_c e^{-\eta_c\sqrt{\log a}}
+\]
+for suitable positive constants and all sufficiently large $a$.
+\end{theorem}
+\begin{proof}
+First take $R=\lfloor e^{c\sqrt L}\rfloor$, where $L=\log a$.
+Write $Z_j=(B_j-p_j)\log j$. Then $|Z_j|\le u=\log R$ and
+$\sum_j\EE Z_j^2=\sigma_R^2$. For $0<\lambda<1/u$, expansion of the exponential,
+$\EE Z_j=0$, and $|Z_j|^k\le u^{k-2}Z_j^2$ for $k\ge2$ give
+\[
+\log\EE e^{\lambda Z_j}
+\le\frac{\lambda^2\EE Z_j^2}{2(1-\lambda u)}.
+\]
+The same holds with $Z_j$ replaced by $-Z_j$. Multiplication and Markov's
+inequality, with $\lambda=t/(\sigma_R^2+ut)$, yield for $t>0$
+\begin{equation}\label{eq:bernstein}
+\PP(\pm(I_R-m_R)>t)
+\le\exp\left(-\frac{t^2}{2(\sigma_R^2+ut)}\right).
+\end{equation}
+The corresponding non-strict tail follows by a limit in $t$.
+
+If $c<\sqrt2$, choose $\epsilon=(1-c^2/2)/4$ and $h=\epsilon L$.
+By \eqref{eq:moments}, $L-h-m_R\ge\epsilon L$ eventually.
+The upper half of \eqref{eq:sandwich}, followed by \eqref{eq:bernstein}, gives
+the desired bound because $\sigma_R^2+u\epsilon L=O_c(L^{3/2})$.
+For smaller $R$, restriction of a digit set to $\{1,\ldots,R\}$ sends both
+laws to their smaller-cutoff versions; total variation cannot increase under
+this map. This proves the uniform assertion, including bounded $R$.
+If $c>\sqrt2$, choose $\epsilon=(c^2/2-1)/4$ and again $h=\epsilon L$.
+Now $m_R-L-h\ge\epsilon L$ eventually. Use the lower half of
+\eqref{eq:sandwich} and the lower-tail estimate in \eqref{eq:bernstein}.
+\end{proof}
+
+\begin{corollary}[Gaussian count of small digits]\label{cor:count}
+Fix $0<c<\sqrt2$. Let $R=R(a)\to\infty$ with
+$R\le\exp(c\sqrt{\log a})$, and put $K_{a,R}=|D_R(b/a)|$ for uniform $b$.
+Define
+\[
+\mu_R=\sum_{j=1}^R\frac1{j+1},\qquad
+v_R=\sum_{j=1}^R\frac{j}{(j+1)^2}.
+\]
+Then, uniformly in $x\in\mathbb R$,
+\[
+\PP\left(\frac{K_{a,R}-\mu_R}{\sqrt{v_R}}\le x\right)
+=\Phi(x)+O_c\left((\log R)^{-1/2}+e^{-\eta_c\sqrt{\log a}}\right).
+\]
+This is a theorem about the number of digits below a cutoff, not the full length.
+\end{corollary}
+\begin{proof}
+Under $Q_R$ the count is $\sum_{j\le R}B_j$. Its variance satisfies
+$v_R=\log R+O(1)$, and its sum of third absolute centered moments is
+at most $\sum p_j=\log R+O(1)$. Apply Berry--Esseen and then
+Theorem~\ref{thm:exp} to the event specified by the count.
+\end{proof}
+
+\section{Relationship to earlier work and verification}
+Shallit's independence result is for Lebesgue-random real inputs \cite{shallit}.
+Erd\H{o}s--Shallit \cite{es} and Ahn \cite{ahn} estimate the length on each fixed
+denominator grid. The square-root scale and the constant $\sqrt2$ already appear
+in Ahn's work and in the accompanying mean-length manuscript. They are not
+claimed as new here. The proposed contribution of this note is the approximation
+of the \emph{entire truncated digit law}, the obstruction above the threshold,
+and the Gaussian profile of its total-variation distance. Ahn's stated theorems
+do not include these conclusions. The elementary information sandwich is used as
+a tool; no general information-theoretic priority claim is made for it.
+
+The lower bound in Lemma~\ref{lem:sandwich} applies to every probability law
+supported on at most $a$ patterns. Thus the supercritical obstruction is universal
+for a sample space of $a$ points. The upper bound uses the special fact that each
+complete truncated pattern is an interval, with grid error at most one point.
+No randomness assumption about rational remainders is made.
+
+The module \path{PierceLengthMean/Information.lean} proves the general finite
+inequalities underlying Lemma~\ref{lem:sandwich}: the upper deficit bound is the
+mass of atoms below a threshold $\tau$, plus $\delta/\tau$, when every atom has
+deficit at most $\delta$; the lower bound is that small-atom mass minus $A\tau$,
+when the discrete support has at most $A$ atoms. It also identifies the deficit
+sum with half the $\ell^1$ distance for equal-mass laws. These lemmas use only
+Lean's standard axioms. The remaining arguments in this note are not claimed
+as formally verified.
+
+The script \texttt{code/digit\_law.py} checks all $2^R$ atoms for
+$1\le R\le10$, $1\le a\le100$, using exact rational arithmetic, including all
+endpoint cases. This gives 204,600 atom-discrepancy checks and 5,000 instances of
+the two information inequalities. It also computes total variation exactly from
+the observed support via
+\[
+\TV(P_{a,R},Q_R)=1-\sum_{S:P_{a,R}(S)>0}\min\{P_{a,R}(S),q_R(S)\}.
+\]
+This formula includes unobserved model mass without enumerating $2^R$ patterns.
+The file \path{data/digit_law.csv} contains exhaustive comparisons for denominators
+$10^3$, $10^4$, and $10^5$. Finite numerical agreement with the Gaussian profile
+is not assumed in any proof; convergence at these sizes need not be close.
+
+\paragraph{Reproduction.}
+Run the following commands for the exact checks and the table, respectively:
+\begin{verbatim}
+python3 code/digit_law.py
+python3 code/digit_law.py --table 1000 10000 100000
+\end{verbatim}
+
+\paragraph{Further work.}
+The full formalization, an independent proof review, and a wider novelty review
+remain to be done before submission. The present total-variation theorem gives
+absolute errors for events. It does not by itself improve relative errors for
+rare single-digit events to the full $\sqrt2$ range. Controlling those rare events
+remains a separate problem.
+
+\paragraph{Use of AI tools.}
+OpenAI Codex developed this research draft, its proofs, and exact checking code
+in collaboration with the author. The draft has not yet received an independent
+human review.
+
+\begin{thebibliography}{9}
+\bibitem{ahn} M.~W.~Ahn, Uniform lower bounds for the average length of finite
+Pierce expansions, preprint (2026),
+\href{https://arxiv.org/abs/2610.26594}{arXiv:2610.26594}.
+\bibitem{es} P.~Erd\H{o}s and J.~O.~Shallit, New bounds on the length of finite
+Pierce and Engel series, \emph{J. Th\'eor. Nombres Bordeaux} \textbf{3} (1991), 43--53,
+\href{https://doi.org/10.5802/jtnb.41}{doi:10.5802/jtnb.41}.
+\bibitem{shallit} J.~O.~Shallit, Metric theory of Pierce expansions,
+\emph{Fibonacci Quart.} \textbf{24} (1986), 22--40,
+\href{https://doi.org/10.1080/00150517.1986.12429786}{doi:10.1080/00150517.1986.12429786}.
+\bibitem{tyurin} I.~Tyurin, New estimates of the convergence rate in the Lyapunov
+theorem, preprint (2009),
+\href{https://arxiv.org/abs/0912.0726}{arXiv:0912.0726}.
+\end{thebibliography}
+\end{document}

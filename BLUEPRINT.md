@@ -324,4 +324,29 @@ Take `a ≥ e^{13}` (so `ℓ ≥ 13` and `s = √ℓ ≥ 3.6`), `2 ≤ r` with `
   `r + 1 ≤ 2 e^{0.4s}`, so `2 card ≤ 4e^3 · a/(r+1) · e^{-s/2}` for `s ≥ 3.6`.
 - **`occupancy_explicit`.** For `a ≥ ⌈e^{13}⌉₊`, `2 ≤ r` and `log r ≤ 0.4 s`:
   `|occ a r - a/(r+1)| ≤ (2 + 4e^3) · a/(r+1) · e^{-s/2}`.
-- **`occupancy`.** The same with `C = 2 + 4e^3` and `a₀ = ⌈e^{13}⌉₊`.
+- **`occupancy_small`.** The original asymptotic with the smaller explicit threshold.
+
+The wider result uses `s ≥ 64`, `log r ≤ 0.6s`, and `X = exp(s² - 4s)`.
+- `occ_wide_exponent`: `(e-1)ρ ≤ 1.05s` and `(s²-4s)/ρ ≥ 1.55s`, hence
+  the same tail error `2 a/(r+1) exp(-s/2)`.
+- `card_Str_le_exp` with `ε = 1/s` gives `card ≤ exp(s²-2s-3) ≤ a exp(-2s)`.
+  Since `r+1 ≤ 2 exp(0.6s)`, the relative counting error is at most `4 exp(-1.4s)`.
+- **`occupancy_wide_explicit`.** Constant `6`, threshold `a ≥ ceil(exp 4096)`, range
+  `log r ≤ 0.6 sqrt(log a)`, and relative error `exp(-sqrt(log a)/2)`.
+- **`occupancy`.** The wider asymptotic, with `C = 6` and `a₀ = ceil(exp 4096)`.
+
+## Information.lean (new distribution research)
+
+These general finite lemmas support `paper/digit-law-transition.tex`; the application
+to Pierce pattern intervals and the Gaussian limit are not yet formalized.
+
+- `deficit_eq_half_abs`: for equal-mass laws, the sum of positive deficits equals
+  half the sum of absolute differences.
+- `deficit_upper`: when `sum q = 1`, `p,q ≥ 0`, and each deficit is at most `δ`,
+  total deficit is at most `sum_{q < τ} q + δ/τ` for every `τ > 0`.
+- `deficit_lower`: if `p` has support size at most `A`, total deficit is at least
+  `sum_{q < τ} q - Aτ` for every `τ ≥ 0`.
+
+Take `δ=1/a`, and `τ=exp(h)/a` or `exp(-h)/a`, respectively, to obtain the
+information sandwich in the research draft. Its Pierce application uses the exact
+pattern mass `q(S)=1/((R+1) prod S)` and one-point interval discrepancy.

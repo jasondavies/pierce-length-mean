@@ -83,7 +83,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq bubblewrap
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Compare all twelve results with Lean, NanoDa, and con-ron
+      - name: Compare all thirteen results with Lean, NanoDa, and con-ron
         run: bash scripts/verify-comparator.sh
 
   paper-and-numerics:
@@ -100,6 +100,7 @@ jobs:
         run: |
           python3 -m unittest discover -s code -p 'test_*.py'
           python3 scripts/check-math.py
+          python3 code/digit_law.py
           python3 code/model_failures.py > /tmp/model_failures.txt
           diff -u data/model_failures.txt /tmp/model_failures.txt
       - name: Build the paper and compare its text with the committed PDF

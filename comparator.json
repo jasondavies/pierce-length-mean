@@ -7,6 +7,7 @@
     "PierceLengthMean.mean_lower_coprime",
     "PierceLengthMean.occupancy",
     "PierceLengthMean.occupancy_explicit",
+    "PierceLengthMean.occupancy_wide_explicit",
     "PierceLengthMean.gcd_step",
     "PierceLengthMean.cc_dvd_mod",
     "PierceLengthMean.stop_iff",

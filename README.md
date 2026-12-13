@@ -10,8 +10,13 @@ Q(a) = (1/a) Σ_{b≤a} L(b, a).
 in a, for both the full average and the average over b coprime to a. This improves the bound
 Q(a) = Ω(log log a) of [Erdős–Shallit (1991)](https://doi.org/10.5802/jtnb.41).
 
+Ahn’s [October 19 preprint](https://arxiv.org/abs/2610.26594) obtains the same leading
+mean bound and exponential lower tail, with an explicit mean error and a more general
+discrepancy theorem. The occupancy estimate and formal verification here are separate
+contributions.
+
 The paper also proves:
-- an asymptotic formula for how often a given digit r ≤ exp(0.4√ln a) occurs;
+- an asymptotic formula for how often a given digit r ≤ exp(0.6√ln a) occurs;
 - an exact gcd identity for the expansion.
 
 It also states a random model, supported numerically, that suggests Q(a) ≍ ln a/ln ln a along
@@ -19,11 +24,30 @@ an explicit family of highly divisible a, if the model is accurate there. The mo
 apply to every denominator: it fails for primes p ≡ ±1 modulo a highly divisible number of
 comparable size (Table 2). The model and its conjecture are not formalized.
 
+## New joint-distribution research draft
+
+[A sharp transition in the joint law of small Pierce digits](paper/digit-law-transition.pdf)
+gives a conventional proof of a stronger distribution result: for a uniformly chosen
+numerator, the entire set of digits ≤ exp(c√ln a) approaches the independent Bernoulli
+law in total variation when c < √2, while its distance tends to one when c > √2.
+The critical window has a Gaussian profile. The draft also gives a central limit theorem
+for the number of digits below the cutoff; this is not a limit theorem for full length.
+
+`PierceLengthMean/Information.lean` verifies the general finite probability bounds used
+in the draft. The application to Pierce pattern intervals and the Gaussian limit are
+not yet formalized. The draft needs independent review and a further novelty assessment.
+Run `python3 code/digit_law.py` for exact checks, or
+`python3 code/digit_law.py --table 1000 10000 100000` to reproduce `data/digit_law.csv`.
+Build the research PDF with three `pdflatex` passes from `paper/`, setting
+`SOURCE_DATE_EPOCH=1792627200 FORCE_SOURCE_DATE=1` (October 22, 2026).
+
 ## Contents
 
 | Path | What |
 |---|---|
 | `paper/pierce-length-mean.tex`, `.pdf` | the paper |
+| `paper/digit-law-transition.tex`, `.pdf` | joint digit-law research draft and proofs |
+| `code/digit_law.py`, `data/digit_law.csv` | exact pattern checks and exhaustive distribution comparisons |
 | `code/pierce_length_mean.py` | sampled mean of L(b, a) and the random model (Table 1); seed fixed |
 | `code/fixed_a_inequality_check.py` | exact check of the counting inequality (Lemma 7) using cylinder lengths, over 1 ≤ b < a |
 | `code/fixed_denominator.c` | exhaustive run over all b < a: length histogram, lower-tail counts, digit occupancy (Proposition 10) |
@@ -32,10 +56,10 @@ comparable size (Table 2). The model and its conjecture are not formalized.
 | `data/` | outputs of the scripts above |
 | `data/prime_certificates.json` | exact prime denominators and recursive Pocklington certificates |
 | `code/test_numerics.py` | regression checks for the numerical tools |
-| `PierceLengthMean/` | Lean 4 / Mathlib formalization of all proved results |
+| `PierceLengthMean/` | Lean proofs of the main manuscript's results and the finite information lemmas |
 | `BLUEPRINT.md` | proof plan for the formalization |
 | `Challenge.lean`, `Solution.lean`, `comparator.json` | independent statements and their Palomar proof comparison |
-| `Axioms.lean` | axiom audit of the twelve submitted results |
+| `Axioms.lean` | axiom audit of the thirteen submitted results |
 | `formalization.yaml` | sources, authorship, automation, review, and scope metadata |
 | `scripts/check-math.py` | independent exact checks of expansions, gcd identities, and counting bounds |
 | `scripts/check-lean-sources.py` | checks that every Lean source uses the module system |
@@ -87,7 +111,9 @@ python3 scripts/check-math.py
 `PierceLengthMean/` contains complete Lean 4 proofs, with no `sorry`, of:
 - Theorem 1 (`lower_tail`);
 - Corollary 2 (`mean_lower`, `mean_lower_coprime`);
-- Proposition 10 (`occupancy`, and `occupancy_explicit` with C = 2 + 4e³ for a ≥ e¹³);
+- Proposition 10 (`occupancy`, and `occupancy_wide_explicit` with C = 6 for a ≥ e⁴⁰⁹⁶);
+- the retained smaller-range bound (`occupancy_explicit`, r ≤ exp(0.4√ln a), C = 2 + 4e³
+  for a ≥ e¹³);
 - Lemma 11 (`gcd_step`, `cc_dvd_mod`, `stop_iff`, `budget`);
 - the fact that `len a b` is the standard Pierce length (`pierce_expansion`, `digit_strictMonoOn`,
   `last_digit_gap`).
@@ -95,7 +121,7 @@ python3 scripts/check-math.py
 All the main theorems depend only on the standard axioms `propext`, `Classical.choice` and
 `Quot.sound`.
 
-`Challenge.lean` independently restates twelve results using only Mathlib. Its twelve
+`Challenge.lean` independently restates thirteen results using only Mathlib. Its thirteen
 deliberate proof holes are confined to that statement module; `Solution.lean` imports
 the completed proofs without importing Challenge. All source modules use Lean's module
 system. `lake build` also builds Challenge, Solution, and the axiom audit.

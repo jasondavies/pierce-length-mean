@@ -12,7 +12,7 @@ result is a uniform lower-tail bound at every depth `c * sqrt(log a)` with
 restricted to coprime numerators. We also record the small-digit occupancy
 estimate, the exact gcd identities, and the standard Pierce normalization.
 
-This file imports only Mathlib. All definitions are given in full; the twelve
+This file imports only Mathlib. All definitions are given in full; the thirteen
 proof holes are deliberate. `Solution.lean` imports the completed proofs under
 the same declaration names. Comparator checks their types and proof axioms.
 The random model and the paper's conjecture are not part of this submission.
@@ -86,7 +86,7 @@ theorem mean_lower_coprime {c : ℝ} (hc : c < √2) :
 
 /-- Proposition 10: a uniform relative error O(exp(-sqrt(log a)/2)) for small-digit occupancy. -/
 theorem occupancy : ∃ C : ℝ, ∃ a₀ : ℕ, ∀ a : ℕ, a₀ ≤ a → ∀ r : ℕ,
-    2 ≤ r → log r ≤ 0.4 * √(log a) →
+    2 ≤ r → log r ≤ 0.6 * √(log a) →
       |(occ a r : ℝ) - a / ((r : ℝ) + 1)| ≤
         C * (a / ((r : ℝ) + 1)) * exp (-(√(log a) / 2)) := by
   sorry
@@ -96,6 +96,13 @@ theorem occupancy_explicit (a : ℕ) (ha : ⌈exp 13⌉₊ ≤ a) (r : ℕ) (hr 
     (hlog : log r ≤ 0.4 * √(log a)) :
     |(occ a r : ℝ) - a / ((r : ℝ) + 1)| ≤
       (2 + 4 * exp 3) * (a / ((r : ℝ) + 1)) * exp (-(√(log a) / 2)) := by
+  sorry
+
+/-- Proposition 10 in the wider range, with constant 6 and threshold a ≥ ceil(exp 4096). -/
+theorem occupancy_wide_explicit (a : ℕ) (ha : ⌈exp 4096⌉₊ ≤ a) (r : ℕ) (hr : 2 ≤ r)
+    (hlog : log r ≤ 0.6 * √(log a)) :
+    |(occ a r : ℝ) - a / ((r : ℝ) + 1)| ≤
+      6 * (a / ((r : ℝ) + 1)) * exp (-(√(log a) / 2)) := by
   sorry
 
 /-- Lemma 11(i): exact gcd, reduced denominator, reduced remainder, and quotient recurrences. -/
