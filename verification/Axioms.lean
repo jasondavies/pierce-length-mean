@@ -178,6 +178,23 @@ import PierceMultiscale
 import PierceFirstGroup
 import PierceFirst
 import PierceTheorems
+import PierceTransport
+import PierceMatch
+import PierceGridCoupling
+import PierceCellTail
+import PierceSimultaneous
+import PierceCharacteristic
+import PierceBernoulli
+import PierceGaussianExponent
+import PierceCharLimit
+import PierceNormal
+import PierceTailScales
+import PierceDisjoint
+import PierceWordEscape
+import PierceOverlap
+import PierceExpansion
+import PierceRealTrace
+import PierceRealLaw
 
 -- PierceResidues
 #print axioms PierceResidues.split_gcd
@@ -2193,3 +2210,109 @@ import PierceTheorems
 #print axioms PierceResidues.Paper.main
 #print axioms PierceResidues.Paper.uniform_mean
 #print axioms PierceResidues.Paper.coprime_mean
+
+-- PierceTransport
+#print axioms PierceResidues.Paper.Distribution.complete
+#print axioms PierceResidues.Paper.Coupling.mono
+#print axioms PierceResidues.Paper.Coupling.union
+#print axioms PierceResidues.Paper.Coupling.right_event
+
+-- PierceMatch
+#print axioms PierceResidues.Paper.Distribution.within
+#print axioms PierceResidues.Paper.fibres
+#print axioms PierceResidues.Paper.Distribution.strict_couple
+
+-- PierceGridCoupling
+#print axioms PierceResidues.Paper.match_grid
+#print axioms PierceResidues.Paper.tally_grid
+#print axioms PierceResidues.Paper.before_sum
+#print axioms PierceResidues.Paper.tally_bounds
+#print axioms PierceResidues.Paper.same_histogram
+
+-- PierceCellTail
+#print axioms PierceResidues.Paper.hist_piece
+#print axioms PierceResidues.Paper.hist_mean
+#print axioms PierceResidues.Paper.hist_chernoff
+#print axioms PierceResidues.Paper.hist_upper
+#print axioms PierceResidues.Paper.overflow_bound
+
+-- PierceSimultaneous
+#print axioms PierceResidues.Paper.GridCoupling.simultaneous
+#print axioms PierceResidues.Paper.simultaneous_width
+#print axioms PierceResidues.Paper.small_width
+#print axioms PierceResidues.Paper.simultaneous
+
+-- PierceCharacteristic
+#print axioms PierceResidues.Paper.cisReal_norm
+#print axioms PierceResidues.Paper.GridCoupling.char_bound
+#print axioms PierceResidues.Paper.complex_generating
+#print axioms PierceResidues.Paper.sampleCount_expand
+#print axioms PierceResidues.Paper.model_formula
+
+-- PierceBernoulli
+#print axioms PierceResidues.Paper.contract_product
+#print axioms PierceResidues.Paper.change_size
+#print axioms PierceResidues.Paper.cis_small
+#print axioms PierceResidues.Paper.change_contract
+#print axioms PierceResidues.Paper.change_exp_contract
+#print axioms PierceResidues.Paper.change_error
+#print axioms PierceResidues.Paper.poisson_bound
+
+-- PierceGaussianExponent
+#print axioms PierceResidues.Paper.cubic_error
+#print axioms PierceResidues.Paper.gaussian_scale
+#print axioms PierceResidues.Paper.angle_cubic
+#print axioms PierceResidues.Paper.exponent_error
+
+-- PierceCharLimit
+#print axioms PierceResidues.Paper.angle_limit
+#print axioms PierceResidues.Paper.small_angle
+#print axioms PierceResidues.Paper.exponent_limit
+#print axioms PierceResidues.Paper.char_close
+#print axioms PierceResidues.Paper.independent_limit
+#print axioms PierceResidues.Paper.cutoff_ratio
+#print axioms PierceResidues.Paper.grid_limit
+
+-- PierceNormal
+#print axioms PierceResidues.Paper.empirical_probability
+#print axioms PierceResidues.Paper.countDistribution_eq
+#print axioms PierceResidues.Paper.empirical_char
+#print axioms PierceResidues.Paper.normal_limit
+
+-- PierceTailScales
+#print axioms PierceResidues.Paper.short_equiv
+#print axioms PierceResidues.Paper.tail_real
+#print axioms PierceResidues.Paper.root_tail
+#print axioms PierceResidues.Paper.log_power_tail
+
+-- PierceDisjoint
+#print axioms PierceResidues.Paper.upper_product
+#print axioms PierceResidues.Paper.upper_digits_loss
+#print axioms PierceResidues.Paper.tiny_word
+#print axioms PierceResidues.Paper.sparse_words
+
+-- PierceWordEscape
+#print axioms PierceResidues.Paper.sparse_grid_words
+#print axioms PierceResidues.Paper.support_scale
+#print axioms PierceResidues.Paper.word_escape
+#print axioms PierceResidues.Paper.gridSupport_limit
+
+-- PierceOverlap
+#print axioms PierceResidues.Paper.word_modulus
+#print axioms PierceResidues.Paper.common_word_inner
+
+-- PierceExpansion
+#print axioms PierceResidues.Paper.full_trace
+#print axioms PierceResidues.Paper.series_cons
+#print axioms PierceResidues.Paper.reconstruct
+#print axioms PierceResidues.Paper.pierce_expansion
+
+-- PierceRealTrace
+#print axioms PierceResidues.Paper.RealTrace.inverse
+#print axioms PierceResidues.Paper.inverseReal_trace
+#print axioms PierceResidues.Paper.RealTrace.unique
+
+-- PierceRealLaw
+#print axioms PierceResidues.Paper.cylinder_interval
+#print axioms PierceResidues.Paper.real_law
+#print axioms PierceResidues.Paper.cylinder_union

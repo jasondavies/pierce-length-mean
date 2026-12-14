@@ -8,7 +8,11 @@ defines the propositions. [`PierceWords.lean`](PierceWords.lean)
 defines the integer recursion, digit set and means. The standalone
 `uniform_mean` statement displays the sum over all starting numerators.
 
-The audit covers all 1,659 named public theorems in 178 proof modules,
+The [normal limit](PierceNormal.lean), [simultaneous coupling](PierceSimultaneous.lean),
+[two tail consequences](PierceTailScales.lean) and [obstruction to a
+full-word comparison](PierceWordEscape.lean) are proved as well.
+
+The audit covers all 1,731 named public theorems in 195 proof modules,
 including auxiliary lemmas. The Python examples test identities on small
 finite sets.
 
@@ -51,6 +55,12 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | In the paper | Lean file and results | Exact scope |
 | --- | --- | --- |
 | Section 1 | `PierceWords.lean`, `Paper.cut_spec`, `digits_card`, `diameter`, `cylinder_bound` | The actual recurrence, closed word cylinders including terminations, and their grid-point bound. |
+| Section 1 | `PierceExpansion.lean`, `full_trace`, `pierce_expansion` | Strict increase, length and the alternating sum for the complete digit list. |
+| Section 1 | `PierceTailScales.lean`, `root_tail`, `log_power_tail` | Exponential decay at every fixed multiple of √L and arbitrary log-power decay at a sufficiently small multiple of L/S. |
+| Section 1.1 | `PierceDisjoint`, `PierceWordEscape`, `sparse_words`, `word_escape`, `gridSupport_limit` | The independent probability of any N words tends to zero if log X ≥ bL/S for some fixed b > 0. |
+| (1.3) | `PierceCharacteristic`, `PierceBernoulli`, `PierceGaussianExponent`, `PierceCharLimit`, `PierceNormal`, `normal_limit` | Weak convergence of the normalized count to the standard normal along every allowed sequence with N and X tending to infinity, including varying choices of grid. |
+| After (1.3) | `PierceTransport`, `PierceMatch`, `PierceGridCoupling`, `PierceCellTail`, `PierceSimultaneous`, `simultaneous` | Joint masses with both marginals, matching records and count discrepancies at most 2(B+3) S/log S at every cutoff, except with probability O_B(L^(−B)). |
+| Section 2.1 | `PierceRealTrace`, `PierceRealLaw`, `inverseReal_trace`, `real_law`, `cylinder_union` | The real floor algorithm on open cylinders, their Lebesgue measures, and full mass of the disjoint union. |
 | (2.1) and Section 1 | `PierceIndependent.lean`, `generating`, `mass_mul`, `moment`, `mu_bounds`, `small_count` | Exact product law for finite words, arbitrary tests that factor over digits, and Chernoff bounds. |
 | Short lengths | `PierceShort.lean`, `short_tail` | For every positive N and j with 16j² ≤ log N on both grids. Rounding and conditioning constants are explicit. |
 | Theorems 1.1 and 1.2 | `PierceStatements.lean`, `Main`, `Comparison`, `count_test` | Precise statements, dual formulation of the distance, and the test extracting the total count. |
@@ -81,7 +91,7 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | (2.2)–(2.4) | `PierceGrid.lean`, `affine_formula`, `inverse`, `grid_iff` | Given a strictly interior endpoint and an increasing list in the interval, the congruence is equivalent to the existence of a unique integer input. `Trace` uses the ordinary floor quotient and remainder. |
 | (2.5)–(2.7) | `PierceResidues.lean`, `run_formula`, `run_admissible`, `compatible_iff`, `common_ending` | The new denominator and modulus, coprimality, and the overlap of two residue classes after any shared word of positive digits, with the lcm cleared. |
 | (2.9) | `PierceResidues.lean`, `conductor_test` | The exact divisibility criterion for a Fourier block on a class. |
-| Lemma 2.1 | `PierceSampling.lean`, `common_ending_bilinear` | Finite real linear combinations, using the arithmetic formula for overlap. The equal-digit complex formula is in `PierceOrdered.lean`. |
+| Lemma 2.1 | `PierceSampling.lean`, `common_ending_bilinear`, and `PierceOverlap.lean`, `common_word_inner` | Real linear combinations of class densities and complex vectors on all admissible conductors. The ambient conductor bound must allow the entire common word. |
 | Section 3.1 | `PierceEuler`, `PierceOmega`, `PierceLargePrimes`, `PierceRegular`, `PierceScale` | Finite Euler product estimates, a uniform upper bound for the harmonic prime sum, both digit exclusions, and the count of eligible divisors at conductors up to exp(T⁵⁰). The square test here discards digits divisible by a square ℓ² with log ℓ > 0.0005T. This is the second test in (3.1). |
 | (3.3) | `PiercePacket`, `PierceRows`, `PiercePacketSum`, `Packet.basic`, `Packet.parts_energy` | The norm and separate squared energies for a bin and any block coefficients bounded by the original probabilities. See the support and normalization hypotheses of `Packet`. |
 | Lemma 3.3 | `PierceTarget`, `PierceSliceSum`, `Packet.projection` | The full sum in (3.7), for 0.02 ≤ β ≤ 0.70, with a divisor-compatible phase system. The zero phase and all fractions used in Lemma 3.4 satisfy these conditions. |
@@ -125,14 +135,14 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | After (6.7) | `PierceTransfer.lean`, `sample_abs`, `sample_records` | Absolute error on open grids with varying denominators and moduli. Each record has its own index set. The bound on the total mass of the coefficients and the upper bounds on the moduli are hypotheses. |
 | Section 6.4 | `PierceTransfer.lean`, `Transfer.contraction`, `Transfer.mixing`, `Transfer.accumulate`, `Transfer.restore` | Unweighted finite laws on states with possible discards, prefix weights with sum at most one, sum of replacement errors and restoration of omitted mass. See `PierceRun` for the actual complex-weighted transitions. |
 
-The modules from `PierceWords` through `PiercePointRun` use the namespace `PierceResidues.Paper`.
-The function `len` counts positive remainders, `cut` returns the actual
+The modules from `PierceWords` onwards use the namespace `PierceResidues.Paper`.
+The function `len` counts divisions including the last, `cut` returns the actual
 digit list below the cutoff and the next remainder, and `digits` forgets
 the order of this strictly increasing list. The uniform means `Q` and
 `Qcoprime` use the same recurrence and sets of numerators as the October
 project. The proof of `short_tail` takes X = ⌈exp(L/(4j))⌉. Since X^(j+1)
 ≤ N, each extra grid point in the closed cover is absorbed into the main
-term for that word. This saves a separate count of possible words.
+term for that word.
 
 The small-cutoff proof in `PierceDirect` retains words of size at most
 L/(2 log X). A lower bound for each open-word probability suffices after
@@ -205,8 +215,16 @@ The reduction to `LocalEstimates` in `PierceCombine` is intermediate.
 `local_of_initial` joins them. The proof of `comparison` uses this chain
 through `comparison_of_initial`. The proof of `main` then applies
 `main_of_comparison`. Both the arithmetic and analytic steps needed
-for the main theorems are included. The normal limit and simultaneous
-coupling following the proof of Theorem 1.1 are outside this check.
+for the main theorems are included. The proofs of the further consequences
+in Section 1 import those theorems. For the normal limit, `empirical_char`
+computes the characteristic function of the grid distribution and
+`normal_limit` uses Lévy's continuity theorem in Mathlib. For the
+coupling, `misses` includes unequal records and a large discrepancy at
+any of the cutoffs. The proofs use finite sums for this joint law.
+
+Lean checks the mathematical statements in the source files. Comparing
+definitions with the intended problem, checking the exposition and
+assessing the literature and novelty remain tasks for human review.
 
 ## Exact finite tests
 

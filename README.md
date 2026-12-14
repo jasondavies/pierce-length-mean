@@ -28,7 +28,10 @@ See the [publication notes](PUBLICATION.md) for the proof outline,
 literature, reproducible source archive and scope of verification.
 [Lean](verification/README.md) verifies both main theorems from the integer
 recurrence. See the [statements](verification/PierceStatements.lean) and
-[proofs](verification/PierceTheorems.lean).
+[proofs](verification/PierceTheorems.lean). The supplement also proves
+the [normal limit](verification/PierceNormal.lean),
+[simultaneous count comparison](verification/PierceSimultaneous.lean)
+and [obstruction to comparing full words](verification/PierceWordEscape.lean).
 [Exact grid tests](code/test_uniform_mean.py),
 [phase tests](code/test_uniform_phases.py),
 [initial digit tests](code/test_uniform_initial.py), and

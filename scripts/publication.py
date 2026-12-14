@@ -15,7 +15,7 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EPOCH = 1797120000
+EPOCH = 1797206400
 NAME = "uniform-mean"
 SOURCE = ROOT / "paper" / (NAME + ".tex")
 SUPPLEMENT = (
@@ -185,6 +185,23 @@ SUPPLEMENT = (
     "verification/PierceFirstGroup.lean",
     "verification/PierceFirst.lean",
     "verification/PierceTheorems.lean",
+    "verification/PierceTransport.lean",
+    "verification/PierceMatch.lean",
+    "verification/PierceGridCoupling.lean",
+    "verification/PierceCellTail.lean",
+    "verification/PierceSimultaneous.lean",
+    "verification/PierceCharacteristic.lean",
+    "verification/PierceBernoulli.lean",
+    "verification/PierceGaussianExponent.lean",
+    "verification/PierceCharLimit.lean",
+    "verification/PierceNormal.lean",
+    "verification/PierceTailScales.lean",
+    "verification/PierceDisjoint.lean",
+    "verification/PierceWordEscape.lean",
+    "verification/PierceOverlap.lean",
+    "verification/PierceExpansion.lean",
+    "verification/PierceRealTrace.lean",
+    "verification/PierceRealLaw.lean",
     "verification/verify.py", "verification/Axioms.lean",
     "verification/PierceResidues.lean", "verification/PierceGrid.lean",
     "verification/PierceSampling.lean", "verification/PierceEnding.lean",

@@ -173,7 +173,12 @@ The [Lean project](verification/README.md) proves Theorems 1.1 and 1.2
 from the integer recursion. See [the statements](verification/PierceStatements.lean)
 and [the final results](verification/PierceTheorems.lean). The two
 local estimates used by the rational grid argument are both discharged.
-The normal limit and simultaneous coupling are separate consequences.
+Lean also proves the [normal limit](verification/PierceNormal.lean),
+[simultaneous coupling](verification/PierceSimultaneous.lean),
+[tail consequences](verification/PierceTailScales.lean) and
+[obstruction to comparing full words](verification/PierceWordEscape.lean).
+The real cylinder formula follows from the
+[floor algorithm and Lebesgue measure](verification/PierceRealLaw.lean).
 Independent review remains necessary.
 
 ## Author decisions before circulation

@@ -26,7 +26,7 @@
 \raggedbottom
 \title{Mean length of finite Pierce expansions\\at a fixed denominator}
 \author{Jason Davies}
-\date{13 December 2026}
+\date{14 December 2026}
 
 \begin{document}
 \maketitle
@@ -103,8 +103,8 @@ $X\ge2$ is called a word. Write $P_u$ for its product, with
 $P_\varnothing=1$. Under $\Pr_*$ the probability of $u$ is
 $1/(X P_u)$ by telescoping. At $\log X\asymp L/S$ the two word
 laws are almost disjoint. Indeed, with probability tending to one
-the independent word contains at least $(\log X)/5$ digits above
-$\sqrt X$, by the variance bound for a sum of indicators. Each
+the independent word contains at least $(\log X)/5$ digits in
+$[\sqrt X,X)$, by a Chernoff bound. Each
 such word has probability at most $\exp(-(\log X)^2/10)$.
 Any $N$ words together therefore have independent probability
 $o(1)$, yet the rational grid supports at most $N$ words.
@@ -140,24 +140,26 @@ independently of the digits.
 \begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:comparison}]
 Under $\Pr_*$ the count $J(X)$ has mean $\nu=\log X+O(1)$ and
 $\E_* e^{vJ(X)}\le\exp((e^v-1)\nu)$ for real $v$.
+Thus, taking $v=\log 0.99$, we have
+$\Pr_*(J(X)\le j)\ll e^{-x/20000}$ whenever $x=\log X\ge1.02j$.
 We prove \eqref{eq:main} up to $j=L/(99S)$ to leave room to
 pass to the mean.
 
 For $\sqrt L/4\le j\le L/(99S)$ choose $X=\lceil\exp(1.02j)\rceil$.
-Then $x\le L/(96S)$ for large $N$. Taking $v=-0.01$ gives
-$\Pr_*(J(X)\le j)\ll e^{-0.0001j}$. Since $\ell_N(m)\ge J(X)$
-and $j\gg L/j$, Theorem~\ref{thm:comparison} gives the claim.
+Then $x\le L/(96S)$ for large $N$. Since $\ell_N(m)\ge J(X)$
+and $x\gg L/j$, Theorem~\ref{thm:comparison} gives the claim.
 
-For $j<\sqrt L/4$, take $X=\lfloor\exp(L/(2j))\rfloor$.
-Here $j\le(\log X)/2$ and the moment bound at $v=-1$ gives
-$\Pr_*(J(X)\le j)\ll X^{-1/10}$. We count words directly.
-Every start of length at most $j$ has a word $u$ below $X$ of
-size at most $j$, followed by a remainder ratio in $[0,1/X]$.
-This includes termination. Applying the inverse maps of
-\eqref{eq:division} to that closed interval gives an interval
-of length $1/(XP_u)$, containing at most $N/(XP_u)+1$ grid
-points. There are at most $(1+j)X^j$ words to sum over. Thus
-the exceptional fraction is $O(X^{-1/10}+(1+j)e^{-L/2})$.
+For $1\le j<\sqrt L/4$, take $X=\lceil\exp(L/(4j))\rceil$.
+Then $x\ge4j$ and $X^{j+1}\le N$. Every start of length at most
+$j$ gives a word $u$ below $X$ of size at most $j$, followed by
+a remainder ratio in $[0,1/X]$. This includes termination.
+Applying the inverse maps of \eqref{eq:division} to this closed
+interval gives an interval of length $1/(XP_u)$, containing at most
+\[
+                    N/(XP_u)+1\le 2N/(XP_u)
+\]
+grid points, since $XP_u\le X^{j+1}$. Summing gives an exceptional
+fraction at most $2\Pr_*(J(X)\le j)\ll e^{-L/(80000j)}$.
 
 Restricting to coprime starts costs at most $N/\ph(N)\ll S$ by
 \eqref{eq:mertens} below, where $\ph$ is Euler's totient. Since
@@ -172,8 +174,17 @@ Two further consequences concern the count. First, on either grid,
                          \ \Longrightarrow\ \mathcal N(0,1)
 \end{equation}
 as $X\to\infty$ in the range of Theorem~\ref{thm:comparison}.
-The independent variance is $\log X+O(1)$ and the bounded
-summands satisfy the Lindeberg condition.
+Indeed, put $y=t/\sqrt{x}$ for fixed $t\in\mathbb R$. The independent
+characteristic function is
+\[
+   e^{-ixy}\prod_{1\le a<X}(1+z_a),\qquad
+   z_a=\frac{e^{iy}-1}{a+1}.
+\]
+Replacing $1+z_a$ by $e^{z_a}$ costs $O(\sum_a|z_a|^2)=O(y^2)$
+in total, since both have modulus at most one. The resulting
+exponent is $-ixy+(x+O(1))(e^{iy}-1)=-t^2/2+o(1)$.
+Theorem~\ref{thm:comparison} changes the characteristic function
+by $o(1)$, so L\'evy's continuity theorem gives \eqref{eq:clt}.
 
 Second, fix $B>0$ and take $x\le b_B L/S$ with $b_B>0$
 sufficiently small. Couple the two records by matching their
@@ -448,7 +459,7 @@ conductor by at most $e^T$, the projection then changes nothing.
 We use a finer partition than the cells in
 Theorem~\ref{thm:comparison}. Call these short intervals
 \emph{bins}. A bin with left endpoint $Y$ has length between
-$Y e^{-\gamma T}/4$ and $4Y e^{-\gamma T}$. Write
+$Y e^{-\gamma T}$ and $8Y e^{-\gamma T}$. Write
 \[
       p_a=\frac{1/a}{\sum_{b\ {\rm in\ bin}}1/b}
                   \quad(a\ {\rm in\ bin}).
@@ -467,8 +478,8 @@ Call an integer \emph{eligible} if it passes the first test.
 We need the following two bounds.
 \begin{enumerate}
 \item The total harmonic weight of digits failing \eqref{eq:good}
-is $O(e^{-\xi T/50})$ for small enough $\xi$, and the same is
-true of their $p_a$-mass in any bin. In fact
+is $O(e^{-0.02\xi T})$ for small enough $\xi$, and their $p_a$-mass
+in any bin is $O(e^{-0.019\xi T})$. In fact
 the sum of $T^{\Omega_{>T^{1/10}}(a)/20}/a$ over $a\le e^T$
 is at most $\exp(O(T^{1/20}\log T))$ by the Euler product
 and \eqref{eq:mertens}. Each failure of the first test gives
@@ -1014,7 +1025,7 @@ in the row estimate since these digits may be ineligible.
 The squared norm at fixed $h$ is at most
 \[
  \exp(\gamma T+O(T/\log T))\sum_{a\ {\rm deleted}} p_a
-             \ll \exp(-\xi T/50)
+             \ll \exp(-0.018\xi T)
 \]
 by \eqref{eq:divisors} for the row and column factors and the
 deleted mass bound in Section~\ref{sec:two}. Since
@@ -1875,7 +1886,7 @@ than $a+e$ and every possible $v_p(P_u)$. Then
 The phase in $v_p(P_u)$ simply multiplies $\omega(p)$ by $e(j/q)$.
 Thus each prime costs at most $2e+1$, giving total cost
 $\prod_{p^e\parallel b}(2e+1)=\tau(b^2)$.
-Thus for $b\le e^{0.01L}$
+Hence for $b\le e^{0.01L}$
 the laws of $(\mathbf J_D(X),G(X))$ on the grid of denominator
 $N/b$ and under $\Pr_*$ differ by $O(\tau(b^2)e^{-cL/x})$.
 
@@ -1902,8 +1913,10 @@ $L/x\ge96 S$, all the estimates hold with a common $c_0>0$.
 The supplement gives Lean proofs of Theorems~\ref{thm:main}
 and~\ref{thm:comparison} starting from the integer recurrence
 \eqref{eq:division}. The file \texttt{PierceTheorems.lean}
-contains the two results. The verification guide relates the
-proof modules to the argument above.
+contains the two results. The supplement also proves the normal
+limit \eqref{eq:clt}, the simultaneous coupling and the obstruction
+to comparing whole words. A guide relates the proof modules to
+the argument above.
 
 OpenAI Codex contributed substantially to the development of the
 argument, the preparation of the manuscript and the computational
