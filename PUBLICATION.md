@@ -184,8 +184,8 @@ archives.
 
 | File | SHA-256 |
 | --- | --- |
-| PDF | `2dbefa755e0f65cd3ec6b528c86794c6a7c609841bbe5bc5a342b076a8573ca9` |
-| LaTeX source archive | `db157713fd7fffea85766eadfdcd960d5d66c9ed6ceb9d96cbfaf51dbfa1652c` |
+| PDF | `1b874d18b9f5bb1824da017bf19292b650fe43f0b4f347fe4929048c777bd711` |
+| LaTeX source archive | `5386d04ec4be3b9cb3ea863be30be46c7cb46afeea399f48748628f6ae3b714c` |
 | Supplement archive | `bfb85088e2b0ee8baf923d7ae11106ee71134bab0644c1dbc99593520aed375b` |
 | Proof export | `3aecdaca4229abf200dd4363b594b9edeb1fcf933106300a3cb08092cf39d29c` |
 
@@ -233,6 +233,15 @@ lake build PierceLengthMean.Chain
 
 The comparison imports only the original remainder chain and the current
 proofs. The standalone supplement has no dependency on the October project.
+
+## Hexagon preparation
+
+Use [the standalone source](paper/uniform-mean.tex) as the single
+pdfLaTeX entry point. The [Hexagon source requirements](https://hexagonmath.org/about)
+exclude Lean code. Page 25 directs readers to the companion repository.
+Before deposit, check that the [verification guide](https://github.com/jasondavies/pierce-length-mean/tree/main/verification)
+and [main declarations](https://github.com/jasondavies/pierce-length-mean/blob/main/verification/PierceResults.lean)
+open without signing in. The root Lean project covers the October paper.
 
 ## Author decisions before circulation
 
