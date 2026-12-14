@@ -165,8 +165,8 @@ The optional `--verify-pdf` checks byte equality to the tracked PDF. This
 requires the same TeX environment. The scripts pin the PDF date and archive
 metadata. A TeX distribution or font change can change the PDF bytes.
 The Lean verification proves the deduction of Theorem 1.1 from Theorem
-1.2 and the short-length estimate on both grids. Theorem 1.2 still
-requires a complete Lean proof. The supplement lists which intermediate
+1.2 and the short-length estimate on both grids. It proves Theorem 1.2
+when 17(log X)² ≤ log N. Larger cutoffs remain to be formalized. The supplement lists which intermediate
 estimates have been checked. Independent review remains necessary.
 
 ## Author decisions before circulation

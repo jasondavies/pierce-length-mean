@@ -2,10 +2,11 @@
 
 **Theorem 1.1 is proved in Lean conditional on Theorem 1.2.** Theorem 1.2
 is an explicit proposition in the project. A complete proof of it is still
-missing. Lean verifies the short-length tail unconditionally and parts
-of the comparison argument, including the moment bounds, projections,
-estimates for pairs of Fourier blocks and the iteration under explicit
-hypotheses. The audit covers all 339 named public theorems in 19 proof modules,
+missing. Lean proves every part of Theorem 1.2 in the subrange
+17(log X)² ≤ log N and proves the short-length tail unconditionally. For
+larger cutoffs the project includes moment bounds, projections, estimates
+for pairs of Fourier blocks and the iteration under explicit hypotheses.
+The audit covers all 430 named public theorems in 25 proof modules,
 including auxiliary lemmas. The Python examples test identities on small
 finite sets.
 
@@ -52,6 +53,11 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | Short lengths | `PierceShort.lean`, `short_tail` | For every positive N and j with 16j² ≤ log N on both grids. Rounding and conditioning constants are explicit. |
 | Theorems 1.1 and 1.2 | `PierceStatements.lean`, `Main`, `Comparison`, `count_test` | Precise statements, dual formulation of the distance, and the test extracting the total count. |
 | Theorem 1.2 implies Theorem 1.1 | `PierceMean.lean`, `main_of_comparison` | Both means with constant 1/100 and the uniform lower tails, given the comparison. |
+| (2.4) and small cutoffs | `PierceInterior.lean`, `endpoint_iff`, `openWord_count`, `openWord_discrepancy` | Exact open-word fiber of the actual algorithm and discrepancy of at most one using the physical remainder. |
+| Section 6.2 | `PierceDirect.lean`, `retain_words`, `direct_words`, `direct_termination` | Full-word comparison on the full grid for 16(log X)² ≤ log N, also allowing changes on non-interior outputs. |
+| Section 6.5 | `PierceSubgrid.lean`, `cut_scale`, `joint_invert`, `joint_reduced` | Inversion of a test of the starting gcd by subgrids with cost τ(b)/b, followed by conditioning. |
+| Sections 2.4 and 6.5 | `PierceDivisors.lean`, `eventually_log_tau`, `subgrid_cost`, and `PierceHarmonic.lean`, `harmonic_bound`, `reduced_cost` | Subpower divisor bound, sixth-power bound, reciprocal divisors and the cost of conditioning. |
+| Theorem 1.2 | `PierceInversion.lean`, `uniform_lift`, `comparison_short` | Uniform transfer given the subgrid laws with the original gcd. All conclusions in the range 17(log X)² ≤ log N, with error 12 exp(−L/(800 log X)). |
 | (2.2)–(2.4) | `PierceGrid.lean`, `affine_formula`, `inverse`, `grid_iff` | Given a strictly interior endpoint and an increasing list in the interval, the congruence is equivalent to the existence of a unique integer input. `Trace` uses the ordinary floor quotient and remainder. |
 | (2.5)–(2.7) | `PierceResidues.lean`, `run_formula`, `run_admissible`, `compatible_iff`, `common_ending` | The new denominator and modulus, coprimality, and the overlap of two residue classes after any shared word of positive digits, with the lcm cleared. |
 | (2.9) | `PierceResidues.lean`, `conductor_test` | The exact divisibility criterion for a Fourier block on a class. |
@@ -72,7 +78,7 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | After (6.7) | `PierceTransfer.lean`, `sample_abs`, `sample_records` | Absolute error on open grids with varying denominators and moduli. Each record has its own index set. The bound on the total mass of the coefficients and the upper bounds on the moduli are hypotheses. |
 | Section 6.4 | `PierceTransfer.lean`, `Transfer.contraction`, `Transfer.mixing`, `Transfer.accumulate`, `Transfer.restore` | Unweighted finite laws on states with possible discards, prefix weights with sum at most one, sum of replacement errors and restoration of omitted mass. The identification of the actual transitions and prefix laws is done in the paper. |
 
-The five files through `PierceMean` use the namespace `PierceResidues.Paper`.
+The eleven files through `PierceInversion` use the namespace `PierceResidues.Paper`.
 The function `len` counts positive remainders, `cut` returns the actual
 digit list below the cutoff and the next remainder, and `digits` forgets
 the order of this strictly increasing list. The uniform means `Q` and
@@ -80,6 +86,15 @@ the order of this strictly increasing list. The uniform means `Q` and
 project. The proof of `short_tail` takes X = ⌈exp(L/(4j))⌉. Since X^(j+1)
 ≤ N, each extra grid point in the closed cover is absorbed into the main
 term for that word. This saves a separate count of possible words.
+
+The small-cutoff proof in `PierceDirect` retains words of size at most
+L/(2 log X). A lower bound for each open-word probability suffices after
+shifting each test into [0,2]. To bound the subgrid cost, `PierceDivisors`
+uses two divisor convolutions. For H = ∑_{d∣N} 1/d, the cost of Section 6.5
+is at most H⁶. In `PierceHarmonic`, under the probability proportional
+to 1/d the mean of log d is at most 2 log log N + 1 by the von Mangoldt
+identity. At least half the mass is below exp(4 log log N + 2), which
+gives H ≤ 6 + 8 log log N by comparison with a harmonic sum.
 
 `Cell.den` is the current denominator, `Cell.modulus` the period of the
 normalized class and `Cell.phase` its integer residue. A class is evaluated at
@@ -139,8 +154,9 @@ choice of projection divisors and the full estimates (3.7) and (3.10),
 the weighted sieve and error terms (4.5), (4.7), (4.9), the verification
 of the hypotheses of the ordered iteration including (4.13), and the
 centered restart. Lemma 5.1 has a formal arithmetic core. The reverse
-probabilities, global transfer through the successive intervals,
-subgrid inversion and completion of Theorem 1.2 have written proofs.
+probabilities, global transfer through the successive intervals and
+recovery of the original product gcd from weighted subgrid laws are
+still needed to complete Theorem 1.2 for larger cutoffs.
 The normal limit and simultaneous coupling following the proof of
 Theorem 1.1 are also outside this check.
 

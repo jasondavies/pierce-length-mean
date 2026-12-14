@@ -19,6 +19,12 @@ import PierceIndependent
 import PierceShort
 import PierceStatements
 import PierceMean
+import PierceInterior
+import PierceDirect
+import PierceSubgrid
+import PierceDivisors
+import PierceHarmonic
+import PierceInversion
 
 -- PierceResidues
 #print axioms PierceResidues.split_gcd
@@ -396,3 +402,106 @@ import PierceMean
 #print axioms PierceResidues.Paper.eventually_range
 #print axioms PierceResidues.Paper.eventually_small
 #print axioms PierceResidues.Paper.main_of_comparison
+
+-- PierceInterior
+#print axioms PierceResidues.Paper.sorted_valid
+#print axioms PierceResidues.Paper.listed_valid
+#print axioms PierceResidues.Paper.listed_set
+#print axioms PierceResidues.Paper.listed_product
+#print axioms PierceResidues.Paper.cut_listed
+#print axioms PierceResidues.Paper.cut_unique
+#print axioms PierceResidues.Paper.endpoint_iff
+#print axioms PierceResidues.Paper.mem_openStarts
+#print axioms PierceResidues.Paper.openWord_count
+#print axioms PierceResidues.Paper.openWord_discrepancy
+
+-- PierceDirect
+#print axioms PierceResidues.Paper.avg_const
+#print axioms PierceResidues.Paper.avg_add
+#print axioms PierceResidues.Paper.avg_neg
+#print axioms PierceResidues.Paper.model_const
+#print axioms PierceResidues.Paper.model_add
+#print axioms PierceResidues.Paper.model_neg
+#print axioms PierceResidues.Paper.avg_bound
+#print axioms PierceResidues.Paper.model_bound
+#print axioms PierceResidues.Paper.open_sum_le
+#print axioms PierceResidues.Paper.open_lower
+#print axioms PierceResidues.Paper.nonneg_test
+#print axioms PierceResidues.Paper.retain_words
+#print axioms PierceResidues.Paper.large_word_mass
+#print axioms PierceResidues.Paper.word_log
+#print axioms PierceResidues.Paper.direct_error
+#print axioms PierceResidues.Paper.direct_size
+#print axioms PierceResidues.Paper.direct
+#print axioms PierceResidues.Paper.direct_words
+#print axioms PierceResidues.Paper.direct_termination
+
+-- PierceSubgrid
+#print axioms PierceResidues.Paper.cut_scale
+#print axioms PierceResidues.Paper.digits_scale
+#print axioms PierceResidues.Paper.full_scale
+#print axioms PierceResidues.Paper.avg_scale
+#print axioms PierceResidues.Paper.coeff_recover
+#print axioms PierceResidues.Paper.tau_nonneg
+#print axioms PierceResidues.Paper.tau_one_le
+#print axioms PierceResidues.Paper.tau_pos
+#print axioms PierceResidues.Paper.coeff_bound
+#print axioms PierceResidues.Paper.gcd_test
+#print axioms PierceResidues.Paper.gcd_grid_sum
+#print axioms PierceResidues.Paper.gcd_model_sum
+#print axioms PierceResidues.Paper.distance_scaled
+#print axioms PierceResidues.Paper.recordLawAt.trivial
+#print axioms PierceResidues.Paper.joint_invert
+#print axioms PierceResidues.Paper.joint_full
+#print axioms PierceResidues.Paper.joint_reduced
+#print axioms PierceResidues.Paper.reduced_termination
+#print axioms PierceResidues.Paper.comparison_of_joint
+
+-- PierceDivisors
+#print axioms PierceResidues.Paper.tau_mono
+#print axioms PierceResidues.Paper.tau_prime_pow
+#print axioms PierceResidues.Paper.tau_submul
+#print axioms PierceResidues.Paper.tau_log_sum
+#print axioms PierceResidues.Paper.log_factor_sum
+#print axioms PierceResidues.Paper.prime_exp_le
+#print axioms PierceResidues.Paper.log_tau_bound
+#print axioms PierceResidues.Paper.eventually_log_tau
+#print axioms PierceResidues.Paper.harmonic_one_le
+#print axioms PierceResidues.Paper.harmonic_mono
+#print axioms PierceResidues.Paper.divisor_convolution
+#print axioms PierceResidues.Paper.tau_square_three
+#print axioms PierceResidues.Paper.divisor_average
+#print axioms PierceResidues.Paper.tau_average
+#print axioms PierceResidues.Paper.square_average
+#print axioms PierceResidues.Paper.subgrid_cost
+#print axioms PierceResidues.Paper.mangoldt_nonneg
+#print axioms PierceResidues.Paper.mangoldt_sum
+#print axioms PierceResidues.Paper.log_average
+
+-- PierceHarmonic
+#print axioms PierceResidues.Paper.harmonic_initial
+#print axioms PierceResidues.Paper.divisor_sub_log
+#print axioms PierceResidues.Paper.mangoldt_multiples
+#print axioms PierceResidues.Paper.twice_floor
+#print axioms PierceResidues.Paper.mangoldt_initial
+#print axioms PierceResidues.Paper.mangoldt_initial_real
+#print axioms PierceResidues.Paper.mangoldt_divisors
+#print axioms PierceResidues.Paper.harmonic_bound_at
+#print axioms PierceResidues.Paper.harmonic_bound
+#print axioms PierceResidues.Paper.squarefree_harmonic
+#print axioms PierceResidues.Paper.square_product
+#print axioms PierceResidues.Paper.totient_ratio
+#print axioms PierceResidues.Paper.totient_harmonic
+#print axioms PierceResidues.Paper.reduced_cost
+
+-- PierceInversion
+#print axioms PierceResidues.Paper.lift_ge
+#print axioms PierceResidues.Paper.lift_joint
+#print axioms PierceResidues.Paper.subgrid_transfer
+#print axioms PierceResidues.Paper.comparisonAt.mono
+#print axioms PierceResidues.Paper.power_absorb
+#print axioms PierceResidues.Paper.lift_decay
+#print axioms PierceResidues.Paper.cutoff_log
+#print axioms PierceResidues.Paper.uniform_lift
+#print axioms PierceResidues.Paper.subgrid_direct
+#print axioms PierceResidues.Paper.comparison_short
