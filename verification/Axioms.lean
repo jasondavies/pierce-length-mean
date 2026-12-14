@@ -67,6 +67,20 @@ import PiercePacket
 import PiercePacketSum
 import PierceTarget
 import PierceSliceSum
+import PiercePrices
+import PiercePrior
+import PierceLast
+import PierceLeads
+import PierceDistinct
+import PierceMoments
+import PierceLevel
+import PierceAttenuation
+import PierceSpectral
+import PierceAlphabet
+import PierceBlocks
+import PiercePath
+import PierceColumns
+import PierceSigns
 
 -- PierceResidues
 #print axioms PierceResidues.split_gcd
@@ -1159,3 +1173,111 @@ import PierceSliceSum
 #print axioms PierceResidues.Paper.Packet.slice_row
 #print axioms PierceResidues.Paper.Packet.budget_mean
 #print axioms PierceResidues.Paper.Packet.projection
+
+-- PiercePrices
+#print axioms PierceResidues.Paper.sliceCost_nonneg
+#print axioms PierceResidues.Paper.survey_nonneg
+#print axioms PierceResidues.Paper.survey_zero
+#print axioms PierceResidues.Paper.survey_ratio
+#print axioms PierceResidues.Paper.ratios_count
+#print axioms PierceResidues.Paper.Scale.add_growth
+#print axioms PierceResidues.Paper.survey_packet
+#print axioms PierceResidues.Paper.previous_count
+
+-- PiercePrior
+#print axioms PierceResidues.Paper.plus_previous
+#print axioms PierceResidues.Paper.Packet.parts_plus
+#print axioms PierceResidues.Paper.Packet.parts_phased
+#print axioms PierceResidues.Paper.Packet.prior
+#print axioms PierceResidues.Paper.Blend.row_bound
+#print axioms PierceResidues.Paper.Blend.sum_bound
+#print axioms PierceResidues.Paper.Blend.row_total
+#print axioms PierceResidues.Paper.Blend.survey_sum
+#print axioms PierceResidues.Paper.Blend.prior
+
+-- PierceLast
+#print axioms PierceResidues.Paper.account_nonneg
+#print axioms PierceResidues.Paper.account_ge
+#print axioms PierceResidues.Paper.account_max
+#print axioms PierceResidues.Paper.kick_estimate
+#print axioms PierceResidues.Paper.pairing_sum_left
+#print axioms PierceResidues.Paper.project_pair
+
+-- PierceLeads
+#print axioms PierceResidues.Paper.Leads.active_count
+#print axioms PierceResidues.Paper.Leads.price_nonneg
+#print axioms PierceResidues.Paper.Leads.price_square
+#print axioms PierceResidues.Paper.Leads.price_total
+
+-- PierceDistinct
+#print axioms PierceResidues.Paper.cs_growth
+#print axioms PierceResidues.Paper.Leads.cross_nonneg
+#print axioms PierceResidues.Paper.Leads.absent_left
+#print axioms PierceResidues.Paper.Leads.absent_right
+#print axioms PierceResidues.Paper.Leads.split
+#print axioms PierceResidues.Paper.Leads.costs
+#print axioms PierceResidues.Paper.Leads.single
+#print axioms PierceResidues.Paper.Leads.cross_sum
+#print axioms PierceResidues.Paper.Leads.distinct
+
+-- PierceMoments
+#print axioms PierceResidues.Paper.moments_eventually
+#print axioms PierceResidues.Paper.maxBits_bound
+#print axioms PierceResidues.Paper.maxBits_room
+#print axioms PierceResidues.Paper.choose_order
+#print axioms PierceResidues.Paper.log_rank
+
+-- PierceLevel
+#print axioms PierceResidues.Paper.threshold_pos
+#print axioms PierceResidues.Paper.order_rank
+#print axioms PierceResidues.Paper.residue_factor
+#print axioms PierceResidues.Paper.alphabet_card
+#print axioms PierceResidues.Paper.coset_bound
+
+-- PierceAttenuation
+#print axioms PierceResidues.Paper.density_factor
+#print axioms PierceResidues.Paper.diagonal_factor
+#print axioms PierceResidues.Paper.economical_sq
+#print axioms PierceResidues.Paper.threshold_sq
+#print axioms PierceResidues.Paper.small_numeric
+#print axioms PierceResidues.Paper.large_numeric
+
+-- PierceSpectral
+#print axioms PierceResidues.Paper.rate_bound_nonneg
+#print axioms PierceResidues.Paper.two_energy
+
+-- PierceAlphabet
+#print axioms PierceResidues.Paper.Packet.gcd_left
+#print axioms PierceResidues.Paper.Packet.gcd_coprime
+#print axioms PierceResidues.Paper.Packet.reduced_pos
+#print axioms PierceResidues.Paper.Packet.width_bound
+#print axioms PierceResidues.Paper.Packet.width_large
+#print axioms PierceResidues.Paper.Packet.economy
+
+-- PierceBlocks
+#print axioms PierceResidues.Paper.Packet.piece_sum
+#print axioms PierceResidues.Paper.Packet.piece_zero
+#print axioms PierceResidues.Paper.Packet.piece_absent
+#print axioms PierceResidues.Paper.Packet.piece_parts
+#print axioms PierceResidues.Paper.Packet.piece_scaled
+#print axioms PierceResidues.Paper.Packet.scaled_consecutive
+
+-- PiercePath
+#print axioms PierceResidues.Paper.toll_nonneg
+#print axioms PierceResidues.Paper.quotient_pos
+#print axioms PierceResidues.Paper.Packet.path_cost
+
+-- PierceColumns
+#print axioms PierceResidues.Paper.sum_toll
+#print axioms PierceResidues.Paper.Packet.column_nonneg
+#print axioms PierceResidues.Paper.Packet.column_total
+#print axioms PierceResidues.Paper.Packet.channels_dvd
+#print axioms PierceResidues.Paper.Packet.first_sum
+#print axioms PierceResidues.Paper.Packet.second_sum
+#print axioms PierceResidues.Paper.Packet.minus_high
+
+-- PierceSigns
+#print axioms PierceResidues.Paper.Packet.large_digit
+#print axioms PierceResidues.Paper.Packet.small_digit
+#print axioms PierceResidues.Paper.Packet.signs_plus
+#print axioms PierceResidues.Paper.Packet.signs_minus

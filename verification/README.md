@@ -4,9 +4,9 @@
 is an explicit proposition in the project. A complete proof of it is still
 missing. Lean proves every part of Theorem 1.2 in the subrange
 17(log X)² ≤ log N and proves the short-length tail unconditionally. For
-larger cutoffs the project includes moment bounds, projections, estimates
-for pairs of Fourier blocks and the iteration under explicit hypotheses.
-The audit covers all 958 named public theorems in 67 proof modules,
+larger cutoffs the project includes the two-bin estimates, the sum over
+distinct last digits, and the iteration under explicit hypotheses.
+The audit covers all 1,038 named public theorems in 81 proof modules,
 including auxiliary lemmas. The Python examples test identities on small
 finite sets.
 
@@ -80,12 +80,15 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | (2.5)–(2.7) | `PierceResidues.lean`, `run_formula`, `run_admissible`, `compatible_iff`, `common_ending` | The new denominator and modulus, coprimality, and the overlap of two residue classes after any shared word of positive digits, with the lcm cleared. |
 | (2.9) | `PierceResidues.lean`, `conductor_test` | The exact divisibility criterion for a Fourier block on a class. |
 | Lemma 2.1 | `PierceSampling.lean`, `common_ending_bilinear` | Finite real linear combinations, using the arithmetic formula for overlap. The equal-digit complex formula is in `PierceOrdered.lean`. |
-| Section 3.1 | `PierceEuler`, `PierceOmega`, `PierceLargePrimes`, `PierceRegular`, `PierceScale` | Finite Euler product estimates, a uniform upper bound for the harmonic prime sum, both digit exclusions, and the count of eligible divisors at conductors up to exp(T⁵⁰). The square test here discards digits divisible by a square ℓ² with log ℓ > 0.0005T. This sufficient condition guarantees (3.1). |
+| Section 3.1 | `PierceEuler`, `PierceOmega`, `PierceLargePrimes`, `PierceRegular`, `PierceScale` | Finite Euler product estimates, a uniform upper bound for the harmonic prime sum, both digit exclusions, and the count of eligible divisors at conductors up to exp(T⁵⁰). The square test here discards digits divisible by a square ℓ² with log ℓ > 0.0005T. This is the second test in (3.1). |
 | (3.3) | `PiercePacket`, `PierceRows`, `PiercePacketSum`, `Packet.basic`, `Packet.parts_energy` | The norm and separate squared energies for a bin and any block coefficients bounded by the original probabilities. See the support and normalization hypotheses of `Packet`. |
 | Lemma 3.3 | `PierceTarget`, `PierceSliceSum`, `Packet.projection` | The full sum in (3.7), for 0.02 ≤ β ≤ 0.70, with a divisor-compatible phase system. The zero phase and all fractions used in Lemma 3.4 satisfy these conditions. |
 | Lemma 3.4 | `PierceSeparation`, `PierceRouted`, `wide_pairing`, `close_pairing` | Squarefree projection divisors in both cases, including their size, and exact preservation of the actual pairing on projection. |
 | Lemma 3.1 and (3.4) | `PierceFourier.lean`, `moment`, `multiplicity`, `exceptional`, `matrix_vanish` | Character moment, ordered product multiplicities, count in each coset, and vanishing between cosets. |
 | Lemma 3.1 | `PierceSpectrum.lean`, `projected_character`, `matrix_sharp`, `eligible_spectrum`, `eligible_lift`, `small_gcd`, `large_gcd`, `blocks_counting` | At three fixed conductors, the two exceptional-set estimates, the phased lift and the scalar factors. See below for the hypotheses. |
+| Lemma 3.1 | `PierceMoments`, `PierceLevel`, `PierceAttenuation`, `PierceSpectral` | The choice of the moment order, the bound n^(1/10) in each coset, and both gcd cases in normalized energy. |
+| Lemma 3.1 | `PierceAlphabet`, `PierceBlocks`, `PiercePath`, `PierceColumns`, `PierceSigns`, `Packet.minus_high` | Rescaling the actual digits in a bin at each gcd, the two phased lifts, and both conductor sums. The estimate allows arbitrary deletions and complex coefficients bounded by the bin weights. |
+| Lemma 3.4 | `PiercePrices`, `PiercePrior`, `PierceLast`, `PierceLeads`, `PierceDistinct`, `Leads.distinct` | The sum in (3.10) with rate exp(−0.001T). The preceding average can be any combination satisfying `Prior`, proved for a large-gcd bin and preserved by combinations with total absolute weight at most one. |
 | (3.5)–(3.8) | `PierceFourier.lean`, `unit_frame`, and `PierceProjection.lean`, `unit_pull`, `digit_projection`, `unit_phase_average`, `replace_input` | The frame identity on the unit group for any divisor, the phase and norm estimates for squarefree divisors, and the average at a given bound per phase class. |
 | Lemma 3.4 | `PierceFourier.lean`, `distinct_change`, `paired`, `fiber_control` | The unit condition and sign for the distinct digits, and Cauchy–Schwarz with supplied multiplicities. |
 | (3.5) to (3.7) | `PierceLifts.lean`, `Lifts.fiber_frame`, `Lifts.prime_fiber`, `Lifts.factor_bound`, `Lifts.phase_pull`, `Lifts.digit_unique`, `Lifts.insert_projection` | Sum of projection energies on one fiber, phase transport with the common phase removed, cancellation bound, unique digit residue and insertion of a projection in the inner product. The proof of (3.7) uses the unit-group version in `PierceProjection`. |
@@ -172,9 +175,8 @@ The paper supplies these estimates for the actual operators.
 
 ## What remains outside Lean
 
-The exceptional-set rates and summation over conductors in Lemma 3.1
-are written arguments. So are the full pairing sum (3.10),
-the weighted sieve and error terms (4.5), (4.7), (4.9), the verification
+The remaining analytic steps include the weighted sieve and error
+terms (4.5), (4.7), (4.9), the verification
 of the hypotheses of the ordered iteration including (4.13), and the
 centered restart. The remaining exceptional-bin estimates and
 the residue norm bounds for the first and

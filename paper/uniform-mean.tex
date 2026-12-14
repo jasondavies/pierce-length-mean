@@ -456,25 +456,25 @@ $Y e^{-\gamma T}/4$ and $4Y e^{-\gamma T}$. Write
 We restrict to digits satisfying
 \begin{equation}\label{eq:good}
  \Omega_{>T^{1/10}}(a)\le \xi T/\log T,\qquad
-          \log(a/\operatorname{rad}(a))\le 0.001T,
+          \log l\le 0.0005T\quad(l^2\mid a),
 \end{equation}
-where $\Omega_{>z}$ counts prime factors larger than $z$ with
-multiplicity and $\operatorname{rad}$ is the product of distinct
-prime divisors. Deletions always keep the original weights.
+where $\Omega_{>z}$ counts prime factors above $z$ with multiplicity.
+Writing $a=l^2s$ with $s$ squarefree gives
+$a/\operatorname{rad}(a)\le l^2\le e^{0.001T}$, where
+$\operatorname{rad}(a)=\prod_{p\mid a}p$. Deletions always keep the original weights.
 
 Call an integer \emph{eligible} if it passes the first test.
 We need the following two bounds.
 \begin{enumerate}
 \item The total harmonic weight of digits failing \eqref{eq:good}
-is $O(e^{-\xi T/40})$ for small enough $\xi$, and the same is
+is $O(e^{-\xi T/50})$ for small enough $\xi$, and the same is
 true of their $p_a$-mass in any bin. In fact
 the sum of $T^{\Omega_{>T^{1/10}}(a)/20}/a$ over $a\le e^T$
 is at most $\exp(O(T^{1/20}\log T))$ by the Euler product
 and \eqref{eq:mertens}. Each failure of the first test gives
 weight at least $\exp(\xi T/20)$ in the numerator. Failure
 of the second test
-gives a divisor $l^2\mid a$ with $l>\exp(0.0005T)$ by halving
-the exponents and rounding down. Sum $(1+T)/l^2$ over these $l$.
+gives a divisor $l^2\mid a$ with $l>\exp(0.0005T)$. Sum $(1+T)/l^2$ over these $l$.
 Normalizing within a bin costs $O(e^{\gamma T})$.
 \item The number of eligible divisors of any $d\le\exp(T^{50})$
 is $\exp(O(\xi T))$ uniformly. Indeed the primes up to $T^{1/10}$
@@ -541,10 +541,10 @@ at most $e^{O(\gamma T)}$.
 
 Take $\lambda=10^{-7}$. Suppose $Z\ge e^{\eta T}$. For every
 $n\mid m'$ with $n\ge e^{0.001T}$, each coset of the characters
-pulled back from $U_n$ contains at most $n^{1/5}$ characters with
+pulled back from $U_n$ contains at most $n^{1/10}$ characters with
 $|S(\chi)|>e^{-\lambda T}$. To prove this take
-$r=\lceil0.9\log n/\log Z\rceil$. Then
-$rT\le 9000\log n+T\le 10^4\log n$ and $\log r=O(\log T)$,
+$r=\lceil\log n/\log Z\rceil$. Then
+$rT\le 10^4\log n+T\le 11000\log n$ and $\log r=O(\log T)$,
 since $n\le\exp(T^{50})$.
 By character orthogonality on $U_n$ the sum of $|S|^{2r}$ in the coset
 is at most
@@ -557,11 +557,11 @@ integers and $w$ ranges over products of $r$ allowed $v$'s.
 Indeed the first tuple fixes the product of the second tuple
 modulo $n$, and the character translating the coset does not affect
 the absolute bound. Small primes up to $T^{1/10}$ contribute
-at most $(1+2rT)^{rT^{1/10}}$ to $\tau_r(w)$, and at most
+at most $(1+4T)^{rT^{1/10}}$ to $\tau_r(w)$, and at most
 $r\xi T/\log T$ other prime copies can each be assigned in at most
 $r$ ways. Thus $\tau_r(w)=e^{O(\xi rT)}$ uniformly. Multiply
-\eqref{eq:moment} by $e^{2\lambda rT}$ and use $Z^r\ge n^{0.9}$.
-The result is at most $(1+n^{0.1})n^{0.002+O(\xi)}\le n^{1/5}$
+\eqref{eq:moment} by $e^{2\lambda rT}$ and use $Z^r\ge n$.
+The result is at most $2n^{0.0022+O(\xi)}\le n^{1/10}$
 after choosing $\xi$ sufficiently small.
 
 Call these characters exceptional. The second bin has
@@ -581,8 +581,8 @@ same absolute value at every unit frequency. Additive Parseval,
 extending the character by zero, bounds its square by $m$.
 The norm between the two sets is therefore at most
 \[
-          (l^{1/5}m^{1/5})^{1/2}\frac{\sqrt m}{\ph(m)}
-                        \le m^{-3/10+o(1)} .
+          (l^{1/10}m^{1/10})^{1/2}\frac{\sqrt m}{\ph(m)}
+                        \le m^{-2/5+o(1)} .
 \]
 
 \smallskip\noindent\emph{Large first gcd.}
@@ -605,13 +605,13 @@ $|Q\chi|^2$ on $U_m$. Reduce to $U_g$, extend the sum of
 squares to all residues modulo $g$ and apply additive Parseval.
 This bounds the entry by $gh/(h^2\ph(g))\le g/\ph(g)^2$.
 
-Each coset contains at most $g^{1/5}$ exceptional characters.
+Each coset contains at most $g^{1/10}$ exceptional characters.
 On that coset the positive compression $A_0 Q A_0$ has norm
 at most its trace. Hence
 \[
         \|A_0 D_0 P\|^2=\|A_0 Q A_0\|
-                    \le g^{1/5}\frac{g}{\ph(g)^2}
-                    = g^{-4/5+o(1)} .
+                    \le g^{1/10}\frac{g}{\ph(g)^2}
+                    = g^{-9/10+o(1)} .
 \]
 This handles the second exceptional part for any first convolution.
 
@@ -1880,23 +1880,15 @@ $L/x\ge96 S$, all the estimates hold with a common $c_0>0$.
 \end{proof}
 
 \section*{Verification and use of AI tools}
-The Lean supplement verifies finite parts of the argument.
-These include the arithmetic of the grid and residue classes,
-the character estimates at fixed conductors, the bin bounds
-\eqref{eq:basic} and \eqref{eq:projection}, the ideal contraction
-and its refinement, and the
-iteration of the common-ending bound under explicit hypotheses.
-It proves Lemma~\ref{lem:reverse} and checks the
-Fourier representation of the word operators, the extraction
-of cell counts, the transfer to the grid, and the recovery
-of both gcds from weighted comparisons. Lean proves the short
-length bound for $16j^2\le\log N$ and deduces
-Theorem~\ref{thm:main} from Theorem~\ref{thm:comparison}.
-For Theorem~\ref{thm:comparison} the formal proof covers
-$17(\log X)^2\le\log N$. At larger cutoffs it reduces the proof
-to the two local residue estimates in Section~6.3, including
-the costs of the temporary tests.
-The supplement lists the precise statements.
+The Lean supplement proves Theorem~\ref{thm:main} from
+Theorem~\ref{thm:comparison} and proves the latter for
+$17(\log X)^2\le\log N$. For larger cutoffs it reduces the
+argument to the two local residue estimates in Section~6.3,
+including the costs of the temporary tests. It also verifies
+the bin estimates and distinct-digit bound in Section~\ref{sec:two},
+the ideal contraction and its refinement, the common-ending
+iteration under explicit hypotheses, and Lemma~\ref{lem:reverse}.
+The supplement gives the precise scope of the formal proofs.
 
 OpenAI Codex contributed substantially to the development of the
 argument, the preparation of the manuscript and the computational
