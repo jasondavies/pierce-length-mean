@@ -6,7 +6,7 @@ missing. Lean proves every part of Theorem 1.2 in the subrange
 17(log X)² ≤ log N and proves the short-length tail unconditionally. For
 larger cutoffs the project includes moment bounds, projections, estimates
 for pairs of Fourier blocks and the iteration under explicit hypotheses.
-The audit covers all 821 named public theorems in 55 proof modules,
+The audit covers all 958 named public theorems in 67 proof modules,
 including auxiliary lemmas. The Python examples test identities on small
 finite sets.
 
@@ -80,11 +80,15 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | (2.5)–(2.7) | `PierceResidues.lean`, `run_formula`, `run_admissible`, `compatible_iff`, `common_ending` | The new denominator and modulus, coprimality, and the overlap of two residue classes after any shared word of positive digits, with the lcm cleared. |
 | (2.9) | `PierceResidues.lean`, `conductor_test` | The exact divisibility criterion for a Fourier block on a class. |
 | Lemma 2.1 | `PierceSampling.lean`, `common_ending_bilinear` | Finite real linear combinations, using the arithmetic formula for overlap. The equal-digit complex formula is in `PierceOrdered.lean`. |
+| Section 3.1 | `PierceEuler`, `PierceOmega`, `PierceLargePrimes`, `PierceRegular`, `PierceScale` | Finite Euler product estimates, a uniform upper bound for the harmonic prime sum, both digit exclusions, and the count of eligible divisors at conductors up to exp(T⁵⁰). The square test here discards digits divisible by a square ℓ² with log ℓ > 0.0005T. This sufficient condition guarantees (3.1). |
+| (3.3) | `PiercePacket`, `PierceRows`, `PiercePacketSum`, `Packet.basic`, `Packet.parts_energy` | The norm and separate squared energies for a bin and any block coefficients bounded by the original probabilities. See the support and normalization hypotheses of `Packet`. |
+| Lemma 3.3 | `PierceTarget`, `PierceSliceSum`, `Packet.projection` | The full sum in (3.7), for 0.02 ≤ β ≤ 0.70, with a divisor-compatible phase system. The zero phase and all fractions used in Lemma 3.4 satisfy these conditions. |
+| Lemma 3.4 | `PierceSeparation`, `PierceRouted`, `wide_pairing`, `close_pairing` | Squarefree projection divisors in both cases, including their size, and exact preservation of the actual pairing on projection. |
 | Lemma 3.1 and (3.4) | `PierceFourier.lean`, `moment`, `multiplicity`, `exceptional`, `matrix_vanish` | Character moment, ordered product multiplicities, count in each coset, and vanishing between cosets. |
 | Lemma 3.1 | `PierceSpectrum.lean`, `projected_character`, `matrix_sharp`, `eligible_spectrum`, `eligible_lift`, `small_gcd`, `large_gcd`, `blocks_counting` | At three fixed conductors, the two exceptional-set estimates, the phased lift and the scalar factors. See below for the hypotheses. |
 | (3.5)–(3.8) | `PierceFourier.lean`, `unit_frame`, and `PierceProjection.lean`, `unit_pull`, `digit_projection`, `unit_phase_average`, `replace_input` | The frame identity on the unit group for any divisor, the phase and norm estimates for squarefree divisors, and the average at a given bound per phase class. |
 | Lemma 3.4 | `PierceFourier.lean`, `distinct_change`, `paired`, `fiber_control` | The unit condition and sign for the distinct digits, and Cauchy–Schwarz with supplied multiplicities. |
-| (3.5) to (3.7) | `PierceLifts.lean`, `Lifts.fiber_frame`, `Lifts.prime_fiber`, `Lifts.factor_bound`, `Lifts.phase_pull`, `Lifts.digit_unique`, `Lifts.insert_projection` | Sum of projection energies on one fiber, phase transport with the common phase removed, cancellation bound, unique digit residue and insertion of a projection in the inner product. The summed estimate (3.7) is a written argument. |
+| (3.5) to (3.7) | `PierceLifts.lean`, `Lifts.fiber_frame`, `Lifts.prime_fiber`, `Lifts.factor_bound`, `Lifts.phase_pull`, `Lifts.digit_unique`, `Lifts.insert_projection` | Sum of projection energies on one fiber, phase transport with the common phase removed, cancellation bound, unique digit residue and insertion of a projection in the inner product. The proof of (3.7) uses the unit-group version in `PierceProjection`. |
 | (4.6) to (4.8) | `PierceLow.lean`, `local_sum_bound`, `ramanujan`, `amplitude_phased`, `ideal_contraction` | Ideal low-conductor iteration for bounded input coordinates, with a primitive root at each conductor and multipliers of modulus at most one that may depend on both conductors at every step. Includes the centered case. |
 | After (4.8) | `PierceRefined.lean`, `majorants`, `refined_ideal` | Sharper bound using B(d), with a bound on the sum of squared coordinates on each contributing set for step two. The later steps use a uniform bound on individual inputs. |
 | (4.10) | `PierceDigits.lean`, `equal_digit` | Pair of classes after the same digit with a shared uniform residue on 1 through n. |
@@ -98,7 +102,7 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | After (6.7) | `PierceTransfer.lean`, `sample_abs`, `sample_records` | Absolute error on open grids with varying denominators and moduli. Each record has its own index set. The bound on the total mass of the coefficients and the upper bounds on the moduli are hypotheses. |
 | Section 6.4 | `PierceTransfer.lean`, `Transfer.contraction`, `Transfer.mixing`, `Transfer.accumulate`, `Transfer.restore` | Unweighted finite laws on states with possible discards, prefix weights with sum at most one, sum of replacement errors and restoration of omitted mass. See `PierceRun` for the actual complex-weighted transitions. |
 
-The first forty-one files through `PierceEarly` use the namespace `PierceResidues.Paper`.
+The modules from `PierceWords` through `PierceSliceSum` use the namespace `PierceResidues.Paper`.
 The function `len` counts positive remainders, `cut` returns the actual
 digit list below the cutoff and the next remainder, and `digits` forgets
 the order of this strictly increasing list. The uniform means `Q` and
@@ -168,9 +172,8 @@ The paper supplies these estimates for the actual operators.
 
 ## What remains outside Lean
 
-The choices of scale, exceptional-set rates and summation over the
-conductors in Lemma 3.1 are written arguments. So are the arithmetic
-choice of projection divisors and the full estimates (3.7) and (3.10),
+The exceptional-set rates and summation over conductors in Lemma 3.1
+are written arguments. So are the full pairing sum (3.10),
 the weighted sieve and error terms (4.5), (4.7), (4.9), the verification
 of the hypotheses of the ordered iteration including (4.13), and the
 centered restart. The remaining exceptional-bin estimates and
