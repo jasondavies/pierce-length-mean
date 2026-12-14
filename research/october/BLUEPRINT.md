@@ -1,7 +1,7 @@
-# Lean blueprint
+# Lean blueprint for the October 2026 paper
 
 This blueprint describes the Lean formalization in `PierceLengthMean/` of the proved results in
-`paper/pierce-length-mean.tex`. The formalization uses no measure theory. Lengths of real cylinders
+`research/october/pierce-length-mean.tex`. The formalization uses no measure theory. Lengths of real cylinders
 are replaced by explicit weights on digit strings. The moment bound (Lemma 8) is proved by a
 potential-function induction over first-crossing strings, not by coupling.
 
@@ -337,7 +337,7 @@ The wider result uses `s ≥ 64`, `log r ≤ 0.6s`, and `X = exp(s² - 4s)`.
 
 ## Information.lean (new distribution research)
 
-These general finite lemmas support `paper/digit-law-transition.tex`; the application
+These general finite lemmas support `research/october/digit-law-transition.tex`; the application
 to Pierce pattern intervals and the Gaussian limit are not yet formalized.
 
 - `deficit_eq_half_abs`: for equal-mass laws, the sum of positive deficits equals

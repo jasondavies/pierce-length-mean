@@ -1,4 +1,4 @@
-"""Exact stopped two-word comparisons for paper/spacing.tex."""
+"""Exact stopped two-word comparisons for research/drafts/sections/spacing.tex."""
 from collections import Counter
 from fractions import Fraction as Q
 import json

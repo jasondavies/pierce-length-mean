@@ -1,4 +1,4 @@
-"""Finite identities and diagnostics for paper/residue-l1.tex.
+"""Finite identities and diagnostics for research/drafts/sections/residue-l1.tex.
 
 All measures in this file are uniform residue measures. The finite trim
 examples use very small primes so that complete periods can be enumerated.

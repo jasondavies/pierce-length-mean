@@ -1,0 +1,41 @@
+\subsection{The cost of removing factors}
+
+For an integer $a$ put $a_N=\prod_{p\mid N}p^{v_p(a)}$.
+There is an absolute $C_0$ such that for $\theta=1/(4S)$,
+\begin{equation}\label{eq:un-budget}
+        \sum_{a<X}\frac{a_N^\theta}{a}\le C_0(1+\log X).
+\end{equation}
+Indeed expand $a_N^\theta$ as a divisor sum with nonnegative
+multiplicative coefficients $c(p^i)=p^{i\theta}-p^{(i-1)\theta}$
+for $p\mid N$, $i\ge1$, and zero at other prime powers.
+The factor multiplying the harmonic sum is at most
+\[
+        \sum_{d\ge1}\frac{c(d)}d
+        =\prod_{p\mid N}\left(1+\frac{p^\theta-1}
+                                    {p(1-p^{\theta-1})}\right).
+\]
+Up to $L^2$ use $p^\theta-1\ll\theta\log p$ and
+$\sum_{p\le x}\log p/p\ll1+\log x$ as in
+\eqref{eq:weighted-mertens}. Above $L^2$ there are at most
+$L/\log2$ terms each contributing $O(L^{-2+2\theta})$ to
+the logarithm of the product.
+
+Two consequences will suffice. First, the real cost of any
+failure of \eqref{eq:un-cut} in a segment at scale $T\ge S^{20}$
+is at most $C_0(1+T)\exp(-T^{1/3}/(4S))$. This is
+$O(\exp(-T^{1/5}))$ uniformly in the starting denominator.
+Together with the tests \eqref{eq:ap-good} and the cost
+$O(T e^{-T^{1/5}})$ of a repeated bin, the temporary
+restrictions cost $O(\exp(-T^{1/5}/2))$ in the real law.
+Second, for the removed factor $G=(N,P_u)$ of a real word on
+$[1,X)$, independence gives
+\[
+       \E G^\theta\le
+       \prod_{a<X}\left(1+\frac{a_N^\theta-1}{a+1}\right)
+                         \le e^{C_0(1+\log X)} .
+\]
+Consequently if $\log X\le bL/S$ with $b>0$ sufficiently
+small, then
+\begin{equation}\label{eq:un-budget-tail}
+                    \Pr(G>e^{L/3})\le e^{-L/(20S)}.
+\end{equation}

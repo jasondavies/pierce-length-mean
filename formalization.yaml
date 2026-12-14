@@ -27,7 +27,7 @@ sources:
     authors: ["Jason Davies"]
     type: original-proof
     relationship: other
-    location: "paper/pierce-length-mean.tex and paper/pierce-length-mean.pdf in this repository"
+    location: "research/october/pierce-length-mean.tex and research/october/pierce-length-mean.pdf in this repository"
     note: >-
       This accompanying paper presents the uniform lower-tail theorem and
       small-digit occupancy estimate proved in this substantive development.
@@ -170,8 +170,8 @@ review:
     axioms, and prepares the independent statement comparison. A second
     review the same day in Claude Code rechecked the proofs, citations, Lean
     statements (including a sandboxed Comparator run), numerics, and CI, and
-    corrected the findings recorded in OCTOBER-REVIEW.md. Detailed checks
-    and remaining publication steps are recorded in OCTOBER-REVIEW.md. Palomar
+    corrected the findings recorded in research/october/REVIEW.md. Detailed checks
+    and remaining publication steps are recorded in research/october/REVIEW.md. Palomar
     verification and editorial review remain outstanding. No external
     endorsement or independent human peer review is claimed.
 

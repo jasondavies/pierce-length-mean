@@ -1,4 +1,4 @@
-"""Exact visit probabilities and paths within each level in paper/descent.tex.
+"""Exact visit probabilities and paths within each level in research/drafts/sections/descent.tex.
 
 Use natural width log(2)/d. The d-th power comparison avoids floating point.
 Run python3 -B code/descent.py > data/descent.json in the repository root.

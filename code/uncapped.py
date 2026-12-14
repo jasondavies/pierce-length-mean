@@ -1,4 +1,4 @@
-"""Small exact checks for paper/uncapped.tex, using integer residual coordinates."""
+"""Small exact checks for research/drafts/sections/uncapped.tex, using integer residual coordinates."""
 
 from collections import Counter, defaultdict
 from fractions import Fraction as Q

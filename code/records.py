@@ -1,4 +1,4 @@
-"""Exact checks for grouped histories of removed factors (paper/records.tex)."""
+"""Exact checks for grouped histories of removed factors (research/drafts/sections/records.tex)."""
 from collections import Counter
 from fractions import Fraction
 import json

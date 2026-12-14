@@ -1,4 +1,4 @@
-"""Exact band occupations and the exceptional set in paper/grid-profile.tex.
+"""Exact band occupations and the exceptional set in research/drafts/sections/grid-profile.tex.
 
 The finite examples use small caps and odd moduli. They illustrate the
 identities and do not implement asymptotic choices of constants.

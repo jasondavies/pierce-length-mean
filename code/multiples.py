@@ -1,4 +1,4 @@
-"""Exact checks for the two-parameter spacing argument of paper/multiples.tex."""
+"""Exact checks for the two-parameter spacing argument of research/drafts/sections/multiples.tex."""
 from collections import Counter
 from fractions import Fraction as Q
 from itertools import product

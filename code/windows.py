@@ -1,4 +1,4 @@
-"""Exact comparisons for the overlapping intervals in paper/windows.tex.
+"""Exact comparisons for the overlapping intervals in research/drafts/sections/windows.tex.
 
 At small cutoffs use either all words or a qualitative restriction.  The
 conditional probabilities and density comparisons are rational.  The

@@ -36,14 +36,9 @@ that first produces zero. Write L = log N and S = log L.
   asymptotic for powers of two. A comparison in total variation allows
   an exceptional set to dominate an unbounded mean.
 
-The earlier [long draft](paper/mean-lower-bound.pdf) treats additional results
-on highly divisible denominators. The [notebook](paper/research.pdf) records
-work on powers of two and several approaches to upper bounds. Neither document
-is required for the proof in the main manuscript.
-
-The [October review](OCTOBER-REVIEW.md) and [root Lean project](OCTOBER.md)
-concern the earlier work. The verification project for this paper lives in
-[`verification/`](verification/README.md).
+The [research notes](research/) index the other drafts and open questions.
+The root Lean project belongs to the [October archive](research/october/).
+The verification project for this paper lives in [`verification/`](verification/README.md).
 
 ## Prior results
 
@@ -240,7 +235,7 @@ proofs. The standalone supplement has no dependency on the October project.
 
 ## Author decisions before circulation
 
-- The byline follows the [October manuscript](paper/pierce-length-mean.pdf).
+- The byline follows the [October manuscript](research/october/pierce-length-mean.pdf).
   Confirm authorship, contact details and any acknowledgements or funding
   before release. No affiliation was assumed.
 - The final section discloses substantive use of OpenAI Codex in the

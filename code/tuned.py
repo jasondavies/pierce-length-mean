@@ -90,7 +90,7 @@ def c_bounds(limit=256, mesh=128, bits=112):
 
     The lower sum uses midpoints and the upper sum uses endpoint averages.
     The integral after limit+1/2 is estimated using the Poisson probability
-    at the nearest integer as detailed in paper/factorization.tex.
+    at the nearest integer as detailed in research/drafts/sections/factorization.tex.
     """
     if mesh % 2 or limit < 32 or mesh <= 0 or bits <= 0:
         raise ValueError("positive bits and even mesh required, limit >= 32")

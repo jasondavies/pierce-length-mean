@@ -1,8 +1,8 @@
-> **October 2026 archive.** The [current paper](paper/uniform-mean.pdf) supersedes the mean bound below. The Lean proofs described here apply to the October work.
+> **October 2026 archive.** The [current paper](../../paper/uniform-mean.pdf) supersedes the mean bound below. The Lean proofs described here apply to the October work.
 
 # A uniform lower bound for the mean length of finite Pierce expansions
 
-`pierce-length-mean` contains the paper, numerical code, and Lean formalization for the following result.
+[Paper](pierce-length-mean.pdf) · [Source](pierce-length-mean.tex) · [Lean blueprint](BLUEPRINT.md) · [Review record](REVIEW.md)
 
 For 1 ≤ b ≤ a, let L(b, a) be the length of the Pierce expansion of b/a, and let
 Q(a) = (1/a) Σ_{b≤a} L(b, a).
@@ -26,9 +26,9 @@ an explicit family of highly divisible a, if the model is accurate there. The mo
 apply to every denominator: it fails for primes p ≡ ±1 modulo a highly divisible number of
 comparable size (Table 2). The model and its conjecture are not formalized.
 
-## New joint-distribution research draft
+## Joint distribution of small digits
 
-[A sharp transition in the joint law of small Pierce digits](paper/digit-law-transition.pdf)
+[A sharp transition in the joint law of small Pierce digits](digit-law-transition.pdf)
 gives a conventional proof of a stronger distribution result: for a uniformly chosen
 numerator, the entire set of digits ≤ exp(c√ln a) approaches the independent Bernoulli
 law in total variation when c < √2, while its distance tends to one when c > √2.
@@ -40,15 +40,16 @@ in the draft. The application to Pierce pattern intervals and the Gaussian limit
 not yet formalized. The draft needs independent review and a further novelty assessment.
 Run `python3 code/digit_law.py` for exact checks, or
 `python3 code/digit_law.py --table 1000 10000 100000` to reproduce `data/digit_law.csv`.
-Build the research PDF with three `pdflatex` passes from `paper/`, setting
+Build the research PDF with three `pdflatex` passes from `research/october/`, setting
 `SOURCE_DATE_EPOCH=1792627200 FORCE_SOURCE_DATE=1` (October 22, 2026).
 
 ## Contents
 
+Paths and commands are relative to the repository root.
+
 | Path | What |
 |---|---|
-| `paper/pierce-length-mean.tex`, `.pdf` | the paper |
-| `paper/digit-law-transition.tex`, `.pdf` | joint digit-law research draft and proofs |
+| [Digit law source](digit-law-transition.tex) | Joint digit-law research draft and proofs |
 | `code/digit_law.py`, `data/digit_law.csv` | exact pattern checks and exhaustive distribution comparisons |
 | `code/pierce_length_mean.py` | sampled mean of L(b, a) and the random model (Table 1); seed fixed |
 | `code/fixed_a_inequality_check.py` | exact check of the counting inequality (Lemma 7) using cylinder lengths, over 1 ≤ b < a |
@@ -58,8 +59,7 @@ Build the research PDF with three `pdflatex` passes from `paper/`, setting
 | `data/` | outputs of the scripts above |
 | `data/prime_certificates.json` | exact prime denominators and recursive Pocklington certificates |
 | `code/test_numerics.py` | regression checks for the numerical tools |
-| `PierceLengthMean/` | Lean proofs of the main manuscript's results and the finite information lemmas |
-| `BLUEPRINT.md` | proof plan for the formalization |
+| `PierceLengthMean/` | Lean proofs of the October manuscript's results and the finite information lemmas |
 | `Challenge.lean`, `Solution.lean`, `comparator.json` | independent statements and their Palomar proof comparison |
 | `Axioms.lean` | axiom audit of the thirteen submitted results |
 | `formalization.yaml` | sources, authorship, automation, review, and scope metadata |
@@ -67,14 +67,13 @@ Build the research PDF with three `pdflatex` passes from `paper/`, setting
 | `scripts/check-lean-sources.py` | checks that every Lean source uses the module system |
 | `scripts/verify-comparator.sh` | local Comparator run of Challenge against Solution (adapted from PalomarTemplate) |
 | `.github/workflows/ci.yml` | CI: metadata, Lean build and comparison, numerics, exact checks, and paper build |
-| [October review](OCTOBER-REVIEW.md) | publication review, reproduction commands, and remaining submission steps |
 
 ## Reproducing
 
 Run from the repository root:
 
 ```sh
-(cd paper && export SOURCE_DATE_EPOCH=1792368000 FORCE_SOURCE_DATE=1 &&
+(cd research/october && export SOURCE_DATE_EPOCH=1792368000 FORCE_SOURCE_DATE=1 &&
   for pass in 1 2 3; do pdflatex pierce-length-mean.tex || exit; done)
 cd code
 python3 pierce_length_mean.py primes > ../data/primes.txt  # also: pow2, lcm, hcn, tuned, shcn_model
@@ -82,9 +81,10 @@ python3 fixed_a_inequality_check.py > ../data/fixed_a_inequality_check.txt
 gcc -O2 -o fixed_denominator fixed_denominator.c -lm && ./fixed_denominator 1000003
 ```
 
-The first command rewrites the committed `paper/pierce-length-mean.pdf`. Three passes are needed
-for the PDF outline, and the fixed `SOURCE_DATE_EPOCH` makes the output byte-identical to the
-committed file with the same TeX Live (2023, as on Ubuntu 24.04). CI compares the PDF text.
+The first command rewrites `research/october/pierce-length-mean.pdf`.
+Three passes resolve the PDF outline. The archived PDFs retain their
+original file identifiers, which can change when building in a different
+directory. CI compares the extracted text.
 `shcn_model` is the slowest family; every family finishes in well under a minute on a current
 machine. The sampling scripts draw numerators
 uniformly from 1 ≤ b < a, and `fixed_denominator` enumerates 1 ≤ b < a. The paper's counts use

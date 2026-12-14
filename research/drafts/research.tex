@@ -98,7 +98,7 @@ Set $\ell_n(0)=0$ and
  S(n)=\sum_{b=1}^n\ell_n(b),\quad Q(n)=S(n)/n,\quad Q_k=Q(2^k).
 \]
 The dyadic target is the following prediction of the arithmetic random model
-in the predecessor project \texttt{pierce-length-mean}.
+in the October draft \cite{meanproject}.
 \begin{conjecture}\label{conj:main}
 As $k\to\infty$,
 \[
@@ -111,12 +111,12 @@ $Q(n)\ge\sqrt{2\log n}-3(\log n)^{1/4}-11$ follows from Ahn
 \cite{ahn}. Section~\ref{sec:reverse-coding} strengthens this bound.
 Both linear bounds in $k$ remain open here.
 
-\input{reverse-coding.tex}
-\input{weighted-reverse.tex}
-\input{group-count.tex}
-\input{iteration.tex}
-\input{windows.tex}
-\input{typical-windows.tex}
+\input{sections/reverse-coding.tex}
+\input{sections/weighted-reverse.tex}
+\input{sections/group-count.tex}
+\input{sections/iteration.tex}
+\input{sections/windows.tex}
+\input{sections/typical-windows.tex}
 
 \section{Exact reductions}
 \begin{proposition}[Reduction to odd numerators]
@@ -853,7 +853,6 @@ complete digit record through cutoff $Q$ on an integer grid of denominator
 $N$ and its continuous counterpart. In particular, at
 $Q=\lfloor\exp(a\sqrt{\log N})\rfloor$, this distance tends to zero,
 $1/2$, or one according as $a<\sqrt2$, $a=\sqrt2$, or $a>\sqrt2$.
-This is an existing result from that project, not a new result of this notebook.
 It concerns the full record and does not preclude agreement of a coarse
 statistic such as occupation or length beyond this threshold.
 
@@ -1674,28 +1673,28 @@ trajectories; the data retain raw sums and cross moments in
 \path{data/clock_drift_moments.csv}. These checks support the finite
 identities, not an extension from $D\asymp\sqrt k$ to $D\asymp k$.
 
-\input{initial-process.tex}
-\input{quantitative.tex}
-\input{spectral.tex}
-\input{full-reset.tex}
-\input{all-primes.tex}
-\input{exponential-law.tex}
-\input{universal.tex}
-\input{tuned.tex}
-\input{factorization.tex}
-\input{gains.tex}
-\input{uncapped.tex}
-\input{remaining.tex}
-\input{spacing.tex}
-\input{multiples.tex}
-\input{ancestry.tex}
-\input{reciprocals.tex}
-\input{dual.tex}
-\input{records.tex}
-\input{descent.tex}
-\input{average.tex}
-\input{sparse.tex}
-\input{stopped-record.tex}
+\input{sections/initial-process.tex}
+\input{sections/quantitative.tex}
+\input{sections/spectral.tex}
+\input{sections/full-reset.tex}
+\input{sections/all-primes.tex}
+\input{sections/exponential-law.tex}
+\input{sections/universal.tex}
+\input{sections/tuned.tex}
+\input{sections/factorization.tex}
+\input{sections/gains.tex}
+\input{sections/uncapped.tex}
+\input{sections/remaining.tex}
+\input{sections/spacing.tex}
+\input{sections/multiples.tex}
+\input{sections/ancestry.tex}
+\input{sections/reciprocals.tex}
+\input{sections/dual.tex}
+\input{sections/records.tex}
+\input{sections/descent.tex}
+\input{sections/average.tex}
+\input{sections/sparse.tex}
+\input{sections/stopped-record.tex}
 
 \section{The random model can be solved, but is not the rational algorithm}
 The prediction of the coefficient can be justified within the proposed model
@@ -1917,7 +1916,7 @@ block inequality. That uniform inequality would give a logarithmic upper
 bound, while a lower bound and the predicted coefficient would still need
 additional arguments.
 
-\input{dyadic-hankel.tex}
+\input{sections/dyadic-hankel.tex}
 
 \subsection{A monotonicity route and a failed conditional shortcut}
 For fixed $K$, write $e_j=[z^j]\mathcal E_K$ and
@@ -1973,10 +1972,10 @@ exponent 9 to $49/53$ at exponent 10. The entry histograms are respectively
 $(34,24,2,2)$ and $(66,32,6,2)$ for block lengths one through four.
 The same certificate and independent checks include this second example.
 
-\input{block-tails.tex}
-\input{block-margin-certificates.tex}
-\input{entry-quotient-obstruction.tex}
-\input{block-charge-certificates.tex}
+\input{sections/block-tails.tex}
+\input{sections/block-margin-certificates.tex}
+\input{sections/entry-quotient-obstruction.tex}
+\input{sections/block-charge-certificates.tex}
 
 \subsection{Residue averages and a pointwise obstruction}
 
@@ -2180,7 +2179,7 @@ exponent, and its total terminal mass agrees exactly with the inverse
 calculation. The bound also gives
 $F_q(1;1/2)=O(q(\log q)^2)$ by the preceding residue-one identity.
 
-\input{terminal-window.tex}
+\input{sections/terminal-window.tex}
 
 Even a pointwise comparison between the discounted visit and entry
 polynomials cannot use the conjectured summed bound of three.
@@ -2409,7 +2408,7 @@ to this limit gives $\Omega_q(r)/q\le C$. Finally sum $C/\mu$ over
 odd $3\le\mu<N$; this reciprocal sum is $\tfrac12\log N+O(1)$.
 \end{proof}
 
-\input{prime-amplification.tex}
+\input{sections/prime-amplification.tex}
 
 The residue average is explicit, although replacing actual residues by
 this average remains unjustified. Proposition~\ref{prop:ancestor-average}
@@ -2835,11 +2834,11 @@ $(\log3)/2$. Removing that term gives the claimed constant.
 The baseline asymptotic and the assertion about the residual follow.
 \end{proof}
 
-\input{residue-limit.tex}
-\input{visit-second-moment.tex}
-\input{residue-l1.tex}
-\input{grid-profile.tex}
-\input{merger-extremes.tex}
+\input{sections/residue-limit.tex}
+\input{sections/visit-second-moment.tex}
+\input{sections/residue-l1.tex}
+\input{sections/grid-profile.tex}
+\input{sections/merger-extremes.tex}
 
 \begin{theorem}[Arithmetic occupation and cancellation on initial bands]
 \label{thm:marked-profile}
@@ -3468,8 +3467,8 @@ Pierce and Engel series (1991), \url{https://doi.org/10.5802/jtnb.41}.
 \bibitem{shallit} J.~O.~Shallit, Metric theory of Pierce expansions (1986),
 \url{https://www.mathstat.dal.ca/FQ/Scanned/24-1/shallit.pdf}.
 \bibitem{daviestransition} J.~Davies, A sharp transition in the joint law of
-small Pierce digits, research draft, October 22, 2026. Predecessor project,
-\path{pierce-length-mean/paper/digit-law-transition.tex}.
+small Pierce digits, research draft, October 22, 2026,
+\path{research/october/digit-law-transition.tex}.
 \bibitem{glasby} S.~P.~Glasby, F.~L\"ubeck, A.~C.~Niemeyer and C.~E.~Praeger,
 Primitive prime divisors and the $n$th cyclotomic polynomial,
 \emph{J. Aust. Math. Soc.} \textbf{102} (2017), 122--135,
@@ -3484,7 +3483,7 @@ Primitive prime divisors and the $n$th cyclotomic polynomial,
 \url{https://www.renyi.hu/~p_erdos/1971-14.pdf}.
 \bibitem{meanproject} J.~Davies, A uniform lower bound for the
 mean length of finite Pierce expansions, research draft,
-October 22, 2026, \path{pierce-length-mean/paper/pierce-length-mean.tex}.
+October 22, 2026, \path{research/october/pierce-length-mean.tex}.
 \bibitem{robbins} H.~Robbins, A remark on Stirling's formula,
 \emph{Amer. Math. Monthly} \textbf{62} (1955), 26--29,
 \url{https://doi.org/10.2307/2308012}.

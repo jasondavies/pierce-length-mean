@@ -1,4 +1,4 @@
-"""Finite integer checks for consecutive inverse steps in paper/ancestry.tex."""
+"""Finite integer checks for consecutive inverse steps in research/drafts/sections/ancestry.tex."""
 from collections import Counter
 from fractions import Fraction
 from itertools import combinations

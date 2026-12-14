@@ -23,7 +23,7 @@ $\log X\le (\log N)/(96\log\log N)$, the comparison controls the joint
 distribution of the digit counts in geometric intervals and the gcd of
 the digit product with $N$.
 
-A matching upper bound remains open. See the [research notes](RESEARCH.md)
+A matching upper bound remains open. See the [research notes](research/)
 for this and related questions.
 
 ## Verification

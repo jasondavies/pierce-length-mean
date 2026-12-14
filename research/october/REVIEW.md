@@ -1,4 +1,4 @@
-> **October 2026 archive.** For the current manuscript and proof checks see [the review guide](PUBLICATION.md).
+> **October 2026 archive.** For the current manuscript and proof checks see [the review guide](../../PUBLICATION.md).
 
 # Publication review and Palomar preparation
 
@@ -23,7 +23,7 @@ dependency symlink. Exporting and building used the normal workspace; the kernel
 replays used bubblewrap. The initial restricted run could not create a network
 namespace; the permitted rerun completed successfully.
 
-`paper/digit-law-transition.tex` and its PDF contain a separate research draft:
+`research/october/digit-law-transition.tex` and its PDF contain a separate research draft:
 an approximation for the entire truncated digit law, a sharp total-variation
 transition at `log R = sqrt(2 log a)`, its Gaussian critical profile, and a central
 limit theorem for the number of digits below the cutoff. These have written
@@ -137,7 +137,7 @@ It changed the following.
   `rem a b i ≠ 0`; they hold at every index, and Challenge.lean matches.
   Removed duplicate and dead internal lemmas and unused internal hypotheses,
   applied Mathlib style fixes, and wrapped lines to 100 characters. Brought
-  BLUEPRINT.md up to date. No public statement other than those two changed.
+  [BLUEPRINT.md](BLUEPRINT.md) up to date. No public statement other than those two changed.
 - **Repository.** Pinned CI to `ubuntu-24.04` and push builds to `main`;
   replaced `assert`-based checks; corrected timings, the Comparator path below,
   and the numerical-code docstrings; made the PDF build reproducible.
@@ -224,7 +224,7 @@ lake env lean Axioms.lean
 bash scripts/verify-comparator.sh
 python3 -m unittest discover -s code -p 'test_*.py'
 python3 scripts/check-math.py
-(cd paper && export SOURCE_DATE_EPOCH=1792368000 FORCE_SOURCE_DATE=1 &&
+(cd research/october && export SOURCE_DATE_EPOCH=1792368000 FORCE_SOURCE_DATE=1 &&
   for pass in 1 2 3; do
     pdflatex -interaction=nonstopmode -halt-on-error pierce-length-mean.tex || exit
   done)

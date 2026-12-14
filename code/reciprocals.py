@@ -1,4 +1,4 @@
-"""Exact CRT, affine collision and averaging checks for paper/reciprocals.tex."""
+"""Exact CRT, affine collision and averaging checks for research/drafts/sections/reciprocals.tex."""
 from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import product

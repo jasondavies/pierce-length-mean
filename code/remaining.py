@@ -1,4 +1,4 @@
-"""Exact stopped partitions and residual denominators in paper/remaining.tex."""
+"""Exact stopped partitions and residual denominators in research/drafts/sections/remaining.tex."""
 from collections import Counter
 from fractions import Fraction as Q
 import json

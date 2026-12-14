@@ -1,4 +1,4 @@
-"""Integer and rational checks for paper/average.tex.
+"""Integer and rational checks for research/drafts/sections/average.tex.
 
 Run python3 -B code/average.py > data/average.json from the repository root.
 """

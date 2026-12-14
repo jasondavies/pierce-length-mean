@@ -1,4 +1,4 @@
-"""Finite checks for the reverse-prefix argument in paper/reverse-coding.tex.
+"""Finite checks for the reverse-prefix argument in research/drafts/sections/reverse-coding.tex.
 
 All reported probabilities and path weights are exact fractions. The checks
 exercise the finite counting lemmas. The asymptotic result uses their proofs.

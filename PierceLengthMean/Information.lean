@@ -5,7 +5,7 @@ public import Mathlib
 /-!
 # Finite information bounds for total variation
 
-The finite probability lemma used in `paper/digit-law-transition.tex`.
+The finite probability lemma used in `research/october/digit-law-transition.tex`.
 This module does not formalize the Pierce pattern intervals or the Gaussian limit.
 -/
 

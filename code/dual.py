@@ -1,4 +1,4 @@
-"""Finite arithmetic checks for the two differences in paper/dual.tex."""
+"""Finite arithmetic checks for the two differences in research/drafts/sections/dual.tex."""
 
 from collections import Counter
 from fractions import Fraction as F

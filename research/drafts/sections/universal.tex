@@ -13,105 +13,7 @@ integers $1\le m\le N$, we have $\ell_N(m)\ge 2c L/S$. In particular
 \]
 \end{theorem}
 
-\subsection{Removing factors of the denominator}
-
-At a digit $a$ of a path with current denominator $n$ and numerator
-$m$, put
-\begin{equation}\label{eq:un-step}
- h=(n,a),\qquad n'=n/h,\qquad b=a/h,\qquad m'=n'-bm .
-\end{equation}
-This preserves the ratio obtained by the original iteration, hence
-all future digits. We make no coprimality requirement on the starting
-numerator. In particular we can restart on the whole integer grid.
-Over a word $u$, write $H=(n,P_u)$ for the product of the successive
-$h$'s, $n_u=n/H$ and $B_u=P_u/H$ for the product of the $b$'s.
-These identities follow prime by prime, since each prime exponent decreases by the minimum of
-its current value and its exponent in the digit. We have $(n_u,B_u)=1$
-and the final numerator is
-\[
-              n_u C_u+(-1)^{|u|}B_u m.
-\]
-Thus in an auxiliary calculation with uniform input on all residue
-classes, the normalized output has density
-\begin{equation}\label{eq:un-density}
-              \rho_u(x)=B_u\boldsymbol1_{x\equiv C_u\bmod B_u}.
-\end{equation}
-Here the residue $x$ is the final numerator divided by $n_u$ at
-primes not dividing $n_u$. At the other primes use independent
-uniform coordinates. Equivalently we work exclusively with
-congruences of modulus coprime to $n_u$. The inputs and the tests
-are on finite products of prime power rings, with sufficient
-precision for every calculation.
-
-On a prime power coordinate the update has a simple description.
-As long as a prime $p$ divides the new denominator, the multiplier
-$b$ is a unit there, so the new numerator stays uniform. On the
-step where $p$ disappears from the denominator the normalized
-output is distributed as $1-bX$ with $X$ uniform at that prime.
-Indeed the old numerator is uniform and $n'$ is invertible there.
-Once $p$ has disappeared the normalized coordinate follows
-$x\mapsto1-a x$. These statements hold for each fixed word.
-Consequently for an interval evaluated alone, with its own current
-denominator, the density at a prime is uniform if no exponent
-beyond that of the denominator has occurred.
-
-In the common residue space the overlap for two words is
-\begin{equation}\label{eq:un-inner}
-            (B_u,B_v)\boldsymbol1_{(B_u,B_v)\mid C_u-C_v}.
-\end{equation}
-If $u,v$ end in the same suffix $\xi$, let their products of
-removed factors on the suffix be $t_1,t_2$, respectively.
-Before the suffix let their densities be given by
-\eqref{eq:un-density}, with periods $B_1,B_2$ and phases $C_1,C_2$.
-Their overlap after the suffix is exactly
-\begin{equation}\label{eq:un-suffix}
-       \frac{P_\xi}{[t_1,t_2]}\,
-       (B_1,B_2)\boldsymbol1_{(B_1,B_2)\mid C_1-C_2},
-\end{equation}
-where brackets denote least common multiple. Indeed the periods
-become $B_iP_\xi/t_i$ and the phase difference becomes
-$\pm P_\xi(C_1-C_2)$. A prime dividing $t_i$ cannot divide $B_i$.
-If one of the $t_i$ has strictly greater exponent at a prime, the
-smaller final period exponent comes from that side and imposes no
-test. At equal exponents the formula follows directly. These
-identities also hold when an initial part has been resampled,
-using the period and phase of the part after the resampling.
-
-For any $n\mid N$, call a density admissible at $n$ if it only
-depends on primes not dividing $n$. We include signed and complex
-densities here. In Fourier coordinates this requires vanishing
-unless $(d,n)=1$. Use $T_{a,n}$ for the update just described on
-such densities, from $n$ to $n/h$. It is the push by $x\mapsto1-a x$
-where $p\nmid n$, the push of the uniform coordinate by
-$x\mapsto1-bx$ where $p\mid n$, with the latter understood to
-leave the coordinate uniform if $p\mid n'$. For a word $\xi$ use
-$T_{\xi,n}$ for its composition. For arbitrary admissible $f_i$ at
-$n_i$, $i=1,2$, we have
-\begin{equation}\label{eq:un-isometry}
- \langle T_{\xi,n_1} f_1,T_{\xi,n_2} f_2\rangle
-       = \frac{P_\xi}{[t_1,t_2]}\langle f_1,f_2\rangle ,
-                    \qquad t_i=(n_i,P_\xi).
-\end{equation}
-Indeed the same proof as \eqref{eq:un-suffix} works for arbitrary
-input residue classes with respective moduli coprime to $n_i$.
-Their phases after the word are $C_\xi$ plus the previous phases
-times $(-1)^{|\xi|}P_\xi$. Use linearity in one argument and
-conjugate linearity in the other. We will only use finite sums
-of residue classes. The factor $1/[t_1,t_2]$ is also
-$\Pr(t_1\mid Z,\ t_2\mid Z)$ on a uniform residue $Z$.
-
-On the block from conductor $m$ to $d$, use the formula
-\eqref{eq:ap-b} for the \emph{original} digit $a$ provided that
-\begin{equation}\label{eq:un-block}
- g=(a,d)=(b,d),\qquad m=d/g,\qquad (m,n)=(d,n')=1 .
-\end{equation}
-The other blocks are zero. In fact at a newly released prime the
-output conductor must locally divide $b$ since the input coordinate
-was uniform. At an already free prime the multiplier is $a$.
-These facts give exactly the stated tests and the argument
-$-(a/g)x\bmod m$ of the input coefficient, with the common phase
-$e(-x/d)$. All tests depend on the conductors and digit, independently
-of which units index the coefficients.
+\input{sections/removing-factors.tex}
 
 \subsection{An ordered estimate with variable denominators}
 
@@ -508,47 +410,7 @@ $i\le3$. Apply the estimate for the maximum once more with
 zero masses to obtain \eqref{eq:un-run-signed}.
 \end{proof}
 
-\subsection{The cost of removing factors}
-
-For an integer $a$ put $a_N=\prod_{p\mid N}p^{v_p(a)}$.
-There is an absolute $C_0$ such that for $\theta=1/(4S)$,
-\begin{equation}\label{eq:un-budget}
-        \sum_{a<X}\frac{a_N^\theta}{a}\le C_0(1+\log X).
-\end{equation}
-Indeed expand $a_N^\theta$ as a divisor sum with nonnegative
-multiplicative coefficients $c(p^i)=p^{i\theta}-p^{(i-1)\theta}$
-for $p\mid N$, $i\ge1$, and zero at other prime powers.
-The factor multiplying the harmonic sum is at most
-\[
-        \sum_{d\ge1}\frac{c(d)}d
-        =\prod_{p\mid N}\left(1+\frac{p^\theta-1}
-                                    {p(1-p^{\theta-1})}\right).
-\]
-Up to $L^2$ use $p^\theta-1\ll\theta\log p$ and
-$\sum_{p\le x}\log p/p\ll1+\log x$ as in
-\eqref{eq:weighted-mertens}. Above $L^2$ there are at most
-$L/\log2$ terms each contributing $O(L^{-2+2\theta})$ to
-the logarithm of the product.
-
-Two consequences will suffice. First, the real cost of any
-failure of \eqref{eq:un-cut} in a segment at scale $T\ge S^{20}$
-is at most $C_0(1+T)\exp(-T^{1/3}/(4S))$. This is
-$O(\exp(-T^{1/5}))$ uniformly in the starting denominator.
-Together with the tests \eqref{eq:ap-good} and the cost
-$O(T e^{-T^{1/5}})$ of a repeated bin, the temporary
-restrictions cost $O(\exp(-T^{1/5}/2))$ in the real law.
-Second, for the removed factor $G=(N,P_u)$ of a real word on
-$[1,X)$, independence gives
-\[
-       \E G^\theta\le
-       \prod_{a<X}\left(1+\frac{a_N^\theta-1}{a+1}\right)
-                         \le e^{C_0(1+\log X)} .
-\]
-Consequently if $\log X\le bL/S$ with $b>0$ sufficiently
-small, then
-\begin{equation}\label{eq:un-budget-tail}
-                    \Pr(G>e^{L/3})\le e^{-L/(20S)}.
-\end{equation}
+\input{sections/factor-cost.tex}
 
 \subsection{Starting from the original grid}
 
