@@ -61,9 +61,10 @@ The literature comparison is preliminary. A search cannot certify priority.
 ## Guide for a mathematical reader
 
 1. Start with the deduction of Theorem 1.1 from Theorem 1.2. Then read
-   Section 6 using Proposition 4.1 and Lemma 5.1 as black boxes. The key point is that
-   the two laws compared at the end of a pair of intervals retain the
-   numerator. Appending further steps contracts the absolute error.
+   Section 6 using Proposition 4.1 and Lemma 5.1 as black boxes. Each
+   local comparison retains the numerator and denominator. Continuing
+   both weighted measures to the same final cutoff cannot increase
+   the sum of absolute differences.
 2. Check (2.2)–(2.9) with arbitrary common factors allowed in the input.
    Only the gcd supplied by the digits has been divided out. In particular,
    the denominator after a word can exceed the denominator in lowest terms.
@@ -79,14 +80,14 @@ The literature comparison is preliminary. A search cannot certify priority.
    writing a = hgk. The absolute errors are summed on the units before
    the block norm is taken. The scalar in (4.6) may depend on the two
    conductors. It is bounded by one and independent of the bin.
-   For the other conductors
-   the equal last digits remain after Section 3. Read (4.10)–(4.15) to
-   check that the sum over possible removed factors is made only once
-   per entire common ending. For the ordered operators,
-   [`Window.one_step`](verification/PierceSharpRecurrence.lean)
-   gives (4.12)–(4.13) and
-   [`Window.whole_ending`](verification/PierceWholeEnding.lean)
-   gives (4.15). The final cutoff can depend on the output divisor.
+   In Section 4.2, [`Window.fee`](verification/PierceGap.lean) assigns
+   the three error terms to each output divisor independently of the cutoff.
+   [`Window.one_step`](verification/PierceSharpRecurrence.lean) gives
+   (4.12)–(4.13). Check in [`Window.whole_ending`](verification/PierceWholeEnding.lean)
+   that (4.15) sums over removed factors just once per common ending,
+   even when the cutoff depends on the output divisor.
+   [`Window.sharp_restart`](verification/PierceSharpPowers.lean) splits
+   the proof of (4.4) at four steps.
 5. Lemma 5.1 controls the initial density by ranking possible predecessors
    at fixed gcds. The progression for a digit constrains the next auxiliary
    divisor. Check how the threshold in the backward induction absorbs
@@ -183,8 +184,8 @@ archives.
 
 | File | SHA-256 |
 | --- | --- |
-| PDF | `132ba0006efc5a4e7c85e240b43466e350deffd3b7e1cb298b71f8b416854929` |
-| LaTeX source archive | `1772c055848a2a54e79a46ca7f4aa8e27ca6d507d24a9fd1c5c6735337ffc178` |
+| PDF | `2dbefa755e0f65cd3ec6b528c86794c6a7c609841bbe5bc5a342b076a8573ca9` |
+| LaTeX source archive | `db157713fd7fffea85766eadfdcd960d5d66c9ed6ceb9d96cbfaf51dbfa1652c` |
 | Supplement archive | `bfb85088e2b0ee8baf923d7ae11106ee71134bab0644c1dbc99593520aed375b` |
 | Proof export | `3aecdaca4229abf200dd4363b594b9edeb1fcf933106300a3cb08092cf39d29c` |
 

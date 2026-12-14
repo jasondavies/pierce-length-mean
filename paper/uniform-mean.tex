@@ -484,18 +484,18 @@ and at most $T^{20}$ digits follow. Each step increases the
 conductor by a factor at most $e^T$, so the projection has no
 effect in this range.
 
-Within this range we average over short intervals called \emph{bins}.
-In Section~\ref{sec:transfer} these refine the cells of
-Theorem~\ref{thm:comparison}.
-A bin $I$ with left endpoint $Y$ has length between
-$Y e^{-\gamma T}$ and $8Y e^{-\gamma T}$. Give it weights
+A \emph{bin} is a half-open interval $I=[Y,Y')$ in this range
+with integer endpoints and length between $Y e^{-\gamma T}$ and
+$8Y e^{-\gamma T}$. In Section~\ref{sec:transfer} the bins refine
+the cells of Theorem~\ref{thm:comparison}. Give each bin weights
 \[
       p_a=\frac{1/a}{\sum_{b\in I}1/b}\qquad(a\in I).
 \]
 We restrict to digits satisfying
 \begin{equation}\label{eq:good}
  \Omega_{>T^{1/10}}(a)\le \xi T/\log T,\qquad
-          \log l\le 0.0005T\quad(l^2\mid a),
+          \log l\le 0.0005T\quad\text{for every integer }l\ge1
+          \text{ with }l^2\mid a,
 \end{equation}
 where $\Omega_{>z}$ counts prime factors above $z$ with multiplicity.
 We keep the original weights after any deletions. Writing $a=l^2s$
@@ -530,9 +530,8 @@ $(a,d)=g$. Split $K=K^++K^-$ according as
                g\ge Y e^{-\eta T}\quad\text{or}\quad
                g<Y e^{-\eta T},\qquad \eta=10^{-4}.
 \end{equation}
-Call $d>e^{T/20}$ high and the other conductors low.
-Let $P_{\rm hi}$ project onto the high conductors.
-For $K$ and its restrictions,
+Let $P_{\rm hi}$ project onto the high conductors $d>e^{T/20}$.
+The rest are low. For $K$ and its restrictions,
 \begin{equation}\label{eq:basic}
        \sum_{d,g}\|K_{d,g} f_{d/g}\|_2^2
              \le e^{O(\xi T)}\|f\|_2^2,\qquad
@@ -553,13 +552,9 @@ eligible divisors $g$ of each $d$.
 \subsection{Small gcd in the last step}
 
 \begin{lemma}\label{lem:small}
-Let $K_1,K_2$ be two bin averages at scale $T$. Then
-\[
-                  \|K_2^-P_{\rm hi}K_1\|_{2\to2}
-                                \le e^{-cT}
-\]
-for some absolute $c>0$. In particular one may restrict $K_1$
-to either part in \eqref{eq:split}.
+For two bin averages $K_1,K_2$ at scale $T$ we have
+$\|K_2^-P_{\rm hi}K_1\|_{2\to2}\le e^{-cT}$ for some absolute
+$c>0$, even if $K_1$ is restricted to either part in \eqref{eq:split}.
 \end{lemma}
 \begin{proof}
 Fix the successive conductors $l\mid m\mid d$, with
@@ -583,32 +578,33 @@ We have suppressed the unit factor $\chi(-1)$. Each $v=a/g$
 inherits \eqref{eq:good}, and the rescaled convolution has norm
 at most $e^{O(\gamma T)}$.
 
-Take $\lambda=10^{-7}$. Suppose $Z\ge e^{\eta T}$. For every
-$n\mid m'$ with $n\ge e^{0.001T}$, each coset of the characters
-pulled back from $U_n$ contains at most $n^{1/10}$ characters with
-$|S(\chi)|>e^{-\lambda T}$. To prove this take
-$r=\lceil\log n/\log Z\rceil$. Then
-$rT\le 10^4\log n+T\le 11000\log n$ and $\log r=O(\log T)$,
-since $n\le\exp(T^{50})$.
-By character orthogonality on $U_n$ the sum of $|S|^{2r}$ in the coset
-is at most
+Call $\chi$ exceptional if $|S(\chi)|>e^{-\lambda T}$, $\lambda=10^{-7}$.
+Suppose $Z\ge e^{\eta T}$ and $n\mid m'$ with $n\ge e^{0.001T}$.
+Each coset of the characters pulled back from $U_n$ contains at most
+$n^{1/10}$ exceptional characters. Indeed $r=\lceil\log n/\log Z\rceil$
+satisfies $rT\le10^4\log n+T\le11000\log n$ and $\log r=O(\log T)$
+since $n\le\exp(T^{50})$. By orthogonality on $U_n$ the sum of
+$|S|^{2r}$ in the coset is at most
 \begin{equation}\label{eq:moment}
       n e^{O(\gamma rT)} Z^{-2r} Z^r (1+Z^r/n)
                          \max_w \tau_r(w).
 \end{equation}
-Here $\tau_r(w)$ counts ordered factorizations into $r$ positive
-integers and $w$ ranges over products of $r$ allowed $v$'s.
-Indeed the first tuple fixes the product of the second tuple
-modulo $n$, and the character translating the coset does not affect
-the absolute bound. Small primes up to $T^{1/10}$ contribute
-at most $(1+4T)^{rT^{1/10}}$ to $\tau_r(w)$, and at most
-$r\xi T/\log T$ other prime copies can each be assigned in at most
-$r$ ways. Thus $\tau_r(w)=e^{O(\xi rT)}$ uniformly. Multiply
-\eqref{eq:moment} by $e^{2\lambda rT}$ and use $Z^r\ge n$.
-The result is at most $2n^{0.0022+O(\xi)}\le n^{1/10}$
-after choosing $\xi$ sufficiently small.
+Here $w$ ranges over products of $r$ allowed $v$'s and $\tau_r(w)$
+counts ordered factorizations into $r$ positive integers. The first
+tuple fixes the second product modulo $n$, leaving at most $1+Z^r/n$
+choices. The translating character has modulus one. For $p\le T^{1/10}$
+the exponent $E=v_p(w)\le rT/\log 2$ admits
+\[
+ \binom{E+r-1}{r-1}\le\binom{E+r}{r}
+ \le \big[(1+E/r)e\big]^r\le(1+4T)^r
+\]
+allocations for large $T$. By \eqref{eq:good} at most $r\xi T/\log T$
+prime factors remain, each with $r$ choices. Thus
+$\tau_r(w)\le(1+4T)^{rT^{1/10}}r^{r\xi T/\log T}=e^{O(\xi rT)}$.
+Since $Z^r\ge n$, multiplying \eqref{eq:moment} by $e^{2\lambda rT}$
+gives at most $2n^{0.0022+O(\xi)}\le n^{1/10}$ for small $\xi$.
 
-Call these characters exceptional. The second bin has
+The second bin has
 $Z\ge e^{\eta T}$ by \eqref{eq:split}, so its nonexceptional
 part contributes at most $e^{-\lambda T+O(\gamma T)}$ to the
 rescaled norm. We treat the exceptional part in two cases.
@@ -680,9 +676,9 @@ orthogonally onto functions on $U_m$ of the form
                   e(-rx/m)F(x\bmod m/D).
 \]
 Adding a multiple of $D$ to $r$ leaves this space unchanged.
-For rational $r$ we require its denominator to be coprime to
-$D$. In this section $D$ denotes a divisor, independently of
-the cell ratio in Theorem~\ref{thm:comparison}.
+For rational $r$ we use its residue modulo $D$, requiring its
+denominator to be coprime to $D$. Here $D$ is unrelated to the
+cell ratio in Theorem~\ref{thm:comparison}.
 The fibers of $U_m\to U_{m/D}$ have size
 $h=\ph(m)/\ph(m/D)\ge\ph(D)$. On each fiber these phases are
 the restrictions of the $D$ additive characters on all lifts,
@@ -820,9 +816,9 @@ $g=(a,d)$ is eligible and $a/g\le2e^{\eta T}$. We have
 \end{equation}
 Indeed $\|h\|_{\max}\le e^{O(\xi T)}$, the squared norm of
 the restricted digit operator is at most $a$, and
-$\sum_{a<R} w_a(R)^2a\le\sum_{a<R}a/R^2<1/2$. The bound also holds for the sum
-of squares after splitting each vector into pieces by the
-preceding gcd $k\mid d/g$. Use the first bound of
+$\sum_{a<R} w_a(R)^2a\le\sum_{a<R}a/R^2=(R-1)/(2R)<1/2$.
+The same bound holds after splitting each vector by the preceding
+gcd $k\mid d/g$ and summing the squared norms. Use the first bound of
 \eqref{eq:basic} on the preceding step, averaging over bins,
 then apply $T_a$ separately to the vector at each $k$.
 
@@ -1210,20 +1206,27 @@ Apply Lemma~\ref{lem:distinct}, sum and take square roots to get
 \end{align}
 for an absolute $c_1>0$.
 
-Take $V=F_{j-2}$. To recover $F_j$ we must add $\cK^-F_{j-1}$
-and $\cK^+\cK^-F_{j-2}$. We must also replace $\cK^+V$ by
-$F_{j-1}$ inside $D_R$. By \eqref{eq:diag-error} the latter
-error costs at most $\sum_{h\mid N}1/h\ll S$ times the bound
-for $\cK^-F_{j-2}$ after summing over outputs.
+Take $V=F_{j-2}$ and put $E_i=\cK^-F_{i-1}$. To recover $F_j$
+add $E_j+\cK^+E_{j-1}$. Replacing $\cK^+V$ by $F_{j-1}$ inside
+$D_R$ costs at most $D_R(E_{j-1};c)$. Thus \eqref{eq:diag-error}
+and \eqref{eq:plus} give \eqref{eq:rec} with
+\[
+ \begin{aligned}
+ v_{j,s}={}&\|(E_j+\cK^+E_{j-1})_s\|_{\max}
+       +\sum_{\substack{rh=s\\h\le H}}\frac{\|(E_{j-1})_r\|_{\max}}h\\
+ &+e^{-c_1T}\sum_{\substack{rh_1h_2=s\\h_1,h_2\le H}}\|V_r\|_{\max}.
+ \end{aligned}
+\]
+Each maximum runs over all cutoffs, so $v_{j,s}$ is independent
+of $R,c$. Summing over $s$ introduces a factor at most
+$\sum_{h\mid N}1/h\ll S$ in the second term and $H^2$ in the third.
 
-For $i=j,j-1$ split $\cK^-F_{i-1}$ by input conductor.
+For $i=j,j-1$ split $E_i$ by input conductor.
 The high part $\cK^-P_{\rm hi}\cK F_{i-2}$ has $M$-norm at
 most $H^2 e^{-cT}M_{i-2}$ by Lemma~\ref{lem:small}. A further
 $\cK^+$ costs $e^{O(\xi T)}$ by \eqref{eq:basic}. For the low
 part use \eqref{eq:low-end} with $i-1\ge2$, including the extra
-step if needed. Take suprema at each output and group the errors
-in \eqref{eq:plus} and \eqref{eq:diag-error} by the index of $c$.
-This gives \eqref{eq:rec}--\eqref{eq:v} since $M_0=\|f\|_*$,
+step if needed. This gives \eqref{eq:v} since $M_0=\|f\|_*$,
 $B_{j-1}(f)\le B_{j-2}(f)$, $S\le25\log T$ and $\xi$ is
 sufficiently small.
 
@@ -1319,16 +1322,19 @@ sets the coefficient at conductor one to zero. Each other
 coefficient is bounded by the sum of the original word
 probabilities reaching $r$.
 
-To bound $M_i$ for $0\le i\le4$, first propagate $g$.
+For $0\le i\le\min(4,j)$ we have $j_0+i\le T^{20}$.
+To bound $M_i$, first propagate $g$.
 By positivity in residue space we can drop the scalars and
 $\omega$ and sum over all splits of $j_0+i$ between the intervals.
 The resulting majorant is the positive average on the joined
 interval from uniform residues, of $M$-norm at most $T^{5.06}$.
 The subtracted family starts at conductor one with total norm
 at most one, giving the same bound. Thus $M_i\le2T^{5.06}$.
-Start \eqref{eq:whole} at stage four with
-$v_{4,r}=\sup_R\|F_{4,r,R}\|_2$. For every $j\ge5$ we have
-$B_{j-2}(f)\le1$ in \eqref{eq:v}. The same maximum estimate
+For $j\le4$ this proves \eqref{eq:pair}, since
+$2T^{5.06}\le T^{5.59}(3/4)^4$ for large $T$.
+For $j\ge5$ start \eqref{eq:whole} at stage four with
+$v_{4,r}=\sup_R\|F_{4,r,R}\|_2$. Now $B_{i-2}(f)\le1$
+in \eqref{eq:v} for $5\le i\le j$. The same maximum estimate
 therefore costs at most $T^{5.56+o(1)}$, proving \eqref{eq:pair}.
 \end{proof}
 
@@ -1668,10 +1674,17 @@ $e^{100\xi s+s(k-l)}$. Dividing by the claimed bound gives
              \le (j+1)^2 e^{100\xi s-s/2}(1+s)\le1 .
 \]
 
-At any range endpoint $Y\le R_0$, restrict the part of $Z$
-up to $Y$ to be at most $E$. For each total count the sum of
-output norms is at most $e^{E+10^{-9}\log Y}$. At $R_*$,
-Lemma~\ref{lem:reverse} with $C_1=2$ gives at most $e^E$.
+At each range endpoint $Y\le R_0$, retain only prefixes whose
+contribution to $Z$ below $Y$ is at most $E$. For each fixed count
+up to $1.30t$ we claim that the sum of output norms is at most
+$e^{E+10^{-9}\log Y}$.
+
+At $R_*$ each retained word of length $j$ satisfies
+$1\le\prod_{a\in u_*}\tau(a)\le e^E/b^j$. Thus $b^j\le e^E$,
+and Lemma~\ref{lem:reverse} with $V_0=e^E/b^j$ and $C_1=2$ gives
+\[
+              \sqrt{V_0}\,b^j=e^{E/2}b^{j/2}\le e^E .
+\]
 To append a range with $s=\log Y$, fix $j,k$ and apply induction
 at the previous endpoint, whose logarithm is at most $0.92s$.
 The remaining budget $E-sk$ cancels the factor $e^{sk}$.
@@ -1782,12 +1795,13 @@ all local restrictions, gives total error
 $O(e^{-ct}+e^{-0.033W})$ for each grid comparison.
 
 \begin{proof}[Completion of the weighted comparison]
-Let $\mathcal L_Y$ be the weighted law of $(\mathbf J_D(X),G_M)$
+Let $\mathcal L_Y$ be the weighted measure on $(\mathbf J_D(X),G_M)$
 obtained by drawing an independent prefix on $[1,Y)$ and
 running the algorithm on $[Y,X)$ from the resulting open
-grid with the above masses. Require open output at $X$.
-Thus $\mathcal L_1$ is the weighted grid law restricted to
-open outputs.
+grid with the above masses. Keep only open outputs at $X$,
+without renormalizing. Thus $\mathcal L_1$ is the weighted grid
+measure restricted to open outputs. For $\omega=1$ all the
+$\mathcal L_Y$ are subprobability measures.
 
 For each triple compare $\mathcal L_A$ and $\mathcal L_Y$
 by fixing the independent prefix below $A$. If it removes more
@@ -1832,7 +1846,9 @@ Otherwise, with the other arguments of the test $f$ fixed,
 \[
  f(i_p)=f(e)+\sum_{i=0}^{e-1}(f(i)-f(e))\one_{v_p(P_u)=a+i}.
 \]
-For $q$ larger than $a+e$ and every possible $v_p(P_u)$,
+Choose an integer $q>\max\{a+e,\sum_{1\le d<X}v_p(d)\}$.
+Each digit occurs at most once, so $v_p(P_u)$ and $a+i$ both
+lie in $[0,q)$. Fourier orthogonality gives
 \[
  \one_{v_p(P_u)=a+i}=\frac1q\sum_{j=0}^{q-1}
             e\big((v_p(P_u)-a-i)j/q\big).
