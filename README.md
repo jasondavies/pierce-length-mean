@@ -1,6 +1,6 @@
 # A $\log N/\log\log N$ lower bound for the mean length of finite Pierce expansions
 
-[Paper](paper/uniform-mean.pdf) · [LaTeX source](paper/uniform-mean.tex) · [Review guide](PUBLICATION.md) · [Lean proofs](verification/README.md)
+[Hexagon 2612.02005](https://hexagonmath.org/2612.02005) · [PDF](paper/uniform-mean.pdf) · [LaTeX source](paper/uniform-mean.tex) · [Review guide](PUBLICATION.md) · [Lean proofs](verification/README.md)
 
 Choose $m$ uniformly from $1,\ldots,N$ and iterate $m \leftarrow N \bmod m$
 until zero. The number of divisions is the length of the Pierce expansion
