@@ -6,7 +6,7 @@ identities and do not implement asymptotic choices of constants.
 from collections import Counter
 from fractions import Fraction
 import json
-from math import log, prod
+from math import fsum, log, prod
 
 from dyadic import trajectory, v2
 from residue_profile import limiting_profile
@@ -103,12 +103,12 @@ def row(k, d, h, odd, modulus=315):
                 visits=sum(full.values()), visits_among_last_h=sum(capped.values()),
                 visits_in_exception=sum(full[m] for m in bad),
                 capped_visits_in_exception=sum(capped[m] for m in bad),
-                total_baseline=sum(baseline),
-                capped_absolute_error=sum(abs(capped[m]/size-b)
-                                          for m, b in zip(band, baseline)),
-                absolute_error_off_exception=sum(abs(full[m]/size-b)
-                                                 for m, b in zip(band, baseline)
-                                                 if m not in bad))
+                total_baseline=fsum(baseline),
+                capped_absolute_error=fsum(abs(capped[m]/size-b)
+                                           for m, b in zip(band, baseline)),
+                absolute_error_off_exception=fsum(abs(full[m]/size-b)
+                                                  for m, b in zip(band, baseline)
+                                                  if m not in bad))
 
 
 def examples():
