@@ -32,6 +32,13 @@ import PierceOmissions
 import PierceAtoms
 import PierceRetain
 import PierceComplex
+import PierceTilt
+import PierceBudget
+import PierceFixed
+import PierceCounts
+import PierceLocal
+import PierceScales
+import PierceCombine
 
 -- PierceResidues
 #print axioms PierceResidues.split_gcd
@@ -648,3 +655,111 @@ import PierceComplex
 #print axioms PierceResidues.Paper.coeff_total
 #print axioms PierceResidues.Paper.terms_eval
 #print axioms PierceResidues.Paper.residue_transfer
+
+-- PierceTilt
+#print axioms PierceResidues.Paper.tilt_nonneg
+#print axioms PierceResidues.Paper.tilt_zero
+#print axioms PierceResidues.Paper.gcdWeight_multiple
+#print axioms PierceResidues.Paper.tilt_multiples
+#print axioms PierceResidues.Paper.tilt_log
+#print axioms PierceResidues.Paper.tilt_step
+#print axioms PierceResidues.Paper.tilt_general
+#print axioms PierceResidues.Paper.rate_bound
+#print axioms PierceResidues.Paper.rate_small
+#print axioms PierceResidues.Paper.tilt_small
+
+-- PierceBudget
+#print axioms PierceResidues.Paper.moment_product
+#print axioms PierceResidues.Paper.gcd_product
+#print axioms PierceResidues.Paper.log_gain
+#print axioms PierceResidues.Paper.excess_weight
+#print axioms PierceResidues.Paper.gain_moment
+#print axioms PierceResidues.Paper.gain_budget_arithmetic
+#print axioms PierceResidues.Paper.gain_budget
+#print axioms PierceResidues.Paper.prefix_loss
+
+-- PierceFixed
+#print axioms PierceResidues.Paper.log_slow
+#print axioms PierceResidues.Paper.slow_constant
+#print axioms PierceResidues.Paper.exp_absorb
+#print axioms PierceResidues.Paper.scale_top
+#print axioms PierceResidues.Paper.fixed_growth
+#print axioms PierceResidues.Paper.gcdRate_nonneg
+#print axioms PierceResidues.Paper.fixed_budget
+
+-- PierceCounts
+#print axioms PierceResidues.Paper.log_three_quarters
+#print axioms PierceResidues.Paper.log_thirteen_tenths
+#print axioms PierceResidues.Paper.prob_eq
+#print axioms PierceResidues.Paper.prob_indicator
+#print axioms PierceResidues.Paper.prob_mono
+#print axioms PierceResidues.Paper.prob_union
+#print axioms PierceResidues.Paper.prob_left
+#print axioms PierceResidues.Paper.prob_right
+#print axioms PierceResidues.Paper.count_threshold
+#print axioms PierceResidues.Paper.width_nonneg
+#print axioms PierceResidues.Paper.lower_loss
+#print axioms PierceResidues.Paper.upper_loss
+#print axioms PierceResidues.Paper.log_product_upper
+#print axioms PierceResidues.Paper.count_split
+
+-- PierceLocal
+#print axioms PierceResidues.Paper.loss_counts
+#print axioms PierceResidues.Paper.filtered_loss
+#print axioms PierceResidues.Paper.sampling_sizes
+#print axioms PierceResidues.Paper.retained_sizes
+#print axioms PierceResidues.Paper.residuePair.bound
+#print axioms PierceResidues.Paper.last_interval
+#print axioms PierceResidues.Paper.pairBound.mono
+#print axioms PierceResidues.Paper.lastBound.mono
+
+-- PierceScales
+#print axioms PierceResidues.Paper.level_eq
+#print axioms PierceResidues.Paper.level_add
+#print axioms PierceResidues.Paper.level_succ
+#print axioms PierceResidues.Paper.level_mul
+#print axioms PierceResidues.Paper.level_mono
+#print axioms PierceResidues.Paper.level_width
+#print axioms PierceResidues.Paper.level_round
+#print axioms PierceResidues.Paper.level_cutoff
+#print axioms PierceResidues.Paper.sqrt_log_large
+#print axioms PierceResidues.Paper.room_eventually
+#print axioms PierceResidues.Paper.Room.L_pos
+#print axioms PierceResidues.Paper.Room.x_pos
+#print axioms PierceResidues.Paper.Room.small
+#print axioms PierceResidues.Paper.Room.ratio
+#print axioms PierceResidues.Paper.Room.gap_small
+#print axioms PierceResidues.Paper.Room.gap_product
+#print axioms PierceResidues.Paper.schedule_exists
+#print axioms PierceResidues.Paper.Schedule.posD
+#print axioms PierceResidues.Paper.Schedule.posA
+#print axioms PierceResidues.Paper.Schedule.first_order
+#print axioms PierceResidues.Paper.Schedule.order
+#print axioms PierceResidues.Paper.Schedule.terminal
+#print axioms PierceResidues.Paper.Schedule.width_first
+#print axioms PierceResidues.Paper.Schedule.width_pair
+#print axioms PierceResidues.Paper.Schedule.width_total
+#print axioms PierceResidues.Paper.Schedule.width_final
+#print axioms PierceResidues.Paper.Schedule.product_first
+#print axioms PierceResidues.Paper.Schedule.product_at
+#print axioms PierceResidues.Paper.Schedule.product_pair
+#print axioms PierceResidues.Paper.Schedule.product_final
+#print axioms PierceResidues.Paper.Schedule.big_scale
+#print axioms PierceResidues.Paper.Schedule.close_scale
+#print axioms PierceResidues.Paper.Schedule.first_scale
+#print axioms PierceResidues.Paper.Schedule.first_length
+#print axioms PierceResidues.Paper.Schedule.count_bound
+
+-- PierceCombine
+#print axioms PierceResidues.Paper.perStep_pos
+#print axioms PierceResidues.Paper.finalRate_pos
+#print axioms PierceResidues.Paper.Room.smallLoss
+#print axioms PierceResidues.Paper.Room.totalLoss
+#print axioms PierceResidues.Paper.Schedule.end_small
+#print axioms PierceResidues.Paper.Schedule.firstBound
+#print axioms PierceResidues.Paper.Schedule.nextBound
+#print axioms PierceResidues.Paper.Schedule.terminalBound
+#print axioms PierceResidues.Paper.Schedule.interior
+#print axioms PierceResidues.Paper.large_of_local
+#print axioms PierceResidues.Paper.comparison_of_local
+#print axioms PierceResidues.Paper.main_of_local

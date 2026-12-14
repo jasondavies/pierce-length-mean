@@ -6,7 +6,7 @@ missing. Lean proves every part of Theorem 1.2 in the subrange
 17(log X)² ≤ log N and proves the short-length tail unconditionally. For
 larger cutoffs the project includes moment bounds, projections, estimates
 for pairs of Fourier blocks and the iteration under explicit hypotheses.
-The audit covers all 552 named public theorems in 32 proof modules,
+The audit covers all 646 named public theorems in 39 proof modules,
 including auxiliary lemmas. The Python examples test identities on small
 finite sets.
 
@@ -65,6 +65,12 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | (6.6) | `PierceAtoms.lean`, `run_atoms`, `fresh_atoms`, `pair_identity` | Exact residue formulas for both experiments on a retained set of words. |
 | Section 6.4 | `PierceRetain.lean`, `Retain.pair`, `Retain.last` | Remove restrictions locally using the real loss and a bound on the product of retained digits. Includes the final interval. |
 | (6.7) and Section 6.4 | `PierceComplex.lean`, `complex_sampling`, `sample_family`, `residue_transfer` | Complex sampling summed over records, converting a bound for the sum of residue norms into a comparison on the retained grid. |
+| (6.1)–(6.2) | `PierceTilt.lean`, `tilt_step`, `tilt_general`, `tilt_small`, and `PierceBudget.lean`, `gain_moment`, `prefix_loss` | The harmonic estimate with von Mangoldt weights, and the cost of a denominator below exp(0.90 L) on any prefix of a permitted subgrid. |
+| Section 6.1 | `PierceFixed.lean`, `fixed_budget` | The harmonic cost of a large individual gcd at any T ≥ exp(0.04 S). |
+| Section 6.2 | `PierceCounts.lean`, `prob_left`, `prob_right`, `upper_loss`, `lower_loss` | Real count tails with explicit rates and their marginal laws on subintervals. |
+| Sections 6.2–6.4 | `PierceLocal.lean`, `residuePair.bound`, `last_interval` | Remove count restrictions, bound the sampling and omission errors, and compare the last interval without a residue hypothesis. |
+| Section 6.2 | `PierceScales.lean`, `schedule_exists`, `Schedule.product_pair`, `Schedule.product_final` | A complete choice of the comparison intervals, including all rounding and product margins. |
+| Section 6 | `PierceCombine.lean`, `LocalEstimates`, `large_of_local`, `comparison_of_local`, `main_of_local` | Deduce the two main theorems from the two local residue estimates at the initial and later scales. |
 | (2.2)–(2.4) | `PierceGrid.lean`, `affine_formula`, `inverse`, `grid_iff` | Given a strictly interior endpoint and an increasing list in the interval, the congruence is equivalent to the existence of a unique integer input. `Trace` uses the ordinary floor quotient and remainder. |
 | (2.5)–(2.7) | `PierceResidues.lean`, `run_formula`, `run_admissible`, `compatible_iff`, `common_ending` | The new denominator and modulus, coprimality, and the overlap of two residue classes after any shared word of positive digits, with the lcm cleared. |
 | (2.9) | `PierceResidues.lean`, `conductor_test` | The exact divisibility criterion for a Fourier block on a class. |
@@ -85,7 +91,7 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | After (6.7) | `PierceTransfer.lean`, `sample_abs`, `sample_records` | Absolute error on open grids with varying denominators and moduli. Each record has its own index set. The bound on the total mass of the coefficients and the upper bounds on the moduli are hypotheses. |
 | Section 6.4 | `PierceTransfer.lean`, `Transfer.contraction`, `Transfer.mixing`, `Transfer.accumulate`, `Transfer.restore` | Unweighted finite laws on states with possible discards, prefix weights with sum at most one, sum of replacement errors and restoration of omitted mass. See `PierceRun` for the actual complex-weighted transitions. |
 
-The eighteen files through `PierceComplex` use the namespace `PierceResidues.Paper`.
+The first twenty-five files through `PierceCombine` use the namespace `PierceResidues.Paper`.
 The function `len` counts positive remainders, `cut` returns the actual
 digit list below the cutoff and the next remainder, and `digits` forgets
 the order of this strictly increasing list. The uniform means `Q` and
@@ -161,11 +167,14 @@ choice of projection divisors and the full estimates (3.7) and (3.10),
 the weighted sieve and error terms (4.5), (4.7), (4.9), the verification
 of the hypotheses of the ordered iteration including (4.13), and the
 centered restart. Lemma 5.1 has a formal arithmetic core. The reverse
-probabilities, denominator and count estimates, interval choices and
-the residue norm bounds for the first and later comparisons are still
-needed to prove `LargeComparison`. This proposition asks only for the
-weighted law at the subgrid denominator and termination on the full
-grid in the range 17(log X)² > log N.
+probabilities, the remaining exceptional-bin estimates, extraction
+of the count vectors and the residue norm bounds for the first and
+later comparisons are still needed to prove `LocalEstimates`. Read
+`firstEst` and `laterEst` in `PierceCombine` and `residuePair` in
+`PierceLocal` for the exact statements. The latter includes a real
+loss bound for discarded words before imposing the count tests. The
+application of the count tests and all steps from there to both main
+theorems are verified, conditional on these estimates.
 The normal limit and simultaneous coupling following the proof of
 Theorem 1.1 are also outside this check.
 

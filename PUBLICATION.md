@@ -98,8 +98,9 @@ The literature comparison is preliminary. A search cannot certify priority.
    The first admits a subexponential prefactor. The later pairs need the
    polynomial prefactor of (4.4). The junction then advances one cell
    at a time. Each comparison removes its own
-   temporary restrictions before the continuation is appended, even
-   at a repeated right endpoint. The open grids have mass at most one.
+   temporary restrictions before the continuation is appended. Hence
+   the right endpoints can decrease after the first comparison. The
+   open grids have mass at most one.
    In (6.7) the sum over records of the absolute coefficient masses is
    at most two. This prevents a loss from the number of output records.
 7. Section 6.5 explains why knowing the gcd at the reduced denominator
@@ -110,8 +111,9 @@ The literature comparison is preliminary. A search cannot certify priority.
 
 ## Numerical margins in the proof
 
-- The moment for G uses θ = 1/(4S). The exponent 2/96 from (6.1)
-  is less than 0.09/4 − 1/1000, giving the loss bound (6.2). A subgrid
+- The moment for G uses θ = 1/(6S). By (6.1) the harmonic excess
+  at θ is at most the unweighted harmonic sum. The exponent 1/96
+  is less than 0.09/6 − 1/1000, giving the loss bound (6.2). A subgrid
   with log denominator ≥ 0.99L retains log denominator ≥ 0.90L under
   that cut.
 - The refinement after (4.8) has a local majorant tending to one at
@@ -122,8 +124,8 @@ The literature comparison is preliminary. A search cannot certify priority.
 - For x ≤ L/(96 S) the final width W is at least 32 S. The loss
   0.75 log(4/3) − 0.0001 − 11/64 exceeds 0.033 in (6.5), and
   0.033 × 32 exceeds 1. This absorbs O(L) comparisons.
-- With at most 1.30(W + log D) digits, the log of a word product
-  is at most (1.30/3 + o(1))L. In the sampling error, 0.44 is
+- After the first comparison, at most 1.30(W + log D) digits give
+  a log product bounded by 1.30(1/3 + 1/1000 + o(1))L. In the sampling error, 0.44 is
   strictly below half of 0.90. The upper range in Theorem 1.2
   then leaves room to prove the lower tail up to L/(99 S) and
   the mean bound with denominator 100.
@@ -166,9 +168,10 @@ requires the same TeX environment. The scripts pin the PDF date and archive
 metadata. A TeX distribution or font change can change the PDF bytes.
 The Lean verification proves the deduction of Theorem 1.1 from Theorem
 1.2 and the short-length estimate on both grids. It proves Theorem 1.2
-when 17(log X)² ≤ log N. For larger cutoffs it verifies the transfer
-of local residue bounds to the actual grid and the recovery of both
-gcds under explicit hypotheses. The supplement lists the remaining
+when 17(log X)² ≤ log N. For larger cutoffs the Lean proof reduces
+both theorems to the two local estimates in Section 6.3. The denominator
+and count bounds, choice of intervals, grid transfer and recovery of
+both gcds are included. The supplement lists the remaining
 estimates. Independent review remains necessary.
 
 ## Author decisions before circulation
