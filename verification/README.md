@@ -4,9 +4,10 @@
 is an explicit proposition in the project. A complete proof of it is still
 missing. Lean proves every part of Theorem 1.2 in the subrange
 17(log X)² ≤ log N and proves the short-length tail unconditionally. For
-larger cutoffs the project includes the two-bin estimates, the ordered product
-bound (4.3) and its improvement for input at conductor one.
-The audit covers all 1,404 named public theorems in 133 proof modules,
+larger cutoffs `main_of_initial` and `comparison_of_initial` reduce both
+theorems to the first comparison in Section 6.3. The later comparisons
+are proved in `later_est`.
+The audit covers all 1,571 named public theorems in 160 proof modules,
 including auxiliary lemmas. The Python examples test identities on small
 finite sets.
 
@@ -106,6 +107,11 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | (4.10)–(4.15) | `PierceOrdered.lean`, `equal_digit_complex`, `diagonal_complex`, `diagonal_error`, `Bounds.step`, `Bounds.decay` | Complex overlap, the diagonal error with its 1/h weight, and iteration from the component bounds through the final geometric estimate. |
 | (4.12)–(4.14) | `PierceSplitRun`, `PiercePaths`, `PierceConditions`, `PierceOffDiag`, `PierceSelected`, `PierceBlend`, `PierceRange`, `PierceEqual`, `PierceGap` | The actual two-step families, off-diagonal estimate, common projection, and the recurrence including the missing diagonal term. |
 | Proposition 4.1 | `PierceExpel`, `PierceTotalFee`, `PierceIterate`, `PierceRunCost`, `PiercePointRun` | `Window.general_run` and `Window.point_run` with costs exp(100 ξ T) and T^5.06. `Window.restart_run` uses the explicit hypotheses `Start` and `hi` on the centered input and its first five norms. |
+| Section 4 | `PierceBundle`, `PierceGates`, `PiercePaint`, `PierceSparse`, `PierceLastWord`, `PierceExactRun` | Composition of word sums with denominator tests. `Window.frame_value` identifies the actual ordered recurrence with the sum on a fixed count. |
+| Proposition 4.1 | `PiercePositive`, `PierceCenter`, `PierceSeed`, `PierceJoined`, `PierceJointCost`, `PierceBegin`, `PierceRestart` | `Window.centered_batch` proves the centered estimate with factor T^5.59 after the preceding word sum. |
+| Section 6.3 | `PierceDifference`, `PierceTotals`, `PierceJunction`, `PierceFinishPair` | `centered_identity` identifies the phase sums exactly. `finish_pair` recovers the two histograms, including the count tests. |
+| Sections 4 and 6.3 | `PierceTiling`, `PierceMesh`, `PierceTileCells`, `PierceClean`, `PierceBadDigits`, `PierceMulti`, `PierceRare`, `PierceCleanLoss` | Existence of a subdivision respecting cell phases, the exponential moment on exceptional bins and the cost of excluding every such bin on one scale. |
+| Section 6.3 | `PierceLater`, `PierceLaterEst`, `later_est` | The later comparisons with rate exp(−0.033 W) and the uniform real loss for all entering denominators dividing N. |
 | Lemma 5.1 | `PierceRanks`, `PierceTokens`, `PierceForward`, `PierceLift`, `PierceBackward` | The reciprocal rank bound, the progression with its first term, the induction at the threshold max(previous digit + 1, current divisor), and the reverse estimate at each output. |
 | Lemma 5.1 | `PiercePeriods`, `PierceInitialNorm`, `PierceEarly`, `initial_norm` | The full norm bound with C₁ = 2, for any subset of words of a fixed length with bounded divisor product, and complex coefficients bounded in absolute value by the real word law. A finite common period gives the exact Gram form. |
 | Lemma 5.1 | `PierceInitial.lean`, `competitor`, `initial_progression`, `same_progression`, `initial_divides` | Integer lifts of the reverse choices, the unit coefficient and the single progression for the preceding digit, and pairwise coprimality of the recovered factors whose product divides the initial numerator. |
@@ -187,24 +193,15 @@ elsewhere. At a bin boundary this is the paper’s recurrence.
 
 ## What remains outside Lean
 
-The remaining analytic steps include identifying the ordered sums
-with the selected words and checking the centered restart on the
-joined interval. The exceptional-bin estimates and the residue norm
-bounds for both comparisons are still needed to prove `LocalEstimates`. Read
-`firstEst` and `laterEst` in `PierceCombine` and `residuePair` in
-`PierceLocal` for the exact statements. The latter includes a real
-loss bound for discarded words before imposing the count tests. The
-application of the count tests and all steps from there to both main
-theorems are verified, conditional on these estimates.
-The normal limit and simultaneous coupling following the proof of
-Theorem 1.1 are also outside this check.
-
-The actual transfer uses the complex version of sampling. In
-`PierceComplex`, `pairNorm` is a sum of square roots of real parts of
-finite Gram sums over pairs of atoms. The modules through `PierceInventory`
-provide a route to bounding this quantity in Fourier coordinates.
-The sum of norms for word operators with arbitrary cell phases still
-needs a quantitative cancellation estimate.
+The first comparison still needs the argument on several scales before
+the first junction. In `PierceLaterEst`, `InitialEstimate` gives the
+precise remaining hypothesis. See `firstEst` in `PierceCombine` and
+`residuePair` in `PierceLocal`. This includes the real loss before the
+count tests and a uniform bound on the sum of residue norms for every
+multiplicative weight. The deductions from this estimate through the
+complex sampling argument, restoration of omitted words and the final
+arithmetic inversion are verified. The normal limit and simultaneous
+coupling following the proof of Theorem 1.1 are also outside this check.
 
 ## Exact finite tests
 

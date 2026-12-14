@@ -133,6 +133,33 @@ import PierceTotalFee
 import PierceIterate
 import PierceRunCost
 import PiercePointRun
+import PierceBundle
+import PierceGates
+import PiercePaint
+import PierceSparse
+import PierceLastWord
+import PierceExactRun
+import PiercePositive
+import PierceCenter
+import PierceSeed
+import PierceJoined
+import PierceJointCost
+import PierceBegin
+import PierceRestart
+import PierceDifference
+import PierceTotals
+import PierceJunction
+import PierceFinishPair
+import PierceTiling
+import PierceMesh
+import PierceTileCells
+import PierceClean
+import PierceBadDigits
+import PierceMulti
+import PierceRare
+import PierceCleanLoss
+import PierceLater
+import PierceLaterEst
 
 -- PierceResidues
 #print axioms PierceResidues.split_gcd
@@ -1803,3 +1830,224 @@ import PiercePointRun
 #print axioms PierceResidues.Paper.Window.point_three
 #print axioms PierceResidues.Paper.Window.point_run
 #print axioms PierceResidues.Paper.Window.restart_run
+
+-- PierceBundle
+#print axioms PierceResidues.Paper.landed_val
+#print axioms PierceResidues.Paper.landed_den
+#print axioms PierceResidues.Paper.landed_union
+#print axioms PierceResidues.Paper.landed_empty
+#print axioms PierceResidues.Paper.landed_start
+#print axioms PierceResidues.Paper.pin_decomp
+#print axioms PierceResidues.Paper.pin_smul
+#print axioms PierceResidues.Paper.pin_sub
+#print axioms PierceResidues.Paper.volume_pin
+#print axioms PierceResidues.Paper.volume_sum
+#print axioms PierceResidues.Paper.volume_smul
+#print axioms PierceResidues.Paper.ship_pin
+#print axioms PierceResidues.Paper.ship_join
+
+-- PierceGates
+#print axioms PierceResidues.Paper.caps_empty
+#print axioms PierceResidues.Paper.after_empty
+#print axioms PierceResidues.Paper.caps_single
+#print axioms PierceResidues.Paper.separate_tests
+#print axioms PierceResidues.Paper.before_left
+#print axioms PierceResidues.Paper.before_right
+#print axioms PierceResidues.Paper.caps_union
+#print axioms PierceResidues.Paper.ship_congr
+#print axioms PierceResidues.Paper.ship_empty
+#print axioms PierceResidues.Paper.ship_ordered
+
+-- PiercePaint
+#print axioms PierceResidues.Paper.weight_one
+#print axioms PierceResidues.Paper.colour_empty
+#print axioms PierceResidues.Paper.colour_one
+#print axioms PierceResidues.Paper.colour_abs
+#print axioms PierceResidues.Paper.colour_joint
+#print axioms PierceResidues.Paper.batch_formula
+#print axioms PierceResidues.Paper.batch_joint
+#print axioms PierceResidues.Paper.batch_congr
+#print axioms PierceResidues.Paper.ship_false
+#print axioms PierceResidues.Paper.batch_filter
+
+-- PierceSparse
+#print axioms PierceResidues.Paper.Window.use_sub
+#print axioms PierceResidues.Paper.Window.use_mono
+#print axioms PierceResidues.Paper.Window.use_before
+#print axioms PierceResidues.Paper.Window.sparse_words
+#print axioms PierceResidues.Paper.Window.list_iff
+#print axioms PierceResidues.Paper.Window.list_zero
+#print axioms PierceResidues.Paper.Window.list_cons
+#print axioms PierceResidues.Paper.Window.list_last
+
+-- PierceLastWord
+#print axioms PierceResidues.Paper.last_inj
+#print axioms PierceResidues.Paper.Window.list_sum
+#print axioms PierceResidues.Paper.Window.word_split
+#print axioms PierceResidues.Paper.Window.chosen_sum
+#print axioms PierceResidues.Paper.Window.batch_step
+
+-- PierceExactRun
+#print axioms PierceResidues.Paper.restrict_all
+#print axioms PierceResidues.Paper.single_ship
+#print axioms PierceResidues.Paper.Window.advance_value
+#print axioms PierceResidues.Paper.Window.frame_value
+#print axioms PierceResidues.Paper.Window.frame_end
+#print axioms PierceResidues.Paper.Window.batch_size
+
+-- PiercePositive
+#print axioms PierceResidues.Paper.synthesis_mono
+#print axioms PierceResidues.Paper.ship_initial
+#print axioms PierceResidues.Paper.batch_initial
+#print axioms PierceResidues.Paper.batch_component
+#print axioms PierceResidues.Paper.positive_colour
+#print axioms PierceResidues.Paper.batch_mono
+
+-- PierceCenter
+#print axioms PierceResidues.Paper.centered_eq
+#print axioms PierceResidues.Paper.center_nomass
+#print axioms PierceResidues.Paper.uniform_range
+#print axioms PierceResidues.Paper.Supports.centered
+#print axioms PierceResidues.Paper.center_bound
+#print axioms PierceResidues.Paper.center_volume
+#print axioms PierceResidues.Paper.uniform_single
+#print axioms PierceResidues.Paper.initial_range
+#print axioms PierceResidues.Paper.initial_support
+#print axioms PierceResidues.Paper.capRow.center
+#print axioms PierceResidues.Paper.cap_wave
+
+-- PierceSeed
+#print axioms PierceResidues.Paper.loads_pos
+#print axioms PierceResidues.Paper.loads_sum
+#print axioms PierceResidues.Paper.batch_cap
+#print axioms PierceResidues.Paper.batch_reset
+#print axioms PierceResidues.Paper.batch_support
+#print axioms PierceResidues.Paper.batch_start
+
+-- PierceJoined
+#print axioms PierceResidues.Paper.Window.across
+#print axioms PierceResidues.Paper.Window.joined_tint
+#print axioms PierceResidues.Paper.Window.joined_left
+#print axioms PierceResidues.Paper.Window.joined_right
+#print axioms PierceResidues.Paper.Window.joined_sparse
+
+-- PierceJointCost
+#print axioms PierceResidues.Paper.split_word
+#print axioms PierceResidues.Paper.Window.chosen_prod
+#print axioms PierceResidues.Paper.Window.joined_test
+#print axioms PierceResidues.Paper.Window.joined_row
+
+-- PierceBegin
+#print axioms PierceResidues.Paper.pow_inside
+#print axioms PierceResidues.Paper.pow_positive
+#print axioms PierceResidues.Paper.Window.origin_cost
+#print axioms PierceResidues.Paper.Window.start_estimate
+#print axioms PierceResidues.Paper.Window.reset_cost
+#print axioms PierceResidues.Paper.Window.first_stages
+#print axioms PierceResidues.Paper.Window.short_restart
+
+-- PierceRestart
+#print axioms PierceResidues.Paper.Window.centered_run
+#print axioms PierceResidues.Paper.Window.centered_batch
+#print axioms PierceResidues.Paper.Window.general_batch
+
+-- PierceDifference
+#print axioms PierceResidues.Paper.centered_sum
+#print axioms PierceResidues.Paper.centered_smul
+#print axioms PierceResidues.Paper.centered_pin
+#print axioms PierceResidues.Paper.centered_words
+#print axioms PierceResidues.Paper.batch_centered
+#print axioms PierceResidues.Paper.difference_volume
+#print axioms PierceResidues.Paper.centered_identity
+
+-- PierceTotals
+#print axioms PierceResidues.Paper.both_counts
+#print axioms PierceResidues.Paper.post_interval
+#print axioms PierceResidues.Paper.pre_from_hist
+#print axioms PierceResidues.Paper.hist_lengths
+#print axioms PierceResidues.Paper.counts_joint
+#print axioms PierceResidues.Paper.length_filter
+
+-- PierceJunction
+#print axioms PierceResidues.Paper.shade_le
+#print axioms PierceResidues.Paper.GroupEstimate.extract
+#print axioms PierceResidues.Paper.GroupEstimate.bound
+#print axioms PierceResidues.Paper.rejected_eq
+
+-- PierceFinishPair
+#print axioms PierceResidues.Paper.combine_loss
+#print axioms PierceResidues.Paper.finish_pair
+#print axioms PierceResidues.Paper.allowed_product
+#print axioms PierceResidues.Paper.decay_geometric
+#print axioms PierceResidues.Paper.space_pos
+#print axioms PierceResidues.Paper.space_bound
+#print axioms PierceResidues.Paper.countsOK.count
+
+-- PierceTiling
+#print axioms PierceResidues.Paper.Tiling.tint
+#print axioms PierceResidues.Paper.Tiling.sub
+#print axioms PierceResidues.Paper.Tiling.away
+#print axioms PierceResidues.Paper.Tiling.apart
+#print axioms PierceResidues.Paper.Tiling.sum_bins
+
+-- PierceMesh
+#print axioms PierceResidues.Paper.Scale.mesh_lower
+#print axioms PierceResidues.Paper.Scale.mesh_upper
+#print axioms PierceResidues.Paper.bin_lower
+#print axioms PierceResidues.Paper.bin_upper
+#print axioms PierceResidues.Paper.make_slot
+#print axioms PierceResidues.Paper.cut_exists
+
+-- PierceTileCells
+#print axioms PierceResidues.Paper.tile_in_cell
+#print axioms PierceResidues.Paper.tile_remainder
+#print axioms PierceResidues.Paper.tile_cell
+#print axioms PierceResidues.Paper.tile_cells
+
+-- PierceClean
+#print axioms PierceResidues.Paper.Tiling.good_regular
+#print axioms PierceResidues.Paper.Tiling.in_use
+#print axioms PierceResidues.Paper.Tiling.good_sparse
+#print axioms PierceResidues.Paper.Tiling.clean_choice
+#print axioms PierceResidues.Paper.Tiling.clean_batch
+#print axioms PierceResidues.Paper.Tiling.clean_general
+
+-- PierceBadDigits
+#print axioms PierceResidues.Paper.nu_pos
+#print axioms PierceResidues.Paper.bin_eventually
+#print axioms PierceResidues.Paper.ordinary_empty
+#print axioms PierceResidues.Paper.ordinary_single
+#print axioms PierceResidues.Paper.ordinary_rare
+#print axioms PierceResidues.Paper.Tiling.total_bad
+
+-- PierceMulti
+#print axioms PierceResidues.Paper.Slot.multi_point
+#print axioms PierceResidues.Paper.Slot.multi_price
+#print axioms PierceResidues.Paper.Slot.single_price
+#print axioms PierceResidues.Paper.Slot.rare_bound
+
+-- PierceRare
+#print axioms PierceResidues.Paper.BinScale.reserve
+#print axioms PierceResidues.Paper.BinScale.add
+#print axioms PierceResidues.Paper.Tiling.mass_sum
+#print axioms PierceResidues.Paper.Tiling.tilted_narrow
+#print axioms PierceResidues.Paper.Tiling.total_rare
+
+-- PierceCleanLoss
+#print axioms PierceResidues.Paper.prob_inside
+#print axioms PierceResidues.Paper.prob_any
+#print axioms PierceResidues.Paper.Tiling.dirty
+#print axioms PierceResidues.Paper.Tiling.clean_loss
+
+-- PierceLater
+#print axioms PierceResidues.Paper.clean_groups
+#print axioms PierceResidues.Paper.localRate_pos
+#print axioms PierceResidues.Paper.localRate_le
+#print axioms PierceResidues.Paper.later_pair
+
+-- PierceLaterEst
+#print axioms PierceResidues.Paper.scale_floor
+#print axioms PierceResidues.Paper.later_est
+#print axioms PierceResidues.Paper.local_of_initial
+#print axioms PierceResidues.Paper.comparison_of_initial
+#print axioms PierceResidues.Paper.main_of_initial
