@@ -170,10 +170,11 @@ metadata. A TeX distribution or font change can change the PDF bytes.
 The Lean verification proves the deduction of Theorem 1.1 from Theorem
 1.2 and the short-length estimate on both grids. It proves Theorem 1.2
 when 17(log X)² ≤ log N. For larger cutoffs the Lean proof reduces
-both theorems to the two local estimates in Section 6.3. The bin estimates and
-distinct-digit sum in Section 3, Lemma 5.1, the denominator and count
-bounds, choice of intervals, grid transfer and recovery of both gcds
-are included. The supplement lists the remaining
+both theorems to the two local estimates in Section 6.3. The supplement also verifies
+the bin estimates and distinct-digit sum in Section 3, the weighted
+sieve and one-step error in Section 4, Lemma 5.1, the denominator and
+count bounds, choice of intervals, grid transfer and recovery of both
+gcds. The supplement lists the remaining
 estimates. Independent review remains necessary.
 
 ## Author decisions before circulation

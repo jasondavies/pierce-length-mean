@@ -946,42 +946,47 @@ such that
 For $\omega=1$ the scalar is one. In general we allow it to
 depend on $n_0$ and $\omega$.
 
-Indeed let $F(k)=\omega(k)\one_{(k,n_0/h)=1}$ and expand
-$F(k)=\sum_{t\mid k}c(t)$ with $c$ multiplicative and
-$c(p^i)=F(p^i)-F(p^{i-1})$ for $i\ge1$. Since $|c(p^i)|\le2$ and $c(p^i)=0$ for $p\nmid N$, for
-$\theta'=1/1000$ we have
+We give a finite sieve argument. Write $q=n_0/h$, put
+$F(k)=\omega(k)\one_{(k,q)=1}$, and choose an integer
+$X\ge e^T$. For $P=N^X$ and $1\le k\le X$,
 \[
-       \sum_{t\ge1}\frac{|c(t)|}{t^{1-\theta'}}
-         \le\prod_{p\mid N}\left(1+\frac{2}{p^{1-\theta'}-1}\right)
-         =\exp(O(L^{2\theta'}))=e^{o(T)} .
+ F(k)=F((k,P))=\sum_{\substack{t\mid P\\t\mid k}}c(t),
+       \qquad c(t)=\sum_{b\mid t}\mu(b)F(t/b).
 \]
-Indeed, in the logarithm of the product we may sum over all
-integers up to $L^2$ and at most $L/\log2$ primes above $L^2$.
-For $(t,m)=1$ the conditions $t\mid k$, $k\equiv v\bmod m$
-give a progression for $a$ modulo $hdt$. Its normalized harmonic
-weight is $1/(hdt)+O(e^{\gamma T}/Y)$ by partial summation.
-Terms with $(t,m)>1$ contribute nothing. Keeping $t\le e^{T/4}$,
-the total error over $v$ is at most
-$O(m e^{\gamma T+T/4+o(T)}/Y)$. For larger $t$, sum over
-$v$ first. Both the actual weights and the main terms then
-cost at most $O(e^{\gamma T}/(hgt))$ per $t$ before multiplication
-by $|c(t)|$, by counting multiples of $hgt$. Their total
-contribution is at most
+Indeed $k/(k,P)$ is coprime to $N$. For $\theta'=1/1000$,
+using $|c(t)|\le\tau(t)$, we have
 \[
-              (hg)^{-1}\exp((\gamma-\theta'/4)T+o(T)).
+ \sum_{t\mid P}\frac{|c(t)|}{t^{1-\theta'}}
+ \le \left(\sum_{b\mid P} b^{\theta'-1}\right)^2
+ \le \exp\left(8\sum_{p\mid N}p^{\theta'-1}\right)=e^{o(T)} .
 \]
+Here $p^{\theta'-1}\le3/4$. Sum over all integers up to $L^2$
+and at most $L/\log2$ primes above $L^2$ to bound the prime
+sum by $O(L^{2\theta'})$.
+
+Only $t$ coprime to $m$ can contribute. For each such $t$
+the conditions $t\mid k$, $k\equiv v\bmod m$ give a progression
+for $a$ modulo $hdt$. Its normalized harmonic weight is
+$1/(hdt)+O(e^{\gamma T}/Y)$ by partial summation.
+For $t\le e^{T/4}$ the total error over $v$ is
+$O(m e^{\gamma T+T/4+o(T)}/Y)$ after summing over $t$.
+For larger $t$ sum over $v$ first. Both actual and main terms
+cost at most $O((1+T)e^{\gamma T}/(hgt))$ per $t$ before
+multiplication by $|c(t)|$, by counting multiples of $hgt$.
+Their total is at most
+$(hg)^{-1}\exp((\gamma-\theta'/4)T+o(T))$.
 Since $u_h(n_0)\gg1/(hS)$, $h\le H$ and $S\le25\log T$,
 these errors suffice for \eqref{eq:sieve}.
 
 The main term is $\omega(hg)/(hd)$ times
 \[
-   \sum_{(t,m)=1}\frac{c(t)}t
-      =\prod_{\substack{p\mid N\\p\nmid m}}
-                      \frac{1-1/p}{1-F(p)/p}.
+   \sum_{\substack{t\mid P\\(t,m)=1}}\frac{c(t)}t
+   =\frac1{P'}\sum_{k=1}^{P'} F((k,P')),
 \]
-Each factor has modulus at most one, and the primes dividing
-$n_0/h$ contribute exactly $\ph(n_0/h)/(n_0/h)$.
-This proves \eqref{eq:sieve} with the indicated scalar.
+where $P'$ is the largest divisor of $P$ coprime to $m$.
+Since $q\mid P'$, the summands have modulus $\one_{(k,q)=1}$.
+The average thus has modulus at most $\ph(q)/q$ and equals
+$\ph(q)/q$ for $\omega=1$.
 
 Since $-(a/g)x=-h kx$ ranges over $U_m$ as $v$ does, the
 ideal low-conductor operator at $h$ is $u_h(n_0)$ times
@@ -1885,10 +1890,10 @@ Theorem~\ref{thm:comparison} and proves the latter for
 $17(\log X)^2\le\log N$. For larger cutoffs it reduces the
 argument to the two local residue estimates in Section~6.3,
 including the costs of the temporary tests. It also verifies
-the bin estimates and distinct-digit bound in Section~\ref{sec:two},
-the ideal contraction and its refinement, the common-ending
-iteration under explicit hypotheses, and Lemma~\ref{lem:reverse}.
-The supplement gives the precise scope of the formal proofs.
+the estimates in Section~\ref{sec:two}, the weighted sieve and
+low-step error, the ideal contraction and its refinement, the
+common-ending iteration under explicit hypotheses, and
+Lemma~\ref{lem:reverse}.
 
 OpenAI Codex contributed substantially to the development of the
 argument, the preparation of the manuscript and the computational

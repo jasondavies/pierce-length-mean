@@ -81,6 +81,24 @@ import PierceBlocks
 import PiercePath
 import PierceColumns
 import PierceSigns
+import PierceMask
+import PierceLocalMean
+import PierceSmooth
+import PierceAbel
+import PierceLines
+import PierceLineBounds
+import PierceSieve
+import PierceSlots
+import PierceShare
+import PierceAdmit
+import PierceReindex
+import PierceUnitSum
+import PierceIdeal
+import PierceRestrict
+import PierceMatrix
+import PierceModel
+import PierceBinError
+import PierceReject
 
 -- PierceResidues
 #print axioms PierceResidues.split_gcd
@@ -1281,3 +1299,158 @@ import PierceSigns
 #print axioms PierceResidues.Paper.Packet.small_digit
 #print axioms PierceResidues.Paper.Packet.signs_plus
 #print axioms PierceResidues.Paper.Packet.signs_minus
+
+-- PierceMask
+#print axioms PierceResidues.Paper.power_captures
+#print axioms PierceResidues.Paper.Weight.coprime
+#print axioms PierceResidues.Paper.mask_norm
+#print axioms PierceResidues.Paper.mask_capture
+#print axioms PierceResidues.Paper.sieveCoeff_bound
+#print axioms PierceResidues.Paper.sieve_recover
+#print axioms PierceResidues.Paper.sieve_gcd
+
+-- PierceLocalMean
+#print axioms PierceResidues.Paper.full_mul_count
+#print axioms PierceResidues.Paper.full_coprime_average
+#print axioms PierceResidues.Paper.full_gcd_mean
+#print axioms PierceResidues.Paper.full_gcd_cap
+#print axioms PierceResidues.Paper.awayPart_dvd
+#print axioms PierceResidues.Paper.awayPart_iff
+#print axioms PierceResidues.Paper.sieveMean_bound
+
+-- PierceSmooth
+#print axioms PierceResidues.Paper.slope_zero
+#print axioms PierceResidues.Paper.slope_mul
+#print axioms PierceResidues.Paper.slope_prod
+#print axioms PierceResidues.Paper.slope_small
+#print axioms PierceResidues.Paper.geom_four
+#print axioms PierceResidues.Paper.slope_rates
+#print axioms PierceResidues.Paper.slope_sum
+#print axioms PierceResidues.Paper.sieve_tilt
+
+-- PierceAbel
+#print axioms PierceResidues.Paper.line_initial
+#print axioms PierceResidues.Paper.abel_limit
+#print axioms PierceResidues.Paper.line_abel
+
+-- PierceLines
+#print axioms PierceResidues.Paper.unitLine.coprime
+#print axioms PierceResidues.Paper.unitLine_mul
+#print axioms PierceResidues.Paper.classMass_nonneg
+#print axioms PierceResidues.Paper.unitLine_abel
+#print axioms PierceResidues.Paper.multiples_bound
+#print axioms PierceResidues.Paper.classMass_total
+
+-- PierceLineBounds
+#print axioms PierceResidues.Paper.binMass_nonneg
+#print axioms PierceResidues.Paper.binMass_top
+#print axioms PierceResidues.Paper.line_crude
+#print axioms PierceResidues.Paper.line_small
+#print axioms PierceResidues.Paper.line_large
+#print axioms PierceResidues.Paper.line_cost
+
+-- PierceSieve
+#print axioms PierceResidues.Paper.rawMass_eq
+#print axioms PierceResidues.Paper.rawMass_error
+#print axioms PierceResidues.Paper.rawMass_total
+
+-- PierceSlots
+#print axioms PierceResidues.Paper.Slot.mass_pos
+#print axioms PierceResidues.Paper.Slot.nonneg
+#print axioms PierceResidues.Paper.Slot.sum_w
+#print axioms PierceResidues.Paper.Slot.positive
+#print axioms PierceResidues.Paper.Slot.top
+#print axioms PierceResidues.Paper.Slot.cap
+#print axioms PierceResidues.Paper.Slot.discard
+#print axioms PierceResidues.Paper.sieve_eventually
+
+-- PierceShare
+#print axioms PierceResidues.Paper.portion_pos
+#print axioms PierceResidues.Paper.portion_nonneg
+#print axioms PierceResidues.Paper.share_pos
+#print axioms PierceResidues.Paper.share_nonneg
+#print axioms PierceResidues.Paper.share_eq
+#print axioms PierceResidues.Paper.share_sum
+#print axioms PierceResidues.Paper.SieveScale.portion_cost
+#print axioms PierceResidues.Paper.SieveScale.share_cost
+#print axioms PierceResidues.Paper.SieveScale.sieve_loss
+#print axioms PierceResidues.Paper.normalized_sieve
+
+-- PierceAdmit
+#print axioms PierceResidues.Paper.route_links
+#print axioms PierceResidues.Paper.route_multiple
+#print axioms PierceResidues.Paper.route_tests
+#print axioms PierceResidues.Paper.route_of_tests
+#print axioms PierceResidues.Paper.slotFactor_norm
+#print axioms PierceResidues.Paper.slotFactor_zero
+#print axioms PierceResidues.Paper.slotFactor_eq
+
+-- PierceReindex
+#print axioms PierceResidues.Paper.orbit_bound
+#print axioms PierceResidues.Paper.links.cop
+#print axioms PierceResidues.Paper.kick_orbit
+#print axioms PierceResidues.Paper.Slot.term_eq
+#print axioms PierceResidues.Paper.Slot.term_exit
+
+-- PierceUnitSum
+#print axioms PierceResidues.Paper.orbit_sum
+#print axioms PierceResidues.Paper.Slot.unitWeight_eq
+#print axioms PierceResidues.Paper.Slot.unit_sum
+#print axioms PierceResidues.Paper.Slot.unit_absent
+#print axioms PierceResidues.Paper.unit_sieve
+
+-- PierceIdeal
+#print axioms PierceResidues.Paper.symbol_bound
+#print axioms PierceResidues.Paper.symbol_active
+#print axioms PierceResidues.Paper.symbol_absent
+#print axioms PierceResidues.Paper.powerRow_zero
+#print axioms PierceResidues.Paper.orbit_energy
+#print axioms PierceResidues.Paper.Slot.block_error
+
+-- PierceRestrict
+#print axioms PierceResidues.Paper.row_restrict
+#print axioms PierceResidues.Paper.norm_restrict
+#print axioms PierceResidues.Paper.restrict_complement
+#print axioms PierceResidues.Paper.row_bottom
+#print axioms PierceResidues.Paper.bottom_split
+#print axioms PierceResidues.Paper.bottom_norm
+#print axioms PierceResidues.Paper.bottom_fixed
+#print axioms PierceResidues.Paper.row_out
+#print axioms PierceResidues.Paper.row_iff
+#print axioms PierceResidues.Paper.bottom_bounded
+#print axioms PierceResidues.Paper.noMass.restrict
+#print axioms PierceResidues.Paper.noMass.smul
+#print axioms PierceResidues.Paper.noMass.sub
+#print axioms PierceResidues.Paper.noMass_sum
+
+-- PierceMatrix
+#print axioms PierceResidues.Paper.divisor_columns
+#print axioms PierceResidues.Paper.low_matrix
+#print axioms PierceResidues.Paper.rowSum_sq
+#print axioms PierceResidues.Paper.phase_power
+
+-- PierceModel
+#print axioms PierceResidues.Paper.sum_reverse
+#print axioms PierceResidues.Paper.model_row
+#print axioms PierceResidues.Paper.model_centered
+#print axioms PierceResidues.Paper.model_pieces
+#print axioms PierceResidues.Paper.model_block
+#print axioms PierceResidues.Paper.model_norm
+#print axioms PierceResidues.Paper.ideal_parts
+#print axioms PierceResidues.Paper.symbol_high
+#print axioms PierceResidues.Paper.ideal_high
+
+-- PierceBinError
+#print axioms PierceResidues.Paper.Slot.weighted_norm
+#print axioms PierceResidues.Paper.Slot.collect_row
+#print axioms PierceResidues.Paper.Slot.full_row
+#print axioms PierceResidues.Paper.Slot.full_error
+#print axioms PierceResidues.Paper.Slot.sum_both
+#print axioms PierceResidues.Paper.Slot.fits_weighted
+#print axioms PierceResidues.Paper.Slot.mean_bound
+
+-- PierceReject
+#print axioms PierceResidues.Paper.Slot.low_gcd
+#print axioms PierceResidues.Paper.Slot.rejected_row
+#print axioms PierceResidues.Paper.Slot.rejected_norm
+#print axioms PierceResidues.Paper.Slot.low_error
