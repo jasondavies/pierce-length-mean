@@ -1,4 +1,4 @@
-# Mean length of finite Pierce expansions at a fixed denominator
+# A $\log N/\log\log N$ lower bound for the mean length of finite Pierce expansions
 
 ## Universal lower bound
 

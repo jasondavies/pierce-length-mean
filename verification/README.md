@@ -1,4 +1,4 @@
-# Supplement to *Mean length of finite Pierce expansions at a fixed denominator*
+# Supplement to *A $\log N/\log\log N$ lower bound for the mean length of finite Pierce expansions*
 
 **The main results are formalised in Lean 4.35.0.** Start with
 [`PierceResults.lean`](PierceResults.lean). Its two theorems display
@@ -271,7 +271,7 @@ gives H ≤ 6 + 8 log log N by comparison with a harmonic sum.
 `Cell.den` is the current denominator, `Cell.modulus` the period of the
 normalized class and `Cell.phase` its integer residue. A class is evaluated at
 the rational grid point `k/n` by testing `k ≡ n * phase (mod modulus)`.
-There is no need to construct the full product of the p-adic integers in Lean.
+As in Section 2, a common multiple of the periods suffices for each calculation.
 
 In Lemma 3.1, `Alphabet` takes a finite set of distinct reduced digits
 coprime to the input conductor. The parameters Z, K, P, A and W bound

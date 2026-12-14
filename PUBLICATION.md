@@ -1,4 +1,4 @@
-# Mean length of finite Pierce expansions at a fixed denominator
+# A $\log N/\log\log N$ lower bound for the mean length of finite Pierce expansions
 
 [Manuscript](paper/uniform-mean.pdf) · [Complete LaTeX source](paper/uniform-mean.tex) · [Proof checks](verification/README.md)
 
@@ -188,9 +188,9 @@ archives.
 
 | File | SHA-256 |
 | --- | --- |
-| PDF | `76ed443c9f0cfdada95206b3efedefbe206566457f4663432b799c3051687ef5` |
-| LaTeX source archive | `1ffed545f7279808bbf82df2ed37babe8af2231336752e99c8ddbd01cb37dbb2` |
-| Supplement archive | `f7cb02a2c4c6fba8163fdced403bc3f8d8876c7354ec00a83b1e954a8d896716` |
+| PDF | `132ba0006efc5a4e7c85e240b43466e350deffd3b7e1cb298b71f8b416854929` |
+| LaTeX source archive | `1772c055848a2a54e79a46ca7f4aa8e27ca6d507d24a9fd1c5c6735337ffc178` |
+| Supplement archive | `bfb85088e2b0ee8baf923d7ae11106ee71134bab0644c1dbc99593520aed375b` |
 | Proof export | `3aecdaca4229abf200dd4363b594b9edeb1fcf933106300a3cb08092cf39d29c` |
 
 ## Reviewing the formal statements
