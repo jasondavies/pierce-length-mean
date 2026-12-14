@@ -97,9 +97,9 @@ The literature comparison is preliminary. A search cannot certify priority.
 6. In Section 6 the scale of the first pair differs from the later pairs.
    The first admits a subexponential prefactor. The later pairs need the
    polynomial prefactor of (4.4). The junction then advances one cell
-   at a time. With the count vector retained, the cuts from earlier
-   comparisons can still be applied, even at a repeated right endpoint.
-   Count and denominator restrictions discard mass without renormalizing.
+   at a time. Each comparison removes its own
+   temporary restrictions before the continuation is appended, even
+   at a repeated right endpoint. The open grids have mass at most one.
    In (6.7) the sum over records of the absolute coefficient masses is
    at most two. This prevents a loss from the number of output records.
 7. Section 6.5 explains why knowing the gcd at the reduced denominator
@@ -166,8 +166,10 @@ requires the same TeX environment. The scripts pin the PDF date and archive
 metadata. A TeX distribution or font change can change the PDF bytes.
 The Lean verification proves the deduction of Theorem 1.1 from Theorem
 1.2 and the short-length estimate on both grids. It proves Theorem 1.2
-when 17(log X)² ≤ log N. Larger cutoffs remain to be formalized. The supplement lists which intermediate
-estimates have been checked. Independent review remains necessary.
+when 17(log X)² ≤ log N. For larger cutoffs it verifies the transfer
+of local residue bounds to the actual grid and the recovery of both
+gcds under explicit hypotheses. The supplement lists the remaining
+estimates. Independent review remains necessary.
 
 ## Author decisions before circulation
 

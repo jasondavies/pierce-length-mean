@@ -1,6 +1,6 @@
 name = "pierce_residues"
 version = "0.1.0"
-defaultTargets = ["PierceResidues", "PierceGrid", "PierceSampling", "PierceEnding", "PierceDigits", "PierceLow", "PierceInitial", "PierceTransfer", "PierceLifts", "PierceFourier", "PierceProjection", "PierceSpectrum", "PierceOrdered", "PierceRefined", "PierceWords", "PierceIndependent", "PierceShort", "PierceStatements", "PierceMean", "PierceInterior", "PierceDirect", "PierceSubgrid", "PierceDivisors", "PierceHarmonic", "PierceInversion", "Axioms"]
+defaultTargets = ["PierceResidues", "PierceGrid", "PierceSampling", "PierceEnding", "PierceDigits", "PierceLow", "PierceInitial", "PierceTransfer", "PierceLifts", "PierceFourier", "PierceProjection", "PierceSpectrum", "PierceOrdered", "PierceRefined", "PierceWords", "PierceIndependent", "PierceShort", "PierceStatements", "PierceMean", "PierceInterior", "PierceDirect", "PierceSubgrid", "PierceDivisors", "PierceHarmonic", "PierceInversion", "PierceWeights", "PierceIntervals", "PierceRun", "PierceOmissions", "PierceAtoms", "PierceRetain", "PierceComplex", "Axioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -84,6 +84,27 @@ name = "PierceHarmonic"
 
 [[lean_lib]]
 name = "PierceInversion"
+
+[[lean_lib]]
+name = "PierceWeights"
+
+[[lean_lib]]
+name = "PierceIntervals"
+
+[[lean_lib]]
+name = "PierceRun"
+
+[[lean_lib]]
+name = "PierceOmissions"
+
+[[lean_lib]]
+name = "PierceAtoms"
+
+[[lean_lib]]
+name = "PierceRetain"
+
+[[lean_lib]]
+name = "PierceComplex"
 
 [[lean_lib]]
 name = "Axioms"

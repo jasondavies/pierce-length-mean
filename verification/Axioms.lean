@@ -25,6 +25,13 @@ import PierceSubgrid
 import PierceDivisors
 import PierceHarmonic
 import PierceInversion
+import PierceWeights
+import PierceIntervals
+import PierceRun
+import PierceOmissions
+import PierceAtoms
+import PierceRetain
+import PierceComplex
 
 -- PierceResidues
 #print axioms PierceResidues.split_gcd
@@ -505,3 +512,139 @@ import PierceInversion
 #print axioms PierceResidues.Paper.uniform_lift
 #print axioms PierceResidues.Paper.subgrid_direct
 #print axioms PierceResidues.Paper.comparison_short
+
+-- PierceWeights
+#print axioms PierceResidues.Paper.discrepancy_congr
+#print axioms PierceResidues.Paper.unweight
+#print axioms PierceResidues.Paper.exponent_filter
+#print axioms PierceResidues.Paper.weighted_exact
+#print axioms PierceResidues.Paper.extra_prime
+#print axioms PierceResidues.Paper.correction_bound
+#print axioms PierceResidues.Paper.prime_test
+#print axioms PierceResidues.Paper.weighted_prime
+#print axioms PierceResidues.Paper.tau_mul
+#print axioms PierceResidues.Paper.weighted_extend
+#print axioms PierceResidues.Paper.recover_grids
+#print axioms PierceResidues.Paper.weightedGrids.mono
+#print axioms PierceResidues.Paper.comparison_of_large
+#print axioms PierceResidues.Paper.main_of_large
+
+-- PierceIntervals
+#print axioms PierceResidues.Paper.adjacent_disjoint
+#print axioms PierceResidues.Paper.adjacent_union
+#print axioms PierceResidues.Paper.hist_union
+#print axioms PierceResidues.Paper.product_union
+#print axioms PierceResidues.Paper.split_sum
+#print axioms PierceResidues.Paper.realLaw_split
+#print axioms PierceResidues.Paper.realLaw_bound
+#print axioms PierceResidues.Paper.open_cut_mem
+#print axioms PierceResidues.Paper.cut_append
+#print axioms PierceResidues.Paper.digits_append
+#print axioms PierceResidues.Paper.interior_append
+#print axioms PierceResidues.Paper.cut_zero
+#print axioms PierceResidues.Paper.interior_start
+#print axioms PierceResidues.Paper.interior_prior
+#print axioms PierceResidues.Paper.interior_scale
+#print axioms PierceResidues.Paper.gain_pos
+#print axioms PierceResidues.Paper.after_pos
+#print axioms PierceResidues.Paper.gain_dvd
+#print axioms PierceResidues.Paper.after_dvd
+#print axioms PierceResidues.Paper.gain_mul_after
+#print axioms PierceResidues.Paper.gain_join
+#print axioms PierceResidues.Paper.after_join
+#print axioms PierceResidues.Paper.product_grid
+#print axioms PierceResidues.Paper.gain_dvd_remainder
+#print axioms PierceResidues.Paper.gain_mul_output
+#print axioms PierceResidues.Paper.output_open
+#print axioms PierceResidues.Paper.tail_digits
+#print axioms PierceResidues.Paper.tail_interior
+#print axioms PierceResidues.Paper.tail_join
+#print axioms PierceResidues.Paper.tail_disjoint
+#print axioms PierceResidues.Paper.output_tail
+
+-- PierceRun
+#print axioms PierceResidues.Paper.state_join
+#print axioms PierceResidues.Paper.prepend_join
+#print axioms PierceResidues.Paper.state_valid
+#print axioms PierceResidues.Paper.State.prepend_valid
+#print axioms PierceResidues.Paper.State.den_prepend
+#print axioms PierceResidues.Paper.prefix_join
+#print axioms PierceResidues.Paper.openStarts_card
+#print axioms PierceResidues.Paper.openStarts_mass
+#print axioms PierceResidues.Paper.runGrid_bound
+#print axioms PierceResidues.Paper.State.den_pos
+#print axioms PierceResidues.Paper.continue_bound
+#print axioms PierceResidues.Paper.tail_test
+#print axioms PierceResidues.Paper.run_continue
+#print axioms PierceResidues.Paper.fresh_continue
+#print axioms PierceResidues.Paper.prefix_start
+#print axioms PierceResidues.Paper.hybrid_start
+#print axioms PierceResidues.Paper.hybrid_local_bound
+#print axioms PierceResidues.Paper.hybrid_step
+
+-- PierceOmissions
+#print axioms PierceResidues.Paper.inside_run
+#print axioms PierceResidues.Paper.discarded_nonneg
+#print axioms PierceResidues.Paper.term_discarded
+#print axioms PierceResidues.Paper.run_one
+#print axioms PierceResidues.Paper.discrepancy_decompose
+#print axioms PierceResidues.Paper.dropped_bound
+#print axioms PierceResidues.Paper.interiorLaw.loss
+#print axioms PierceResidues.Paper.interiorLaw.restore
+#print axioms PierceResidues.Paper.interiorLaw.terminate
+#print axioms PierceResidues.Paper.realLaw_bound_single
+#print axioms PierceResidues.Paper.realLaw_prepend
+#print axioms PierceResidues.Paper.hybrid_end
+#print axioms PierceResidues.Paper.segment_step
+#print axioms PierceResidues.Paper.segment_start
+#print axioms PierceResidues.Paper.segment.mono
+#print axioms PierceResidues.Paper.segment_chain
+
+-- PierceAtoms
+#print axioms PierceResidues.Paper.residue_pos
+#print axioms PierceResidues.Paper.residue_coprime
+#print axioms PierceResidues.Paper.residue_weight
+#print axioms PierceResidues.Paper.word_endpoint
+#print axioms PierceResidues.Paper.openWord_sum
+#print axioms PierceResidues.Paper.sample_residue
+#print axioms PierceResidues.Paper.sample_word
+#print axioms PierceResidues.Paper.openWord_sum_all
+#print axioms PierceResidues.Paper.run_atoms
+#print axioms PierceResidues.Paper.split_filters
+#print axioms PierceResidues.Paper.atom_prepend
+#print axioms PierceResidues.Paper.fresh_atoms
+#print axioms PierceResidues.Paper.pair_identity
+#print axioms PierceResidues.Paper.residue_ratio
+#print axioms PierceResidues.Paper.residue_admissible
+#print axioms PierceResidues.Paper.second_admissible
+#print axioms PierceResidues.Paper.modulus_times_gain
+#print axioms PierceResidues.Paper.admissible_atom_bound
+
+-- PierceRetain
+#print axioms PierceResidues.Paper.value_nonneg
+#print axioms PierceResidues.Paper.atomMass_nonneg
+#print axioms PierceResidues.Paper.atom_unit
+#print axioms PierceResidues.Paper.atom_bound
+#print axioms PierceResidues.Paper.atomMass_estimate
+#print axioms PierceResidues.Paper.total_nonneg
+#print axioms PierceResidues.Paper.total_eq
+#print axioms PierceResidues.Paper.total_run
+#print axioms PierceResidues.Paper.total_fresh
+#print axioms PierceResidues.Paper.Retain.mass
+#print axioms PierceResidues.Paper.Retain.omitted
+#print axioms PierceResidues.Paper.Retain.drop
+#print axioms PierceResidues.Paper.Retain.pair
+#print axioms PierceResidues.Paper.atom_constant
+#print axioms PierceResidues.Paper.Retain.last
+
+-- PierceComplex
+#print axioms PierceResidues.Paper.density_sq
+#print axioms PierceResidues.Paper.complex_sampling
+#print axioms PierceResidues.Paper.sample_norm
+#print axioms PierceResidues.Paper.sample_test
+#print axioms PierceResidues.Paper.sample_family
+#print axioms PierceResidues.Paper.cost_uniform
+#print axioms PierceResidues.Paper.terms_admissible
+#print axioms PierceResidues.Paper.coeff_total
+#print axioms PierceResidues.Paper.terms_eval
+#print axioms PierceResidues.Paper.residue_transfer

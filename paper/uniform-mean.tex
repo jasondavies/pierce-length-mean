@@ -1541,20 +1541,19 @@ Choose the initial scale
 \[
                      t=\lceil 10^{-3}\sqrt L/\log D\rceil\log D .
 \]
-If $x\le2t$, compare words directly using \eqref{eq:grid}.
-Keep counts at most $J_0=\lfloor L/(2x)\rfloor$. The mean
+If $17x^2\le L$, compare words directly using \eqref{eq:grid}.
+Keep counts at most $J_0=\lfloor(\log M)/(2x)\rfloor$. The mean
 count under $\Pr_*$ is at most $x$, so the discarded real mass
-is at most $\exp((e-1)x-J_0)\ll e^{-cL/x}$.
-There are at most $(1+J_0)e^{L/2}$ kept words, and on $0<m<M$
-their open grid probabilities differ from \eqref{eq:law} by
-$O(1/M)$ each.
-Thus the loss of open grid mass is also $O(e^{-cL/x})$ by
-subtracting the retained masses before weighting. Multiplying
-by $\omega(P_u)$ does not increase any error. Restoring the
-omissions gives both assertions in this range.
+is at most $e^x 2^{-J_0}\ll e^{-cL/x}$ by the exponential moment
+at $\log 2$. On $0<m<M$ each retained word has open grid mass
+within $1/M$ of \eqref{eq:law}, hence relative error at most
+$XP_u/M\le X/\sqrt M\le e^{-0.48L}$ for large $N$.
+Subtracting the retained masses from one bounds the omitted
+grid mass by $O(e^{-cL/x})$. These estimates survive weighting
+by $\omega(P_u)$ and give both assertions in this range.
 
 \smallskip\noindent\emph{Overlapping intervals.}
-Suppose henceforth $x>2t$. Set
+Suppose henceforth $17x^2>L$, so $x>2t$. Set
 \[
  R_1=e^t,\qquad R_0=D^{\lfloor 0.95t/\log D\rfloor},\qquad
  W=\left\lceil\frac{\min(0.001t,L/(3x))}{\log D}\right\rceil\log D .
@@ -1586,14 +1585,15 @@ advances one cell at a time. Then both advance one cell at a time.
 This arrangement allows almost the whole product of the digits
 in a comparison to come from the interval after the junction.
 
-The total real loss from the count conditions is $O(L e^{-0.033W})$.
+In each comparison the count conditions cost $O(e^{-0.033W})$
+in real probability.
 Indeed the expected count on an interval of width $w$ is $w+O(1)$.
 The exponential moment bound in the proof of Theorem~\ref{thm:main}
 at $v=\log\alpha$, with $\alpha=0.75$ or $1.30$, gives the respective
 tail bound $O(\exp(-(\alpha\log\alpha-\alpha+1)w))$. The rate
 exceeds $0.034$ in both cases. Use $W+\log D$ in the upper tail
 for the final segment, and $v=1$ for the count below $R_0$.
-There are $O(L)$ tests.
+There are $O(L)$ comparisons.
 
 \subsection{Comparisons in residue space}
 
@@ -1704,64 +1704,60 @@ they will be removed within each comparison.
 
 \subsection{Numerator counts on the grid}
 
-Write $A,Y,C$ for the start, junction and end of either comparison,
-and suppose the entering denominator $n\mid N$ has $\log n\ge9L/10$.
-The two experiments on the grid are as follows.
+For a comparison $(A,Y,C)$ suppose the entering denominator
+$n\mid N$ satisfies $\log n\ge0.90L$. Use the open grid
+$0<m<n/A$, giving each atom mass $A/n$. Its total mass is at
+most one. Compare the following two experiments.
 \begin{enumerate}
-\item Start uniformly on $0<m<n/A$ and run \eqref{eq:update}
-through to $C$.
-\item Take a real word up to $Y$ with law \eqref{eq:law}.
-Discard it if its count already exceeds the prescribed upper
-bound for the first interval or the pair. If it removes $r$,
-start the second interval uniformly on
-$0<m<(n/r)/Y$ at denominator $n/r$, and run to $C$.
+\item Run \eqref{eq:update} on this grid through to $C$.
+\item Take a real word on $[A,Y)$ with law \eqref{eq:law}.
+If it removes $r$, start the actual interval $[Y,C)$ at
+denominator $n/r$, giving each atom of the open grid there
+mass $Y/(n/r)$.
 \end{enumerate}
-In both experiments impose the count conditions and retain the
-cell counts, the total removed factor $G$ in the segment and
-the final numerator. Discard terminations and require open grids
-at the ends of the actual intervals. For a word with strictly
-interior terminal ratio the condition at all intermediate cutoffs
-is automatic by Section~\ref{sec:words}.
+In both cases keep only open outputs at $C$. Retain the cell
+counts, the total removed factor $G$ and the final numerator.
+Each experiment has mass at most one before weighting by
+$\omega$. This convention works even for an empty grid.
 
-\smallskip\noindent\emph{Word bounds.}
-Under the count conditions, both the maximum word product and
-the number of words in a comparison are at most $e^{0.44L}$.
-Indeed for comparisons ending at $R_1$ there are at most $50t$
-digits, so we can use $(1+50t)e^{50t^2}$. For all other comparisons,
+\smallskip\noindent\emph{Local omissions.}
+For either experiment and a word $u$ on $[A,C)$, its unweighted
+mass differs from $p_{A,C}(u)$ by at most
+\[
+                    p_{A,C}(u)\,\frac{CP_u}{n}.
+\]
+Indeed for the actual part $v$ with entering denominator $n_0$
+there are $n_0/(CP_v)+O(1)$ open outputs by \eqref{eq:grid},
+with absolute error at most one. The relative error is therefore
+at most $CP_v/n_0\le CP_u/n$, since $r$ divides the product of the
+first word in the second experiment.
+
+Under the count conditions $P_u\le e^{0.44L}$. For comparisons
+ending at $R_1$ use the bound $e^{50t^2}$. For all others,
 including the final segment $[Y_*,X)$, use
-$(1+3W)X^{1.30(W+\log D)}$. This suffices since
-$1.30(W+\log D)x\le(1.30/3+o(1))L$.
-In particular every requested fresh grid is nonempty since
-$\log n\ge9L/10$ and also $X\le e^{L/1000}$.
-
-For an actual part from $A'$ to $C$ with entering denominator
-$n_0$ and word $u$, the open grid probability differs from
-$p_{A',C}(u)$ by $O(A'/n_0)$. Indeed by \eqref{eq:grid} the
-number of possible terminal numerators is
-$n_0/(CP_u)+O(1)$, and the number of inputs is $n_0/A'+O(1)$.
-Here $n_0\ge ne^{-0.44L}\ge e^{0.46L}$ even after a real first part.
-The summed errors are $O(e^{-0.01L})$, averaging over the first
-word in the second experiment. This also bounds the error of
-replacing the mass of each starting atom on the actual part
-by $A'/n_0$ after summing over that grid. The temporary
-restrictions can therefore be imposed and removed at their real
-cost plus $O(e^{-0.01L})$.
+$1.30(W+\log D)x\le(1.30/3+o(1))L$. Hence $CP_u/n\le e^{-0.45L}$
+for large $N$, since $C\le X\le e^{0.001L}$.
+Impose the count conditions and temporary tests for just this
+comparison. If they discard real probability $\delta'$, each
+experiment retains mass at least $1-\delta'-e^{-0.45L}$.
+Thus restoring the omitted words after weighting costs at most
+$\delta'+e^{-0.45L}$ per experiment.
 
 \smallskip\noindent\emph{Sampling the residue densities.}
-Impose the temporary restrictions. For a fixed count record and $G$ let $F$ be
-the difference of the two residue densities at $C$ as in
+For a fixed retained count record and $G$ let $F$ be the
+difference of the two residue densities at $C$ as in
 \eqref{eq:first} or \eqref{eq:next}, and put $n'=n/G$.
-After the normalization just made, the signed difference at
+The difference in the weighted masses at
 each $0<m'<n'/C$ equals
 \begin{equation}\label{eq:sampling}
                       (C/n')F(m'/n').
 \end{equation}
-Indeed a word $u$ in the actual part contributes its class
-of height $B_u$ from \eqref{eq:class}, and
-$(C/n')p_{A',C}(u)B_u=A'/n_0$. In the second experiment
-multiply also by the probability of the real first word.
-For the entire word $v$ the weight $\omega(P_v)$ occurs on
-both sides of \eqref{eq:sampling}. Evaluation
+Indeed the actual word $v$ starting at $A'$ contributes its
+class of height $B_v$ from \eqref{eq:class}, and
+$(C/n')p_{A',C}(v)B_v=A'/n_0$. In the second experiment multiply
+also by the probability of the real first word. The weight
+$\omega(P_u)$ of the entire word occurs on both sides.
+Evaluation
 of $m'/n'$ in \eqref{eq:sampling} uses only moduli coprime to $n'$.
 
 For a finite complex sum $F=\sum_i c_i\rho_{M_i,z_i}$ with
@@ -1791,58 +1787,45 @@ own removed factor, which divides the full quotient. Consequently
  \end{aligned}
 \]
 Summing, using \eqref{eq:first} or \eqref{eq:next}, and removing
-the temporary restrictions, gives total error
+all local restrictions, gives total error
 $O(e^{-ct}+e^{-0.033W})$ for each grid comparison.
 
 \begin{proof}[Completion of the weighted comparison]
-Start on $0<m<M$, which changes the sum of absolute differences
-by at most $2/M$. Discard terminations and insist on open output
-grids. At each right endpoint, including $X$, require the
-cumulative removed factor to be at most $e^{0.09L}$. Earlier
-factor tests follow from the current one since this factor
-increases by divisibility. Also impose all count conditions
-introduced up to the current comparison. No surviving mass
-is renormalized.
+For each junction $Y$ consider the law obtained by taking a
+real prefix on $[1,Y)$ and running the actual algorithm on
+$[Y,X)$ from the resulting open grid. Use the atom masses
+just specified. Require open output at $X$ and retain the record
+$(\mathbf J_D(X),G_M)$ with weight $\omega(P_u)$.
+At $Y=1$ this is the original grid restricted to open outputs.
 
-After a triple $(A,Y,C)$ our approximate law has a real prefix
-through $Y$ and an actual interval $[Y,C)$ from a fresh grid.
-We retain the cell counts, cumulative removed factor and final
-numerator. The first comparison gives this description at $R_1$.
-For the induction, suppose the next triple is $(Y,Y',C')$.
-Append the actual steps through $C'\ge C$ to both laws and apply
-the new tests. This contracts the sum of absolute differences,
-since the state at $C$ determines the continuation, the extra
-weight has modulus one and all count tests can be applied to the retained record.
+For a triple $(A,Y,C)$ compare the laws at $A$ and $Y$.
+Fix the real prefix through $A$. If its removed factor
+exceeds $e^{0.09L}$, bound both continuations by one in
+absolute mass. Such prefixes have total probability at most
+$e^{-L/(1000S)}$ by \eqref{eq:budget-tail}. Otherwise the entering
+denominator is at least $e^{0.90L}$, so use the grid comparison
+on $[A,C)$. Append the actual steps on $[C,X)$ to both sides.
+The state at $C$ determines the continuation, and the new weight
+has modulus one. Moreover openness at $X$ implies openness at
+$C$ by Section~\ref{sec:words}. Appending these steps and dropping
+the final numerator can only decrease the sum of absolute
+differences. By \eqref{eq:law} the real word on $[A,Y)$
+extends the prefix with its original probability. Finally the
+absolute weights of the prefixes sum to one.
 
-In the approximate law this gives a real prefix through $Y$
-and an actual interval $[Y,C')$ subject to the tests. Indeed
-the open condition at $C$ follows from the open output at $C'$,
-and the old factor test can be deferred to $C'$. Fix a real
-prefix through $Y$ with its original weight. If its removed
-factor exceeds $e^{0.09L}$ both sides are discarded. Otherwise
-the entering denominator for the comparison on $[Y,C')$ is
-at least $e^{9L/10}$. Apply that comparison, retaining all
-count and factor tests as restrictions of the resulting records.
-The new real word on $[Y,Y')$ extends the prefix with its original
-probability by \eqref{eq:law}. Since the absolute prefix weights
-sum to at most one, the comparison error is additive at each step.
-
-Finally append the steps up to $X$ and impose the final tests.
-Given the real prefix through $Y_*$, compare the entire actual
-segment $[Y_*,X)$ directly to its real word law by \eqref{eq:grid},
-dropping the final numerator. The error is $O(e^{-0.01L})$
-by the word bound above. Thus the retained records differ in
-absolute sum by $O(L e^{-ct}+L e^{-0.033W})$.
-
-\smallskip\noindent\emph{Restoring discarded mass.}
-The real loss is $O(L e^{-0.033W})$ by the count bounds and
-\eqref{eq:budget-tail}. Use the comparison with $\omega=1$ to bound the grid loss
-by the real loss plus the comparison error, by subtracting the
-two retained masses. This bounds the probability of termination at
-a digit below $X$. These unweighted losses also bound the
-cost of restoring omissions for every $\omega$. Since $W\ge32 S$,
-we have $L e^{-0.033W}\le e^{-0.001W}$. Now $W\gg L/x$ and
-$t\gg W$ prove the weighted comparison.
+For the last junction $Y_*$ use the same prefix argument and
+compare $[Y_*,X)$ directly to the real law by the local
+word estimate above. The upper count restriction on this
+segment costs $O(e^{-0.033W})$. The triangle inequality over
+$O(L)$ comparisons gives total error
+\[
+             O\big(L e^{-ct}+L e^{-0.033W}+L e^{-L/(1000S)}\big).
+\]
+Here $W\ge32S$, so $L e^{-0.033W}\le e^{-0.001W}$. Since
+$t\gg W\gg L/x$ and $x>2t$, the error is $O(e^{-cL/x})$.
+With $\omega=1$ this bounds the missing grid mass by subtraction
+from one. It includes every termination below $X$ and bounds
+the cost of restoring the omissions for every $\omega$.
 \end{proof}
 
 \subsection{Recovering the original gcd}\label{sec:mobius}
@@ -1859,18 +1842,19 @@ if $v_p(G_M)<a$ we know $i_p=0$. Otherwise the possibilities
 $i_p=0,\ldots,e-1$ are the exact tests $v_p(P_u)=a+i_p$,
 and $i_p=e$ is the complement of their union.
 
-Take $\omega(p)=\exp(2\pi i t_p)$ for $p\mid b$ and one elsewhere,
-with $t_p$ uniform and independent on $[0,1]$.
-Fourier inversion for the exact tests and subtraction for
-the complements now cost at most
+Test the joint record against a function of modulus at most one.
+Recover one prime at a time. When $v_p(G_M)=a$, start with the
+test for $i_p=e$ and add the differences for the $e$ exact
+values. Each difference has modulus at most two. Take $q$ larger
+than $a+e$ and every possible $v_p(P_u)$. Then
 \[
-                       \prod_{p^e\parallel b}(2e+1)=\tau(b^2)
+ \one_{v_p(P_u)=a+i}=\frac1q\sum_{j=0}^{q-1}
+            e\big((v_p(P_u)-a-i)j/q\big).
 \]
-in the sum of absolute differences. Indeed for a fixed $G_M$
-each exact test has coefficient of modulus one, the complement
-has coefficient bounded by $1+e$, and a known value costs one.
-Sum the absolute values at each record under the integral before
-applying the weighted comparison. Thus for $b\le e^{0.01L}$
+The phase in $v_p(P_u)$ simply multiplies $\omega(p)$ by $e(j/q)$.
+Thus each prime costs at most $2e+1$, giving total cost
+$\prod_{p^e\parallel b}(2e+1)=\tau(b^2)$.
+Thus for $b\le e^{0.01L}$
 the laws of $(\mathbf J_D(X),G(X))$ on the grid of denominator
 $N/b$ and under $\Pr_*$ differ by $O(\tau(b^2)e^{-cL/x})$.
 
@@ -1899,8 +1883,9 @@ These include the arithmetic of the grid and residue classes,
 the character estimates at fixed conductors, the projection
 identities, the ideal contraction and its refinement, and the
 iteration of the common-ending bound under explicit hypotheses.
-It also checks the congruences in Lemma~\ref{lem:reverse} and
-parts of the transfer to the grid. Lean also proves the short
+It checks the congruences in Lemma~\ref{lem:reverse}, the
+transfer from local residue bounds to the grid, and the recovery
+of both gcds from weighted comparisons. Lean proves the short
 length bound for $16j^2\le\log N$ and deduces
 Theorem~\ref{thm:main} from Theorem~\ref{thm:comparison}.
 For Theorem~\ref{thm:comparison} the formal proof covers

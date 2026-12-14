@@ -6,7 +6,7 @@ missing. Lean proves every part of Theorem 1.2 in the subrange
 17(log X)² ≤ log N and proves the short-length tail unconditionally. For
 larger cutoffs the project includes moment bounds, projections, estimates
 for pairs of Fourier blocks and the iteration under explicit hypotheses.
-The audit covers all 430 named public theorems in 25 proof modules,
+The audit covers all 552 named public theorems in 32 proof modules,
 including auxiliary lemmas. The Python examples test identities on small
 finite sets.
 
@@ -58,6 +58,13 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | Section 6.5 | `PierceSubgrid.lean`, `cut_scale`, `joint_invert`, `joint_reduced` | Inversion of a test of the starting gcd by subgrids with cost τ(b)/b, followed by conditioning. |
 | Sections 2.4 and 6.5 | `PierceDivisors.lean`, `eventually_log_tau`, `subgrid_cost`, and `PierceHarmonic.lean`, `harmonic_bound`, `reduced_cost` | Subpower divisor bound, sixth-power bound, reciprocal divisors and the cost of conditioning. |
 | Theorem 1.2 | `PierceInversion.lean`, `uniform_lift`, `comparison_short` | Uniform transfer given the subgrid laws with the original gcd. All conclusions in the range 17(log X)² ≤ log N, with error 12 exp(−L/(800 log X)). |
+| Section 6.5 | `PierceWeights.lean`, `weighted_extend`, `recover_grids`, `comparison_of_large`, `main_of_large` | Recover the original product gcd one prime at a time with finite Fourier tests. Reduces the main theorems to `LargeComparison`. |
+| Sections 2.1 and 6.4 | `PierceIntervals.lean`, `realLaw_split`, `cut_append`, `tail_join`, `tail_interior` | Concatenation of real words and grid paths, including rescaling after division by the removed factor. |
+| Section 6.4 | `PierceRun.lean`, `run_continue`, `fresh_continue`, `hybrid_step` | The actual complex-weighted experiments on open grids. The counts, factor and numerator determine the continuation. |
+| Section 6.4 | `PierceOmissions.lean`, `segment_chain`, `interiorLaw.restore`, `interiorLaw.terminate` | Combine any chain of local comparisons and restore the full grid, with an explicit prefix loss. |
+| (6.6) | `PierceAtoms.lean`, `run_atoms`, `fresh_atoms`, `pair_identity` | Exact residue formulas for both experiments on a retained set of words. |
+| Section 6.4 | `PierceRetain.lean`, `Retain.pair`, `Retain.last` | Remove restrictions locally using the real loss and a bound on the product of retained digits. Includes the final interval. |
+| (6.7) and Section 6.4 | `PierceComplex.lean`, `complex_sampling`, `sample_family`, `residue_transfer` | Complex sampling summed over records, converting a bound for the sum of residue norms into a comparison on the retained grid. |
 | (2.2)–(2.4) | `PierceGrid.lean`, `affine_formula`, `inverse`, `grid_iff` | Given a strictly interior endpoint and an increasing list in the interval, the congruence is equivalent to the existence of a unique integer input. `Trace` uses the ordinary floor quotient and remainder. |
 | (2.5)–(2.7) | `PierceResidues.lean`, `run_formula`, `run_admissible`, `compatible_iff`, `common_ending` | The new denominator and modulus, coprimality, and the overlap of two residue classes after any shared word of positive digits, with the lcm cleared. |
 | (2.9) | `PierceResidues.lean`, `conductor_test` | The exact divisibility criterion for a Fourier block on a class. |
@@ -76,9 +83,9 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | Lemma 5.1 | `PierceInitial.lean`, `competitor`, `initial_progression`, `same_progression`, `initial_divides` | Integer lifts of the reverse choices, the unit coefficient and the single progression for the preceding digit, and pairwise coprimality of the recovered factors whose product divides the initial numerator. |
 | (6.7) | `PierceSampling.lean`, `progression`, `overlap_discrepancy`, `sampling` | A discrepancy of at most one for a progression, followed by the signed second-moment estimate for real coefficients, with the residue energy defined as a double sum of overlaps. |
 | After (6.7) | `PierceTransfer.lean`, `sample_abs`, `sample_records` | Absolute error on open grids with varying denominators and moduli. Each record has its own index set. The bound on the total mass of the coefficients and the upper bounds on the moduli are hypotheses. |
-| Section 6.4 | `PierceTransfer.lean`, `Transfer.contraction`, `Transfer.mixing`, `Transfer.accumulate`, `Transfer.restore` | Unweighted finite laws on states with possible discards, prefix weights with sum at most one, sum of replacement errors and restoration of omitted mass. The identification of the actual transitions and prefix laws is done in the paper. |
+| Section 6.4 | `PierceTransfer.lean`, `Transfer.contraction`, `Transfer.mixing`, `Transfer.accumulate`, `Transfer.restore` | Unweighted finite laws on states with possible discards, prefix weights with sum at most one, sum of replacement errors and restoration of omitted mass. See `PierceRun` for the actual complex-weighted transitions. |
 
-The eleven files through `PierceInversion` use the namespace `PierceResidues.Paper`.
+The eighteen files through `PierceComplex` use the namespace `PierceResidues.Paper`.
 The function `len` counts positive remainders, `cut` returns the actual
 digit list below the cutoff and the next remainder, and `digits` forgets
 the order of this strictly increasing list. The uniform means `Q` and
@@ -154,17 +161,18 @@ choice of projection divisors and the full estimates (3.7) and (3.10),
 the weighted sieve and error terms (4.5), (4.7), (4.9), the verification
 of the hypotheses of the ordered iteration including (4.13), and the
 centered restart. Lemma 5.1 has a formal arithmetic core. The reverse
-probabilities, global transfer through the successive intervals and
-recovery of the original product gcd from weighted subgrid laws are
-still needed to complete Theorem 1.2 for larger cutoffs.
+probabilities, denominator and count estimates, interval choices and
+the residue norm bounds for the first and later comparisons are still
+needed to prove `LargeComparison`. This proposition asks only for the
+weighted law at the subgrid denominator and termination on the full
+grid in the range 17(log X)² > log N.
 The normal limit and simultaneous coupling following the proof of
 Theorem 1.1 are also outside this check.
 
-The sampling and transfer files use real signed sums and unweighted
-laws. Section 6.4 also uses complex weights of modulus one. The triangle
-inequality for complex sums and the expansion with conjugation in (6.7)
-are applied in the written proof. The finite tests check the additional
-weight identities used in Sections 4.1 and 6.5.
+The actual transfer uses the complex version of sampling. In
+`PierceComplex`, `pairNorm` is a sum of square roots of real parts of
+finite Gram sums over pairs of atoms. A separate hypothesis bounds
+this quantity. No claim about cancellation follows from sampling alone.
 
 ## Exact finite tests
 
