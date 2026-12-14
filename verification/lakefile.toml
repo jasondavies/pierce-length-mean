@@ -1,6 +1,6 @@
 name = "pierce_residues"
 version = "0.1.0"
-defaultTargets = ["PierceResidues", "PierceGrid", "PierceSampling", "PierceEnding", "PierceDigits", "PierceLow", "PierceInitial", "PierceTransfer", "PierceLifts", "PierceFourier", "PierceProjection", "PierceSpectrum", "PierceOrdered", "PierceRefined", "PierceWords", "PierceIndependent", "PierceShort", "PierceStatements", "PierceMean", "PierceInterior", "PierceDirect", "PierceSubgrid", "PierceDivisors", "PierceHarmonic", "PierceInversion", "PierceWeights", "PierceIntervals", "PierceRun", "PierceOmissions", "PierceAtoms", "PierceRetain", "PierceComplex", "PierceTilt", "PierceBudget", "PierceFixed", "PierceCounts", "PierceLocal", "PierceScales", "PierceCombine", "Axioms"]
+defaultTargets = ["PierceResidues", "PierceGrid", "PierceSampling", "PierceEnding", "PierceDigits", "PierceLow", "PierceInitial", "PierceTransfer", "PierceLifts", "PierceFourier", "PierceProjection", "PierceSpectrum", "PierceOrdered", "PierceRefined", "PierceWords", "PierceIndependent", "PierceShort", "PierceStatements", "PierceMean", "PierceInterior", "PierceDirect", "PierceSubgrid", "PierceDivisors", "PierceHarmonic", "PierceInversion", "PierceWeights", "PierceIntervals", "PierceRun", "PierceOmissions", "PierceAtoms", "PierceRetain", "PierceComplex", "PierceTilt", "PierceBudget", "PierceFixed", "PierceCounts", "PierceLocal", "PierceScales", "PierceCombine", "PierceCoordinates", "PierceDigitMap", "PierceBasis", "PierceIsometry", "PierceWordMap", "PierceRecords", "PierceExtract", "PierceInventory", "Axioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -126,6 +126,30 @@ name = "PierceScales"
 
 [[lean_lib]]
 name = "PierceCombine"
+
+[[lean_lib]]
+name = "PierceCoordinates"
+
+[[lean_lib]]
+name = "PierceDigitMap"
+
+[[lean_lib]]
+name = "PierceBasis"
+
+[[lean_lib]]
+name = "PierceIsometry"
+
+[[lean_lib]]
+name = "PierceWordMap"
+
+[[lean_lib]]
+name = "PierceRecords"
+
+[[lean_lib]]
+name = "PierceExtract"
+
+[[lean_lib]]
+name = "PierceInventory"
 
 [[lean_lib]]
 name = "Axioms"

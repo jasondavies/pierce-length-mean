@@ -1524,20 +1524,24 @@ $Y e^{-\gamma T}$ to integers and absorbing any short final
 fragment in the preceding bin.
 
 \smallskip\noindent\emph{Extracting cell counts.}
-We record counts on an interval with $q$ cells
-by putting a common scalar $e(v_i)$ on all bins of cell $i$.
-For a fixed total count, integrate against
-$e(-\sum_i v_i j_i)$ on $[0,1]^q$ to extract counts $(j_i)$.
-Both centering at a junction and propagation are linear in the
-densities. Thus \eqref{eq:pair} holds for each specified pair
-of count vectors by the triangle inequality. We may sum over
-these vectors at a small exponential cost. For any $\delta>0$
-choose $D$ so large that uniformly for $w\ge\log D$, at most
-$\lceil 10w/\log D\rceil$ cells and total count at most $100w$,
-the number of possible vectors is at most $\exp(\delta w)$.
-Indeed it is at most
-$\binom{\lfloor100w\rfloor+q}{q}\le(e(1+100w/q))^q$ for $q\ge1$.
-Fix $\delta=10^{-4}$ and such an integer $D$.
+On an interval of $q$ cells put the same scalar $e(v_i)$
+on all bins of cell $i$. To extract the vector $(j_i)$,
+multiply by $e(-\sum_i v_i j_i)$ and average each $v_i$ over
+the multiples of $1/(C+1)$ in $[0,1)$. This is exact since all
+counts are at most $C$. Centering and propagation are linear,
+so \eqref{eq:pair} holds for each pair of count vectors.
+We can sum over these vectors at little cost. For logarithmic
+width $v=q\log D$ and total count at most $1.30v$, the number
+of vectors is bounded for any $b>0$ by
+\[
+           e^{1.30bv}\sum_{j_1,\ldots,j_q\ge0}
+                      e^{-b\sum_i j_i}
+                  =e^{1.30bv}(1-e^{-b})^{-q}.
+\]
+Fix $b=10^{-5}$ and choose $D$ so large that this bound
+is at most $e^{0.00005v}$. In the first comparison we use
+$v=t$. In every later pair $v=w+\log D\le2w$, so we may take
+$\delta=10^{-4}$ in both estimates below.
 
 \smallskip\noindent\emph{Small cutoffs.}
 If $17x^2\le L$, compare words directly using \eqref{eq:grid}.
@@ -1874,7 +1878,8 @@ the character estimates at fixed conductors, the projection
 identities, the ideal contraction and its refinement, and the
 iteration of the common-ending bound under explicit hypotheses.
 It checks the congruences in Lemma~\ref{lem:reverse}, the
-transfer from local residue bounds to the grid, and the recovery
+Fourier representation of the word operators, the extraction
+of cell counts, the transfer to the grid, and the recovery
 of both gcds from weighted comparisons. Lean proves the short
 length bound for $16j^2\le\log N$ and deduces
 Theorem~\ref{thm:main} from Theorem~\ref{thm:comparison}.

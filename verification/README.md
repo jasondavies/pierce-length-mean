@@ -6,7 +6,7 @@ missing. Lean proves every part of Theorem 1.2 in the subrange
 17(log X)² ≤ log N and proves the short-length tail unconditionally. For
 larger cutoffs the project includes moment bounds, projections, estimates
 for pairs of Fourier blocks and the iteration under explicit hypotheses.
-The audit covers all 646 named public theorems in 39 proof modules,
+The audit covers all 758 named public theorems in 47 proof modules,
 including auxiliary lemmas. The Python examples test identities on small
 finite sets.
 
@@ -71,6 +71,11 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | Sections 6.2–6.4 | `PierceLocal.lean`, `residuePair.bound`, `last_interval` | Remove count restrictions, bound the sampling and omission errors, and compare the last interval without a residue hypothesis. |
 | Section 6.2 | `PierceScales.lean`, `schedule_exists`, `Schedule.product_pair`, `Schedule.product_final` | A complete choice of the comparison intervals, including all rounding and product margins. |
 | Section 6 | `PierceCombine.lean`, `LocalEstimates`, `large_of_local`, `comparison_of_local`, `main_of_local` | Deduce the two main theorems from the two local residue estimates at the initial and later scales. |
+| Section 2.3 | `PierceCoordinates.lean`, `additive_resolution`, `wave_inner`, `synthesis_norm` | Additive Fourier decomposition by conductor. The Euclidean norm of the sum of class vectors is the square root of the sampling Gram form. |
+| (2.8)–(2.9) | `PierceDigitMap.lean`, `phase_preunit`, `row_transport`, `push_wave` | Exact digit operator on the admissible blocks, including the sign in the phase. |
+| Lemma 2.1 and (4.10) | `PierceBasis.lean`, `spike_formula`, `wave_induction`, and `PierceIsometry.lean`, `push_inner`, `push_diagonal` | General admissible vectors with conductor bounds. The uniform residue is common to the entire combination. |
+| (2.6) and Section 6.3 | `PierceWordMap.lean`, `word_norm_sq`, `word_uniform`, `pair_center` | Products of the digit operators on actual words, and the exact centering identity for a pair. |
+| Sections 6.2–6.4 | `PierceRecords.lean`, `pair_cost_eq`, `PierceExtract.lean`, `allPhases.extract_all`, and `PierceInventory.lean`, `extract_exp` | Finite cyclic averaging recovers the cell counts. The number of histograms costs at most exp(0.00005 v) at width v with the upper count test. |
 | (2.2)–(2.4) | `PierceGrid.lean`, `affine_formula`, `inverse`, `grid_iff` | Given a strictly interior endpoint and an increasing list in the interval, the congruence is equivalent to the existence of a unique integer input. `Trace` uses the ordinary floor quotient and remainder. |
 | (2.5)–(2.7) | `PierceResidues.lean`, `run_formula`, `run_admissible`, `compatible_iff`, `common_ending` | The new denominator and modulus, coprimality, and the overlap of two residue classes after any shared word of positive digits, with the lcm cleared. |
 | (2.9) | `PierceResidues.lean`, `conductor_test` | The exact divisibility criterion for a Fourier block on a class. |
@@ -91,7 +96,7 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | After (6.7) | `PierceTransfer.lean`, `sample_abs`, `sample_records` | Absolute error on open grids with varying denominators and moduli. Each record has its own index set. The bound on the total mass of the coefficients and the upper bounds on the moduli are hypotheses. |
 | Section 6.4 | `PierceTransfer.lean`, `Transfer.contraction`, `Transfer.mixing`, `Transfer.accumulate`, `Transfer.restore` | Unweighted finite laws on states with possible discards, prefix weights with sum at most one, sum of replacement errors and restoration of omitted mass. See `PierceRun` for the actual complex-weighted transitions. |
 
-The first twenty-five files through `PierceCombine` use the namespace `PierceResidues.Paper`.
+The first thirty-three files through `PierceInventory` use the namespace `PierceResidues.Paper`.
 The function `len` counts positive remainders, `cut` returns the actual
 digit list below the cutoff and the next remainder, and `digits` forgets
 the order of this strictly increasing list. The uniform means `Q` and
@@ -167,8 +172,8 @@ choice of projection divisors and the full estimates (3.7) and (3.10),
 the weighted sieve and error terms (4.5), (4.7), (4.9), the verification
 of the hypotheses of the ordered iteration including (4.13), and the
 centered restart. Lemma 5.1 has a formal arithmetic core. The reverse
-probabilities, the remaining exceptional-bin estimates, extraction
-of the count vectors and the residue norm bounds for the first and
+probabilities, the remaining exceptional-bin estimates and
+the residue norm bounds for the first and
 later comparisons are still needed to prove `LocalEstimates`. Read
 `firstEst` and `laterEst` in `PierceCombine` and `residuePair` in
 `PierceLocal` for the exact statements. The latter includes a real
@@ -180,8 +185,10 @@ Theorem 1.1 are also outside this check.
 
 The actual transfer uses the complex version of sampling. In
 `PierceComplex`, `pairNorm` is a sum of square roots of real parts of
-finite Gram sums over pairs of atoms. A separate hypothesis bounds
-this quantity. No claim about cancellation follows from sampling alone.
+finite Gram sums over pairs of atoms. The modules through `PierceInventory`
+provide a route to bounding this quantity in Fourier coordinates.
+The sum of norms for word operators with arbitrary cell phases still
+needs a quantitative cancellation estimate.
 
 ## Exact finite tests
 

@@ -39,6 +39,14 @@ import PierceCounts
 import PierceLocal
 import PierceScales
 import PierceCombine
+import PierceCoordinates
+import PierceDigitMap
+import PierceBasis
+import PierceIsometry
+import PierceWordMap
+import PierceRecords
+import PierceExtract
+import PierceInventory
 
 -- PierceResidues
 #print axioms PierceResidues.split_gcd
@@ -763,3 +771,131 @@ import PierceCombine
 #print axioms PierceResidues.Paper.large_of_local
 #print axioms PierceResidues.Paper.comparison_of_local
 #print axioms PierceResidues.Paper.main_of_local
+
+-- PierceCoordinates
+#print axioms PierceResidues.Paper.unitsAt_all
+#print axioms PierceResidues.Paper.phase_eq
+#print axioms PierceResidues.Paper.phase_norm
+#print axioms PierceResidues.Paper.phase_mul
+#print axioms PierceResidues.Paper.phase_conj
+#print axioms PierceResidues.Paper.phase_scale
+#print axioms PierceResidues.Paper.mem_index
+#print axioms PierceResidues.Paper.mem_primitive
+#print axioms PierceResidues.Paper.mem_region
+#print axioms PierceResidues.Paper.expand_spec
+#print axioms PierceResidues.Paper.reduce_mem
+#print axioms PierceResidues.Paper.expand_reduce
+#print axioms PierceResidues.Paper.expand_inj
+#print axioms PierceResidues.Paper.unit_phase_lift
+#print axioms PierceResidues.Paper.additive_resolution
+#print axioms PierceResidues.Paper.coordinate_pair
+#print axioms PierceResidues.Paper.coordinate_overlap
+#print axioms PierceResidues.Paper.vector_apply
+#print axioms PierceResidues.Paper.inner_vector
+#print axioms PierceResidues.Paper.wave_inner
+#print axioms PierceResidues.Paper.synthesis_norm
+
+-- PierceDigitMap
+#print axioms PierceResidues.Paper.entry_vector
+#print axioms PierceResidues.Paper.row_vector
+#print axioms PierceResidues.Paper.row_wave
+#print axioms PierceResidues.Paper.row_sum
+#print axioms PierceResidues.Paper.row_smul
+#print axioms PierceResidues.Paper.row_add
+#print axioms PierceResidues.Paper.row_zero
+#print axioms PierceResidues.Paper.row_sub
+#print axioms PierceResidues.Paper.space_ext
+#print axioms PierceResidues.Paper.source_dvd
+#print axioms PierceResidues.Paper.source_pos
+#print axioms PierceResidues.Paper.source_le
+#print axioms PierceResidues.Paper.source_mul
+#print axioms PierceResidues.Paper.red_unit
+#print axioms PierceResidues.Paper.unit_reduction
+#print axioms PierceResidues.Paper.preunit_val
+#print axioms PierceResidues.Paper.phase_preunit
+#print axioms PierceResidues.Paper.multiplier_le
+#print axioms PierceResidues.Paper.row_transport
+#print axioms PierceResidues.Paper.push_wave
+
+-- PierceBasis
+#print axioms PierceResidues.Paper.supports_zero
+#print axioms PierceResidues.Paper.Supports.mono
+#print axioms PierceResidues.Paper.Supports.smul
+#print axioms PierceResidues.Paper.Supports.add
+#print axioms PierceResidues.Paper.Supports.sub
+#print axioms PierceResidues.Paper.supports_sum
+#print axioms PierceResidues.Paper.wave_support
+#print axioms PierceResidues.Paper.entry_mem
+#print axioms PierceResidues.Paper.Supports.push
+#print axioms PierceResidues.Paper.spike_coord
+#print axioms PierceResidues.Paper.spike_decomp
+#print axioms PierceResidues.Paper.expand_phase
+#print axioms PierceResidues.Paper.diagonal_sum
+#print axioms PierceResidues.Paper.spike_formula
+#print axioms PierceResidues.Paper.wave_induction
+
+-- PierceIsometry
+#print axioms PierceResidues.Paper.step_modulus
+#print axioms PierceResidues.Paper.push_inner
+#print axioms PierceResidues.Paper.push_norm_sq
+#print axioms PierceResidues.Paper.push_pair
+#print axioms PierceResidues.Paper.push_diagonal
+#print axioms PierceResidues.Paper.push_norm
+
+-- PierceWordMap
+#print axioms PierceResidues.Paper.step_coprime
+#print axioms PierceResidues.Paper.sequenceMap_wave
+#print axioms PierceResidues.Paper.sequenceMap_append
+#print axioms PierceResidues.Paper.listed_union
+#print axioms PierceResidues.Paper.wordMap_union
+#print axioms PierceResidues.Paper.Supports.sequence
+#print axioms PierceResidues.Paper.Supports.word
+#print axioms PierceResidues.Paper.sequence_norm_sq
+#print axioms PierceResidues.Paper.word_norm_sq
+#print axioms PierceResidues.Paper.wave_base
+#print axioms PierceResidues.Paper.uniform_support
+#print axioms PierceResidues.Paper.uniform_norm
+#print axioms PierceResidues.Paper.coordinate_uniform
+#print axioms PierceResidues.Paper.run_phase
+#print axioms PierceResidues.Paper.base_run
+#print axioms PierceResidues.Paper.word_uniform
+#print axioms PierceResidues.Paper.wave_mass
+#print axioms PierceResidues.Paper.center_wave
+#print axioms PierceResidues.Paper.pair_center
+
+-- PierceRecords
+#print axioms PierceResidues.Paper.terms_image
+#print axioms PierceResidues.Paper.terms_record
+#print axioms PierceResidues.Paper.pair_norm_eq
+#print axioms PierceResidues.Paper.deltaSum_empty
+#print axioms PierceResidues.Paper.pair_cost_eq
+#print axioms PierceResidues.Paper.deltaCost_nonneg
+#print axioms PierceResidues.Paper.deltaCost_sum
+#print axioms PierceResidues.Paper.deltaCost_smul
+#print axioms PierceResidues.Paper.deltaCost_congr
+#print axioms PierceResidues.Paper.deltaCost_filter
+
+-- PierceExtract
+#print axioms PierceResidues.Paper.cellWeight_one
+#print axioms PierceResidues.Paper.cellWeight_mul
+#print axioms PierceResidues.Paper.cellWeight_union
+#print axioms PierceResidues.Paper.cellPhase_unit
+#print axioms PierceResidues.Paper.cellPhase_prod
+#print axioms PierceResidues.Paper.hist_bounded
+#print axioms PierceResidues.Paper.hist_cut
+#print axioms PierceResidues.Paper.hist_orth
+#print axioms PierceResidues.Paper.rotation_sum
+#print axioms PierceResidues.Paper.allPhases.extract
+#print axioms PierceResidues.Paper.allPhases.restrict
+#print axioms PierceResidues.Paper.allPhases.extract_all
+#print axioms PierceResidues.Paper.extract_bound
+
+-- PierceInventory
+#print axioms PierceResidues.Paper.geom_exp
+#print axioms PierceResidues.Paper.hist_support
+#print axioms PierceResidues.Paper.hist_sum
+#print axioms PierceResidues.Paper.geometric_inventory
+#print axioms PierceResidues.Paper.inventory
+#print axioms PierceResidues.Paper.spacious_eventually
+#print axioms PierceResidues.Paper.hist_inventory
+#print axioms PierceResidues.Paper.extract_exp
