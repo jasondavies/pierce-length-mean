@@ -1,200 +1,6 @@
 module
 
-import PierceResidues
-import PierceGrid
-import PierceSampling
-import PierceEnding
-import PierceDigits
-import PierceLow
-import PierceInitial
-import PierceTransfer
-import PierceLifts
-import PierceFourier
-import PierceProjection
-import PierceSpectrum
-import PierceOrdered
-import PierceRefined
-import PierceWords
-import PierceIndependent
-import PierceShort
-import PierceStatements
-import PierceMean
-import PierceInterior
-import PierceDirect
-import PierceSubgrid
-import PierceDivisors
-import PierceHarmonic
-import PierceInversion
-import PierceWeights
-import PierceIntervals
-import PierceRun
-import PierceOmissions
-import PierceAtoms
-import PierceRetain
-import PierceComplex
-import PierceTilt
-import PierceBudget
-import PierceFixed
-import PierceCounts
-import PierceLocal
-import PierceScales
-import PierceCombine
-import PierceCoordinates
-import PierceDigitMap
-import PierceBasis
-import PierceIsometry
-import PierceWordMap
-import PierceRecords
-import PierceExtract
-import PierceInventory
-import PierceRanks
-import PierceTokens
-import PierceForward
-import PierceLift
-import PierceBackward
-import PiercePeriods
-import PierceInitialNorm
-import PierceEarly
-import PierceEuler
-import PierceOmega
-import PierceLargePrimes
-import PierceRegular
-import PierceSeparation
-import PierceRows
-import PierceRouted
-import PierceScale
-import PiercePacket
-import PiercePacketSum
-import PierceTarget
-import PierceSliceSum
-import PiercePrices
-import PiercePrior
-import PierceLast
-import PierceLeads
-import PierceDistinct
-import PierceMoments
-import PierceLevel
-import PierceAttenuation
-import PierceSpectral
-import PierceAlphabet
-import PierceBlocks
-import PiercePath
-import PierceColumns
-import PierceSigns
-import PierceMask
-import PierceLocalMean
-import PierceSmooth
-import PierceAbel
-import PierceLines
-import PierceLineBounds
-import PierceSieve
-import PierceSlots
-import PierceShare
-import PierceAdmit
-import PierceReindex
-import PierceUnitSum
-import PierceIdeal
-import PierceRestrict
-import PierceMatrix
-import PierceModel
-import PierceBinError
-import PierceReject
-import PierceSignal
-import PierceIdealRun
-import PierceMajor
-import PierceMajorPrimes
-import PierceProfile
-import PierceProduct
-import PiercePristine
-import PiercePerturb
-import PierceAggregate
-import PierceEdges
-import PierceWindow
-import PierceMove
-import PierceFrame
-import PierceLowRun
-import PierceNarrow
-import PierceExit
-import PiercePeak
-import PierceLayer
-import PierceSplitRun
-import PiercePaths
-import PierceConditions
-import PierceOffDiag
-import PierceSelected
-import PierceBlend
-import PierceRange
-import PierceEqual
-import PierceGap
-import PiercePrepare
-import PierceDeparture
-import PierceExpel
-import PierceTotalFee
-import PierceIterate
-import PierceRunCost
-import PiercePointRun
-import PierceBundle
-import PierceGates
-import PiercePaint
-import PierceSparse
-import PierceLastWord
-import PierceExactRun
-import PiercePositive
-import PierceCenter
-import PierceSeed
-import PierceJoined
-import PierceJointCost
-import PierceBegin
-import PierceRestart
-import PierceDifference
-import PierceTotals
-import PierceJunction
-import PierceFinishPair
-import PierceTiling
-import PierceMesh
-import PierceTileCells
-import PierceClean
-import PierceBadDigits
-import PierceMulti
-import PierceRare
-import PierceCleanLoss
-import PierceLater
-import PierceLaterEst
-import PierceBinCut
-import PierceScore
-import PierceOrdinary
-import PierceTolls
-import PierceCargo
-import PiercePartition
-import PierceEarliest
-import PierceCutCounts
-import PierceSaving
-import PierceOneRange
-import PierceTauMean
-import PierceSeedCost
-import PierceExtendCost
-import PierceHead
-import PierceMultiscale
-import PierceFirstGroup
-import PierceFirst
-import PierceTheorems
-import PierceTransport
-import PierceMatch
-import PierceGridCoupling
-import PierceCellTail
-import PierceSimultaneous
-import PierceCharacteristic
-import PierceBernoulli
-import PierceGaussianExponent
-import PierceCharLimit
-import PierceNormal
-import PierceTailScales
-import PierceDisjoint
-import PierceWordEscape
-import PierceOverlap
-import PierceExpansion
-import PierceRealTrace
-import PierceRealLaw
+import PierceResults
 
 -- PierceResidues
 #print axioms PierceResidues.split_gcd
@@ -2316,3 +2122,220 @@ import PierceRealLaw
 #print axioms PierceResidues.Paper.cylinder_interval
 #print axioms PierceResidues.Paper.real_law
 #print axioms PierceResidues.Paper.cylinder_union
+
+-- PierceMertens
+#print axioms PierceResidues.Paper.prime_log_sum
+#print axioms PierceResidues.Paper.geom_sharp
+#print axioms PierceResidues.Paper.harmonic_exp
+#print axioms PierceResidues.Paper.mertens
+#print axioms PierceResidues.Paper.prime_harmonic_divisors
+
+-- PierceLocalSeries
+#print axioms PierceResidues.Paper.higher_summable
+#print axioms PierceResidues.Paper.higher_nonneg
+#print axioms PierceResidues.Paper.series_higher
+#print axioms PierceResidues.Paper.series_bound
+#print axioms PierceResidues.Paper.primeCost_sum
+
+-- PiercePolynomial
+#print axioms PierceResidues.Paper.split_multiplicative
+#print axioms PierceResidues.Paper.mean_euler
+#print axioms PierceResidues.Paper.mean_polynomial
+#print axioms PierceResidues.Paper.squaredWeight_mult
+#print axioms PierceResidues.Paper.multiplicative_moment
+
+-- PierceDivisorPowers
+#print axioms PierceResidues.Paper.tauWeight_val
+#print axioms PierceResidues.Paper.tauWeight_mult
+#print axioms PierceResidues.Paper.divisor_power_mean
+#print axioms PierceResidues.Paper.small_prime_charge
+#print axioms PierceResidues.Paper.divisor_maximum
+
+-- PierceUniformScale
+#print axioms PierceResidues.Paper.order_fixed
+#print axioms PierceResidues.Paper.order_uniform
+#print axioms PierceResidues.Paper.cap_positive
+#print axioms PierceResidues.Paper.cap_log
+#print axioms PierceResidues.Paper.cap_room
+#print axioms PierceResidues.Paper.poly_real
+
+-- PierceProposition
+#print axioms PierceResidues.Paper.Window.tint_both
+#print axioms PierceResidues.Paper.Window.after_preceding
+#print axioms PierceResidues.Paper.ordered_estimates
+
+-- PierceRationalPhase
+#print axioms PierceResidues.Paper.rational_clear
+#print axioms PierceResidues.Paper.rational_stable
+#print axioms PierceResidues.Paper.rational_energy_le
+#print axioms PierceResidues.Paper.rational_projection
+
+-- PierceBinOperators
+#print axioms PierceResidues.Paper.Blocks.selected
+#print axioms PierceResidues.Paper.Blocks.select_le
+#print axioms PierceResidues.Paper.Blocks.fits
+#print axioms PierceResidues.Paper.Window.average_row
+#print axioms PierceResidues.Paper.Window.average_bound
+#print axioms PierceResidues.Paper.Window.average_parts
+#print axioms PierceResidues.Paper.Window.average_energy
+
+-- PierceOrderedBins
+#print axioms PierceResidues.Paper.Blend.slices
+#print axioms PierceResidues.Paper.Window.average_projection
+#print axioms PierceResidues.Paper.Window.leading_bin
+#print axioms PierceResidues.Paper.Window.following_bin
+#print axioms PierceResidues.Paper.Window.average_prior
+#print axioms PierceResidues.Paper.Window.average_high
+#print axioms PierceResidues.Paper.small_gcd_cancellation
+
+-- PierceDistinctBins
+#print axioms PierceResidues.Paper.Window.lastRow_sum
+#print axioms PierceResidues.Paper.distinct_last_digits
+
+-- PierceObservable
+#print axioms PierceResidues.Paper.full_nonempty
+#print axioms PierceResidues.Paper.below_cutoff
+#print axioms PierceResidues.Paper.lastDigit_iff
+#print axioms PierceResidues.Paper.independent_mass
+#print axioms PierceResidues.Paper.real_independent
+
+-- PierceAtomLaws
+#print axioms PierceResidues.Paper.atomDistance_iff
+#print axioms PierceResidues.Paper.digitRecord_eq
+#print axioms PierceResidues.Paper.observed_eq
+#print axioms PierceResidues.Paper.observed_grid
+#print axioms PierceResidues.Paper.independent_model
+#print axioms PierceResidues.Paper.gridDistance_iff
+#print axioms PierceResidues.Paper.jointDistance_iff
+
+-- PierceWeightedAtoms
+#print axioms PierceResidues.Paper.align_le
+#print axioms PierceResidues.Paper.align_mul
+#print axioms PierceResidues.Paper.weightedAtom_eq
+#print axioms PierceResidues.Paper.weightedAt.sum_bound
+#print axioms PierceResidues.Paper.discrepancy_real_part
+#print axioms PierceResidues.Paper.small_weighted
+
+-- PierceWeightedComparison
+#print axioms PierceResidues.Paper.direct_subgrid
+#print axioms PierceResidues.Paper.weighted_comparison
+
+-- PierceNormalization
+#print axioms PierceResidues.Paper.sieveMean_trivial
+#print axioms PierceResidues.Paper.symbol_trivial
+
+-- PierceSelections
+#print axioms PierceResidues.Paper.independent_sum
+#print axioms PierceResidues.Paper.selection_probability
+#print axioms PierceResidues.Paper.digit_probability
+#print axioms PierceResidues.Paper.mean_count
+#print axioms PierceResidues.Paper.real_selection
+
+-- PierceFixedTilt
+#print axioms PierceResidues.Paper.tilt_fixed
+
+-- PierceMeanMargin
+#print axioms PierceResidues.Paper.tail_margin
+#print axioms PierceResidues.Paper.mean_margin
+
+-- PierceSharpLayer
+#print axioms PierceResidues.Paper.profileSize_nonneg
+#print axioms PierceResidues.Paper.profileSize_bound
+#print axioms PierceResidues.Paper.harmonic_uniform
+#print axioms PierceResidues.Paper.envelope.sharp_norm
+#print axioms PierceResidues.Paper.Layer.sharp_norm
+#print axioms PierceResidues.Paper.coordinateMax_nonneg
+#print axioms PierceResidues.Paper.coordinateMax_cap
+#print axioms PierceResidues.Paper.coordinateMax_le
+#print axioms PierceResidues.Paper.entrySize_pos
+#print axioms PierceResidues.Paper.entrySize_mono
+
+-- PierceSharpExit
+#print axioms PierceResidues.Paper.leaveCost_pos
+#print axioms PierceResidues.Paper.leaveCost_bound
+#print axioms PierceResidues.Paper.Window.split_low
+#print axioms PierceResidues.Paper.Window.leave_low
+
+-- PierceSharpCost
+#print axioms PierceResidues.Paper.lowCost_pos
+#print axioms PierceResidues.Paper.lowCost_bound
+#print axioms PierceResidues.Paper.OrderScale.absorb_low
+#print axioms PierceResidues.Paper.Window.leaveBound_mono
+#print axioms PierceResidues.Paper.Window.leaveBound_cost
+#print axioms PierceResidues.Paper.Window.remove_sharp
+
+-- PierceSharpRecurrence
+#print axioms PierceResidues.Paper.Window.sizeAt_zero
+#print axioms PierceResidues.Paper.Window.gap_sharp
+#print axioms PierceResidues.Paper.Window.fee_sharp
+#print axioms PierceResidues.Paper.Window.one_step
+
+-- PierceWholeEnding
+#print axioms PierceResidues.Paper.Window.whole_ending
+#print axioms PierceResidues.Paper.Window.cost_zero
+#print axioms PierceResidues.Paper.Window.endingCost
+
+-- PierceSharpIteration
+#print axioms PierceResidues.Paper.Start.entry
+#print axioms PierceResidues.Paper.Start.absorb
+#print axioms PierceResidues.Paper.leading_pos
+#print axioms PierceResidues.Paper.leading_bound
+#print axioms PierceResidues.Paper.leading_initial
+#print axioms PierceResidues.Paper.Window.ending_bound
+#print axioms PierceResidues.Paper.Window.ending_pos
+#print axioms PierceResidues.Paper.Window.sharp_price
+#print axioms PierceResidues.Paper.Window.sharp_iteration
+
+-- PierceSharpPowers
+#print axioms PierceResidues.Paper.Window.sharp_order
+#print axioms PierceResidues.Paper.Window.sharp_point
+#print axioms PierceResidues.Paper.Window.sharp_restart
+
+-- PierceSharpOrdered
+#print axioms PierceResidues.Paper.sharp_powers
+#print axioms PierceResidues.Paper.ordered_powers
+
+-- PierceSignedPull
+#print axioms PierceResidues.Paper.unitProjection_eq
+#print axioms PierceResidues.Paper.integer_reduce
+#print axioms PierceResidues.Paper.signed_unit_pull
+
+-- PierceDigitEnergy
+#print axioms PierceResidues.Paper.pack_eq
+#print axioms PierceResidues.Paper.pack_supported
+#print axioms PierceResidues.Paper.pack_energy
+#print axioms PierceResidues.Paper.unrestricted_row
+#print axioms PierceResidues.Paper.kick_total
+
+-- PierceRowFamily
+#print axioms PierceResidues.Paper.family_cost
+#print axioms PierceResidues.Paper.kick_family
+#print axioms PierceResidues.Paper.Window.strike_bound
+#print axioms PierceResidues.Paper.Window.strike_family
+
+-- PierceLastEnergy
+#print axioms PierceResidues.Paper.Window.last_squares
+#print axioms PierceResidues.Paper.Window.last_split
+#print axioms PierceResidues.Paper.Window.split_squares
+#print axioms PierceResidues.Paper.Window.projected_squares_one
+#print axioms PierceResidues.Paper.Window.projected_squares
+
+-- PierceDiagonalSum
+#print axioms PierceResidues.Paper.Window.sameDigit_eq
+#print axioms PierceResidues.Paper.Window.diagonal_sum
+#print axioms PierceResidues.Paper.Window.diagonal_bound
+#print axioms PierceResidues.Paper.Window.two_plus
+
+-- PierceLocalRates
+#print axioms PierceResidues.Paper.Head.first_norm
+#print axioms PierceResidues.Paper.comparison_norms
+
+-- PierceGridAtom
+#print axioms PierceResidues.Paper.atom_off_record
+#print axioms PierceResidues.Paper.atom_point
+#print axioms PierceResidues.Paper.sampling_identity
+
+-- PierceResults
+#print axioms PierceResidues.Paper.termination_frequency
+#print axioms PierceResidues.Paper.comparison_explicit
+#print axioms PierceResidues.Paper.mean_and_tail

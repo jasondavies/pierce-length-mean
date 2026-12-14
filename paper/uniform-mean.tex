@@ -1144,16 +1144,18 @@ of Section~\ref{sec:two}, with $H^i=e^{i\rho T}$ choices of the
 $i\le3$ factors per input position.
 
 We must avoid paying for all possible $h$'s at every step.
-To keep the terms with equal last digits together, allow arbitrary
-complex coefficients $c(r)$ and put
+To group terms with equal last digits, take real coefficients
+$c(r)$ and put
 \[
  D_R(U;c)^2=
  \sum_{A\le a<R} w_a(R)^2
   \left\|\sum_{r}^{\rm retained}
                 c(rh) T_{a,n/r} U_{r,Y_a}\right\|_2^2 .
 \]
-For fixed $r,a$ the factor $h$ is determined. Expanding the square
-and applying Lemma~\ref{lem:overlap} gives, for a uniform residue $Z$,
+In $D_R$ the inner sum requires only $h=(a,n/r)\le H$.
+Dropping \eqref{eq:good} adds nonnegative terms since that test
+depends only on $a$. Expanding the square and applying
+Lemma~\ref{lem:overlap} gives, for a uniform residue $Z$,
 \begin{equation}\label{eq:diagonal}
  D_R(U;c)^2=
  \sum_{A\le a<R} w_a(R)^2 a\,
@@ -1171,8 +1173,8 @@ $\sum_{a<R,\,h\mid a}w_a(R)^2a/h\le1/h^2$.
 
 \smallskip\noindent\emph{One step.}
 Write $M_j=M(F_j)$. We claim that for $j\ge4$ there exist
-nonnegative $v_{j,r}$ independent of $R,c$ such that, with an
-absolute $\epsilon>0$,
+nonnegative $v_{j,r}$ independent of $R,c$ such that, with
+$\epsilon=\xi/1000$,
 \begin{align}
  \left\|\sum_r c(r)F_{j,r,R}\right\|_2
    &\le D_R(F_{j-1};c)+\sum_r |c(r)|v_{j,r},\label{eq:rec}\\
@@ -1215,7 +1217,8 @@ at most $\sum_{h\mid N}1/h\ll S$. Use $B_{j-1}(f)\le B_{j-2}(f)$
 and $M_0=\|f\|_*$. Take componentwise suprema for the two
 omitted terms and group the errors of \eqref{eq:plus} and
 \eqref{eq:diag-error} by the output index of $c$. Their sums
-give \eqref{eq:rec}--\eqref{eq:v} on decreasing $\epsilon$.
+give \eqref{eq:rec}--\eqref{eq:v} since $S\le25\log T$ and $\xi$
+is sufficiently small.
 
 \smallskip\noindent\emph{A whole common ending.}
 Set $v_{3,r}=\sup_R\|F_{3,r,R}\|_2$. Let $C$ be the largest
@@ -1245,13 +1248,13 @@ $t_r(u)=(n/r,P_u)$ and define
    A_{k,R}(r;c)^2=\sum_{u:\,|u|=k}
        B_R(u)\,\frac{|c(r t_r(u))|^2}{t_r(u)},
 \]
-summing only over endings retained from $r$ and taking the
-nonnegative square root. In particular $A_{0,R}(r;c)=|c(r)|$.
+summing over endings subject only to \eqref{eq:cap} from $r$
+and taking the nonnegative square root. In particular $A_{0,R}(r;c)=|c(r)|$.
 For digit $a$ and uniform residue $Z$ let
 \[
   c_{a,Z}(s)=c(sh)\one_{h\mid Z},\qquad h=(a,n/s),
 \]
-with value zero if this step is excluded at $s$. Separating the
+with value zero if $h>H$. Separating the
 last digit gives
 \[
  A_{k+1,R}(r;c)^2=\sum_{A\le a<R}w_a(R)^2 a\,
@@ -1910,13 +1913,13 @@ $L/x\ge96 S$, all the estimates hold with a common $c_0>0$.
 \end{proof}
 
 \section*{Verification and use of AI tools}
-The supplement gives Lean proofs of Theorems~\ref{thm:main}
-and~\ref{thm:comparison} starting from the integer recurrence
-\eqref{eq:division}. The file \texttt{PierceTheorems.lean}
-contains the two results. The supplement also proves the normal
-limit \eqref{eq:clt}, the simultaneous coupling and the obstruction
-to comparing whole words. A guide relates the proof modules to
-the argument above.
+The supplement proves Theorems~\ref{thm:main} and~\ref{thm:comparison}
+in Lean starting from \eqref{eq:division}. The file
+\texttt{PierceResults.lean} states both results with the averages
+and distances on the two grids. The guide also locates the proofs
+of the lemmas, Proposition~\ref{prop:ordered}, the normal limit
+\eqref{eq:clt}, the simultaneous coupling and the obstruction to
+comparing whole words.
 
 OpenAI Codex contributed substantially to the development of the
 argument, the preparation of the manuscript and the computational

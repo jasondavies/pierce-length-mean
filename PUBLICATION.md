@@ -87,10 +87,11 @@ The literature comparison is preliminary. A search cannot certify priority.
    For the other conductors
    the equal last digits remain after Section 3. Read (4.10)–(4.15) to
    check that the sum over possible removed factors is made only once
-   per entire common ending. The Lean theorem `ordered_tail` verifies
-   this iteration given the one-step estimate. The project proves the
-   estimate for the ordered operators in `PierceIterate`. The final
-   cutoff can depend on the output divisor.
+   per entire common ending. For the ordered operators,
+   [`Window.one_step`](verification/PierceSharpRecurrence.lean)
+   gives (4.12)–(4.13) and
+   [`Window.whole_ending`](verification/PierceWholeEnding.lean)
+   gives (4.15). The final cutoff can depend on the output divisor.
 5. Lemma 5.1 controls the initial density by ranking possible predecessors
    at fixed gcds. The progression for a digit constrains the next auxiliary
    divisor. Check how the threshold in the backward induction absorbs
@@ -169,17 +170,73 @@ from `verification/`. The audit checks each public theorem in the project.
 The optional `--verify-pdf` checks byte equality to the tracked PDF. This
 requires the same TeX environment. The scripts pin the PDF date and archive
 metadata. A TeX distribution or font change can change the PDF bytes.
-The [Lean project](verification/README.md) proves Theorems 1.1 and 1.2
-from the integer recursion. See [the statements](verification/PierceStatements.lean)
-and [the final results](verification/PierceTheorems.lean). The two
-local estimates used by the rational grid argument are both discharged.
-Lean also proves the [normal limit](verification/PierceNormal.lean),
-[simultaneous coupling](verification/PierceSimultaneous.lean),
-[tail consequences](verification/PierceTailScales.lean) and
-[obstruction to comparing full words](verification/PierceWordEscape.lean).
-The real cylinder formula follows from the
-[floor algorithm and Lebesgue measure](verification/PierceRealLaw.lean).
-Independent review remains necessary.
+
+### Reproduction record for the 14 December draft
+
+The standalone supplement builds with Lean 4.35.0 and the pinned Mathlib
+revision. A fresh compile from the archive and a Lake build in the checkout
+produced identical proof exports. All six kernels in the
+[export check](verification/README.md#checking-the-dependencies-as-well)
+accepted the terms. The export contains all 1,880 public theorem statements
+from 229 local proof modules and their dependencies. Its only axioms are
+`propext`, `Classical.choice` and `Quot.sound`.
+
+The following SHA-256 digests identify the files checked on Linux.
+The proof export is regenerated locally with `verify.py --replay --export`
+as described in the guide. It is 533,601,237 bytes and is omitted from the
+archives.
+
+| File | SHA-256 |
+| --- | --- |
+| PDF | `76ed443c9f0cfdada95206b3efedefbe206566457f4663432b799c3051687ef5` |
+| LaTeX source archive | `1ffed545f7279808bbf82df2ed37babe8af2231336752e99c8ddbd01cb37dbb2` |
+| Supplement archive | `f7cb02a2c4c6fba8163fdced403bc3f8d8876c7354ec00a83b1e954a8d896716` |
+| Proof export | `3aecdaca4229abf200dd4363b594b9edeb1fcf933106300a3cb08092cf39d29c` |
+
+## Reviewing the formal statements
+
+Start with [`PierceResults.lean`](verification/PierceResults.lean).
+Theorem 1.1 is `mean_and_tail`. It counts the final division in the
+[integer recursion](verification/PierceWords.lean). Theorem 1.2 is
+`comparison_explicit`. Its [two distances](verification/PierceAtomLaws.lean)
+sum absolute differences of atom probabilities, with no factor of 1/2.
+The [model](verification/PierceObservable.lean) uses independent
+Bernoulli choices. Both results hold without unproved hypotheses.
+
+The [list of declarations in manuscript order](verification/README.md#results-in-manuscript-order)
+also covers all six numbered lemmas, Proposition 4.1, the normal limit,
+the simultaneous coupling, the obstruction for complete words and the
+weighted subgrid comparison. The [equation index](verification/README.md#index-of-numbered-equations)
+links intermediate estimates to their Lean sources. The guide includes an optional
+[proof export and kernel check](verification/README.md#checking-the-dependencies-as-well)
+that covers the terms used from the libraries. A human review should
+compare these statements and their definitions with the paper and assess
+the argument, exposition and claims of novelty.
+
+### Checking the original definitions
+
+The optional [comparison with the October project](scripts/CompareOctober.lean)
+identifies the lengths for every pair of natural numbers. On the rational
+grid it also identifies the full digit lists, the last digit and the
+record used in Theorem 1.2. It proves the lower bounds for both original
+means and the tail bound using the original length function.
+
+The two projects pin the same Lean and Mathlib versions. Once their
+dependencies are available, run the following from the repository root
+on Linux or macOS.
+
+```sh
+lake build PierceLengthMean.Chain
+(
+  cd verification
+  lake build
+  LEAN_PATH="$(lake env printenv LEAN_PATH):$PWD/../.lake/build/lib/lean" \
+    lean -DautoImplicit=false -DwarningAsError=true ../scripts/CompareOctober.lean
+)
+```
+
+The comparison imports only the original remainder chain and the current
+proofs. The standalone supplement has no dependency on the October project.
 
 ## Author decisions before circulation
 

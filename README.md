@@ -26,12 +26,11 @@ $\log X\le (\log N)/(96\log\log N)$.
 
 See the [publication notes](PUBLICATION.md) for the proof outline,
 literature, reproducible source archive and scope of verification.
-[Lean](verification/README.md) verifies both main theorems from the integer
-recurrence. See the [statements](verification/PierceStatements.lean) and
-[proofs](verification/PierceTheorems.lean). The supplement also proves
-the [normal limit](verification/PierceNormal.lean),
-[simultaneous count comparison](verification/PierceSimultaneous.lean)
-and [obstruction to comparing full words](verification/PierceWordEscape.lean).
+[PierceResults.lean](verification/PierceResults.lean) gives both theorems
+in Lean from the integer recurrence. The [guide to the formal proofs](verification/README.md#results-in-manuscript-order)
+links each numbered result to its Lean declaration. It also covers the
+normal limit, the simultaneous coupling and the obstruction to comparing
+full words.
 [Exact grid tests](code/test_uniform_mean.py),
 [phase tests](code/test_uniform_phases.py),
 [initial digit tests](code/test_uniform_initial.py), and
