@@ -88,7 +88,8 @@ The literature comparison is preliminary. A search cannot certify priority.
    the equal last digits remain after Section 3. Read (4.10)–(4.15) to
    check that the sum over possible removed factors is made only once
    per entire common ending. The Lean theorem `ordered_tail` verifies
-   this iteration conditionally on the one-step estimate. The final
+   this iteration given the one-step estimate. The project proves the
+   estimate for the ordered operators in `PierceIterate`. The final
    cutoff can depend on the output divisor.
 5. Lemma 5.1 controls the initial density by ranking possible predecessors
    at fixed gcds. The progression for a digit constrains the next auxiliary
@@ -96,7 +97,8 @@ The literature comparison is preliminary. A search cannot certify priority.
    the cost of the first term of this progression. The full lemma is
    proved in `initial_norm` in `PierceEarly.lean`.
 6. In Section 6 the scale of the first pair differs from the later pairs.
-   The first admits a subexponential prefactor. The later pairs need the
+   The first uses a common budget for the smallest digits and exceptions
+   on the intermediate scales. The later pairs need the
    polynomial prefactor of (4.4). The junction then advances one cell
    at a time. Each comparison removes its own
    temporary restrictions before the continuation is appended. Hence
@@ -167,14 +169,12 @@ from `verification/`. The audit checks each public theorem in the project.
 The optional `--verify-pdf` checks byte equality to the tracked PDF. This
 requires the same TeX environment. The scripts pin the PDF date and archive
 metadata. A TeX distribution or font change can change the PDF bytes.
-The Lean verification proves the deduction of Theorem 1.1 from Theorem
-1.2 and the short-length estimate on both grids. It proves Theorem 1.2
-when 17(log X)² ≤ log N. For larger cutoffs the Lean proof reduces
-both theorems to the first local comparison in Section 6.3. The
-supplement verifies the later comparisons, including the centered
-restart, the temporary tests, coefficient extraction and the error
-exp(−0.033 W). It also proves Lemma 5.1 and the steps from the local
-estimates to the conclusions on both grids. Independent review remains necessary.
+The [Lean project](verification/README.md) proves Theorems 1.1 and 1.2
+from the integer recursion. See [the statements](verification/PierceStatements.lean)
+and [the final results](verification/PierceTheorems.lean). The two
+local estimates used by the rational grid argument are both discharged.
+The normal limit and simultaneous coupling are separate consequences.
+Independent review remains necessary.
 
 ## Author decisions before circulation
 

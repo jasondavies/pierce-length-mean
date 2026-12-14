@@ -1,13 +1,14 @@
 # Supplement to *Mean length of finite Pierce expansions at a fixed denominator*
 
-**Theorem 1.1 is proved in Lean conditional on Theorem 1.2.** Theorem 1.2
-is an explicit proposition in the project. A complete proof of it is still
-missing. Lean proves every part of Theorem 1.2 in the subrange
-17(log X)² ≤ log N and proves the short-length tail unconditionally. For
-larger cutoffs `main_of_initial` and `comparison_of_initial` reduce both
-theorems to the first comparison in Section 6.3. The later comparisons
-are proved in `later_est`.
-The audit covers all 1,571 named public theorems in 160 proof modules,
+**Both main theorems are proved in Lean.** Start with
+[`PierceTheorems.lean`](PierceTheorems.lean). Its declarations
+`PierceResidues.Paper.main` and `PierceResidues.Paper.comparison`
+have no hypotheses. [`PierceStatements.lean`](PierceStatements.lean)
+defines the propositions. [`PierceWords.lean`](PierceWords.lean)
+defines the integer recursion, digit set and means. The standalone
+`uniform_mean` statement displays the sum over all starting numerators.
+
+The audit covers all 1,659 named public theorems in 178 proof modules,
 including auxiliary lemmas. The Python examples test identities on small
 finite sets.
 
@@ -115,6 +116,11 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | Lemma 5.1 | `PierceRanks`, `PierceTokens`, `PierceForward`, `PierceLift`, `PierceBackward` | The reciprocal rank bound, the progression with its first term, the induction at the threshold max(previous digit + 1, current divisor), and the reverse estimate at each output. |
 | Lemma 5.1 | `PiercePeriods`, `PierceInitialNorm`, `PierceEarly`, `initial_norm` | The full norm bound with C₁ = 2, for any subset of words of a fixed length with bounded divisor product, and complex coefficients bounded in absolute value by the real word law. A finite common period gives the exact Gram form. |
 | Lemma 5.1 | `PierceInitial.lean`, `competitor`, `initial_progression`, `same_progression`, `initial_divides` | Integer lifts of the reverse choices, the unit coefficient and the single progression for the preceding digit, and pairwise coprimality of the recovered factors whose product divides the initial numerator. |
+| Section 6.3 | `PierceBinCut`, `PierceScore`, `PierceOrdinary`, `PierceTolls` | Counting the digits in exceptional bins, concatenation at the actual denominator and exponential moments. |
+| Section 6.3 | `PierceCargo`, `PiercePartition`, `PierceEarliest`, `PierceCutCounts`, `PierceSaving`, `PierceOneRange` | `Tiling.control` proves the norm estimate on one scale by splitting at the first exceptional bin. The leading regular run has a prescribed count. |
+| Section 6.3 | `PierceTauMean`, `PierceSeedCost`, `PierceExtendCost`, `PierceHead`, `PierceMultiscale` | `Head.full_prefix` supplies the cost on all scales with a uniform exponential moment and a norm bound for every budget. |
+| Section 6.3 | `PierceFirstGroup`, `PierceFirst`, `initial_estimate` | Centering at the first junction and the residue comparison with the exceptional mass and histogram loss included. |
+| Theorems 1.1 and 1.2 | `PierceTheorems`, `main`, `comparison`, `uniform_mean`, `coprime_mean` | Unconditional statements for all sufficiently large denominators. |
 | (6.7) | `PierceSampling.lean`, `progression`, `overlap_discrepancy`, `sampling` | A discrepancy of at most one for a progression, followed by the signed second-moment estimate for real coefficients, with the residue energy defined as a double sum of overlaps. |
 | After (6.7) | `PierceTransfer.lean`, `sample_abs`, `sample_records` | Absolute error on open grids with varying denominators and moduli. Each record has its own index set. The bound on the total mass of the coefficients and the upper bounds on the moduli are hypotheses. |
 | Section 6.4 | `PierceTransfer.lean`, `Transfer.contraction`, `Transfer.mixing`, `Transfer.accumulate`, `Transfer.restore` | Unweighted finite laws on states with possible discards, prefix weights with sum at most one, sum of replacement errors and restoration of omitted mass. See `PierceRun` for the actual complex-weighted transitions. |
@@ -169,8 +175,9 @@ In `ordered_tail`, index zero means stage three of the manuscript
 or stage four when the iteration is restarted in the centered case. The
 function `F j R c` represents the norm of the linear combination with
 coefficients `c`. The hypothesis `hi` is the one-step inequality with
-the diagonal written as a weighted root mean square. It is an assumption
-of this finite result. The paper proves it using the Fourier estimates.
+the diagonal written as a weighted root mean square. It is a parameter
+of this finite result. The applications below prove the inequality for
+the actual ordered operators using the Fourier estimates.
 Here `Y a` is the left boundary of the bin of digit a, `keep` incorporates
 all exclusions at a divisor, and the extra digit zero has weight zero.
 The finitely many relevant cutoffs can be extended to every natural
@@ -191,17 +198,15 @@ allows disjoint bins with gaps and uses only complete bins at each
 cutoff. In `frame`, the initial multiple is A/R on [A,C] and zero
 elsewhere. At a bin boundary this is the paper’s recurrence.
 
-## What remains outside Lean
+## Scope
 
-The first comparison still needs the argument on several scales before
-the first junction. In `PierceLaterEst`, `InitialEstimate` gives the
-precise remaining hypothesis. See `firstEst` in `PierceCombine` and
-`residuePair` in `PierceLocal`. This includes the real loss before the
-count tests and a uniform bound on the sum of residue norms for every
-multiplicative weight. The deductions from this estimate through the
-complex sampling argument, restoration of omitted words and the final
-arithmetic inversion are verified. The normal limit and simultaneous
-coupling following the proof of Theorem 1.1 are also outside this check.
+The reduction to `LocalEstimates` in `PierceCombine` is intermediate.
+`first_est` and `later_est` establish the two estimates, and
+`local_of_initial` joins them. The proof of `comparison` uses this chain
+through `comparison_of_initial`. The proof of `main` then applies
+`main_of_comparison`. Both the arithmetic and analytic steps needed
+for the main theorems are included. The normal limit and simultaneous
+coupling following the proof of Theorem 1.1 are outside this check.
 
 ## Exact finite tests
 

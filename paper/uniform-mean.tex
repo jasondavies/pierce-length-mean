@@ -1630,66 +1630,77 @@ This gives $O(\log t)$ ranges with sum of scales $O(t)$.
 Stop on reaching an endpoint $R_*$ with $\log R_*<t^{1/10}$.
 In particular each scale used is at least $L^{1/25}$ for large $N$.
 
-Take $\epsilon=10^{-6}$. Impose the following temporary
-conditions.
-\begin{enumerate}
-\item Below $R_*$ require count $\le\epsilon t/\log t$ and
-divisor product $\prod_{a\in u}\tau(a)\le e^{\epsilon t}$.
-The real cost is $O(e^{-ct})$, by the count tail with mean at
-most $1+t^{1/10}$ and by Markov's inequality since the expected
-divisor product is at most
+Use a single budget for the prefix. For the word $u_*$ below
+$R_*$ put $b=2(1+\log R_*)^3$. Charge the prefix
 \[
-       \exp\left(\sum_{a<R_*}\tau(a)/a\right)
-                 \le\exp((1+\log R_*)^2).
+       Z=\log\Big(b^{|u_*|}\prod_{a\in u_*}\tau(a)\Big)
+                  +\sum_{I\ {\rm exceptional}}s(I)J_I ,
 \]
-\item Between $R_*$ and $R_0$ require
-$\sum_{I\ {\rm exceptional}}s(I)J_I\le\epsilon t$, with $s(I)$
-the scale at bin $I$. By independence for the enlarged events
-and \eqref{eq:exception}, the exponential moment at $\nu_0$ of
-this sum is $O(1)$, by bounding it by
-$\exp(\sum_s O(e^{-cs}))$. This also costs $O(e^{-ct})$.
-\end{enumerate}
+where the sum is over the bins between $R_*$ and $R_0$ and
+$s(I)$ is the scale of the bin. Retain $Z\le10^{-6}t$.
+By independence, the expectation of the expression inside the
+logarithm is at most
+\[
+ \exp\Big(b\sum_{a<R_*}\tau(a)/a\Big)
+       \le \exp\big(2(1+\log R_*)^5\big)=e^{o(t)} ,
+\]
+where the inequality follows by writing $a=de$.
+For the second term enlarge the exceptional events as in
+\eqref{eq:exception}. Its exponential moment at $\nu_0\le1$
+is bounded by $\exp(\sum_s O(e^{-cs}))=O(1)$.
+Thus $\Pr_*(Z>10^{-6}t)\ll e^{-ct}$ by Markov's inequality.
 
-For fixed cell scalars, Lemma~\ref{lem:reverse} on the bottom
-range gives a sum of $\|\cdot\|_*$ norms over the retained
-counts at most $e^{2\epsilon t}$, since
-$\log(C_1(1+\log R_*)^3)\le0.4\log t$ for large $t$.
-In the higher ranges expand by the exact locations and selected
-words of the exceptional bins. A specified such bin acts by a
-restriction of the permitted incoming positions to those for which
-it is indeed exceptional, followed by its word operator. This
-restriction tests the denominator and the specified digits only.
-Apart from the probability of its word, its norm for
-$\|\cdot\|_*$ is at most $\exp(s(I)J_I/2)$ by
-Lemma~\ref{lem:overlap}. All such bins cost at most
-$e^{\epsilon t/2}$ together. The sum of the products of their
-probability factors over all choices is $O(1)$, bounded by the
-product over bins of one plus the probability of the enlarged
-exceptional event.
+To bound the norm, fix the cell scalars. Within one range
+of scale $s$, prescribe the total count $j$ and the number $k$
+of digits in exceptional bins. We claim that the resulting
+operator has norm at most
+\[
+                        e^{100\xi s+sk}
+\]
+for $\|\cdot\|_*$. This holds also on any consecutive part of
+the range. All counts are at most $1.30t$ and accumulated
+products at most $e^{1.30t^2}$, so the count and conductor
+conditions hold throughout since $s\ge t^{1/10}$.
 
-Each intervening run of regular bins at a single scale uses
-\eqref{eq:run} with $\sigma=1$ and a prescribed count.
-Probabilities here are unconditional and multiply over adjacent
-ranges. The sum of the scales with multiplicity over these runs
-is $O(t)$, since each exceptional bin creates at most one extra
-run at its scale. There are $O(\log t+t^{9/10})$ runs, so the
-choices of counts cost
-$(1+2t)^{O(\log t+t^{9/10})}=e^{o(t)}$.
-The count and conductor hypotheses hold at every scale
-$s\ge t^{1/10}$ since counts are $O(t)$ and products are at most
-$e^{1.30t^2}$. Hence at $R_0$ the sum of norms over counts is
-at most $e^{3\epsilon t+O(\xi t)+o(t)}$.
+For $k=0$ use \eqref{eq:run} with $\sigma=1$. For $k>0$
+split at the first exceptional bin $I$. Prescribe the count
+before it and the count $l\ge1$ in it. The preceding run costs
+at most $e^{100\xi s}$. In $I$, each specified word first
+restricts the incoming positions to those for which the bin
+is exceptional. This restriction uses only the position and
+the word. By Lemma~\ref{lem:overlap} the word then costs at most
+$e^{sl/2}$ times its probability. The sum of the probabilities
+is at most $\sum_{a\in I}1/a$, since the bin is nonempty.
+Induct on $k$ for the remaining run, at cost
+$e^{100\xi s+s(k-l)}$. After division by the claimed bound
+the total is at most
+\[
+         (j+1)^2 e^{100\xi s-s/2}\sum_I\sum_{a\in I}1/a
+             \le (j+1)^2 e^{100\xi s-s/2}(1+s)\le1 .
+\]
 
-Center at $R_0$, costing at most a factor two, and use
-\eqref{eq:run} with $\sigma=3/4$ on $[R_0,R_1)$, whose count
-is at least $0.02t$. After extracting and summing the two
-count vectors, the sum of norms of the differences at $R_1$ is at most
+Now stop at any range endpoint $Y\le R_0$ and impose budget
+$E$ on the charge up to $Y$. For each fixed total count the
+sum of output norms is at most $e^{E+10^{-9}\log Y}$.
+Indeed at $R_*$, Lemma~\ref{lem:reverse} gives at most $e^E$
+since the divisor product is at least one. To append a range
+with $s=\log Y$, prescribe $j,k$ as above. Apply the preceding
+bound with remaining budget $E-sk$ at the previous endpoint,
+whose logarithm is at most $0.92s$. The factor $e^{sk}$
+cancels. The choices of $j,k$ and the regular estimate cost
+at most $(1+1.30t)^2 e^{100\xi s}\le e^{0.08\cdot10^{-9}s}$
+for sufficiently small $\xi$ and large $t$. This proves the
+induction.
+
+Take $E=10^{-6}t$ at $R_0$ and center, costing at most a
+factor two. Use \eqref{eq:run} with $\sigma=3/4$ on $[R_0,R_1)$,
+whose count is at least $0.02t$. Each count vector specifies
+its total count. After extracting and summing over the vectors,
+the sum of norms of the differences at $R_1$ is at most
 \begin{equation}\label{eq:first}
-   e^{(\delta+3\epsilon)t+O(\xi t)+o(t)}(3/4)^{0.02t}
-                                       \le e^{-0.001t}
+  2e^{(\delta+10^{-6}+10^{-9}+100\xi)t}(3/4)^{0.02t}
+                                       \le e^{-0.001t}.
 \end{equation}
-on taking $\xi$ small enough. All constants in $O(\xi t)$
-here are independent of $\xi$.
 
 \smallskip\noindent\emph{Later comparisons.}
 For each subsequent triple $(A,Y,C)$ start with uniform residues
@@ -1888,13 +1899,11 @@ $L/x\ge96 S$, all the estimates hold with a common $c_0>0$.
 \end{proof}
 
 \section*{Verification and use of AI tools}
-The Lean supplement proves Theorem~\ref{thm:main} from
-Theorem~\ref{thm:comparison} and proves the latter for
-$17(\log X)^2\le\log N$. For larger cutoffs it reduces the
-argument to the first comparison in Section~6.3.
-The later comparisons, including the centered restart and
-the costs of the temporary tests, and Lemma~\ref{lem:reverse}
-are verified.
+The supplement gives Lean proofs of Theorems~\ref{thm:main}
+and~\ref{thm:comparison} starting from the integer recurrence
+\eqref{eq:division}. The file \texttt{PierceTheorems.lean}
+contains the two results. The verification guide relates the
+proof modules to the argument above.
 
 OpenAI Codex contributed substantially to the development of the
 argument, the preparation of the manuscript and the computational

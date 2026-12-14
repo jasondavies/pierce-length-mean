@@ -1,6 +1,6 @@
 name = "pierce_residues"
 version = "0.1.0"
-defaultTargets = ["PierceResidues", "PierceGrid", "PierceSampling", "PierceEnding", "PierceDigits", "PierceLow", "PierceInitial", "PierceTransfer", "PierceLifts", "PierceFourier", "PierceProjection", "PierceSpectrum", "PierceOrdered", "PierceRefined", "PierceWords", "PierceIndependent", "PierceShort", "PierceStatements", "PierceMean", "PierceInterior", "PierceDirect", "PierceSubgrid", "PierceDivisors", "PierceHarmonic", "PierceInversion", "PierceWeights", "PierceIntervals", "PierceRun", "PierceOmissions", "PierceAtoms", "PierceRetain", "PierceComplex", "PierceTilt", "PierceBudget", "PierceFixed", "PierceCounts", "PierceLocal", "PierceScales", "PierceCombine", "PierceCoordinates", "PierceDigitMap", "PierceBasis", "PierceIsometry", "PierceWordMap", "PierceRecords", "PierceExtract", "PierceInventory", "PierceRanks", "PierceTokens", "PierceForward", "PierceLift", "PierceBackward", "PiercePeriods", "PierceInitialNorm", "PierceEarly", "PierceEuler", "PierceOmega", "PierceLargePrimes", "PierceRegular", "PierceSeparation", "PierceRows", "PierceRouted", "PierceScale", "PiercePacket", "PiercePacketSum", "PierceTarget", "PierceSliceSum", "PiercePrices", "PiercePrior", "PierceLast", "PierceLeads", "PierceDistinct", "PierceMoments", "PierceLevel", "PierceAttenuation", "PierceSpectral", "PierceAlphabet", "PierceBlocks", "PiercePath", "PierceColumns", "PierceSigns", "PierceMask", "PierceLocalMean", "PierceSmooth", "PierceAbel", "PierceLines", "PierceLineBounds", "PierceSieve", "PierceSlots", "PierceShare", "PierceAdmit", "PierceReindex", "PierceUnitSum", "PierceIdeal", "PierceRestrict", "PierceMatrix", "PierceModel", "PierceBinError", "PierceReject", "PierceSignal", "PierceIdealRun", "PierceMajor", "PierceMajorPrimes", "PierceProfile", "PierceProduct", "PiercePristine", "PiercePerturb", "PierceAggregate", "PierceEdges", "PierceWindow", "PierceMove", "PierceFrame", "PierceLowRun", "PierceNarrow", "PierceExit", "PiercePeak", "PierceLayer", "PierceSplitRun", "PiercePaths", "PierceConditions", "PierceOffDiag", "PierceSelected", "PierceBlend", "PierceRange", "PierceEqual", "PierceGap", "PiercePrepare", "PierceDeparture", "PierceExpel", "PierceTotalFee", "PierceIterate", "PierceRunCost", "PiercePointRun", "PierceBundle", "PierceGates", "PiercePaint", "PierceSparse", "PierceLastWord", "PierceExactRun", "PiercePositive", "PierceCenter", "PierceSeed", "PierceJoined", "PierceJointCost", "PierceBegin", "PierceRestart", "PierceDifference", "PierceTotals", "PierceJunction", "PierceFinishPair", "PierceTiling", "PierceMesh", "PierceTileCells", "PierceClean", "PierceBadDigits", "PierceMulti", "PierceRare", "PierceCleanLoss", "PierceLater", "PierceLaterEst", "Axioms"]
+defaultTargets = ["PierceResidues", "PierceGrid", "PierceSampling", "PierceEnding", "PierceDigits", "PierceLow", "PierceInitial", "PierceTransfer", "PierceLifts", "PierceFourier", "PierceProjection", "PierceSpectrum", "PierceOrdered", "PierceRefined", "PierceWords", "PierceIndependent", "PierceShort", "PierceStatements", "PierceMean", "PierceInterior", "PierceDirect", "PierceSubgrid", "PierceDivisors", "PierceHarmonic", "PierceInversion", "PierceWeights", "PierceIntervals", "PierceRun", "PierceOmissions", "PierceAtoms", "PierceRetain", "PierceComplex", "PierceTilt", "PierceBudget", "PierceFixed", "PierceCounts", "PierceLocal", "PierceScales", "PierceCombine", "PierceCoordinates", "PierceDigitMap", "PierceBasis", "PierceIsometry", "PierceWordMap", "PierceRecords", "PierceExtract", "PierceInventory", "PierceRanks", "PierceTokens", "PierceForward", "PierceLift", "PierceBackward", "PiercePeriods", "PierceInitialNorm", "PierceEarly", "PierceEuler", "PierceOmega", "PierceLargePrimes", "PierceRegular", "PierceSeparation", "PierceRows", "PierceRouted", "PierceScale", "PiercePacket", "PiercePacketSum", "PierceTarget", "PierceSliceSum", "PiercePrices", "PiercePrior", "PierceLast", "PierceLeads", "PierceDistinct", "PierceMoments", "PierceLevel", "PierceAttenuation", "PierceSpectral", "PierceAlphabet", "PierceBlocks", "PiercePath", "PierceColumns", "PierceSigns", "PierceMask", "PierceLocalMean", "PierceSmooth", "PierceAbel", "PierceLines", "PierceLineBounds", "PierceSieve", "PierceSlots", "PierceShare", "PierceAdmit", "PierceReindex", "PierceUnitSum", "PierceIdeal", "PierceRestrict", "PierceMatrix", "PierceModel", "PierceBinError", "PierceReject", "PierceSignal", "PierceIdealRun", "PierceMajor", "PierceMajorPrimes", "PierceProfile", "PierceProduct", "PiercePristine", "PiercePerturb", "PierceAggregate", "PierceEdges", "PierceWindow", "PierceMove", "PierceFrame", "PierceLowRun", "PierceNarrow", "PierceExit", "PiercePeak", "PierceLayer", "PierceSplitRun", "PiercePaths", "PierceConditions", "PierceOffDiag", "PierceSelected", "PierceBlend", "PierceRange", "PierceEqual", "PierceGap", "PiercePrepare", "PierceDeparture", "PierceExpel", "PierceTotalFee", "PierceIterate", "PierceRunCost", "PiercePointRun", "PierceBundle", "PierceGates", "PiercePaint", "PierceSparse", "PierceLastWord", "PierceExactRun", "PiercePositive", "PierceCenter", "PierceSeed", "PierceJoined", "PierceJointCost", "PierceBegin", "PierceRestart", "PierceDifference", "PierceTotals", "PierceJunction", "PierceFinishPair", "PierceTiling", "PierceMesh", "PierceTileCells", "PierceClean", "PierceBadDigits", "PierceMulti", "PierceRare", "PierceCleanLoss", "PierceLater", "PierceLaterEst", "PierceBinCut", "PierceScore", "PierceOrdinary", "PierceTolls", "PierceCargo", "PiercePartition", "PierceEarliest", "PierceCutCounts", "PierceSaving", "PierceOneRange", "PierceTauMean", "PierceSeedCost", "PierceExtendCost", "PierceHead", "PierceMultiscale", "PierceFirstGroup", "PierceFirst", "PierceTheorems", "Axioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -489,6 +489,60 @@ name = "PierceLater"
 
 [[lean_lib]]
 name = "PierceLaterEst"
+
+[[lean_lib]]
+name = "PierceBinCut"
+
+[[lean_lib]]
+name = "PierceScore"
+
+[[lean_lib]]
+name = "PierceOrdinary"
+
+[[lean_lib]]
+name = "PierceTolls"
+
+[[lean_lib]]
+name = "PierceCargo"
+
+[[lean_lib]]
+name = "PiercePartition"
+
+[[lean_lib]]
+name = "PierceEarliest"
+
+[[lean_lib]]
+name = "PierceCutCounts"
+
+[[lean_lib]]
+name = "PierceSaving"
+
+[[lean_lib]]
+name = "PierceOneRange"
+
+[[lean_lib]]
+name = "PierceTauMean"
+
+[[lean_lib]]
+name = "PierceSeedCost"
+
+[[lean_lib]]
+name = "PierceExtendCost"
+
+[[lean_lib]]
+name = "PierceHead"
+
+[[lean_lib]]
+name = "PierceMultiscale"
+
+[[lean_lib]]
+name = "PierceFirstGroup"
+
+[[lean_lib]]
+name = "PierceFirst"
+
+[[lean_lib]]
+name = "PierceTheorems"
 
 [[lean_lib]]
 name = "Axioms"

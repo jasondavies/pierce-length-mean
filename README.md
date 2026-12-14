@@ -26,7 +26,9 @@ $\log X\le (\log N)/(96\log\log N)$.
 
 See the [publication notes](PUBLICATION.md) for the proof outline,
 literature, reproducible source archive and scope of verification.
-[Lean](verification/README.md) checks finite arithmetic statements.
+[Lean](verification/README.md) verifies both main theorems from the integer
+recurrence. See the [statements](verification/PierceStatements.lean) and
+[proofs](verification/PierceTheorems.lean).
 [Exact grid tests](code/test_uniform_mean.py),
 [phase tests](code/test_uniform_phases.py),
 [initial digit tests](code/test_uniform_initial.py), and
