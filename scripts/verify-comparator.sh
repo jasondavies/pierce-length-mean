@@ -61,5 +61,8 @@ config["external_kernels"] = {
 pathlib.Path(destination).write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
 PY
 
-lake exe cache get
+# A standalone run on a fresh checkout also needs the Mathlib dependencies.
+if [[ ! -f .lake/build/lib/lean/Challenge.olean || ! -f .lake/build/lib/lean/Solution.olean ]]; then
+  python3 scripts/cache-mathlib.py
+fi
 lake comparator --config "$config"

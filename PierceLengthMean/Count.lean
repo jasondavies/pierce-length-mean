@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Finset.Sort
 public import PierceLengthMean.Window
 public import PierceLengthMean.Potential
 

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import PierceLengthMean.Defs
 
 /-! # Strictly increasing digit strings with bounded product (paper, Lemma 6) -/

@@ -70,14 +70,28 @@ jobs:
   lean:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
       - run: python3 scripts/check-lean-sources.py
-      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9  # v1.5.0
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9  # v1.5.0
         with:
-          build: true
+          auto-config: false
+          build: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Fetch the root project's Mathlib dependencies
+        run: |
+          df -h .
+          python3 scripts/cache-mathlib.py
+      - name: Build proofs, statements and axiom audit
+        run: |
+          df -h .
+          lake build
       - name: Install Comparator's sandbox
         run: |
           sudo apt-get update -qq
@@ -85,6 +99,11 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Compare all thirteen results with Lean, NanoDa, and con-ron
         run: bash scripts/verify-comparator.sh
+      - name: Report disk usage
+        if: always()
+        run: |
+          df -h .
+          if [ -d .lake ]; then du -sh .lake; fi
 
   paper-and-numerics:
     runs-on: ubuntu-24.04

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Complex.ExponentialBounds
 public import PierceLengthMean.Count
 
 /-! # Digit occupancy (paper, Proposition 10) -/

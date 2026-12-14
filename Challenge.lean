@@ -1,6 +1,7 @@
 module
 
-public import Mathlib
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Order.Interval.Finset.Nat
 
 /-!
 # Mean length of finite Pierce expansions: independent statement surface

@@ -65,6 +65,7 @@ Paths and commands are relative to the repository root.
 | `formalization.yaml` | sources, authorship, automation, review, and scope metadata |
 | `scripts/check-math.py` | independent exact checks of expansions, gcd identities, and counting bounds |
 | `scripts/check-lean-sources.py` | checks that every Lean source uses the module system |
+| `scripts/cache-mathlib.py` | fetches prebuilt dependencies for the root Lean project |
 | `scripts/verify-comparator.sh` | local Comparator run of Challenge against Solution (adapted from PalomarTemplate) |
 | `.github/workflows/ci.yml` | CI: metadata, Lean build and comparison, numerics, exact checks, and paper build |
 
@@ -128,10 +129,11 @@ deliberate proof holes are confined to that statement module; `Solution.lean` im
 the completed proofs without importing Challenge. All source modules use Lean's module
 system. `lake build` also builds Challenge, Solution, and the axiom audit.
 
-The build uses Lean v4.35.0 and Mathlib v4.35.0:
+The build uses Lean v4.35.0 and Mathlib v4.35.0. Run these commands from the
+repository root with Python 3.10 or later.
 
 ```sh
-lake exe cache get   # fetch prebuilt Mathlib
+python3 scripts/cache-mathlib.py
 lake build
 bash scripts/verify-comparator.sh  # Linux and bubblewrap required
 ```

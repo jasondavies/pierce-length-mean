@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Data.Nat.Totient
 public import PierceLengthMean.Count
 
 /-! # Main results (paper, Theorem 1 and Corollary 2) -/

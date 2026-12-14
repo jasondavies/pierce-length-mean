@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Int.Interval
 public import PierceLengthMean.Chain
 
 /-! # Counting numerators in cylinders

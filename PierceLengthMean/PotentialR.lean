@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 public import PierceLengthMean.Strings
 
 /-!
