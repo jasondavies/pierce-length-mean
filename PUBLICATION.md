@@ -184,8 +184,8 @@ archives.
 
 | File | SHA-256 |
 | --- | --- |
-| PDF | `1b874d18b9f5bb1824da017bf19292b650fe43f0b4f347fe4929048c777bd711` |
-| LaTeX source archive | `5386d04ec4be3b9cb3ea863be30be46c7cb46afeea399f48748628f6ae3b714c` |
+| PDF | `b40e1f6eaa5c8c09a6317ace48d62fe964fd0f4d945c78ffbe1022bc50cf6fff` |
+| LaTeX source archive | `d4674432f54f4eea797f5f623f8e5c8a2b272889f63b4ce55179f36bfd140ef2` |
 | Supplement archive | `bfb85088e2b0ee8baf923d7ae11106ee71134bab0644c1dbc99593520aed375b` |
 | Proof export | `3aecdaca4229abf200dd4363b594b9edeb1fcf933106300a3cb08092cf39d29c` |
 
