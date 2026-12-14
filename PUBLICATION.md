@@ -90,10 +90,11 @@ The literature comparison is preliminary. A search cannot certify priority.
    per entire common ending. The Lean theorem `ordered_tail` verifies
    this iteration conditionally on the one-step estimate. The final
    cutoff can depend on the output divisor.
-5. Lemma 5.1 controls the initial density by counting inverse choices with
-   fixed gcds. Check how the progression for the preceding digit allows
-   the auxiliary divisors to be summed in reverse order, and how the
-   pairwise coprime factors can be tested at the initial numerator.
+5. Lemma 5.1 controls the initial density by ranking possible predecessors
+   at fixed gcds. The progression for a digit constrains the next auxiliary
+   divisor. Check how the threshold in the backward induction absorbs
+   the cost of the first term of this progression. The full lemma is
+   proved in `initial_norm` in `PierceEarly.lean`.
 6. In Section 6 the scale of the first pair differs from the later pairs.
    The first admits a subexponential prefactor. The later pairs need the
    polynomial prefactor of (4.4). The junction then advances one cell
@@ -169,7 +170,7 @@ metadata. A TeX distribution or font change can change the PDF bytes.
 The Lean verification proves the deduction of Theorem 1.1 from Theorem
 1.2 and the short-length estimate on both grids. It proves Theorem 1.2
 when 17(log X)² ≤ log N. For larger cutoffs the Lean proof reduces
-both theorems to the two local estimates in Section 6.3. The denominator
+both theorems to the two local estimates in Section 6.3. Lemma 5.1, the denominator
 and count bounds, choice of intervals, grid transfer and recovery of
 both gcds are included. The supplement lists the remaining
 estimates. Independent review remains necessary.

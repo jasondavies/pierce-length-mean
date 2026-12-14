@@ -6,7 +6,7 @@ missing. Lean proves every part of Theorem 1.2 in the subrange
 17(log X)² ≤ log N and proves the short-length tail unconditionally. For
 larger cutoffs the project includes moment bounds, projections, estimates
 for pairs of Fourier blocks and the iteration under explicit hypotheses.
-The audit covers all 758 named public theorems in 47 proof modules,
+The audit covers all 821 named public theorems in 55 proof modules,
 including auxiliary lemmas. The Python examples test identities on small
 finite sets.
 
@@ -91,12 +91,14 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | (4.12) to (4.15) | `PierceEnding.lean`, `Ending.iteration`, `Ending.cap_bound`, `Ending.sum_ending` | Iterates an assumed one-step norm inequality for real coefficients. The final cutoff can depend on the output divisor. |
 | (4.15) | `PierceDigits.lean`, `digitWeight_half`, `average_test`, `digitEnding_cost`, `ordered_tail` | Specializes the iteration to the digit weights, denominators, divisor tests and the exact harmonic factors. |
 | (4.10)–(4.15) | `PierceOrdered.lean`, `equal_digit_complex`, `diagonal_complex`, `diagonal_error`, `Bounds.step`, `Bounds.decay` | Complex overlap, the diagonal error with its 1/h weight, and iteration from the component bounds through the final geometric estimate. |
+| Lemma 5.1 | `PierceRanks`, `PierceTokens`, `PierceForward`, `PierceLift`, `PierceBackward` | The reciprocal rank bound, the progression with its first term, the induction at the threshold max(previous digit + 1, current divisor), and the reverse estimate at each output. |
+| Lemma 5.1 | `PiercePeriods`, `PierceInitialNorm`, `PierceEarly`, `initial_norm` | The full norm bound with C₁ = 2, for any subset of words of a fixed length with bounded divisor product, and complex coefficients bounded in absolute value by the real word law. A finite common period gives the exact Gram form. |
 | Lemma 5.1 | `PierceInitial.lean`, `competitor`, `initial_progression`, `same_progression`, `initial_divides` | Integer lifts of the reverse choices, the unit coefficient and the single progression for the preceding digit, and pairwise coprimality of the recovered factors whose product divides the initial numerator. |
 | (6.7) | `PierceSampling.lean`, `progression`, `overlap_discrepancy`, `sampling` | A discrepancy of at most one for a progression, followed by the signed second-moment estimate for real coefficients, with the residue energy defined as a double sum of overlaps. |
 | After (6.7) | `PierceTransfer.lean`, `sample_abs`, `sample_records` | Absolute error on open grids with varying denominators and moduli. Each record has its own index set. The bound on the total mass of the coefficients and the upper bounds on the moduli are hypotheses. |
 | Section 6.4 | `PierceTransfer.lean`, `Transfer.contraction`, `Transfer.mixing`, `Transfer.accumulate`, `Transfer.restore` | Unweighted finite laws on states with possible discards, prefix weights with sum at most one, sum of replacement errors and restoration of omitted mass. See `PierceRun` for the actual complex-weighted transitions. |
 
-The first thirty-three files through `PierceInventory` use the namespace `PierceResidues.Paper`.
+The first forty-one files through `PierceEarly` use the namespace `PierceResidues.Paper`.
 The function `len` counts positive remainders, `cut` returns the actual
 digit list below the cutoff and the next remainder, and `digits` forgets
 the order of this strictly increasing list. The uniform means `Q` and
@@ -171,8 +173,7 @@ conductors in Lemma 3.1 are written arguments. So are the arithmetic
 choice of projection divisors and the full estimates (3.7) and (3.10),
 the weighted sieve and error terms (4.5), (4.7), (4.9), the verification
 of the hypotheses of the ordered iteration including (4.13), and the
-centered restart. Lemma 5.1 has a formal arithmetic core. The reverse
-probabilities, the remaining exceptional-bin estimates and
+centered restart. The remaining exceptional-bin estimates and
 the residue norm bounds for the first and
 later comparisons are still needed to prove `LocalEstimates`. Read
 `firstEst` and `laterEst` in `PierceCombine` and `residuePair` in
@@ -207,7 +208,7 @@ python3 -B code/uniform_mean.py | cmp - data/uniform_mean.json
 - `test_uniform_mean.py` tests inverse word counts against literal division,
   propagation through moving junctions, independent word probabilities,
   cutoffs with equality, overlapping count tests and cumulative gcd cuts.
-- `test_uniform_initial.py` enumerates reverse choices and auxiliary divisors,
+- `test_uniform_initial.py` enumerates reverse ranks and auxiliary divisors,
   computes both sides of the second moment identity by independent methods,
   and tests the exceptional bins with a changing denominator. It also checks
   the closed-interval cover in the proof of Theorem 1.1.

@@ -22,25 +22,19 @@ def path(n, u, z):
     return ns, zs, tuple(hs)
 
 
-def dyadic(a):
-    return 1 << (a.bit_length()-1)
-
-
 def divisor_counts(u, ns, zs, hs):
     """Check the local injection and enumerate all possible auxiliary divisors."""
     options = []
     for i, a in enumerate(u):
         h = hs[i]
         b = a//h
-        lo = dyadic(a)
-        ds = set(d for d in range(1, 2*lo//h+1) if zs[i] % d == 0 and
+        ds = set(d for d in range(1, a+1) if zs[i] % d == 0 and
                  gcd(d, ns[i+1]) == 1)
         options.append(ds)
         pairs = set()
-        for v in range(lo, 2*lo):
-            if gcd(v, ns[i]) != h or (ns[i+1]-zs[i+1]) % (v//h):
+        for c in range(1, b+1):
+            if gcd(c, ns[i+1]) != 1 or (ns[i+1]-zs[i+1]) % c:
                 continue
-            c = v//h
             t = gcd(c, b)
             assert b % t == 0 and c//t in ds
             assert (t, c//t) not in pairs
@@ -70,7 +64,7 @@ def reverse(n, stop, length):
         ns, zs, hs = path(n, u, 0)
         p = prod(u)//prod(hs)
         histories[hs].append((u, ns, p, zs[-1] % p))
-    nbins = len({dyadic(a) for a in range(1, stop)})
+    harmonic = sum(Q(1, i) for i in range(1, stop+1))
     checked = 0
     for hs, entries in histories.items():
         choices = [[a for a in range(1, stop) if gcd(n//prod(hs[:i]), a) == h]
@@ -88,16 +82,21 @@ def reverse(n, stop, length):
                 inverse = 1
                 for i in reversed(range(length)):
                     y = ns[i+1]-x
-                    earlier = [v for v in choices[i] if dyadic(v) == dyadic(u[i])
-                               and y % (v//hs[i]) == 0]
-                    assert u[i] in earlier
-                    x = y//(u[i]//hs[i])
-                    inverse *= len(earlier)*nbins
+                    rivals = [b for b in range(1, stop+1)
+                              if gcd(b, ns[i+1]) == 1 and y % b == 0]
+                    b = u[i]//hs[i]
+                    rank = rivals.index(b)+1
+                    x = y//b
+                    divisors = sum(1 for d in range(1, u[i]+1)
+                                   if gcd(d, ns[i+1]) == 1 and x % d == 0)
+                    tau = sum(1 for d in range(1, u[i]+1) if u[i] % d == 0)
+                    assert rank <= divisors*tau
+                    inverse *= rank
                 assert path(n, u, x)[1][-1] == z
                 mass += Q(1, inverse)
                 inverse_mass += inverse
-            assert mass <= 1
-            assert seen**2 <= inverse_mass
+            assert mass <= harmonic**length
+            assert seen**2 <= mass*inverse_mass
             observed += seen**2
             checked += 1
         # Independently evaluate the second moment by pairwise CRT.

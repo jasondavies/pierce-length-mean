@@ -1347,52 +1347,53 @@ With $z=z_j$ each word contributes
 to the density in these coordinates. This is the push of uniform
 residues with weight $1/(RP_u)$.
 
-\smallskip\noindent\emph{Reverse choices.}
-Fix the list $\mathbf h=(h_1,\ldots,h_j)$, so all $n_i$ are known.
-We assign probabilities to possible predecessors, starting at $z$.
-At step $i$ choose one of the dyadic intervals $[D,2D)$ meeting
-$[1,R)$ uniformly. Choose uniformly among $a=h_i b$ in that
-interval and in $[1,R)$ with $(a,n_{i-1})=h_i$ and
-$b\mid n_i-z_i$. If no such choice exists stop with failure.
-Continue at $(n_i-z_i)/b$. Division on divisible residues
-is unique, as multiplication by $b$ is injective on the product
-of the $p$-adic integers. The probability $\pi_u(z)$ of the
-reverse word is positive when $c_u(z)>0$, and these probabilities
-sum to at most one. Ordering and all other deletions may be
-ignored in assigning reverse probabilities.
+\smallskip\noindent\emph{Ranking the predecessors.}
+Fix the list $\mathbf h=(h_1,\ldots,h_j)$, so the $n_i$
+are known. Starting at an integer lift of $z$, consider at
+step $i$ all $b$ with
+\[
+       1\le b\le R,\qquad (b,n_i)=1,\qquad b\mid n_i-z_i.
+\]
+Each gives at most one digit $h_i b$ and one predecessor
+$(n_i-z_i)/b$. Rank the candidates in increasing order.
+With $U=1+\log R$, the sum of reciprocal ranks is at most $U$.
 
-On a true path with $D_i\le a_i<2D_i$, each competing $b$
-divides $b_i z_{i-1}$. Hence their number is bounded by
+On a contributing path the rank of $b_i$ is at most $\tau(a_i)F_i$,
+where
 \[
-       \tau(b_i)F_i,\qquad
-       F_i=\sum_{\substack{d\le 2D_i/h_i\\(d,n_i)=1}}
-                       \one_{d\mid z_{i-1}} .
+       F_i=\sum_{\substack{d\le a_i\\(d,n_i)=1}}\one_{d\mid z_{i-1}}.
 \]
-Indeed $(b,b_i)$ and $d=b/(b,b_i)$ determine $b$, and $d$
-divides $z_{i-1}$. Put $U=1+\log R$, and use $C_2$ for a
-sufficiently large absolute constant. At each $z$ we have
+Indeed each candidate $b\le b_i$ divides $b_i z_{i-1}$.
+The pair $(c,d)=((b,b_i),b/(b,b_i))$ determines $b$, with
+$c\mid a_i$ and $d$ counted by $F_i$. Iterating the reciprocal
+rank bound over the reverse choices gives
 \[
-       \bigg(\sum_u c_u(z)\bigg)^2
-         \le\sum_{u:\, c_u(z)>0} c_u(z)\frac{c_u(z)}{\pi_u(z)},
-       \qquad
-       \frac{c_u(z)}{\pi_u(z)}\le
-                 \frac{V_0(C_2 U)^j}{RH}\prod_{i=1}^j F_i
+       \sum_{u:\,c_u(z)>0}\frac1{\prod_i\tau(a_i) F_i}\le U^j.
 \]
-on the contributing words. Let $f_{\mathbf h}$ be the density
-for the fixed list. Since $\sum_{\mathbf h}1/H\le U^j$,
-Cauchy--Schwarz over lists followed by integration gives
-\begin{align*}
+For the density $f_{\mathbf h}$ restricted to this list,
+Cauchy--Schwarz now gives
+\[
+  |f_{\mathbf h}(z)|^2\le
+       \frac{V_0 U^j}{(RH)^2}
+       \sum_{u:\,c_u(z)>0}\prod_i F_i .
+\]
+Average over a common period of $z$. A given class has
+proportion $H/P_u$, and within it $z_0$ runs through complete
+residue systems for the tests in the $F_i$. Indeed the map from
+$z_0$ to $z$ has slope $\pm P_u/H$, so it suffices to take the
+period divisible by $d P_u/H$ for every $d\le R$ and every word.
+Since $\sum_{\mathbf h}1/H\le U^j$, a second Cauchy--Schwarz gives
+\[
  \left(\sum_H\|f_H\|_2\right)^2
- &\le U^j\sum_{\mathbf h}H\|f_{\mathbf h}\|_2^2\\
- &\le\frac{V_0(C_2 U^2)^j}{R}
-       \sum_{u:\, |u|=j}\frac1{RP_u}\,
+ \le U^j\sum_{\mathbf h}H\|f_{\mathbf h}\|_2^2
+ \le\frac{V_0 U^{2j}}{R^2}
+       \sum_{u:\, |u|=j}\frac1{P_u}\,
                          \E_{z_0}\prod_i F_i .
-\end{align*}
+\]
 We have dropped all extra deletions in the last sum.
 
 \smallskip\noindent\emph{Recovering divisors at the input.}
-Fix $D_1\le\cdots\le D_j$. In expanding $\prod_i F_i$ let
-$d_i$ denote the chosen divisors and put
+In expanding $\prod_i F_i$ let $d_i$ denote the chosen divisors and put
 \[
          g_1=d_1,\qquad g_i=(d_i,z_{i-2})\quad(i\ge2).
 \]
@@ -1402,31 +1403,38 @@ recurrence backwards shows $g_i\mid z_0$, also true for $i=1$.
 The $g_i$ are pairwise coprime since $g_k\mid n_{k-1}\mid n_i$
 for $k>i$, whereas $(g_i,n_i)=1$.
 
-\smallskip\noindent\emph{Eliminating digits in reverse order.}
-Now fix the $g_i$. For $i\ge2$ write $d_i=g_i e$. Multiplying
-$d_i\mid z_{i-1}$ by $h_{i-1}$ and cancelling $g_i$ gives
+\smallskip\noindent\emph{Summing the digits.}
+Fix $z_0$ and the $g_i$. Suppose we have reached digit $i$
+with $d_i$ specified. Set $a_0=0$ and $A=\max(a_{i-1}+1,d_i)$.
+We claim that the sum over the remaining digits and auxiliary
+divisors, with weight $1/(a_i\cdots a_j)$, is at most
 \[
-       a_{i-1}(z_{i-2}/g_i)
-               \equiv n_{i-2}/g_i\pmod e .
+                       \frac{R}{A}(2U^2)^{j-i}.
 \]
-The coefficient of $a_{i-1}$ is a unit by the choice of $g_i$.
-Thus for fixed earlier digits and input, summing over $e$
-and $a_{i-1}$ with weight $1/a_{i-1}$ costs at most
+For $i=j$ this follows by bounding each summand by $1/A$.
+For $i<j$ write $g=g_{i+1}$ and $d_{i+1}=ge$. Multiplying
+$d_{i+1}\mid z_i$ by $h_i$ and cancelling $g$ gives
 \[
-     \sum_{e\le 2D_i/g_i}(1/e+1/D_{i-1})
-                 \le C_2 U D_i/D_{i-1}.
+       a_i(z_{i-1}/g)\equiv n_{i-1}/g\pmod e .
 \]
-In particular the progression concerns the original digit, with
-no need to fix its gcd first. Keep only these necessary tests
-and the tests $g_i\mid z_0$. Sum first over $a_j$ at cost at
-most one, then eliminate $a_{j-1},\ldots,a_1$ in this order.
-The factor $D_j/D_1\le R$ is absorbed by the $1/R$ in the
-word probability. The tests on $z_0$ cost $1/\prod_i g_i$.
-Summing over $g_i\le2R$ costs at most $(C_2 U)^j$, and
-there are at most $(C_2 U)^j$ choices of the dyadic intervals.
-Combining the bounds gives at most $V_0(C_3 U^5)^j/R$
-for the square of the sum of norms, with an absolute $C_3$. This implies
-\eqref{eq:reverse}. The empty word satisfies it directly.
+The coefficient is a unit by the choice of $g$. Thus for
+fixed $e$ the original digit $a_i$ lies in one progression,
+even though its gcd has not been fixed. Its reciprocal sum is
+at most $1/A+U/e$, by separating the first term. The next
+threshold is at least $\max(a_i,e)$. The induction therefore
+follows from
+\[
+  \sum_{e\le R}\sum_{\substack{A\le a<R\\a\text{ in the progression}}}
+           \frac1{a\max(a,e)}
+   \le \sum_{e\le R}\frac{1/A+U/e}{\max(A,e)}
+   \le \frac{2U^2}{A}.
+\]
+At $i=1$ the first divisor is $g_1$. Averaging over $z_0$
+costs a factor $1/\prod_i g_i$ by the input tests. Summing over
+the $g_i\le R$ costs at most $U^j$, giving
+$V_0(2U^5)^j/R$ as a bound for the square of the sum of norms.
+This proves \eqref{eq:reverse} with $C_1=2$. The empty word
+satisfies the bound directly.
 \end{proof}
 
 \section{Transfer to the rational grid}\label{sec:transfer}
@@ -1877,7 +1885,7 @@ These include the arithmetic of the grid and residue classes,
 the character estimates at fixed conductors, the projection
 identities, the ideal contraction and its refinement, and the
 iteration of the common-ending bound under explicit hypotheses.
-It checks the congruences in Lemma~\ref{lem:reverse}, the
+It proves Lemma~\ref{lem:reverse} and checks the
 Fourier representation of the word operators, the extraction
 of cell counts, the transfer to the grid, and the recovery
 of both gcds from weighted comparisons. Lean proves the short

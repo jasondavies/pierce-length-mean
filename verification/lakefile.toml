@@ -1,6 +1,6 @@
 name = "pierce_residues"
 version = "0.1.0"
-defaultTargets = ["PierceResidues", "PierceGrid", "PierceSampling", "PierceEnding", "PierceDigits", "PierceLow", "PierceInitial", "PierceTransfer", "PierceLifts", "PierceFourier", "PierceProjection", "PierceSpectrum", "PierceOrdered", "PierceRefined", "PierceWords", "PierceIndependent", "PierceShort", "PierceStatements", "PierceMean", "PierceInterior", "PierceDirect", "PierceSubgrid", "PierceDivisors", "PierceHarmonic", "PierceInversion", "PierceWeights", "PierceIntervals", "PierceRun", "PierceOmissions", "PierceAtoms", "PierceRetain", "PierceComplex", "PierceTilt", "PierceBudget", "PierceFixed", "PierceCounts", "PierceLocal", "PierceScales", "PierceCombine", "PierceCoordinates", "PierceDigitMap", "PierceBasis", "PierceIsometry", "PierceWordMap", "PierceRecords", "PierceExtract", "PierceInventory", "Axioms"]
+defaultTargets = ["PierceResidues", "PierceGrid", "PierceSampling", "PierceEnding", "PierceDigits", "PierceLow", "PierceInitial", "PierceTransfer", "PierceLifts", "PierceFourier", "PierceProjection", "PierceSpectrum", "PierceOrdered", "PierceRefined", "PierceWords", "PierceIndependent", "PierceShort", "PierceStatements", "PierceMean", "PierceInterior", "PierceDirect", "PierceSubgrid", "PierceDivisors", "PierceHarmonic", "PierceInversion", "PierceWeights", "PierceIntervals", "PierceRun", "PierceOmissions", "PierceAtoms", "PierceRetain", "PierceComplex", "PierceTilt", "PierceBudget", "PierceFixed", "PierceCounts", "PierceLocal", "PierceScales", "PierceCombine", "PierceCoordinates", "PierceDigitMap", "PierceBasis", "PierceIsometry", "PierceWordMap", "PierceRecords", "PierceExtract", "PierceInventory", "PierceRanks", "PierceTokens", "PierceForward", "PierceLift", "PierceBackward", "PiercePeriods", "PierceInitialNorm", "PierceEarly", "Axioms"]
 
 [leanOptions]
 autoImplicit = false
@@ -150,6 +150,30 @@ name = "PierceExtract"
 
 [[lean_lib]]
 name = "PierceInventory"
+
+[[lean_lib]]
+name = "PierceRanks"
+
+[[lean_lib]]
+name = "PierceTokens"
+
+[[lean_lib]]
+name = "PierceForward"
+
+[[lean_lib]]
+name = "PierceLift"
+
+[[lean_lib]]
+name = "PierceBackward"
+
+[[lean_lib]]
+name = "PiercePeriods"
+
+[[lean_lib]]
+name = "PierceInitialNorm"
+
+[[lean_lib]]
+name = "PierceEarly"
 
 [[lean_lib]]
 name = "Axioms"

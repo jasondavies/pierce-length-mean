@@ -47,6 +47,14 @@ import PierceWordMap
 import PierceRecords
 import PierceExtract
 import PierceInventory
+import PierceRanks
+import PierceTokens
+import PierceForward
+import PierceLift
+import PierceBackward
+import PiercePeriods
+import PierceInitialNorm
+import PierceEarly
 
 -- PierceResidues
 #print axioms PierceResidues.split_gcd
@@ -899,3 +907,82 @@ import PierceInventory
 #print axioms PierceResidues.Paper.spacious_eventually
 #print axioms PierceResidues.Paper.hist_inventory
 #print axioms PierceResidues.Paper.extract_exp
+
+-- PierceRanks
+#print axioms PierceResidues.Paper.sum_injected
+#print axioms PierceResidues.Paper.position_pos
+#print axioms PierceResidues.Paper.position_strict
+#print axioms PierceResidues.Paper.positions_bound
+#print axioms PierceResidues.Paper.progression_sum
+#print axioms PierceResidues.Paper.progression_cost
+#print axioms PierceResidues.Paper.progression_total
+#print axioms PierceResidues.Paper.period_positive
+#print axioms PierceResidues.Paper.true_rival
+#print axioms PierceResidues.Paper.rivals_bound
+
+-- PierceTokens
+#print axioms PierceResidues.Paper.pieces_sum
+#print axioms PierceResidues.Paper.mem_pieces
+#print axioms PierceResidues.Paper.pieces_pos
+#print axioms PierceResidues.Paper.pieces_harmonic
+#print axioms PierceResidues.Paper.charge_pos
+#print axioms PierceResidues.Paper.resolved_nonneg
+#print axioms PierceResidues.Paper.recover_mem
+#print axioms PierceResidues.Paper.charge_resolve
+#print axioms PierceResidues.Paper.resolved_witness
+#print axioms PierceResidues.Paper.resolved_dvd
+
+-- PierceForward
+#print axioms PierceResidues.Paper.trunk_nonneg
+#print axioms PierceResidues.Paper.resolved_trunk
+#print axioms PierceResidues.Paper.mem_heads
+#print axioms PierceResidues.Paper.trunk_split
+#print axioms PierceResidues.Paper.eliminate
+#print axioms PierceResidues.Paper.trunk_cost
+#print axioms PierceResidues.Paper.charged_sum
+#print axioms PierceResidues.Paper.forward_major
+
+-- PierceLift
+#print axioms PierceResidues.Paper.removals_prod
+#print axioms PierceResidues.Paper.removals_length
+#print axioms PierceResidues.Paper.removals_mem
+#print axioms PierceResidues.Paper.snoc_removals
+#print axioms PierceResidues.Paper.snoc_evolve
+#print axioms PierceResidues.Paper.snoc_charge
+#print axioms PierceResidues.Paper.lifted_affine
+#print axioms PierceResidues.Paper.evolve_formula
+#print axioms PierceResidues.Paper.evolve_mod
+#print axioms PierceResidues.Paper.evolve_unique
+#print axioms PierceResidues.Paper.valid_drop
+
+-- PierceBackward
+#print axioms PierceResidues.Paper.removal_den
+#print axioms PierceResidues.Paper.rank_sum
+
+-- PiercePeriods
+#print axioms PierceResidues.Paper.cycle_class
+#print axioms PierceResidues.Paper.cycle_test
+#print axioms PierceResidues.Paper.cycle_complete
+#print axioms PierceResidues.Paper.cycle_overlap
+#print axioms PierceResidues.Paper.cycle_norm
+#print axioms PierceResidues.Paper.charge_mod
+#print axioms PierceResidues.Paper.origin_spec
+#print axioms PierceResidues.Paper.invoice_sum
+#print axioms PierceResidues.Paper.major_sum
+#print axioms PierceResidues.Paper.invoice_total
+
+-- PierceInitialNorm
+#print axioms PierceResidues.Paper.weight_sq
+#print axioms PierceResidues.Paper.divisorCost_pos
+#print axioms PierceResidues.Paper.present_bound
+#print axioms PierceResidues.Paper.density_reverse
+#print axioms PierceResidues.Paper.fixed_removals
+#print axioms PierceResidues.Paper.prefix_sq
+#print axioms PierceResidues.Paper.prefix_bound
+
+-- PierceEarly
+#print axioms PierceResidues.Paper.coarsen
+#print axioms PierceResidues.Paper.listed_inj
+#print axioms PierceResidues.Paper.listed_tau
+#print axioms PierceResidues.Paper.listed_length
+#print axioms PierceResidues.Paper.initial_norm
