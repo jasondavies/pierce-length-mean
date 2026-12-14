@@ -4,9 +4,9 @@
 is an explicit proposition in the project. A complete proof of it is still
 missing. Lean proves every part of Theorem 1.2 in the subrange
 17(log X)² ≤ log N and proves the short-length tail unconditionally. For
-larger cutoffs the project includes the two-bin estimates, the sum over
-distinct last digits, and the iteration under explicit hypotheses.
-The audit covers all 1,157 named public theorems in 99 proof modules,
+larger cutoffs the project includes the two-bin estimates, the ordered product
+bound (4.3) and its improvement for input at conductor one.
+The audit covers all 1,404 named public theorems in 133 proof modules,
 including auxiliary lemmas. The Python examples test identities on small
 finite sets.
 
@@ -97,10 +97,15 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | (4.6)–(4.7) | `PierceRestrict`, `PierceMatrix`, `PierceModel`, `PierceBinError`, `PierceReject`, `Slot.low_error` | The full low-step error with factor uₕ exp(−ξT/200), including the cost of deleting irregular digits. `sieve_eventually` supplies the hypotheses at every scale T ≥ (log N)^(1/25) for sufficiently large N. |
 | (4.6) to (4.8) | `PierceLow.lean`, `local_sum_bound`, `ramanujan`, `amplitude_phased`, `ideal_contraction` | Ideal low-conductor iteration for bounded input coordinates, with a primitive root at each conductor and multipliers of modulus at most one that may depend on both conductors at every step. Includes the centered case. |
 | After (4.8) | `PierceRefined.lean`, `majorants`, `refined_ideal` | Sharper bound using B(d), with a bound on the sum of squared coordinates on each contributing set for step two. The later steps use a uniform bound on individual inputs. |
+| (4.8)–(4.9) | `PierceSignal`, `PierceIdealRun`, `PierceMajor`, `PierceMajorPrimes`, `PierceProfile`, `PierceProduct` | Ideal contraction for the low matrices. The divisor profiles include two extra steps, with norm cost at most T^4.51. |
+| (4.8)–(4.9) | `PiercePristine`, `PiercePerturb`, `PierceAggregate`, `PierceEdges`, `PierceWindow`, `PierceMove`, `PierceFrame`, `PierceLowRun` | Bounds after arbitrary further ideal steps are preserved by the actual transitions. Removed factors move probability between divisors independently of the cutoff. |
+| (4.9) | `PierceNarrow`, `PierceExit`, `PiercePeak`, `PierceLayer`, `PiercePrepare`, `PierceDeparture` | Counting multiples of hg, separate maxima over cutoffs, the low component and its defect, and up to two further steps. |
 | (4.10) | `PierceDigits.lean`, `equal_digit` | Pair of classes after the same digit with a shared uniform residue on 1 through n. |
 | (4.12) to (4.15) | `PierceEnding.lean`, `Ending.iteration`, `Ending.cap_bound`, `Ending.sum_ending` | Iterates an assumed one-step norm inequality for real coefficients. The final cutoff can depend on the output divisor. |
 | (4.15) | `PierceDigits.lean`, `digitWeight_half`, `average_test`, `digitEnding_cost`, `ordered_tail` | Specializes the iteration to the digit weights, denominators, divisor tests and the exact harmonic factors. |
 | (4.10)–(4.15) | `PierceOrdered.lean`, `equal_digit_complex`, `diagonal_complex`, `diagonal_error`, `Bounds.step`, `Bounds.decay` | Complex overlap, the diagonal error with its 1/h weight, and iteration from the component bounds through the final geometric estimate. |
+| (4.12)–(4.14) | `PierceSplitRun`, `PiercePaths`, `PierceConditions`, `PierceOffDiag`, `PierceSelected`, `PierceBlend`, `PierceRange`, `PierceEqual`, `PierceGap` | The actual two-step families, off-diagonal estimate, common projection, and the recurrence including the missing diagonal term. |
+| Proposition 4.1 | `PierceExpel`, `PierceTotalFee`, `PierceIterate`, `PierceRunCost`, `PiercePointRun` | `Window.general_run` and `Window.point_run` with costs exp(100 ξ T) and T^5.06. `Window.restart_run` uses the explicit hypotheses `Start` and `hi` on the centered input and its first five norms. |
 | Lemma 5.1 | `PierceRanks`, `PierceTokens`, `PierceForward`, `PierceLift`, `PierceBackward` | The reciprocal rank bound, the progression with its first term, the induction at the threshold max(previous digit + 1, current divisor), and the reverse estimate at each output. |
 | Lemma 5.1 | `PiercePeriods`, `PierceInitialNorm`, `PierceEarly`, `initial_norm` | The full norm bound with C₁ = 2, for any subset of words of a fixed length with bounded divisor product, and complex coefficients bounded in absolute value by the real word law. A finite common period gives the exact Gram form. |
 | Lemma 5.1 | `PierceInitial.lean`, `competitor`, `initial_progression`, `same_progression`, `initial_divides` | Integer lifts of the reverse choices, the unit coefficient and the single progression for the preceding digit, and pairwise coprimality of the recovered factors whose product divides the initial numerator. |
@@ -108,7 +113,7 @@ the first four and `Refined` for the last, inside `PierceResidues`.
 | After (6.7) | `PierceTransfer.lean`, `sample_abs`, `sample_records` | Absolute error on open grids with varying denominators and moduli. Each record has its own index set. The bound on the total mass of the coefficients and the upper bounds on the moduli are hypotheses. |
 | Section 6.4 | `PierceTransfer.lean`, `Transfer.contraction`, `Transfer.mixing`, `Transfer.accumulate`, `Transfer.restore` | Unweighted finite laws on states with possible discards, prefix weights with sum at most one, sum of replacement errors and restoration of omitted mass. See `PierceRun` for the actual complex-weighted transitions. |
 
-The modules from `PierceWords` through `PierceSliceSum` use the namespace `PierceResidues.Paper`.
+The modules from `PierceWords` through `PiercePointRun` use the namespace `PierceResidues.Paper`.
 The function `len` counts positive remainders, `cut` returns the actual
 digit list below the cutoff and the next remainder, and `digits` forgets
 the order of this strictly increasing list. The uniform means `Q` and
@@ -174,16 +179,18 @@ a bound for pairs of distinct final digits, domination of the projected
 diagonal and an estimate for the omitted terms. The theorem also
 requires the aggregate error estimate `hV`, initial bounds and
 256 H E ≤ 1. Here H bounds √(2 H_C U_r) and E is an error coefficient.
-The paper supplies these estimates for the actual operators.
+In `PierceIterate` and `PierceTotalFee`, `upper_order` and `iter_price`
+supply these estimates for the actual ordered operators. `Window`
+allows disjoint bins with gaps and uses only complete bins at each
+cutoff. In `frame`, the initial multiple is A/R on [A,C] and zero
+elsewhere. At a bin boundary this is the paper’s recurrence.
 
 ## What remains outside Lean
 
-The remaining analytic steps include the passage from the one-step
-error to (4.9), the verification
-of the hypotheses of the ordered iteration including (4.13), and the
-centered restart. The remaining exceptional-bin estimates and
-the residue norm bounds for the first and
-later comparisons are still needed to prove `LocalEstimates`. Read
+The remaining analytic steps include identifying the ordered sums
+with the selected words and checking the centered restart on the
+joined interval. The exceptional-bin estimates and the residue norm
+bounds for both comparisons are still needed to prove `LocalEstimates`. Read
 `firstEst` and `laterEst` in `PierceCombine` and `residuePair` in
 `PierceLocal` for the exact statements. The latter includes a real
 loss bound for discarded words before imposing the count tests. The

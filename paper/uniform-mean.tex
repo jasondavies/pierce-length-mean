@@ -477,7 +477,7 @@ of the second test
 gives a divisor $l^2\mid a$ with $l>\exp(0.0005T)$. Sum $(1+T)/l^2$ over these $l$.
 Normalizing within a bin costs $O(e^{\gamma T})$.
 \item The number of eligible divisors of any $d\le\exp(T^{50})$
-is $\exp(O(\xi T))$ uniformly. Indeed the primes up to $T^{1/10}$
+is at most $e^{54\xi T}$. Indeed the primes up to $T^{1/10}$
 cost at most $(1+2T^{50})^{T^{1/10}}$. The other prime copies
 can be specified by a list of length at most $\xi T/\log T$ drawn
 from at most $2T^{50}$ choices.
@@ -496,7 +496,7 @@ For $K$ and its restrictions,
 \begin{equation}\label{eq:basic}
        \sum_{d,g}\|K_{d,g} f_{d/g}\|_2^2
              \le e^{O(\xi T)}\|f\|_2^2,\qquad
-                   \|K\|_{2\to2}\le e^{O(\xi T)} .
+                   \|K\|_{2\to2}\le e^{30\xi T} .
 \end{equation}
 Indeed $p_a\ll e^{\gamma T}/Y$ and
 $\sum_{a:\,g\mid a}p_a\ll e^{\gamma T}/g$. Cauchy--Schwarz on
@@ -506,8 +506,9 @@ the digits and the lift bound in \eqref{eq:fourier} give
  \ll e^{\gamma T}\sum_{a:(a,d)=g}p_a\|f_{d/g}\|_2^2 .
 \]
 At fixed $d/g,a$ there are at most $\tau(a)$ choices of $g$.
-This proves the first bound. The second follows by
-Cauchy--Schwarz over the eligible divisors $g$ of each $d$.
+This proves the first bound with factor $e^{\gamma T+o(T)}$.
+For the second apply Cauchy--Schwarz over at most $e^{54\xi T}$
+eligible divisors $g$ of each $d$.
 
 \subsection{Small gcd in the last step}
 
@@ -891,10 +892,10 @@ $\exp(T^{50}/2)$.
 Let $0\le j\le T^{20}$ and put $\sigma=1$ for general input,
 $\sigma=3/4$ if each $f_r$ has mass zero. Uniformly in $\omega$ and the bin scalars,
 \begin{equation}\label{eq:run}
-                       M(F_j)\le e^{O(\xi T)}\sigma^j\|f\|_*.
+                       M(F_j)\le e^{100\xi T}\sigma^j\|f\|_*.
 \end{equation}
-For input supported at conductor one the prefactor $e^{O(\xi T)}$
-can be replaced by $T^{5+o(1)}$.
+For input supported at conductor one the prefactor $e^{100\xi T}$
+can be replaced by $T^{5.06}$.
 
 Suppose a preceding interval of whole bins at the same scale
 ends at $A$. Start that interval at position one with uniform
@@ -902,7 +903,7 @@ density and take its output $g$ at count $j_0$, also allowing
 bin scalars. Use the centered input $f_r=g_r-(\E g_r)\one$.
 Then
 \begin{equation}\label{eq:pair}
-                    M(F_j)\le T^{11/2+o(1)}(3/4)^j
+                    M(F_j)\le T^{5.59}(3/4)^j
                           \qquad(j_0+j\le T^{20}).
 \end{equation}
 \end{proposition}
@@ -1277,7 +1278,7 @@ bounded by $H_C 2^{-(k-1)}$. For $k=0$ it is one. This proves
 \eqref{eq:whole}.
 
 \begin{proof}[Proof of Proposition~\ref{prop:ordered}]
-By \eqref{eq:basic}, $M_i\le e^{O(\xi T)}\|f\|_*$ for $i\le3$,
+By \eqref{eq:basic}, $M_i\le e^{93\xi T}\|f\|_*$ for $i\le3$,
 allowing the $H^i$ choices. Substitute \eqref{eq:v} into
 \eqref{eq:whole} and divide by $\sigma^j$. Since
 $2^{-1/2}<\sigma$ and $\sigma_0\le\sigma$, the geometric sum
@@ -1287,11 +1288,13 @@ is bounded. Taking maxima gives
      T^{1/2+o(1)}\max_{i\le3}M_i+T^{5+o(1)}\|f\|_*
                  +o(1)\max_{i\le j}\frac{M_i}{\sigma^i} .
 \]
-Absorb the last term. For input at conductor one the initial
+Absorbing the last term proves \eqref{eq:run}.
+For input at conductor one the initial
 four norms are at most $T^{9/2+o(1)}\|f\|_*$ by the $1/(hg)$
 argument of \eqref{eq:low-end}. Starting with the indicator of
 $d=1$ gives a majorant with value $i$ at $p$ after $i\le3$
 steps, to which we apply the same divisor estimate up to $e^{3T}$.
+Thus $T^{5+o(1)}$ suffices, and in particular $T^{5.06}$.
 
 \smallskip\noindent\emph{Restart after centering.}
 For the input in \eqref{eq:pair},
@@ -1303,13 +1306,13 @@ Positivity lets us drop the scalars and $\omega$ and then sum over
 all splits of the count $j_0+i$ between the intervals. This gives
 a pointwise majorant, the positive average on the joined interval
 from uniform residues.
-This has $M$-norm at most $T^{5+o(1)}$. The subtracted family
+This has $M$-norm at most $T^{5.06}$. The subtracted family
 starts at conductor one with total norm at most one. Thus all
-five initial norms are at most $T^{5+o(1)}$. Now start
+five initial norms are at most $2T^{5.06}$. Now start
 \eqref{eq:whole} at stage four in place of three, with
 $v_{4,r}=\sup_R\|F_{4,r,R}\|_2$. For every $j\ge5$ we have
 $B_{j-2}(f)\le1$ in \eqref{eq:v}. The same maximum estimate
-therefore costs at most $T^{11/2+o(1)}$, proving \eqref{eq:pair}.
+therefore costs at most $T^{5.56+o(1)}$, proving \eqref{eq:pair}.
 \end{proof}
 
 \section{An estimate for the initial digits}\label{sec:reverse}
@@ -1697,11 +1700,11 @@ $T\ge0.09\sqrt L$.
 Thus \eqref{eq:pair}, coefficient extraction and summing over
 both count vectors cost at most
 \begin{equation}\label{eq:next}
-     T^{11/2+o(1)} e^{\delta w} (3/4)^{0.75 w}
+     T^{5.59} e^{\delta w} (3/4)^{0.75 w}
                                       \le e^{-0.033 W}.
 \end{equation}
 We used $T\le L$, $w\ge W\ge32 S$ and
-$0.75\log(4/3)-\delta-11/64>0.033$. We discard any path with an exceptional
+$0.75\log(4/3)-\delta-5.59/32>0.033$. We discard any path with an exceptional
 bin on either interval at real cost $O(e^{-cT})$ by
 \eqref{eq:exception}. Equations \eqref{eq:first} and
 \eqref{eq:next} sum the $L^2$ norms over the count records and
@@ -1890,9 +1893,8 @@ Theorem~\ref{thm:comparison} and proves the latter for
 $17(\log X)^2\le\log N$. For larger cutoffs it reduces the
 argument to the two local residue estimates in Section~6.3,
 including the costs of the temporary tests. It also verifies
-the estimates in Section~\ref{sec:two}, the weighted sieve and
-low-step error, the ideal contraction and its refinement, the
-common-ending iteration under explicit hypotheses, and
+the estimates in Section~\ref{sec:two}, the ordered bound
+\eqref{eq:run} including its refinement at conductor one, and
 Lemma~\ref{lem:reverse}.
 
 OpenAI Codex contributed substantially to the development of the

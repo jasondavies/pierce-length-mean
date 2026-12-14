@@ -120,10 +120,10 @@ The literature comparison is preliminary. A search cannot certify priority.
 - The refinement after (4.8) has a local majorant tending to one at
   primes. Two more steps raise the value at large primes to three.
   Squaring and summing costs at most T^(9+o(1)). Each use of (4.15)
-  costs T^(1/2+o(1)) in norm, giving exponents 5 for a uniform input
-  and 11/2 in (4.4).
+  costs T^(1/2+o(1)) in norm. The stated bounds allow exponents
+  5.06 for a uniform input and 5.59 in (4.4).
 - For x ≤ L/(96 S) the final width W is at least 32 S. The loss
-  0.75 log(4/3) − 0.0001 − 11/64 exceeds 0.033 in (6.5), and
+  0.75 log(4/3) − 0.0001 − 5.59/32 exceeds 0.033 in (6.5), and
   0.033 × 32 exceeds 1. This absorbs O(L) comparisons.
 - After the first comparison, at most 1.30(W + log D) digits give
   a log product bounded by 1.30(1/3 + 1/1000 + o(1))L. In the sampling error, 0.44 is
@@ -172,7 +172,8 @@ The Lean verification proves the deduction of Theorem 1.1 from Theorem
 when 17(log X)² ≤ log N. For larger cutoffs the Lean proof reduces
 both theorems to the two local estimates in Section 6.3. The supplement also verifies
 the bin estimates and distinct-digit sum in Section 3, the weighted
-sieve and one-step error in Section 4, Lemma 5.1, the denominator and
+sieve and the ordered bound including the conductor-one refinement
+in Section 4, Lemma 5.1, the denominator and
 count bounds, choice of intervals, grid transfer and recovery of both
 gcds. The supplement lists the remaining
 estimates. Independent review remains necessary.
